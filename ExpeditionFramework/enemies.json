@@ -314,7 +314,8 @@
       "name": "ne_enemy_enforcer",
       "tags": [
         "melee_style",
-        "human"
+        "human",
+        "enforcer"
       ],
       "stats": {
         "hp": 16,
@@ -331,6 +332,36 @@
       "behavior": "person_melee",
       "drops": "ne_drop_enforcer",
       "opening": "surprised"
+    },
+    // Kade, the rival: an enforcer who walked away from you once, back on a later night. No encounter lists him;
+    // rival_shows in rules.json brings him in. He has no opening intent because he's expecting you, so an ambush or a
+    // jump gets no free turn on him, and his down lines leave him breathing because he keeps coming back. He is not tagged
+    // enforcer on purpose: with the tag his own walk-aways would run rival_begin and spare would treat him as a plain
+    // enforcer, so rules.json handles him through #rival instead.
+    "ne_enemy_rival": {
+      "name": "ne_enemy_rival",
+      "tags": [
+        "melee_style",
+        "human",
+        "rival"
+      ],
+      "stats": {
+        "hp": 16,
+        "defense": 11,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 1,
+        "bribe": 150,
+        "drop_chance": 90,
+        "drop_credits": 40
+      },
+      "behavior": "rival",
+      "drops": "ne_drop_enforcer",
+      "on": {
+        "defeated": [ { "rival_outcome": { "outcome": 3 } } ]
+      }
     },
     "ne_enemy_lockdown": {
       "name": "ne_enemy_lockdown",

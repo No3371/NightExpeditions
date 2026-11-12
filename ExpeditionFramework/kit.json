@@ -58,13 +58,14 @@
             { "next_room": {} }
           ]
         },
+        // Searching with a heavy bag counts toward the night's greed (val.heavy_bag adds to run.ledger_greed).
         {
           "id": "search",
           "label": "ne_action_search", "info": [ { "text": "ne_action_search_info", "args": [ "run.searches" ] } ],
           "group": "explore",
           "when": "run.searches > 0",
           "sound": "debris",
-          "do": [ { "add": { "var": "run.searches", "value": -1 } } ],
+          "do": [ { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
           "check": {
             "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21,
             "success": [
@@ -187,7 +188,8 @@
 
         "knocked_out": [
           { "say": { "text": "ne_knocked_out", "tone": "bad" } },
-          { "sound": "debris_impact" }
+          { "sound": "debris_impact" },
+          { "rival_beat_you": {} }
         ],
 
         "run_end": [
@@ -205,7 +207,15 @@
                 { "do": [ { "night_log": { "text": "ne_night_returned", "args": [ { "text": "{area}_title" }, "run.kills", "run.credits_found" ], "color": "cc7755" } } ] }
               ] }
             ] }
-          ] }
+          ] },
+          { "ledger_log": {} },
+          // The night's ledger adds into the carried totals on every ending. A knocked-out night counts too: the sparing,
+          // the robbing and the noise still happened even though the haul didn't come home, and skipping those nights
+          // would wipe the worst ones from the record.
+          { "add": { "var": "memory.ledger_mercy", "value": "run.ledger_mercy" } },
+          { "add": { "var": "memory.ledger_greed", "value": "run.ledger_greed" } },
+          { "add": { "var": "memory.ledger_noise", "value": "run.ledger_noise" } },
+          { "add": { "var": "memory.ledger_debts", "value": "run.ledger_debts" } }
         ]
       }
     }

@@ -16,10 +16,60 @@ The original Night Expeditions mod is separate and unchanged. Both add the same 
 | `rules.json` | Item groups, shared values and effects, statuses |
 | `kit.json` | What you can always do: press on, search, heal, reload, head home |
 | `combat.json` | Fighting: attacks, enemy intents and behaviors |
-| `enemies.json` | The 22 enemies, including each boss's weak point |
+| `enemies.json` | The 23 enemies, including each boss's weak point and the rival |
 | `loot.json` | Loot tables |
 | `events.json` | Room events and the peddler |
 | `areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
+
+## Ledger of the Night
+
+Each night keeps four counts of how you played it. They only choose which lines you read: no roll, DC, loot count or
+alarm value reads them, so they leave the balance table below as it was.
+
+| Count | Goes up when you |
+|---|---|
+| Mercy (`run.ledger_mercy`) | spare someone who surrendered, give the stranger something or share food with them, feed animals in a standoff, or hand back what someone came to claim |
+| Greed (`run.ledger_greed`) | finish someone who surrendered, rob the stranger or the peddler, pay for a slot pull (the free ticket doesn't count), or search on with six or more finds already in the bag |
+| Noise (`run.ledger_noise`) | raise the alarm, by every point raised. It never goes down, even when the alarm does |
+| Debts (`run.ledger_debts`) | pay a bribe or offer smokes in a standoff, or have someone come for what you took. Handing it back settles one |
+
+Three places read the night back, each taking the first case that holds:
+
+- **Boss intro:** one line after the boss's own. Mercy and 3 or more greed together, then greed (3 or more), mercy,
+  debts, and noise (8 or more, unless the boss already heard you coming). A night with none of these adds no line.
+- **Final room:** when the boss is beaten, or when you search the room the boss left. The same order, with noise at 12
+  or more, then a quiet night (noise 3 or less), then an even one.
+- **Night log:** a line after the night's own. A knocked-out night always gets its own; otherwise the same order as the
+  final room.
+
+### Across nights
+
+At the end of every night, knocked-out nights included, the four counts add into totals kept in your save
+(`memory.ledger_mercy`, `memory.ledger_greed`, `memory.ledger_noise`, `memory.ledger_debts`). They only grow, and a new
+game starts from none. The boss intro reads them: when tonight's greed, mercy, debts or noise line would play and earlier
+nights already add up to twice that line's threshold (greed 6, mercy 2, debts 2, noise 24), the boss intro gives an
+"again" line in its place, such as "This isn't the first time you've let someone walk away, or the second." Your third
+act of mercy is the earliest it can come. Mixed nights keep their own line.
+
+## The rival
+
+The first rogue enforcer who walks away from you becomes Kade, and from then on he remembers you. Walking away means he
+runs (on his own, or when he sees someone beside him drop), you let him go after he gives up, or he is still standing
+when you are knocked out or get away from the fight. An enforcer you kill before then is simply dead, and the next one
+gets the chance. Until Kade exists, a night plays exactly as it would without him.
+
+On later nights in the Annex and the Foundry, each room fight from the third room on has a 25% chance to be Kade in
+place of whoever was there, at most once a night: about one night in four there. His first line says how your last
+meeting ended (he ran, you let him go, you put him down, or he got the better of you), and the first time he comes back
+he gives his name. He fights like any rogue enforcer, with two differences: he is never caught off guard, so an ambush
+gets no free turn on him, and he never gives up. Hurt, he runs or shouts for help instead. When you put him down he
+lives, and he comes back another night.
+
+Your save keeps him in `memory.rival_met` (the nights you met him), `memory.rival_fled`, `memory.rival_spared`,
+`memory.rival_beaten` and `memory.rival_won` (how those meetings ended) and `memory.rival_last` (the latest ending). A
+meeting you got past by bribing, sneaking, throwing smokes or baiting him still counts in `rival_met` but records no
+ending, so `rival_met` can be more than the endings added up. A new game has no Kade. He adds nothing to the Ledger of the Night beyond what any fight does: letting him go is mercy
+like any other spare, and running from him makes the same noise as running from anyone.
 
 ## Testing
 
@@ -34,6 +84,14 @@ player combinations to play. It loads the pack through the real loader, fails on
 row, and checks that each listed option gets offered, plus the packing and Gunsmith loot cases. Use at least the
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
+
+The last four rows of `sim.json` use memory. The first (Sump) carries it from night to night, starting empty, and checks
+that the ledger totals grow. The second (Annex) does not carry: it starts every night with high totals, so the boss's
+"again" lines come up. The third plays Annex nights in a row from no rival, so an enforcer has to walk away and Kade
+has to come back, be beaten and sometimes win or run; its minimums fail if his run-off, defeat or knock-out record
+goes missing. The fourth plays Foundry nights in a row after you let Kade go once, and requires `memory.rival_spared`
+to stay at 1: if he ever gave up, the surrender would be recorded as a second spare and the row would fail.
+The rows before these start every run with an empty save, so the rival never changes the balance table below.
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
 
@@ -76,3 +134,6 @@ The Sump with a handmade gun is somewhat easier than the original. Other rows ar
 - With Gunsmith Expansion installed, its loot joins the tables in `loot.json`: reload and steel ammo in supplies and
   scavenger and enforcer drops, its ammo, parts and weapon crates in drops and the arms table, and a rare collector crate
   from the Foundry bosses. Crates open at home with Gunsmith's own odds. Without Gunsmith these entries never roll.
+- The Ledger of the Night is new. It only adds lines; nothing that decides a fight, a search or loot reads it.
+- The rival, Kade, is new. Until a rogue enforcer walks away from you nothing changes; after that he can take the
+  place of a room fight in the Annex or the Foundry.

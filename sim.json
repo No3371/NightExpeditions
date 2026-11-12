@@ -177,7 +177,19 @@
     { "area": "ne_foundry", "kit": "shotgun", "bot": "greedy", "runs": 2000, "seed": 1091 },
     { "area": "ne_sump", "kit": "knife", "bot": "greedy", "runs": 2000, "seed": 998 },
     { "area": "ne_annex", "kit": "knife", "bot": "greedy", "runs": 2000, "seed": 1029 },
-    { "area": "ne_sump", "kit": "smg-nomed", "bot": "greedy", "runs": 2000, "seed": 998 }
+    { "area": "ne_sump", "kit": "smg-nomed", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_sump", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 2001,
+      "memory": { "carry": true,
+                  "expect": { "ledger_mercy": { "min": 20 }, "ledger_greed": { "min": 20 }, "ledger_noise": { "min": 500 }, "ledger_debts": { "min": 20 } } } },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "greedy", "runs": 2000, "seed": 2002,
+      "memory": { "start": { "ledger_mercy": 10, "ledger_greed": 30, "ledger_noise": 120, "ledger_debts": 10 },
+                  "expect": { "ledger_mercy": { "min": 10 }, "ledger_greed": { "min": 30 }, "ledger_noise": { "min": 120 }, "ledger_debts": { "min": 10 } } } },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 2003,
+      "memory": { "carry": true,
+                  "expect": { "rival_met": { "min": 50 }, "rival_fled": { "min": 55 }, "rival_spared": { "max": 1 }, "rival_beaten": { "min": 25 }, "rival_won": { "min": 15 }, "rival_last": { "min": 1, "max": 4 } } } },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "greedy", "runs": 2000, "seed": 2004,
+      "memory": { "start": { "rival_met": 1, "rival_spared": 1, "rival_last": 2 }, "carry": true,
+                  "expect": { "rival_met": { "min": 50 }, "rival_fled": { "min": 55 }, "rival_spared": 1, "rival_beaten": { "min": 25 }, "rival_won": { "min": 25 } } } }
   ],
   "expect": {
     "offered": [

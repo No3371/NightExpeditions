@@ -46,7 +46,11 @@
   },
 
   "effects": {
-    "alarm": { "params": { "n": 1 }, "do": [ { "set": { "var": "run.alarm", "value": "clamp(run.alarm + arg.n, 0, 10)" } } ] },
+    // Noise only ever grows: run.ledger_noise takes max(0, n), so lowering alarm never refunds noise already heard.
+    "alarm": { "params": { "n": 1 }, "do": [
+      { "set": { "var": "run.alarm", "value": "clamp(run.alarm + arg.n, 0, 10)" } },
+      { "add": { "var": "run.ledger_noise", "value": "max(0, arg.n)" } }
+    ] },
     "hurt": { "params": { "n": 1 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore" } } ] },
     "no_bleed_tick": [ { "if": { "when": "player.bleeding", "then": [ { "set": { "var": "run.skip_bleed", "value": 1 } } ] } } ],
     "start_bleeding": [
@@ -108,7 +112,8 @@
       ] }
     ],
 
-    // Someone bolts. The peddler can't take the cart; anyone else may come back for you later.
+    // Someone bolts. The peddler can't take the cart; anyone else may come back for you later. The rival stays off the
+    // fled list: he comes back on another night, not later in this one, so a second meeting tonight can't count twice.
     "run_off": [
       { "remove": { "who": "self" } },
       { "cond": [
@@ -116,7 +121,11 @@
           { "say": { "text": "ne_drop_cart_abandoned", "tone": "good" } },
           { "leave_cart": {} }
         ] },
-        { "when": "self.#human && !self.#boss", "do": [ { "list_add": { "list": "fled" } } ] }
+        { "when": "self.#rival", "do": [ { "rival_outcome": { "outcome": 1 } } ] },
+        { "when": "self.#human && !self.#boss", "do": [
+          { "list_add": { "list": "fled" } },
+          { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 1 } } ] } }
+        ] }
       ] }
     ],
 
@@ -200,6 +209,65 @@
       ] } ]
     },
 
+    // The rival. The first rogue enforcer who walks away from you (runs, is let go, or stands over you as you go down or
+    // run) becomes Kade, and memory.rival_* keeps him from night to night: rival_met counts the nights you met him;
+    // rival_fled, rival_spared, rival_beaten and rival_won count how those meetings ended; rival_last is the latest
+    // ending (1 he ran, 2 you let him go, 3 you put him down, 4 he beat you). An enforcer you kill before then never
+    // becomes him, and Kade himself never gives up, so beaten only comes from a later night and spared only from the
+    // first. Whatever changes play needs rival_met > 0 on a night that started that way (run.rival_seen covers the night
+    // he first walks away), so until he exists a night plays exactly as it did before the rival.
+    "rival_outcome": {
+      "params": { "outcome": 0 },
+      "do": [
+        { "cond": [
+          { "when": "arg.outcome == 1", "do": [ { "add": { "var": "memory.rival_fled", "value": 1 } } ] },
+          { "when": "arg.outcome == 2", "do": [ { "add": { "var": "memory.rival_spared", "value": 1 } } ] },
+          { "when": "arg.outcome == 3", "do": [ { "add": { "var": "memory.rival_beaten", "value": 1 } } ] },
+          { "when": "arg.outcome == 4", "do": [ { "add": { "var": "memory.rival_won", "value": 1 } } ] }
+        ] },
+        { "set": { "var": "memory.rival_last", "value": "arg.outcome" } }
+      ]
+    },
+    // A plain enforcer walked away from you. With no rival yet, that enforcer is him from now on.
+    "rival_begin": {
+      "params": { "outcome": 0 },
+      "do": [ { "if": { "when": "memory.rival_met == 0", "then": [
+        { "set": { "var": "run.rival_seen", "value": 1 } },
+        { "add": { "var": "memory.rival_met", "value": 1 } },
+        { "rival_outcome": { "outcome": "arg.outcome" } }
+      ] } } ]
+    },
+    // You went down, or got away, with him still standing.
+    "rival_beat_you": [ { "cond": [
+      { "when": "any_enemy(target.#rival)", "do": [ { "rival_outcome": { "outcome": 4 } } ] },
+      { "when": "any_enemy(target.#enforcer)", "do": [ { "rival_begin": { "outcome": 4 } } ] }
+    ] } ],
+    // A room fight. On the rival's ground (areas with rival_turf), from the third room on and once a night, Kade has a
+    // 25% chance to be the one waiting, in place of whoever the room rolled: about one night in four there, often
+    // enough to remember him by, rare enough that he isn't every night's fight. The dice come last, so a night without
+    // him draws nothing extra. He came for you, so nobody who ran earlier tonight turns up in his place.
+    "room_fight": [ { "cond": [
+      { "when": "memory.rival_met > 0 && !run.rival_seen && run.rival_turf && run.depth >= 3 && dice(1, 100) <= 25", "do": [ { "rival_shows": {} } ] },
+      { "do": [ { "meet_fight": { "comeback": 1 } } ] }
+    ] } ],
+    // His line reads how the last meeting ended; the first time back he is still the enforcer you remember, and gives
+    // his name. rival_met is counted after the line, so it still holds the earlier nights.
+    "rival_shows": [
+      { "set": { "var": "run.rival_seen", "value": 1 } },
+      { "muster": { "enemy": "ne_enemy_rival" } },
+      { "say": { "cases": [
+        { "when": "memory.rival_met == 1 && memory.rival_last == 1", "text": "ne_rival_back_fled" },
+        { "when": "memory.rival_met == 1 && memory.rival_last == 2", "text": "ne_rival_back_spared" },
+        { "when": "memory.rival_met == 1", "text": "ne_rival_back_won" },
+        { "when": "memory.rival_last == 3", "text": "ne_rival_again_beaten" },
+        { "when": "memory.rival_last == 4", "text": "ne_rival_again_won" },
+        { "when": "memory.rival_last == 2", "text": "ne_rival_again_spared" },
+        { "text": "ne_rival_again_fled" }
+      ], "tone": "bad" } },
+      { "add": { "var": "memory.rival_met", "value": 1 } },
+      { "meet_fight": {} }
+    ],
+
     // Someone you can trace back to a person comes asking for it. kind: 0 the locker's owner, 1 a watcher at the slots.
     "claimant": {
       "params": { "kind": 0 },
@@ -210,6 +278,7 @@
           { "text": "ne_event_slots_seen", "args": ["role.local.name"], "tone": "bad" }
         ] } },
         { "muster": { "role": "local" } },
+        { "add": { "var": "run.ledger_debts", "value": 1 } },
         { "standoff": {} },
         { "if": { "when": { "scene": "standoff" }, "then": [ { "set": { "var": "run.claimant", "value": 1 } } ] } }
       ]
@@ -230,7 +299,54 @@
 
     "boss_appears": [
       { "if": { "when": "run.rumor_wrong", "then": [ { "say": { "text": "ne_rumor_wrong", "args": ["role.rumored.name"], "tone": "bad" } } ] } },
-      { "say": { "text": "{role.boss}_intro", "tone": "bad" } }
+      { "say": { "text": "{role.boss}_intro", "tone": "bad" } },
+      { "ledger_boss": {} }
+    ],
+
+    // The night's ledger. run.ledger_mercy, run.ledger_greed, run.ledger_noise and run.ledger_debts are raised by choices
+    // across the pack (sparing or helping, robbing or overfilling the bag, every point of alarm raised, deals struck and
+    // claims against you) and read back by the three lines below (and by run_end, which adds them into the carried totals). They never feed a roll, a DC or a loot count: a ledger
+    // that steered play would shift the balance table. The first case that holds wins.
+    // run_end (kit.json) adds each night's counters into memory.ledger_mercy, _greed, _noise and _debts, so during a
+    // night those totals hold the earlier nights only. ledger_boss reads them: an "again" case sits just above the
+    // tonight case it upgrades and needs that case plus earlier nights worth two of its threshold (mercy and debts 2,
+    // greed 6, noise 24, two loud nights). Ranking it first instead would let one old counter drown out what tonight
+    // was about.
+    "ledger_boss": [
+      { "say": { "cases": [
+        { "when": "run.ledger_mercy >= 1 && run.ledger_greed >= 3", "text": "ne_ledger_boss_mixed", "args": ["role.boss.name"] },
+        { "when": "run.ledger_greed >= 3 && memory.ledger_greed >= 6", "text": "ne_ledger_boss_greed_again", "args": ["role.boss.name"] },
+        { "when": "run.ledger_greed >= 3", "text": "ne_ledger_boss_greed", "args": ["role.boss.name"] },
+        { "when": "run.ledger_mercy >= 1 && memory.ledger_mercy >= 2", "text": "ne_ledger_boss_mercy_again", "args": ["role.boss.name"] },
+        { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_boss_mercy", "args": ["role.boss.name"] },
+        { "when": "run.ledger_debts >= 1 && memory.ledger_debts >= 2", "text": "ne_ledger_boss_debts_again", "args": ["role.boss.name"] },
+        { "when": "run.ledger_debts >= 1", "text": "ne_ledger_boss_debts", "args": ["role.boss.name"] },
+        { "when": "run.ledger_noise >= 8 && run.alarm < 8 && memory.ledger_noise >= 24", "text": "ne_ledger_boss_noise_again", "args": ["role.boss.name"] },
+        { "when": "run.ledger_noise >= 8 && run.alarm < 8", "text": "ne_ledger_boss_noise", "args": ["role.boss.name"] }
+      ], "tone": "dim" } }
+    ],
+    "ledger_final": [
+      { "say": { "cases": [
+        { "when": "run.ledger_mercy >= 1 && run.ledger_greed >= 3", "text": "ne_ledger_final_mixed" },
+        { "when": "run.ledger_greed >= 3", "text": "ne_ledger_final_greed" },
+        { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_final_mercy" },
+        { "when": "run.ledger_debts >= 1", "text": "ne_ledger_final_debts" },
+        { "when": "run.ledger_noise >= 12", "text": "ne_ledger_final_noise" },
+        { "when": "run.ledger_noise <= 3", "text": "ne_ledger_final_quiet" },
+        { "text": "ne_ledger_final_even" }
+      ], "tone": "dim" } }
+    ],
+    "ledger_log": [
+      { "night_log": { "cases": [
+        { "when": "run.outcome_knocked_out", "text": "ne_ledger_log_down" },
+        { "when": "run.ledger_mercy >= 1 && run.ledger_greed >= 3", "text": "ne_ledger_log_mixed" },
+        { "when": "run.ledger_greed >= 3", "text": "ne_ledger_log_greed" },
+        { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_log_mercy" },
+        { "when": "run.ledger_debts >= 1", "text": "ne_ledger_log_debts" },
+        { "when": "run.ledger_noise >= 12", "text": "ne_ledger_log_noise" },
+        { "when": "run.ledger_noise <= 3 && !run.outcome_knocked_out", "text": "ne_ledger_log_quiet" },
+        { "text": "ne_ledger_log_even" }
+      ], "color": "8c8577" } }
     ],
 
     // What someone who gave up hands over to walk away. The surrendered enemy is self.
@@ -250,7 +366,9 @@
             ] } }
           ] }
         ] }
-      ] } }
+      ] } },
+      { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 2 } } ] } },
+      { "if": { "when": "self.#rival", "then": [ { "rival_outcome": { "outcome": 2 } } ] } }
     ],
 
     "hazard": [
@@ -285,7 +403,7 @@
           { "set": { "var": "run.next_hot", "value": 0 } },
           { "say": { "text": "ne_hot_room", "tone": "bad" } },
           { "muster": { "pool": "fights" } },
-          { "meet_fight": { "comeback": 1 } }
+          { "room_fight": {} }
         ] },
         { "when": "role.late.max_hp > 0", "do": [
           { "say": { "text": "ne_late_help", "args": ["role.late.name"], "tone": "bad" } },
@@ -323,7 +441,7 @@
         { "do": [
           { "say": { "text": "{area}_room_fight", "variants": 5, "tone": "bad" } },
           { "muster": { "pool": "fights" } },
-          { "meet_fight": { "comeback": 1 } }
+          { "room_fight": {} }
         ] }
       ] } ] } }
     ],

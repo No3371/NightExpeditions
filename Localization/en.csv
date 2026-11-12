@@ -824,3 +824,45 @@ ne_action_reload_waste_info,Dumps {0} loaded rounds
 ne_action_press_leave_info,Leaves {0} items on the ground
 ne_action_melee_info,with {0}
 ne_action_weak_point,Exploit the weakness
+# Ledger of the night: boss intro ({0} is the boss), final room mood, closing night-log line
+ne_ledger_boss_mixed,You let one go tonight, and reached for more than your share. You bring both in with you. {0} won't care about either.
+ne_ledger_boss_greed,You reached for more than you needed tonight, and it shows. {0} can see it on you.
+ne_ledger_boss_mercy,You let someone walk away tonight. {0} won't return the favor.
+ne_ledger_boss_debts,You've been making deals all night. There's no deal to make with {0}.
+ne_ledger_boss_noise,You were loud earlier tonight. It's quiet now, but {0} is already facing the door.
+ne_ledger_final_mixed,In the quiet you add the night up: the one you let go, and everything you took on the way.
+ne_ledger_final_greed,You took what you could, and you are still looking for more.
+ne_ledger_final_mercy,It's quiet. Somewhere out there, someone is better off for running into you tonight.
+ne_ledger_final_debts,It's quiet, but you aren't done. You made deals tonight, and deals get collected on.
+ne_ledger_final_noise,Your ears are still ringing. Everyone within a block knows someone came through tonight.
+ne_ledger_final_quiet,Hardly a sound all night. Outside this room, nobody knows you were here.
+ne_ledger_final_even,The room is yours. For a moment, nothing else needs doing.
+ne_ledger_log_mixed,You let one go that night, and reached for more than your share.
+ne_ledger_log_greed,You reached for more than you needed that night.
+ne_ledger_log_mercy,Someone walked away from that night better off for meeting you.
+ne_ledger_log_debts,Your name went into someone's book that night.
+ne_ledger_log_noise,Half the district heard you that night.
+ne_ledger_log_quiet,You came and went without a sound.
+ne_ledger_log_even,A night like any other. Nothing left to settle.
+ne_ledger_log_down,You did not walk out of that night, and what you carried did not either.
+# Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
+ne_ledger_boss_greed_again,You've reached for more than you need before, and tonight was no different. {0} is all that's left to take.
+ne_ledger_boss_mercy_again,This isn't the first time you've let someone walk away, or the second. None of it counts for anything with {0}.
+ne_ledger_boss_debts_again,You've made deals before too, and not all of them are settled. None of them buy you anything with {0}.
+ne_ledger_boss_noise_again,You were loud earlier tonight, as you have been before. This place has learned the sound of you, and {0} is already facing the door.
+# The rival: Kade, the rogue enforcer who walked away from you once. Name, combat lines, and the line when he comes back
+ne_enemy_rival,Kade
+ne_enemy_rival_look,Kade, the rogue enforcer, baton already crackling. He's watching you, not the room.
+ne_enemy_rival_hit_0,{0}'s baton finds the same ribs as last time. You lose {1} health.
+ne_enemy_rival_hit_1,{0} knows how you move and is already there. You lose {1} health.
+ne_enemy_rival_miss_0,{0}'s baton cracks against the wall where you just were.
+ne_enemy_rival_miss_1,You slip {0}'s grab. He doesn't look surprised.
+ne_enemy_rival_down_0,Kade goes down hard and stays down, but he's still breathing.
+ne_enemy_rival_down_1,Kade hits the floor with a groan. He won't get up again tonight, but he will get up.
+ne_rival_back_fled,The rogue enforcer who ran from you is here, and this time he isn't running. The tape on his uniform reads KADE.
+ne_rival_back_spared,The rogue enforcer you let walk away is waiting for you. The tape on his uniform reads KADE. He doesn't look grateful.
+ne_rival_back_won,The rogue enforcer who got the better of you is back for more. The tape on his uniform reads KADE.
+ne_rival_again_beaten,Kade again, taped up where you put him down. He got up after you left, and he's come to settle it.
+ne_rival_again_won,Kade again. He had the better of you last time, and he walks in like he expects it again.
+ne_rival_again_spared,Kade again. You let him walk once, and he still hasn't decided what that makes you.
+ne_rival_again_fled,Kade again. Last time he ran from you. He isn't running now.

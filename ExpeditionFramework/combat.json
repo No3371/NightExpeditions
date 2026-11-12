@@ -309,6 +309,7 @@
           "do": [
             { "say": { "text": "ne_smoke_run", "args": ["item.name"], "tone": "good" } },
             { "alarm": 1 },
+            { "rival_beat_you": {} },
             { "end_fight": { "won": false } }
           ]
         },
@@ -321,6 +322,7 @@
             "success": [
               { "alarm": 2 },
               { "say": { "text": "ne_flee_ok", "tone": "good" } },
+              { "rival_beat_you": {} },
               { "end_fight": { "won": false } }
             ],
             "failure": [ { "say": { "text": "ne_flee_fail", "tone": "bad" } } ]
@@ -381,7 +383,8 @@
                 { "set": { "var": "run.searches", "value": 0 } },
                 { "say": { "text": "{area}_jackpot", "tone": "good" } },
                 { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
-                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 101)) / 100", "deeper": 0 } }
+                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 101)) / 100", "deeper": 0 } },
+                { "ledger_final": {} }
               ] } },
               { "if": { "when": "list_size(surrendered) > 0", "then": [
                 { "say": { "text": "ne_surrender_prompt", "args": [ { "list": "surrendered" } ] } },
@@ -508,6 +511,19 @@
     "person_ranged": [
       { "behavior": "hurt_ranged", "when": "self.hp * 10 <= self.max_hp * 4" },
       { "behavior": "ranged", "when": "self.hp * 10 > self.max_hp * 4" }
+    ],
+
+    // The rival won't give himself up to you, whether or not he did once: hurt, he runs or shouts instead. Surrender's
+    // weight goes to running, so he gets away about as often as a hurt enforcer gives up or runs.
+    "rival": [
+      { "behavior": "rival_hurt", "when": "self.hp * 10 <= self.max_hp * 4" },
+      { "behavior": "melee", "when": "self.hp * 10 > self.max_hp * 4" }
+    ],
+    "rival_hurt": [
+      { "intent": "flee", "weight": 25 },
+      { "intent": "call_help", "weight": 25, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 50, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 75, "when": "self.called_help" }
     ]
   }
 }

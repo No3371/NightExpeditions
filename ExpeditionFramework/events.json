@@ -143,6 +143,7 @@
           "when": "val.bribe > 0 && run.credits >= val.bribe",
           "do": [
             { "set": { "var": "run.bribe_paid", "value": "val.bribe" } },
+            { "add": { "var": "run.ledger_debts", "value": 1 } },
             { "credits": "-run.bribe_paid" }
           ],
           "check": {
@@ -155,12 +156,13 @@
           "id": "feed", "label": "ne_action_feed", "info": [ { "icon": "item" }, { "text": "ne_action_feed_info", "args": [ "item.name" ] } ], "group": "tactics",
           "when": "all_enemies(target.#animal)",
           "uses": { "select": "#food", "each": false, "consume": 1 },
-          "do": [ { "say": { "text": "ne_feed_ok", "args": ["item.name"], "tone": "good" } } ]
+          "do": [ { "say": { "text": "ne_feed_ok", "args": ["item.name"], "tone": "good" } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ]
         },
         {
           "id": "smokes", "label": "ne_action_smokes", "info": [ { "icon": "item" }, { "text": "ne_action_smokes_info", "args": [ "item.name" ] } ], "group": "tactics",
           "when": "all_enemies(target.#human)",
           "uses": { "select": "#smokes", "each": false, "consume": 1 },
+          "do": [ { "add": { "var": "run.ledger_debts", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 6,
             "success": [ { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
@@ -196,7 +198,9 @@
             { "take_back": {
               "then": [
                 { "say": { "text": "ne_hand_back_ok", "args": ["run.$taken"], "tone": "good" } },
-                { "set": { "var": "run.claimant", "value": 0 } }
+                { "set": { "var": "run.claimant", "value": 0 } },
+                { "add": { "var": "run.ledger_mercy", "value": 1 } },
+                { "set": { "var": "run.ledger_debts", "value": "max(0, run.ledger_debts - 1)" } }
               ],
               "else": [ { "say": { "text": "ne_hand_back_none", "tone": "bad" } }, { "stay": {} } ]
             } }
@@ -210,6 +214,7 @@
         {
           "id": "spare", "label": "ne_surrender_spare", "info": [ { "text": "ne_surrender_spare_info" } ], "group": "explore",
           "do": [
+            { "add": { "var": "run.ledger_mercy", "value": 1 } },
             { "for_each": { "in": "surrendered", "do": [ { "bind": { "self": "target", "do": [ { "spare": {} } ] } } ] } },
             { "list_clear": "surrendered" }
           ]
@@ -217,6 +222,7 @@
         {
           "id": "finish", "label": "ne_surrender_finish", "info": [ { "text": "ne_surrender_finish_info", "tone": "bad" } ], "group": "attack",
           "do": [
+            { "add": { "var": "run.ledger_greed", "value": 1 } },
             { "alarm": 2 },
             { "say": { "text": "ne_surrender_finished", "tone": "bad" } },
             { "for_each": { "in": "surrendered", "do": [
@@ -266,6 +272,7 @@
           "id": "search", "label": "ne_boss_away_search", "info": [ { "text": "ne_boss_away_search_info" } ], "group": "explore",
           "do": [
             { "say": { "text": "ne_boss_away_searched", "tone": "good" } },
+            { "ledger_final": {} },
             { "set": { "var": "run.cleared", "value": 1 } },
             { "set": { "var": "run.searches", "value": 2 } }
           ]
@@ -291,7 +298,7 @@
         {
           "id": "give", "label": "ne_event_stranger_give", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_give_info", "args": [ "item.name" ] } ], "group": "supplies",
           "uses": { "select": "#medicine", "order": "item.heal_count * item.heal_sides", "each": false, "consume": 1 },
-          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } } ],
+          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 8,
             "success": [ { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
@@ -301,7 +308,7 @@
         {
           "id": "food", "label": "ne_event_stranger_food", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_food_info", "args": [ "item.name" ] } ], "group": "supplies",
           "uses": { "select": "#food", "each": false, "consume": 1 },
-          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } } ],
+          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 10,
             "success": [ { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
@@ -310,6 +317,7 @@
         },
         {
           "id": "rob", "label": "ne_event_stranger_rob", "group": "attack",
+          "do": [ { "add": { "var": "run.ledger_greed", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 9,
             "success": [
@@ -754,19 +762,19 @@
         {
           "id": "pull10", "label": { "text": "ne_event_slots_pull", "args": [ 10 ] }, "info": [ { "text": "ne_event_slots_pull_info", "args": [ "3 - run.pulls" ] } ], "group": "explore",
           "when": "run.credits >= 10",
-          "do": [ { "credits": -10 }, { "add": { "var": "run.pulls", "value": 1 } } ],
+          "do": [ { "credits": -10 }, { "add": { "var": "run.pulls", "value": 1 } }, { "add": { "var": "run.ledger_greed", "value": 1 } } ],
           "check": { "die": 20, "mod": "val.sick", "dc": 15, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 0 } ], "failure": [ { "slots_lose": {} } ] }
         },
         {
           "id": "pull25", "label": { "text": "ne_event_slots_pull", "args": [ 25 ] }, "info": [ { "text": "ne_event_slots_pull_info", "args": [ "3 - run.pulls" ] } ], "group": "explore",
           "when": "run.credits >= 25",
-          "do": [ { "credits": -25 }, { "add": { "var": "run.pulls", "value": 1 } } ],
+          "do": [ { "credits": -25 }, { "add": { "var": "run.pulls", "value": 1 } }, { "add": { "var": "run.ledger_greed", "value": 1 } } ],
           "check": { "die": 20, "mod": "val.sick", "dc": 15, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 1 } ], "failure": [ { "slots_lose": {} } ] }
         },
         {
           "id": "pull50", "label": { "text": "ne_event_slots_pull", "args": [ 50 ] }, "info": [ { "text": "ne_event_slots_pull_info", "args": [ "3 - run.pulls" ] } ], "group": "explore",
           "when": "run.credits >= 50",
-          "do": [ { "credits": -50 }, { "add": { "var": "run.pulls", "value": 1 } } ],
+          "do": [ { "credits": -50 }, { "add": { "var": "run.pulls", "value": 1 } }, { "add": { "var": "run.ledger_greed", "value": 1 } } ],
           "check": { "die": 20, "mod": "val.sick", "dc": 10, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 2 } ], "failure": [ { "slots_lose": {} } ] }
         },
         {
@@ -843,6 +851,7 @@
           "when": "!run.peddler_gone",
           "do": [
             { "set": { "var": "run.peddler_robbed", "value": 1 } },
+            { "add": { "var": "run.ledger_greed", "value": 1 } },
             { "cond": [
               { "when": "dice(1, 100) <= 15", "do": [
                 { "say": { "text": "ne_event_peddler_rob_alone", "tone": "bad" } },

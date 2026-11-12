@@ -824,3 +824,45 @@ ne_action_reload_waste_info,丢弃已装填的 {0} 发子弹
 ne_action_press_leave_info,丢下地上的 {0} 件物品
 ne_action_melee_info,使用 {0}
 ne_action_weak_point,攻其弱点
+# Ledger of the night: boss intro ({0} is the boss), final room mood, closing night-log line
+ne_ledger_boss_mixed,今晚你放走了一个，又伸手拿了远超本分的。这两样你都带了进来，而 {0} 哪样都不在乎。
+ne_ledger_boss_greed,今晚你伸手拿得比需要的多，这都写在你身上了。{0} 一眼就看得出来。
+ne_ledger_boss_mercy,今晚你放过别人一马。{0} 可不会还你这份人情。
+ne_ledger_boss_debts,你一整晚都在跟人做交易。跟 {0} 没有交易可做。
+ne_ledger_boss_noise,你早些时候闹出的动静不小。现在虽然安静了，{0} 却早已面朝门口。
+ne_ledger_final_mixed,四下安静下来，你把这一晚算了一遍：放走的那一个，还有一路上拿走的所有东西。
+ne_ledger_final_greed,能拿的你都拿了，却还在四处找更多。
+ne_ledger_final_mercy,四下一片寂静。外面某个地方，有人因为今晚遇见你而过得好了一点。
+ne_ledger_final_debts,四下安静了，可你的事还没完。今晚你做了交易，而交易总会有人上门来讨。
+ne_ledger_final_noise,你的耳朵还在嗡嗡作响。方圆一个街区的人都知道今晚有人闯了进来。
+ne_ledger_final_quiet,一整晚几乎没出一点声响。出了这个房间，没人知道你来过。
+ne_ledger_final_even,这个房间归你了。这一刻，什么都不用再做。
+ne_ledger_log_mixed,那一晚你放走了一个，又伸手拿了远超本分的。
+ne_ledger_log_greed,那一晚你伸手拿得比需要的多。
+ne_ledger_log_mercy,有人从那一晚走了出来，因为遇见你而过得好了一点。
+ne_ledger_log_debts,那一晚，你的名字记进了别人的账本。
+ne_ledger_log_noise,那一晚，半个城区都听见了你的动静。
+ne_ledger_log_quiet,你悄无声息地来，又悄无声息地走。
+ne_ledger_log_even,平平常常的一夜，没什么要清算的。
+ne_ledger_log_down,那一晚你没能自己走出来，带着的东西也没能出来。
+# Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
+ne_ledger_boss_greed_again,以前你就总是拿得比需要的多，今晚也不例外。{0} 身上的东西，是你今晚还没拿到的。
+ne_ledger_boss_mercy_again,这已经不是你第一次、也不是第二次放人走了。可这些在 {0} 面前一文不值。
+ne_ledger_boss_debts_again,以前你也做过交易，有些到现在还没了结。在 {0} 面前，它们一样都换不来什么。
+ne_ledger_boss_noise_again,你今晚早些时候又闹出了动静，就像以前一样。这地方已经记住了你的声音，{0} 也早已面朝门口。
+# The rival: Kade, the rogue enforcer who walked away from you once. Name, combat lines, and the line when he comes back
+ne_enemy_rival,凯德
+ne_enemy_rival_look,叛逃执法者凯德，电击警棍早已噼啪作响。他盯着的是你，不是这个房间。
+ne_enemy_rival_hit_0,{0} 的警棍又一次砸中了上次那几根肋骨。你失去了 {1} 点生命。
+ne_enemy_rival_hit_1,{0} 摸透了你的动作，早就等在那里。你失去了 {1} 点生命。
+ne_enemy_rival_miss_0,{0} 的警棍砸在你刚才站着的墙边。
+ne_enemy_rival_miss_1,你躲开了 {0} 的擒拿。他一点也不意外。
+ne_enemy_rival_down_0,凯德重重倒下，再没起来，但还有气。
+ne_enemy_rival_down_1,凯德呻吟着倒在地上。今晚他是起不来了，但他总会再站起来。
+ne_rival_back_fled,那个从你手下逃走的叛逃执法者就在这里，这一次他没打算跑。他制服上的胶带写着：凯德。
+ne_rival_back_spared,那个被你放走的叛逃执法者正等着你。他制服上的胶带写着：凯德。他看起来并不感激。
+ne_rival_back_won,那个占过你上风的叛逃执法者又来了，还想再来一回。他制服上的胶带写着：凯德。
+ne_rival_again_beaten,又是凯德，被你打倒的地方还缠着胶带。你走后他爬了起来，这次是来算账的。
+ne_rival_again_won,又是凯德。上次他占了你的上风，走进来的样子像是笃定这次也一样。
+ne_rival_again_spared,又是凯德。你放过他一次，他到现在也没想明白这让你成了什么样的人。
+ne_rival_again_fled,又是凯德。上次他从你面前逃走了，这次他不跑了。
