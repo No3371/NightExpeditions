@@ -1,0 +1,864 @@
+// Everything that can interrupt a walk through a room. Each event says what you can do, what you need, and what follows.
+{
+  "loot": {
+    "ne_peddler_kit": { "items": ["flashlight", "smoke_grenade", "flashbang_grenade", "crowbar", "wire_cutter", "metal_scanner"] }
+  },
+
+  "carts": {
+    "peddler_cart": {
+      "name": "ne_peddler_name",
+      "budget": "run.peddler_wary ? run.tip * 2 : run.tip * 4",
+      "stock": [
+        { "loot": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "run.loot_tier", "count": 2 },
+        { "loot": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, run.loot_tier + 1)" },
+        { "item": "bandage_item" },
+        { "loot": ["ne_peddler_kit"] }
+      ]
+    }
+  },
+
+  "effects": {
+    "take_stim": {
+      "params": { "tested": 0, "second": 0 },
+      "do": [ { "roll": { "die": 6, "do": [
+        { "set": { "var": "run.stim", "value": "arg.tested && run.natural <= 3 ? 5 : run.natural" } },
+        { "if": { "when": "arg.tested && run.natural <= 3", "then": [ { "say": { "text": "ne_event_cooler_tested", "args": ["item.name"], "tone": "good" } } ] } },
+        { "cond": [
+          { "when": "run.stim == 1", "do": [
+            { "say": { "text": "ne_event_cooler_bleed", "tone": "bad" } },
+            { "start_bleeding": {} },
+            { "if": { "when": "arg.second", "then": [ { "say": { "text": "ne_event_cooler_bleed_loud", "tone": "bad" } }, { "alarm": 2 } ] } }
+          ] },
+          { "when": "run.stim == 2", "do": [
+            { "say": { "cases": [ { "when": "arg.second", "text": "ne_event_cooler_loud_worse" }, { "text": "ne_event_cooler_loud" } ], "tone": "bad" } },
+            { "alarm": "arg.second ? 4 : 2" }
+          ] },
+          { "when": "run.stim == 3", "do": [
+            { "say": { "cases": [ { "when": "arg.second", "text": "ne_event_cooler_shakes_worse" }, { "text": "ne_event_cooler_shakes" } ], "tone": "bad" } },
+            { "status": { "to": "player", "id": "shaky", "rooms": "arg.second ? 3 : 2" } }
+          ] },
+          { "when": "run.stim == 4", "do": [
+            { "say": { "text": "ne_event_cooler_steady", "tone": "good" } },
+            { "status": { "to": "player", "id": "steady" } }
+          ] },
+          { "do": [
+            { "heal": { "amount": "dice(2, 4)" } },
+            { "say": { "text": "ne_event_cooler_heal", "args": ["run.healed"], "tone": "good" } }
+          ] }
+        ] }
+      ] } } ]
+    },
+
+    "cooler_again": [
+      { "if": { "when": "dice(1, 100) <= 30", "then": [
+        { "say": "ne_event_cooler_another" },
+        { "event": "cooler2" }
+      ] } }
+    ],
+
+    "slots_next": [
+      { "cond": [
+        { "when": "run.pulls < 3", "do": [
+          { "say": { "text": "ne_event_slots_again", "args": ["3 - run.pulls"] } },
+          { "stay": {} }
+        ] },
+        { "do": [ { "say": "ne_event_slots_done" } ] }
+      ] }
+    ],
+    "slots_win": {
+      "params": { "index": 0 },
+      "do": [
+        { "say": { "text": "ne_event_slots_win", "tone": "good" } },
+        { "find_loot": { "tier": "min(run.loot_tier + arg.index, 2)", "deeper": 0 } },
+        { "cond": [
+          { "when": "dice(1, 100) <= 15", "do": [ { "claimant": { "kind": 1 } } ] },
+          { "do": [ { "slots_next": {} } ] }
+        ] }
+      ]
+    },
+    "slots_lose": [
+      { "cond": [
+        { "when": "run.natural == 1", "do": [
+          { "say": { "text": "ne_event_slots_jam", "tone": "bad" } },
+          { "alarm": 2 }
+        ] },
+        { "do": [
+          { "say": "ne_event_slots_lose" },
+          { "slots_next": {} }
+        ] }
+      ] }
+    ],
+    "after_counter": [
+      { "cond": [
+        { "when": "run.trade_cash < 0", "do": [ { "say": { "text": "ne_trade_paid", "args": ["-run.trade_cash"] } } ] },
+        { "when": "run.trade_cash > 0", "do": [ { "say": { "text": "ne_trade_earned", "args": ["run.trade_cash"], "tone": "good" } } ] }
+      ] },
+      { "cond": [
+        { "when": "run.trade_bought > 0 || run.trade_cash != 0", "do": [
+          { "set": { "var": "run.peddler_friendly", "value": 1 } },
+          { "say": "ne_trade_done" }
+        ] },
+        { "do": [ { "say": "ne_trade_nothing" } ] }
+      ] },
+      { "if": { "when": "!run.peddler_dealt", "then": [
+        { "set": { "var": "run.peddler_dealt", "value": 1 } },
+        { "if": { "when": "dice(1, 100) <= 30", "then": [
+          { "set": { "var": "run.peddler_gone", "value": 1 } },
+          { "say": "ne_event_peddler_leaves" }
+        ] } }
+      ] } }
+    ]
+  },
+
+  "interactions": {
+    "move_on": {
+      "id": "move_on",
+      "label": "ne_event_move_on",
+      "group": "move",
+      "do": [ { "roll": { "die": 20, "do": [ { "say": { "text": "ne_event_leave", "variants": 2 } } ] } } ]
+    }
+  },
+
+  "events": {
+    "standoff": {
+      "scene": "standoff",
+      "choices": [
+        {
+          "id": "ambush", "label": "ne_action_ambush", "info": [ { "text": "ne_action_ambush_info", "tone": "good" } ], "group": "attack",
+          "do": [
+            { "say": { "text": "ne_ambush_open", "tone": "good" } },
+            { "fight_now": { "surprised": 1 } }
+          ]
+        },
+        {
+          "id": "sneak", "label": "ne_action_sneak", "group": "tactics",
+          "check": {
+            "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
+            "success": [ { "say": { "text": "ne_sneak_ok", "tone": "good" } } ],
+            "failure": [ { "say": { "text": "ne_sneak_fail", "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
+          }
+        },
+        {
+          "id": "bribe", "label": "ne_action_bribe", "info": [ { "text": "ne_action_bribe_info", "args": [ "val.bribe" ] } ], "group": "tactics",
+          "when": "val.bribe > 0 && run.credits >= val.bribe",
+          "do": [
+            { "set": { "var": "run.bribe_paid", "value": "val.bribe" } },
+            { "credits": "-run.bribe_paid" }
+          ],
+          "check": {
+            "die": 20, "dc": 6,
+            "success": [ { "say": { "text": "ne_bribe_ok", "args": ["run.bribe_paid"], "tone": "good" } } ],
+            "failure": [ { "say": { "text": "ne_bribe_fail", "args": ["run.bribe_paid"], "tone": "bad" } }, { "fight_now": {} } ]
+          }
+        },
+        {
+          "id": "feed", "label": "ne_action_feed", "info": [ { "icon": "item" }, { "text": "ne_action_feed_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "when": "all_enemies(target.#animal)",
+          "uses": { "select": "#food", "each": false, "consume": 1 },
+          "do": [ { "say": { "text": "ne_feed_ok", "args": ["item.name"], "tone": "good" } } ]
+        },
+        {
+          "id": "smokes", "label": "ne_action_smokes", "info": [ { "icon": "item" }, { "text": "ne_action_smokes_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "when": "all_enemies(target.#human)",
+          "uses": { "select": "#smokes", "each": false, "consume": 1 },
+          "check": {
+            "die": 20, "dc": 6,
+            "success": [ { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
+            "failure": [ { "say": { "text": "ne_smokes_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": {} } ]
+          }
+        },
+        {
+          "id": "bait", "label": "ne_action_bait", "info": [ { "icon": "item" }, { "text": "ne_action_bait_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "when": "count_enemies() >= 2 && any_enemy(target.#human)",
+          "uses": { "select": "#food", "each": false, "consume": 1 },
+          "check": {
+            "die": 20, "mod": "val.sick", "dc": "val.bait_dc", "fail_at": 1,
+            "success": [
+              { "pick_enemy": { "where": "target.#human", "order": "-target.hp", "do": [
+                { "say": { "text": "ne_bait_ok", "args": ["item.name", "target.name"], "tone": "good" } },
+                { "remove": { "who": "target" } }
+              ] } },
+              { "say": "ne_bait_rest" },
+              { "stay": {} }
+            ],
+            "failure": [ { "say": { "text": "ne_bait_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
+          }
+        },
+        {
+          "id": "smoke_slip", "label": "ne_action_smoke_slip", "info": [ { "icon": "item" }, { "text": "ne_action_smoke_slip_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "uses": { "select": "#smoke", "each": false, "consume": 1 },
+          "do": [ { "say": { "text": "ne_smoke_slip", "args": ["item.name"], "tone": "good" } } ]
+        },
+        {
+          "id": "hand_back", "label": "ne_action_hand_back", "info": [ { "text": "ne_action_hand_back_info" } ], "group": "tactics",
+          "when": "run.claimant && run.ground > 0",
+          "do": [
+            { "take_back": {
+              "then": [
+                { "say": { "text": "ne_hand_back_ok", "args": ["run.$taken"], "tone": "good" } },
+                { "set": { "var": "run.claimant", "value": 0 } }
+              ],
+              "else": [ { "say": { "text": "ne_hand_back_none", "tone": "bad" } }, { "stay": {} } ]
+            } }
+          ]
+        }
+      ]
+    },
+
+    "surrender": {
+      "choices": [
+        {
+          "id": "spare", "label": "ne_surrender_spare", "info": [ { "text": "ne_surrender_spare_info" } ], "group": "explore",
+          "do": [
+            { "for_each": { "in": "surrendered", "do": [ { "bind": { "self": "target", "do": [ { "spare": {} } ] } } ] } },
+            { "list_clear": "surrendered" }
+          ]
+        },
+        {
+          "id": "finish", "label": "ne_surrender_finish", "info": [ { "text": "ne_surrender_finish_info", "tone": "bad" } ], "group": "attack",
+          "do": [
+            { "alarm": 2 },
+            { "say": { "text": "ne_surrender_finished", "tone": "bad" } },
+            { "for_each": { "in": "surrendered", "do": [
+              { "add": { "var": "run.kills", "value": 1 } },
+              { "bind": { "self": "target", "do": [ { "drop": {} } ] } }
+            ] } },
+            { "list_clear": "surrendered" }
+          ]
+        }
+      ]
+    },
+
+    "straggler": {
+      "choices": [
+        {
+          "id": "take", "label": "ne_event_straggler_take", "info": [ { "text": "ne_event_straggler_take_info", "args": [ "role.local.name" ] } ], "group": "attack",
+          "do": [
+            { "say": { "text": "ne_event_straggler_jump", "args": ["role.local.name"], "tone": "good" } },
+            { "muster": { "role": "local" } },
+            { "fight_now": { "close": 1, "surprised": 1 } }
+          ]
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "dark_body": {
+      "choices": [
+        {
+          "id": "search", "label": "ne_event_dark_body_search", "info": [ { "text": "ne_event_dark_body_search_info" } ], "group": "explore",
+          "do": [ { "cond": [
+            { "when": "dice(1, 100) <= 25", "do": [ { "roll": { "die": 20, "do": [
+              { "say": { "text": "ne_event_dark_body_alive", "args": ["role.local.name"], "tone": "bad" } },
+              { "muster": { "role": "local", "do": [ { "set": { "var": "target.hp", "value": "max(1, target.max_hp / 2)" } } ] } },
+              { "fight_now": { "close": 1, "act": 1 } }
+            ] } } ] },
+            { "do": [ { "bind": { "self": "role.local", "do": [ { "drop": {} } ] } } ] }
+          ] } ]
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "boss_away": {
+      "choices": [
+        {
+          "id": "search", "label": "ne_boss_away_search", "info": [ { "text": "ne_boss_away_search_info" } ], "group": "explore",
+          "do": [
+            { "say": { "text": "ne_boss_away_searched", "tone": "good" } },
+            { "set": { "var": "run.cleared", "value": 1 } },
+            { "set": { "var": "run.searches", "value": 2 } }
+          ]
+        },
+        {
+          "id": "wait", "label": "ne_boss_away_wait", "info": [ { "text": "ne_boss_away_wait_info" }, { "text": "ne_boss_away_wait_alarm", "tone": "bad" } ], "group": "attack",
+          "do": [
+            { "alarm": 2 },
+            { "say": "ne_boss_away_waited" },
+            { "set": { "var": "run.boss_fight", "value": 1 } },
+            { "boss_appears": {} },
+            { "muster": { "role": "boss" } },
+            { "fight_now": { "surprised": 1 } }
+          ]
+        }
+      ]
+    },
+
+    "stranger": {
+      "text": "ne_event_stranger_intro",
+      "enter": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ],
+      "choices": [
+        {
+          "id": "give", "label": "ne_event_stranger_give", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_give_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "uses": { "select": "#medicine", "order": "item.heal_count * item.heal_sides", "each": false, "consume": 1 },
+          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } } ],
+          "check": {
+            "die": 20, "dc": 8,
+            "success": [ { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
+            "failure": [ { "say": "ne_event_stranger_thanks" }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
+          }
+        },
+        {
+          "id": "food", "label": "ne_event_stranger_food", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_food_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "uses": { "select": "#food", "each": false, "consume": 1 },
+          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } } ],
+          "check": {
+            "die": 20, "dc": 10,
+            "success": [ { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
+            "failure": [ { "say": { "text": "ne_event_stranger_food_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
+          }
+        },
+        {
+          "id": "rob", "label": "ne_event_stranger_rob", "group": "attack",
+          "check": {
+            "die": 20, "dc": 9,
+            "success": [
+              { "say": { "text": "ne_event_stranger_rob_ok", "tone": "good" } },
+              { "alarm": 2 },
+              { "set": { "var": "run.stranger_fate", "value": 2 } },
+              { "give_loot": "ne_drop_stranger" },
+              { "find_credits": { "amount": "dice(2, run.tip)" } }
+            ],
+            "failure": [
+              { "say": { "text": "ne_event_stranger_rob_fail", "tone": "bad" } },
+              { "set": { "var": "run.stranger_fate", "value": 0 } },
+              { "muster": { "enemy": "ne_enemy_stranger" } },
+              { "fight_now": { "close": 1 } }
+            ]
+          }
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "locker": {
+      "text": "ne_event_locker_intro",
+      "enter": [
+        { "set": { "var": "run.lock_tries", "value": 2 } },
+        { "hint": { "missing": "#pry", "text": "ne_hint_pry" } }
+      ],
+      "choices": [
+        {
+          "id": "pry", "label": "ne_event_locker_pry", "info": [ { "icon": "item" }, { "text": "ne_event_locker_pry_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": "#pry", "each": false },
+          "check": {
+            "die": 20, "dc": 4,
+            "success": [
+              { "say": { "text": "ne_event_locker_pried", "args": ["item.name"], "tone": "good" } },
+              { "alarm": 1 },
+              { "find_loot": { "count": 2 } },
+              { "locker_owner": 15 }
+            ],
+            "failure": [ { "say": { "text": "ne_event_locker_pry_slip", "args": ["item.name"] } }, { "alarm": 1 }, { "stay": {} } ]
+          }
+        },
+        {
+          "id": "cut", "label": "ne_event_locker_cut",
+          "info": [
+            { "icon": "item" },
+            { "text": "ne_event_locker_cut_info", "args": [ "item.name" ] },
+            { "text": "ne_info_quiet", "tone": "good" }
+          ], "group": "explore",
+          "uses": { "select": "#cutter", "each": false },
+          "check": {
+            "die": 20, "dc": 6,
+            "success": [
+              { "say": { "text": "ne_event_locker_cut_ok", "args": ["item.name"], "tone": "good" } },
+              { "find_loot": { "count": 2 } },
+              { "locker_owner": 10 }
+            ],
+            "failure": [ { "say": { "text": "ne_event_locker_jammed", "tone": "bad" } } ]
+          }
+        },
+        {
+          "id": "pick", "label": "ne_event_locker_pick", "info": [ { "text": "ne_event_locker_pick_info", "args": [ "run.lock_tries" ] } ], "group": "explore",
+          "check": {
+            "die": 20, "dc": 12,
+            "success": [
+              { "say": { "text": "ne_event_locker_open", "tone": "good" } },
+              { "find_loot": { "count": 2 } },
+              { "locker_owner": 15 }
+            ],
+            "failure": [
+              { "add": { "var": "run.lock_tries", "value": -1 } },
+              { "cond": [
+                { "when": "run.lock_tries > 0", "do": [ { "say": "ne_event_locker_slip" }, { "alarm": 1 }, { "stay": {} } ] },
+                { "do": [ { "say": { "text": "ne_event_locker_jammed", "tone": "bad" } } ] }
+              ] }
+            ]
+          }
+        },
+        {
+          "id": "force", "label": "ne_event_locker_force", "info": [ { "text": "ne_info_loud", "tone": "bad" } ], "group": "explore",
+          "check": {
+            "die": 20, "dc": 7,
+            "success": [
+              { "say": { "text": "ne_event_locker_forced", "tone": "good" } },
+              { "alarm": 3 },
+              { "find_loot": { "count": 2 } },
+              { "locker_owner": 35 }
+            ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 3)" } },
+              { "say": { "text": "ne_event_locker_hurt", "args": ["run.harm"], "tone": "bad" } },
+              { "hurt": "run.harm" }
+            ]
+          }
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "patrol": {
+      "text": "ne_event_patrol_intro",
+      "enter": [ { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } } ],
+      "choices": [
+        {
+          "id": "smoke", "label": "ne_event_patrol_smoke", "info": [ { "icon": "item" }, { "text": "ne_event_patrol_smoke_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "uses": { "select": "#smoke", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_event_patrol_smoked", "args": ["item.name"], "tone": "good" } },
+            { "alarm": -4 }
+          ]
+        },
+        {
+          "id": "wait", "label": "ne_event_patrol_wait", "info": [ { "text": "ne_event_patrol_wait_info" } ], "group": "tactics",
+          "check": {
+            "die": 20, "dc": 8,
+            "success": [
+              { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
+              { "alarm": -4 },
+              { "if": { "when": "dice(1, 100) <= 20", "then": [
+                { "local_person": {} },
+                { "say": { "text": "ne_event_patrol_straggler", "args": ["role.local.name"] } },
+                { "event": "straggler" }
+              ] } }
+            ],
+            "failure": [
+              { "say": { "text": "ne_event_patrol_found", "tone": "bad" } },
+              { "muster": { "pool": "fights" } },
+              { "fight_now": { "describe": 1 } }
+            ]
+          }
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "dark": {
+      "text": "ne_event_dark_intro",
+      "enter": [ { "hint": { "missing": "#light", "text": "ne_hint_light" } } ],
+      "choices": [
+        {
+          "id": "light", "label": "ne_event_dark_light", "info": [ { "icon": "item" }, { "text": "ne_event_dark_light_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": "#light", "each": false },
+          "do": [
+            { "say": { "text": "ne_event_dark_lit", "args": ["item.name"], "tone": "good" } },
+            { "set": { "var": "run.searches", "value": 2 } },
+            { "dark_body": { "percent": 30, "lit": 1 } }
+          ]
+        },
+        {
+          "id": "feel", "label": "ne_event_dark_feel", "group": "explore",
+          "check": {
+            "die": 20, "dc": 10,
+            "success": [
+              { "say": "ne_event_dark_feel_ok" },
+              { "dark_body": { "percent": 20 } }
+            ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
+              { "say": { "text": "ne_event_dark_feel_fail", "args": ["run.harm"], "tone": "bad" } },
+              { "hurt": "run.harm" },
+              { "if": { "when": "run.natural <= 2 && player.hp > 0", "then": [ { "start_bleeding": {} } ] } }
+            ]
+          }
+        }
+      ]
+    },
+
+    "sunken": {
+      "text": "ne_event_sunken_intro",
+      "enter": [ { "hint": { "missing": "#scanner", "text": "ne_hint_scanner" } } ],
+      "choices": [
+        {
+          "id": "scan", "label": "ne_event_sunken_scan", "info": [ { "icon": "item" }, { "text": "ne_event_sunken_scan_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": "#scanner", "each": false },
+          "do": [
+            { "say": { "text": "ne_event_sunken_scanned", "args": ["item.name"], "tone": "good" } },
+            { "find_loot": { "count": 2 } }
+          ]
+        },
+        {
+          "id": "dive", "label": "ne_event_sunken_dive", "group": "explore",
+          "check": {
+            "die": 20, "mod": "val.light + val.sick + 1", "dc": 12,
+            "success": [
+              { "say": { "text": "ne_event_sunken_dive_ok", "tone": "good" } },
+              { "find_loot": { "count": 2 } }
+            ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
+              { "say": { "text": "ne_event_sunken_dive_fail", "args": ["run.harm"], "tone": "bad" } },
+              { "hurt": "run.harm" },
+              { "if": { "when": "run.natural <= 3 && player.hp > 0", "then": [ { "start_bleeding": {} } ] } }
+            ]
+          }
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "door": {
+      "text": "ne_event_door_intro",
+      "enter": [
+        { "set": { "var": "run.card_revoked", "value": 0 } },
+        { "hint": { "missing": "#keycard", "text": "ne_hint_keycard" } }
+      ],
+      "choices": [
+        {
+          "id": "card", "label": "ne_event_door_card", "info": [ { "icon": "item" }, { "text": "ne_event_door_card_info", "args": [ "item.name" ] } ], "group": "explore",
+          "when": "!run.card_revoked",
+          "uses": { "select": "#keycard", "each": false },
+          "do": [ { "cond": [
+            { "when": "dice(1, 100) <= 15", "do": [
+              { "set": { "var": "run.card_revoked", "value": 1 } },
+              { "say": { "text": "ne_event_door_revoked", "args": ["item.name"], "tone": "bad" } },
+              { "alarm": 1 },
+              { "stay": {} }
+            ] },
+            { "do": [
+              { "say": { "text": "ne_event_door_carded", "args": ["item.name"], "tone": "good" } },
+              { "find_loot": { "count": 2, "tier": "run.loot_tier + 1" } }
+            ] }
+          ] } ]
+        },
+        {
+          "id": "blow", "label": "ne_event_door_blow",
+          "info": [
+            { "icon": "item" },
+            { "text": "ne_event_door_blow_info", "args": [ "item.name" ] },
+            { "text": "ne_info_very_loud", "tone": "bad" }
+          ], "group": "explore",
+          "uses": { "select": "#explosive", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_event_door_blown", "args": ["item.name"], "tone": "good" } },
+            { "alarm": 4 },
+            { "find_loot": { "count": 3, "tier": "run.loot_tier + 1" } },
+            { "set": { "var": "run.next_hot", "value": 1 } }
+          ]
+        },
+        {
+          "id": "wire", "label": "ne_event_door_wire", "info": [ { "icon": "item" }, { "text": "ne_event_door_wire_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": "#cutter", "each": false },
+          "check": {
+            "die": 20, "dc": 10,
+            "success": [
+              { "say": { "text": "ne_event_door_wired", "args": ["item.name"], "tone": "good" } },
+              { "find_loot": { "count": 2, "tier": "run.loot_tier + 1" } }
+            ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
+              { "say": { "text": "ne_event_door_shock", "args": ["run.harm"], "tone": "bad" } },
+              { "alarm": 2 },
+              { "hurt": "run.harm" }
+            ]
+          }
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "barricade": {
+      "text": "ne_event_barricade_intro",
+      "enter": [
+        { "set": { "var": "run.lock_tries", "value": 2 } },
+        { "hint": { "missing": "#pry", "text": "ne_hint_pry" } }
+      ],
+      "choices": [
+        {
+          "id": "pry", "label": "ne_event_barricade_pry",
+          "info": [
+            { "icon": "item" },
+            { "text": "ne_event_barricade_pry_info", "args": [ "item.name" ] },
+            { "text": "ne_info_quiet", "tone": "good" }
+          ], "group": "explore",
+          "uses": { "select": "#pry", "each": false },
+          "check": {
+            "die": 20, "mod": "val.sick", "dc": 4,
+            "success": [
+              { "say": { "text": "ne_event_barricade_pried", "args": ["item.name"], "tone": "good" } },
+              { "find_loot": { "count": 2 } }
+            ],
+            "failure": [
+              { "add": { "var": "run.lock_tries", "value": -1 } },
+              { "cond": [
+                { "when": "run.lock_tries > 0", "do": [ { "say": { "text": "ne_event_barricade_pry_slip", "args": ["item.name"] } }, { "stay": {} } ] },
+                { "do": [ { "say": { "text": "ne_event_barricade_pry_stuck", "args": ["item.name"], "tone": "bad" } } ] }
+              ] }
+            ]
+          }
+        },
+        {
+          "id": "shove", "label": "ne_event_barricade_shove", "info": [ { "text": "ne_event_barricade_shove_info", "tone": "bad" } ], "group": "explore",
+          "check": {
+            "die": 20, "mod": "val.sick", "dc": 11,
+            "success": [
+              { "say": { "text": "ne_event_barricade_shoved", "tone": "good" } },
+              { "alarm": 2 },
+              { "find_loot": { "count": 2 } }
+            ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
+              { "say": { "text": "ne_event_barricade_hurt", "args": ["run.harm"], "tone": "bad" } },
+              { "alarm": 2 },
+              { "hurt": "run.harm" }
+            ]
+          }
+        },
+        {
+          "id": "smoke", "label": "ne_event_barricade_smoke", "info": [ { "icon": "item" }, { "text": "ne_event_barricade_smoke_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "uses": { "select": "#smoke", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_event_barricade_smoked", "args": ["item.name"], "tone": "good" } },
+            { "muster": { "pool": "fights" } },
+            { "fight_now": { "surprised": 1, "describe": 1 } }
+          ]
+        },
+        {
+          "id": "flash", "label": "ne_event_barricade_flash", "info": [ { "icon": "item" }, { "text": "ne_event_barricade_flash_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "uses": { "select": "#flashbang", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_event_barricade_flashed", "args": ["item.name"], "tone": "good" } },
+            { "muster": { "pool": "fights" } },
+            { "fight_now": { "close": 1, "surprised": 1, "describe": 1 } },
+            { "for_each": { "do": [
+              { "intent": { "id": "staggered" } },
+              { "say": { "text": "ne_staggered", "args": ["target.name"], "tone": "good" } }
+            ] } }
+          ]
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "vent": {
+      "text": "ne_event_vent_intro",
+      "enter": [ { "hint": { "missing": "#cutter", "text": "ne_hint_vent" } } ],
+      "choices": [
+        {
+          "id": "dash", "label": "ne_event_vent_dash", "info": [ { "text": "ne_event_vent_dash_info" } ], "group": "explore",
+          "check": {
+            "die": 20, "mod": "val.sick", "dc": 12,
+            "success": [ { "say": { "text": "ne_event_vent_dash_ok", "tone": "good" } } ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 6)" } },
+              { "pick_item": {
+                "select": "#water",
+                "do": [
+                  { "set": { "var": "run.harm", "value": "(run.harm + 1) / 2" } },
+                  { "say": { "text": "ne_event_vent_dash_wet", "args": ["item.name", "run.harm"], "tone": "bad" } },
+                  { "consume": { "what": "item" } }
+                ],
+                "else": [ { "say": { "text": "ne_event_vent_dash_fail", "args": ["run.harm"], "tone": "bad" } } ]
+              } },
+              { "hurt": "run.harm" }
+            ]
+          }
+        },
+        {
+          "id": "valve", "label": "ne_event_vent_valve", "info": [ { "icon": "item" }, { "text": "ne_event_vent_valve_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": "#cutter", "each": false },
+          "check": {
+            "die": 20, "dc": 6,
+            "success": [
+              { "say": { "text": "ne_event_vent_valve_ok", "args": ["item.name"], "tone": "good" } },
+              { "find_loot": {} }
+            ],
+            "failure": [ { "say": { "text": "ne_event_vent_valve_fail", "args": ["item.name"], "tone": "bad" } }, { "alarm": 1 } ]
+          }
+        },
+        {
+          "id": "wait", "label": "ne_event_vent_wait", "group": "move",
+          "do": [ { "roll": { "die": 20, "do": [ { "say": "ne_event_vent_waited" }, { "alarm": 2 } ] } } ]
+        }
+      ]
+    },
+
+    "cooler": {
+      "text": "ne_event_cooler_intro",
+      "enter": [ { "hint": { "missing": "#scanner", "text": "ne_hint_cooler" } } ],
+      "choices": [
+        { "id": "stim", "label": "ne_event_cooler_stim", "info": [ { "text": "ne_event_cooler_stim_info" } ], "group": "supplies", "do": [ { "take_stim": {} }, { "cooler_again": {} } ] },
+        {
+          "id": "test", "label": "ne_event_cooler_test", "info": [ { "icon": "item" }, { "text": "ne_event_cooler_test_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "uses": { "select": "#scanner", "each": false },
+          "do": [ { "take_stim": { "tested": 1 } }, { "cooler_again": {} } ]
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "cooler2": {
+      "choices": [
+        { "id": "stim", "label": "ne_event_cooler_stim2", "info": [ { "text": "ne_event_cooler_stim2_info", "tone": "bad" } ], "group": "supplies", "do": [ { "take_stim": { "second": 1 } } ] },
+        { "use": "move_on" }
+      ]
+    },
+
+    "tainted": {
+      "text": "ne_event_tainted_intro",
+      "enter": [
+        { "set": { "var": "run.searches", "value": 2 } },
+        { "hint": { "missing": "#water", "text": "ne_hint_water" } }
+      ],
+      "choices": [
+        {
+          "id": "wade", "label": "ne_event_tainted_wade", "group": "explore",
+          "check": {
+            "die": 20, "mod": "val.light + val.sick", "dc": 10,
+            "success": [ { "say": { "text": "ne_event_tainted_wade_ok", "tone": "good" } } ],
+            "failure": [
+              { "set": { "var": "run.harm", "value": "dice(1, 8)" } },
+              { "say": { "text": "ne_event_tainted_wade_fail", "args": ["run.harm"], "tone": "bad" } },
+              { "hurt": "run.harm" },
+              { "if": { "when": "player.hp > 0", "then": [
+                { "status": { "to": "player", "id": "sick" } },
+                { "say": { "text": "ne_event_tainted_sick", "tone": "bad" } }
+              ] } }
+            ]
+          }
+        },
+        {
+          "id": "clean", "label": "ne_event_tainted_clean", "info": [ { "icon": "item" }, { "text": "ne_event_tainted_clean_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "uses": { "select": "#water", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_event_tainted_clean_ok", "args": ["item.name"], "tone": "good" } },
+            { "add": { "var": "run.free_searches", "value": 1 } }
+          ]
+        },
+        {
+          "id": "back", "label": "ne_event_tainted_back", "group": "move",
+          "do": [ { "roll": { "die": 20, "do": [
+            { "set": { "var": "run.searches", "value": 0 } },
+            { "say": "ne_event_tainted_turned" }
+          ] } } ]
+        }
+      ]
+    },
+
+    "slots": {
+      "text": "ne_event_slots_intro",
+      "enter": [ { "set": { "var": "run.pulls", "value": 0 } } ],
+      "choices": [
+        {
+          "id": "pull10", "label": { "text": "ne_event_slots_pull", "args": [ 10 ] }, "info": [ { "text": "ne_event_slots_pull_info", "args": [ "3 - run.pulls" ] } ], "group": "explore",
+          "when": "run.credits >= 10",
+          "do": [ { "credits": -10 }, { "add": { "var": "run.pulls", "value": 1 } } ],
+          "check": { "die": 20, "mod": "val.sick", "dc": 15, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 0 } ], "failure": [ { "slots_lose": {} } ] }
+        },
+        {
+          "id": "pull25", "label": { "text": "ne_event_slots_pull", "args": [ 25 ] }, "info": [ { "text": "ne_event_slots_pull_info", "args": [ "3 - run.pulls" ] } ], "group": "explore",
+          "when": "run.credits >= 25",
+          "do": [ { "credits": -25 }, { "add": { "var": "run.pulls", "value": 1 } } ],
+          "check": { "die": 20, "mod": "val.sick", "dc": 15, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 1 } ], "failure": [ { "slots_lose": {} } ] }
+        },
+        {
+          "id": "pull50", "label": { "text": "ne_event_slots_pull", "args": [ 50 ] }, "info": [ { "text": "ne_event_slots_pull_info", "args": [ "3 - run.pulls" ] } ], "group": "explore",
+          "when": "run.credits >= 50",
+          "do": [ { "credits": -50 }, { "add": { "var": "run.pulls", "value": 1 } } ],
+          "check": { "die": 20, "mod": "val.sick", "dc": 10, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 2 } ], "failure": [ { "slots_lose": {} } ] }
+        },
+        {
+          "id": "ticket", "label": "ne_event_slots_ticket", "info": [ { "icon": "item" }, { "text": "ne_event_slots_ticket_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": "#lottery", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_event_slots_ticket_used", "args": ["item.name"], "tone": "good" } },
+            { "add": { "var": "run.pulls", "value": 1 } }
+          ],
+          "check": { "die": 20, "mod": "val.sick", "dc": 15, "fail_at": 1, "pass_at": 21, "success": [ { "slots_win": 1 } ], "failure": [ { "slots_lose": {} } ] }
+        },
+        { "use": "move_on" }
+      ]
+    },
+
+    "peddler": {
+      "text": "ne_event_peddler_intro",
+      "enter": [
+        { "set": { "var": "run.peddler_refuses", "value": 0 } },
+        { "set": { "var": "run.peddler_wary", "value": 0 } },
+        { "set": { "var": "run.peddler_gone", "value": 0 } },
+        { "set": { "var": "run.peddler_dealt", "value": 0 } },
+        { "set": { "var": "run.peddler_food", "value": 0 } },
+        { "set": { "var": "run.peddler_smokes", "value": 0 } },
+        { "cond": [
+          { "when": "run.peddler_robbed", "do": [
+            { "set": { "var": "run.peddler_refuses", "value": "dice(1, 100) <= 50" } },
+            { "set": { "var": "run.peddler_wary", "value": "!run.peddler_refuses" } },
+            { "say": { "cases": [
+              { "when": "run.peddler_refuses", "text": "ne_event_peddler_refuses" },
+              { "text": "ne_event_peddler_wary" }
+            ], "tone": "bad" } }
+          ] },
+          { "when": "run.peddler_friendly && dice(1, 100) <= 30", "do": [
+            { "set": { "var": "run.peddler_friendly", "value": 0 } },
+            { "set": { "var": "run.next_quiet", "value": 1 } },
+            { "say": { "text": "ne_event_peddler_friend", "tone": "good" } }
+          ] }
+        ] },
+        { "new_cart": "peddler_cart" }
+      ],
+      "choices": [
+        {
+          "id": "food", "label": "ne_event_peddler_trade", "info": [ { "icon": "item" }, { "text": "ne_event_peddler_trade_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "!run.peddler_gone && !run.peddler_refuses && !run.peddler_food",
+          "uses": { "select": "#food", "each": false, "consume": 1 },
+          "do": [
+            { "set": { "var": "run.peddler_food", "value": 1 } },
+            { "set": { "var": "run.peddler_friendly", "value": 1 } },
+            { "say": { "text": "ne_event_peddler_traded", "args": ["item.name"], "tone": "good" } },
+            { "give_item": "bandage_item" },
+            { "stay": {} }
+          ]
+        },
+        {
+          "id": "counter", "label": "ne_event_peddler_counter", "group": "supplies",
+          "when": "!run.peddler_gone && !run.peddler_refuses",
+          "turn": false,
+          "do": [ { "trade": { "cart": "peddler_cart", "on_close": [ { "after_counter": {} } ] } }, { "stay": {} } ]
+        },
+        {
+          "id": "smokes", "label": "ne_event_peddler_smokes", "info": [ { "icon": "item" }, { "text": "ne_event_peddler_smokes_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "!run.peddler_gone && !run.peddler_refuses && !run.peddler_smokes",
+          "uses": { "select": "#smokes", "each": false, "consume": 1 },
+          "do": [
+            { "set": { "var": "run.peddler_smokes", "value": 1 } },
+            { "set": { "var": "run.next_quiet", "value": 1 } },
+            { "say": { "text": "ne_event_peddler_smokes_ok", "args": ["item.name"], "tone": "good" } },
+            { "stay": {} }
+          ]
+        },
+        {
+          "id": "rob", "label": "ne_event_peddler_rob", "group": "attack",
+          "when": "!run.peddler_gone",
+          "do": [
+            { "set": { "var": "run.peddler_robbed", "value": 1 } },
+            { "cond": [
+              { "when": "dice(1, 100) <= 15", "do": [
+                { "say": { "text": "ne_event_peddler_rob_alone", "tone": "bad" } },
+                { "muster": { "enemy": "ne_enemy_peddler" } }
+              ] },
+              { "do": [
+                { "say": { "text": "ne_event_peddler_rob_fight", "tone": "bad" } },
+                { "muster": { "enemy": "ne_enemy_peddler" } },
+                { "muster": { "enemy": "ne_enemy_lookout", "add": true } }
+              ] }
+            ] },
+            { "fight_now": { "close": 1, "describe": 1 } }
+          ]
+        },
+        { "use": "move_on" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,213 @@
+// What the player can always do, and what happens at the edges of a trip.
+{
+  "interactions": {
+    "reload": {
+      "id": "reload",
+      "label": "ne_action_reload",
+      "info": [
+        { "icon": "item" },
+        { "text": "ne_action_reload_info", "args": [ "item.name", "item.loaded", "item.capacity" ] },
+        { "text": "ne_action_reload_with", "args": [ "with.name", "with.count" ] },
+        { "when": "item.loaded > 0 && with.kind != item.round_kind", "text": "ne_action_reload_waste_info", "args": [ "item.loaded" ], "tone": "bad" }
+      ],
+      "group": "supplies",
+      "uses": {
+        "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2,
+        "with": { "select": "#ammo", "where": { "fits": true } }
+      },
+      "when": "item.loaded < item.capacity || with.kind != item.round_kind",
+      "do": [
+        { "set": { "var": "run.wasted", "value": "with.kind != item.round_kind ? item.loaded : 0" } },
+        { "load_gun": {} },
+        { "cond": [ { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] }, { "do": [ { "sound": "pistol_reload" } ] } ] },
+        { "say": { "cases": [
+          { "when": "run.wasted > 0", "text": "ne_reload_waste", "args": ["item.name", "with.name", "run.wasted"] },
+          { "text": "ne_reload", "args": ["item.name", "with.name"] }
+        ] } }
+      ]
+    },
+    "heal": {
+      "id": "heal",
+      "label": "ne_action_heal", "info": [ { "icon": "item" }, { "text": "ne_action_heal_info", "args": [ "item.name", "item.count" ] } ],
+      "group": "supplies",
+      "uses": { "select": "#medicine", "order": "(item.stops_bleeding && player.bleeding ? 0 : 1000) + item.heal_count * item.heal_sides", "limit": 3, "consume": 1 },
+      "do": [ { "use_medicine": {} } ]
+    }
+  },
+
+  "kits": {
+    "night": {
+      "interactions": [
+        {
+          "id": "press_on",
+          "label": { "cases": [ { "when": "run.depth + 1 == run.rooms", "text": "ne_action_final" }, { "text": "ne_action_press" } ] },
+          "info": [
+            { "when": "run.ground > 0", "text": "ne_action_press_leave_info", "args": [ "run.ground" ], "tone": "bad" }
+          ],
+          "group": "explore",
+          "when": "!run.cleared",
+          "confirm": {
+            "when": "run.ground > 0",
+            "text": { "text": "ne_confirm_press", "args": ["run.ground"] },
+            "yes": "ne_confirm_press_yes",
+            "no": "ne_confirm_press_no"
+          },
+          "do": [
+            { "clear_ground": {} },
+            { "if": { "when": "run.cleared_ground > 0", "then": [ { "say": { "text": "ne_left_behind", "args": ["run.cleared_ground"] } } ] } },
+            { "next_room": {} }
+          ]
+        },
+        {
+          "id": "search",
+          "label": "ne_action_search", "info": [ { "text": "ne_action_search_info", "args": [ "run.searches" ] } ],
+          "group": "explore",
+          "when": "run.searches > 0",
+          "sound": "debris",
+          "do": [ { "add": { "var": "run.searches", "value": -1 } } ],
+          "check": {
+            "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21,
+            "success": [
+              { "say": { "text": "ne_search_ok", "variants": 3, "tone": "good" } },
+              { "find_loot": { "count": "run.natural >= 16 ? 2 : 1" } },
+              { "if": { "when": "run.depth >= 2 && dice(1, 100) <= 8", "then": [
+                { "say": "ne_search_body" },
+                { "local_person": {} },
+                { "bind": { "self": "role.local", "do": [ { "drop": {} } ] } }
+              ] } }
+            ],
+            "failure": [ { "cond": [
+              { "when": "run.natural == 1", "do": [
+                { "set": { "var": "run.searches", "value": 0 } },
+                { "alarm": 3 },
+                { "say": { "text": "ne_search_blunder", "tone": "bad" } },
+                { "muster": { "pool": "fights" } },
+                { "fight_now": { "close": 1, "describe": 1 } },
+                { "no_bleed_tick": {} }
+              ] },
+              { "do": [
+                { "alarm": 1 },
+                { "say": { "text": "ne_search_fail", "variants": 3 } }
+              ] }
+            ] } ]
+          }
+        },
+        {
+          "id": "antitoxin",
+          "label": "ne_action_antitoxin", "info": [ { "icon": "item" }, { "text": "ne_action_antitoxin_info", "args": [ "item.name" ] } ],
+          "group": "supplies",
+          "uses": { "select": "#antitoxin", "each": false, "consume": 1 },
+          "when": { "has_status": { "who": "player", "status": "sick" } },
+          "do": [
+            { "say": { "text": "ne_antitoxin_ok", "args": ["item.name"], "tone": "good" } },
+            { "clear_status": { "to": "player", "id": "sick" } }
+          ]
+        },
+        { "use": "heal", "in": ["room", "standoff", "combat"] },
+        { "use": "reload", "in": ["room", "standoff"], "turn": false },
+        { "use": "reload", "in": "combat" },
+        {
+          "id": "head_home",
+          "label": "ne_action_home",
+          "group": "move",
+          "check": {
+            "die": 20, "dc": "run.caught ? min(val.home_dc, 2) : val.home_dc",
+            "success": [
+              { "say": { "text": "ne_home_clear", "tone": "good" } },
+              { "leave": "extracted" }
+            ],
+            "failure": [
+              { "set": { "var": "run.caught", "value": 1 } },
+              { "set": { "var": "run.hunted", "value": 0 } },
+              { "set": { "var": "run.claimant", "value": 0 } },
+              { "set": { "var": "run.seen_first", "value": "dice(1, 100) <= 40" } },
+              { "say": { "cases": [
+                { "when": "run.seen_first", "text": "ne_home_standoff", "tone": "bad" },
+                { "text": "ne_home_caught", "tone": "bad" }
+              ] } },
+              { "if": { "when": "val.heavy_bag", "then": [ { "say": { "text": "ne_home_heavy", "tone": "hint" } } ] } },
+              { "muster": { "pool": "fights" } },
+              { "cond": [
+                { "when": "run.seen_first", "do": [ { "standoff": { "comeback": 1 } } ] },
+                { "do": [
+                  { "if": { "when": "list_size(fled) > 0 && dice(1, 100) <= 25", "then": [ { "bring_back": {} } ] } },
+                  { "fight_now": { "close": 1, "describe": 1 } }
+                ] }
+              ] }
+            ]
+          }
+        }
+      ],
+      "on": {
+        "run_start": [
+          { "say": { "text": "{area}_intro", "tone": "heading" } },
+          { "cond": [
+            { "when": "intel(boss) > 0", "do": [
+              { "cast": { "as": "rumored", "intel": "boss" } },
+              { "cast": { "as": "boss", "role": "rumored" } },
+              { "if": { "when": "dice(1, 100) <= 15", "then": [
+                { "cast": { "as": "boss", "pool": "bosses", "except": "rumored" } },
+                { "set": { "var": "run.rumor_wrong", "value": 1 } }
+              ] } },
+              { "cast": { "as": "heard", "role": "rumored" } }
+            ] },
+            { "do": [
+              { "cast": { "as": "boss", "pool": "bosses" } },
+              { "cast": { "as": "heard", "role": "boss" } }
+            ] }
+          ] },
+          { "say": { "text": "ne_boss_rumor", "args": ["role.heard.name", "role.heard.max_hp", "role.heard.armor"], "tone": "hint" } },
+          { "schedule": { "intel": "rooms", "depths": "run.rooms - 1" } },
+          { "if": { "when": "run.scheduled > 0", "then": [
+            { "say": { "text": "ne_forecast_recall", "args": [ { "scheduled": "ne_forecast_{run.$pick}_name" } ], "tone": "hint" } }
+          ] } },
+          { "if": { "when": "carried(#weapon+in_hand) == 0", "then": [
+            { "equip": {
+              "select": { "all": ["#weapon", { "not": "#in_hand" }] },
+              "order": "item.#firearm ? (item.#has_rounds ? 0 : 1000) - item.firepower : 10000 - item.sides - item.bonus",
+              "then": [ { "say": { "text": "ne_equip", "args": ["item.name"] } } ]
+            } }
+          ] } },
+          { "say": { "text": "ne_hands_hint", "tone": "hint" } },
+          { "for_items": {
+            "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2,
+            "do": [ { "pick_item": {
+              "as": "with", "select": "#ammo", "where": { "fits": true }, "order": "with.kind != 0",
+              "do": [
+                { "load_gun": {} },
+                { "say": { "text": "ne_mag_start", "args": ["item.name", "item.loaded", "with.name"] } }
+              ]
+            } } ]
+          } }
+        ],
+
+        "damaged": [
+          { "if": { "when": "self.#player && self.hp > 0", "then": [ { "sound": "debris_impact2" } ] } }
+        ],
+
+        "knocked_out": [
+          { "say": { "text": "ne_knocked_out", "tone": "bad" } },
+          { "sound": "debris_impact" }
+        ],
+
+        "run_end": [
+          { "cond": [
+            { "when": "run.outcome_knocked_out", "do": [
+              { "lose_found": {} },
+              { "wound": "major" },
+              { "night_log": { "text": "ne_night_knocked_out", "args": [ { "text": "{area}_title" } ], "color": "9c3738" } },
+              { "lose_items": { "per_cell": 10, "max": 90, "night_log": { "text": "ne_night_kit_lost", "args": ["run.$lost"] }, "color": "9c3738" } }
+            ] },
+            { "do": [
+              { "if": { "when": "(player.bleeding || player.hp * 2 <= player.max_hp) && !game.roll_luck", "then": [ { "wound": "minor" } ] } },
+              { "cond": [
+                { "when": "run.cleared", "do": [ { "night_log": { "text": "ne_night_cleared", "args": [ { "text": "{area}_title" }, "run.kills", "run.credits_found" ], "color": "5c6f46" } } ] },
+                { "do": [ { "night_log": { "text": "ne_night_returned", "args": [ { "text": "{area}_title" }, "run.kills", "run.credits_found" ], "color": "cc7755" } } ] }
+              ] }
+            ] }
+          ] }
+        ]
+      }
+    }
+  }
+}

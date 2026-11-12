@@ -1,0 +1,169 @@
+// The three destinations. What they share is in the template; each one only states what makes it different.
+{
+  "rooms": {
+    "entrance": { },
+    "floor": { "enter": [ { "enter_floor": {} } ] },
+    "final": { "enter": [ { "enter_final": {} } ] }
+  },
+
+  "encounters": {
+    "rats": { "enemies": ["ne_enemy_rats"] },
+    "scav": { "enemies": ["ne_enemy_scav"] },
+    "knifer": { "enemies": ["ne_enemy_knifer"], "when": "run.depth >= 2" },
+    "rats_scav": { "enemies": ["ne_enemy_rats", "ne_enemy_scav"], "when": "run.depth >= 3" },
+
+    "drone": { "enemies": ["ne_enemy_drone"] },
+    "looter": { "enemies": ["ne_enemy_looter"] },
+    "enforcer_annex": { "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 3" },
+    "looter_drone": { "enemies": ["ne_enemy_looter", "ne_enemy_drone"], "when": "run.depth >= 4" },
+    "enforcer_looter": { "enemies": ["ne_enemy_enforcer", "ne_enemy_looter"], "when": "run.depth >= 5" },
+
+    "welder": { "enemies": ["ne_enemy_welder"] },
+    "slag_bot": { "enemies": ["ne_enemy_slag_bot"] },
+    "hounds": { "enemies": ["ne_enemy_scrap_hound", "ne_enemy_scarred_hound"], "when": "run.depth >= 2" },
+    "enforcer_foundry": { "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 4" },
+    "looter_bot": { "enemies": ["ne_enemy_looter", "ne_enemy_slag_bot"], "when": "run.depth >= 4" },
+    "welder_bot": { "enemies": ["ne_enemy_welder", "ne_enemy_slag_bot"], "when": "run.depth >= 5" },
+    "enforcer_welder": { "enemies": ["ne_enemy_enforcer", "ne_enemy_welder"], "when": "run.depth >= 5" }
+  },
+
+  "templates": {
+    "night_area": {
+      "hidden_when": "game.maimed",
+      "ambience": "dumping_ground",
+      "player": { "hp": "max(10, 30 - game.wounds * 2)", "defense": 12, "search_mod": 0, "shot_mod": 0, "sick_mod": 0 },
+      "entrance": "entrance",
+      "kits": ["night", "fighting"],
+      "groups": ["explore", "attack", "tactics", "supplies", "move"],
+      "luck": { "value": "game.luck", "low": 5, "high": 16 },
+      "layout": [
+        { "room": "floor", "count": "run.floors", "unique": false },
+        { "room": "final" }
+      ],
+      "texts": {
+        "ef_found": "ne_found_item",
+        "ef_roll_vs": "ne_roll_vs",
+        "ef_roll": "ne_roll",
+        "ef_roll_d6": "ne_roll_d6",
+        "ef_group_explore": "ne_group_explore",
+        "ef_group_attack": "ne_group_attack",
+        "ef_group_tactics": "ne_group_tactics",
+        "ef_group_supplies": "ne_group_supplies",
+        "ef_group_move": "ne_group_move",
+        "ef_log": "ne_log_title",
+        "ef_actions": "ne_actions_title",
+        "ef_trade_deal": "ne_trade_deal",
+        "ef_trade_finish": "ne_trade_finish",
+        "ef_leave_extracted": "ne_action_leave",
+        "ef_leave_knocked_out": "ne_action_blackout"
+      },
+      "packing": {
+        "no_backpack": "ne_need_weapon",
+        "card": "ne_card_missing",
+        "needs": [
+          { "items": "#weapon", "missing": "ne_need_weapon" },
+          { "items": ["#melee", "#has_rounds"], "missing": "ne_need_ammo" }
+        ]
+      },
+      "intel": [
+        {
+          "id": "boss", "pool": "bosses", "chance": 50, "tone": "bad",
+          "title": { "text": "ne_forecast_boss_title", "args": [ { "text": "{run.$pick}" } ] },
+          "description": "{run.$pick}_rumor"
+        },
+        {
+          "id": "rooms", "pool": "events", "counts": [35, 45, 20],
+          "title": "ne_forecast_{run.$pick}_title",
+          "description": "ne_forecast_{run.$pick}_desc",
+          "effect": "ne_forecast_{run.$pick}_help",
+          "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger"]
+        }
+      ],
+      "hud": {
+        "title": { "cases": [
+          { "when": "run.cleared", "text": "ne_panel_title_cleared", "args": [ { "text": "{area}_title" } ] },
+          { "text": "ne_panel_title", "args": [ { "text": "{area}_title" }, "min(run.depth, run.rooms)", "run.rooms" ] }
+        ] },
+        "rows": [
+          { "parts": [
+            { "cases": [
+              { "when": "player.hp * 10 > player.max_hp * 6", "text": "ne_status_health", "args": [ { "bar": ["player.hp", "player.max_hp"] }, "player.hp", "player.max_hp" ], "tone": "good" },
+              { "when": "player.hp * 2 > player.max_hp", "text": "ne_status_health", "args": [ { "bar": ["player.hp", "player.max_hp"] }, "player.hp", "player.max_hp" ], "tone": "heading" },
+              { "text": "ne_status_health", "args": [ { "bar": ["player.hp", "player.max_hp"] }, "player.hp", "player.max_hp" ], "tone": "bad" }
+            ] }
+          ] },
+          { "parts": [
+            { "text": "ne_status_alarm", "args": [ { "bar": ["run.alarm", 10] }, "run.alarm", 10 ] },
+            { "when": "val.haul > 0", "text": "ne_status_haul", "args": ["val.haul"], "tone": "good" }
+          ] },
+          { "parts": [
+            { "when": { "scene": "combat" }, "text": "ne_status_round", "args": ["run.turn"] },
+            { "when": { "all": [ { "scene": "combat" }, "run.close" ] }, "text": "ne_status_close", "tone": "bad" },
+            { "when": { "all": [ { "scene": "combat" }, "!run.close" ] }, "text": "ne_status_far" },
+            { "when": "player.in_cover", "text": "ne_status_cover", "tone": "good" },
+            { "when": "run.aim > 0", "text": "ne_status_aim", "args": ["run.aim"], "tone": "good" },
+            { "when": "player.bleeding", "text": "ne_status_bleeding", "tone": "bad" },
+            { "when": "player.sick", "text": "ne_status_sick", "tone": "bad" },
+            { "when": "player.shaky", "text": "ne_status_shaky", "tone": "bad" },
+            { "when": "player.steady", "text": "ne_status_steady", "args": ["player.steady"], "tone": "good" }
+          ] },
+          { "separator": true },
+          { "when": "carried(#firearm+in_hand) > 0", "parts": [
+            { "each_item": { "all": ["#firearm", "#in_hand"] }, "cases": [
+              { "when": "item.loaded > 0", "text": "ne_status_gun", "args": ["item.name", "item.loaded", "item.capacity"] },
+              { "text": "ne_status_gun", "args": ["item.name", "item.loaded", "item.capacity"], "tone": "bad" }
+            ] }
+          ] },
+          { "when": "carried(#firearm+in_hand) == 0", "parts": [ { "text": "ne_status_no_gun", "tone": "bad" } ] },
+          { "parts": [ { "text": "ne_status_supplies", "args": ["carried(#ammo)", "carried(#medicine)", "run.credits_found", "run.found_items"] } ] },
+          { "when": "carried(#tool) > 0", "parts": [ { "text": "ne_status_kit", "args": [ { "items": "#tool" } ], "tone": "dim" } ] },
+          { "separator": true }
+        ],
+        "enemies": {
+          "line": { "text": "ne_status_enemy", "args": [
+            "target.name", { "bar": ["target.hp", "target.max_hp"] }, "target.hp", "target.max_hp",
+            { "if": "target.armor > 0 && !target.armor_broken", "then": { "text": "ne_status_armor", "args": ["target.armor"] } }
+          ] },
+          "pending": { "text": "ne_status_pending", "args": ["target.name", "target.hp"] },
+          "none": "ne_status_clear",
+          "pending_scenes": ["standoff"]
+        }
+      }
+    }
+  },
+
+  "areas": {
+    "ne_sump": {
+      "extends": "night_area",
+      "title": "ne_sump_title",
+      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200 },
+      "pools": {
+        "fights": ["rats", "scav", "knifer", "rats_scav"],
+        "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
+        "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"]
+      }
+    },
+    "ne_annex": {
+      "extends": "night_area",
+      "title": "ne_annex_title",
+      "unlocked_by": "ne_sump",
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600 },
+      "pools": {
+        "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter"],
+        "bosses": ["ne_enemy_lockdown", "ne_enemy_riot_captain", "ne_enemy_drone_swarm"],
+        "events": ["stranger", "locker", "patrol", "dark", "door", "barricade", "cooler", "slots", "peddler"]
+      }
+    },
+    "ne_foundry": {
+      "extends": "night_area",
+      "title": "ne_foundry_title",
+      "unlocked_by": "ne_annex",
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000 },
+      "pools": {
+        "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder"],
+        "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],
+        "events": ["stranger", "locker", "patrol", "dark", "barricade", "cooler", "peddler", "vent"]
+      }
+    }
+  }
+}

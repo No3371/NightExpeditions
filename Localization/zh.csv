@@ -1,0 +1,826 @@
+# Night Expeditions Simplified Chinese (zh)
+# Map card
+ne_card_missing,{0}（需要：{1}）
+ne_need_weapon,武器
+ne_need_ammo,枪械弹药
+# Status panel
+ne_status_line,房间 {0}/{1}     警戒 {2} {3}/{4}
+ne_status_health,生命 {0} {1}/{2}
+ne_status_round,第 {0} 回合
+ne_status_far,距离：远
+ne_status_close,距离：近
+ne_status_cover,掩体中
+ne_status_aim,瞄准 +{0}
+ne_status_bleeding,流血
+ne_status_sick,中毒 -1
+ne_status_shaky,手抖 搜索-2
+ne_status_steady,沉稳 射击+{0}
+ne_status_gun,{0} [{1}/{2}]
+ne_status_supplies,备用弹匣 {0}    医疗 {1}    已获：{2} 信用点 + {3} 件物品
+ne_status_kit,随身道具：{0}
+ne_status_enemy,{0} {1} {2}/{3}{4}
+ne_status_armor,  护甲 {0}
+ne_status_pending,{0}  ({1} 生命) 正盯着你
+ne_status_clear,这里没有任何动静。
+# Intents shown under each enemy
+ne_intent_surprised,措手不及
+ne_intent_staggered,踉跄失衡
+ne_intent_attack,准备攻击
+ne_intent_heavy,正在蓄力重击
+ne_intent_takeaim,正在瞄准你
+ne_intent_aimedshot,即将精准射击
+ne_intent_charge,正在逼近
+ne_intent_reload,正在装填
+ne_intent_brace,正在加固护板
+ne_intent_callhelp,正在呼救唤援
+ne_intent_flee,伺机逃跑
+ne_intent_surrender,准备投降
+# Action groups
+ne_group_explore,- 探索 -
+ne_group_attack,- 攻击 -
+ne_group_tactics,- 战术 -
+ne_group_supplies,- 补给 -
+ne_group_move,- 行动 -
+# Actions ({n}% is the chance shown on the button)
+ne_action_press,继续深入
+ne_action_final,进入最终房间
+ne_left_behind,你丢下了 {0} 件物品。天亮前就会被别人捡走。
+ne_actions_title,你要怎么做？
+ne_action_search,搜索此处
+ne_action_search_info,剩余 {0} 次
+ne_action_home,动身返回
+ne_action_leave,离开
+ne_action_blackout,眼前一黑……
+ne_action_ambush,先发制人
+ne_action_ambush_info,趁其不备开火
+ne_action_sneak,潜行溜过
+ne_action_bribe,花钱买路
+ne_action_bribe_info,{0} 信用点
+ne_action_bribe_poor,花钱买路：{0} 信用点（钱不够）
+ne_action_shoot,射击
+ne_action_shoot_info,{0}  {1}
+ne_action_reload,装填
+ne_action_feed,喂它们
+ne_action_feed_info,把 {0} 扔给它们
+ne_action_smokes,递烟
+ne_action_smokes_info,递上 {0}
+ne_action_smoke_slip,烟雾掩护
+ne_action_smoke_slip_info,投掷 {0} 趁机溜走
+ne_action_flashbang,震晕全体
+ne_action_flashbang_info,投掷 {0}：震晕所有敌人
+ne_action_smoke_run,烟雾逃跑
+ne_action_smoke_run_info,投掷 {0} 并逃跑
+ne_action_melee,攻击
+ne_action_melee_rush,突进
+ne_gun_butt,枪托
+ne_action_aim,屏息瞄准
+ne_action_cover,寻找掩体
+ne_action_fall_back,拉开距离
+ne_action_target,目标：{0}
+ne_action_heal,治疗
+ne_action_heal_info,{0}（x{1}）
+ne_action_flee,逃跑
+# Rolls: {0} natural, {1} modifier, {2} total, {3} target
+ne_roll,[d20 {0}]
+ne_roll_vs,[d20 {0}{1}={2} 对 {3}]
+# Travelling
+ne_room_header,第 {0} / {1} 个房间
+ne_travel_0,你在黑暗中涉水前行。
+ne_travel_1,你压低灯光，小心翼翼地摸索前进。
+ne_travel_2,你挤过一道缝隙，继续往前走。
+ne_travel_3,身后某处传来滴水声。你继续前行。
+ne_travel_4,你停下脚步听了听动静，继续向深处走去。
+ne_travel_5,你的靴子踏上了下一段地面。
+ne_room_ambush,他们早就埋伏在这里了。你还没反应过来，他们就扑了上来！
+ne_jumped,你还没看见他们，他们就先听见了你的动静，已经冲了过来！
+ne_standoff_prompt,他们还没动手。你也一样。
+# Hazards
+ne_hazard_pass,你毫发无损地穿了过去。
+ne_hazard_pass_find,你顺利穿了过去，还在路上发现了值得一看的东西。
+ne_hazard_fail,你没能躲开，失去了 {0} 点生命。
+# Searching
+ne_search_ok_0,你的手指摸到了件有用的东西。
+ne_search_ok_1,废品底下藏着值得带走的东西。
+ne_search_ok_2,你把它撬开了。里面不空。
+ne_search_fail_0,只有锈铁。声响传出去很远。
+ne_search_fail_1,你碰倒了什么东西，回声久久不散。
+ne_search_fail_2,空的。而且你弄出的动静太大了。
+ne_search_blunder,整个架子轰然倒塌。脚步声就在你身后！
+ne_found_item,  + {0}
+ne_found_credits,  + {0} 信用点
+# Heading home
+ne_home_clear,你顺着来时的路悄悄溜了出去。
+ne_home_caught,有人闪身出来，堵住了你的退路！
+# Standoff
+ne_ambush_open,趁他们还没察觉，你率先发难。
+ne_sneak_ok,你屏住呼吸悄悄溜了过去。他们根本没往这边看。
+ne_sneak_fail,脚下松动的格栅哐当一响。他们转过身来。
+ne_bribe_ok,你亮出 {0} 信用点。他们收下钱，挥手放你过去。
+ne_bribe_fail,他们收下了你的 {0} 信用点……却依然举着武器。
+ne_bribe_poor,你身上没有 {0} 信用点。
+# Events
+ne_event_stranger_intro,一个身影蜷缩在熄灭的提灯旁，捂着一道很深的伤口。“有什么能治这个的吗？”
+ne_event_stranger_give,给药
+ne_event_stranger_give_info,把 {0} 给对方
+ne_event_stranger_food,分享食物
+ne_event_stranger_food_info,分给对方 {0}
+ne_event_stranger_food_tip,对方狼吞虎咽地吃完了 {0}。“好几天没吃上一顿了。听着，附近有个藏匿处。”你照着找到了它。
+ne_event_stranger_food_thanks,对方沉默着吃完了 {0}，随后往你手里塞了点信用点。
+ne_event_stranger_rob,抢劫对方
+ne_event_stranger_tip,“谢了。远端那面墙后面藏着点东西，我没力气去拿了。”你照着找到了它。
+ne_event_stranger_thanks,对方往你手里塞了几张皱巴巴的信用点，一瘸一拐地走了。
+ne_event_stranger_rob_ok,你搜刮了对方身上所有的东西。离开时，背后传来大声的咒骂。
+ne_event_stranger_rob_fail,对方伤得没表面上那么重。一把刀亮了出来。
+ne_event_locker_intro,靠墙立着一口沉重的储物柜，上面的锁还完好无损。
+ne_event_locker_pick,撬锁
+ne_event_locker_pick_info,剩余 {0} 次机会
+ne_event_locker_force,强行破开
+ne_event_locker_open,咔哒一声锁开了。里面的东西没人动过。
+ne_event_locker_slip,撬锁工具滑脱了，金属刮擦出声响。
+ne_event_locker_jammed,锁彻底卡死了。你只好放弃。
+ne_event_locker_forced,柜门在一声刺耳的撕裂声中被生生扯开，回音传遍了上下好几层。
+ne_event_locker_hurt,撬棍一滑，狠狠砸在你的手上。你失去了 {0} 点生命。
+ne_event_patrol_intro,房间远端扫过几道灯光。一队巡逻兵正朝这边走来。
+ne_event_patrol_wait,躲起来
+ne_event_patrol_wait_info,等他们过去
+ne_event_patrol_pass,你在黑暗中纹丝不动。他们走了过去，四周暂时恢复了安静。
+ne_event_patrol_found,一道灯光照在了你身上。“喂！”
+ne_event_locker_pry,撬开
+ne_event_locker_pry_info,使用 {0}
+ne_event_locker_pried,{0} 卡进门缝底下，猛地一撬，柜门弹开了。
+ne_event_locker_pry_slip,{0} 从边缘滑脱，发出一声脆响。再试一次？
+ne_event_locker_cut,剪断锁扣
+ne_event_locker_cut_info,使用 {0}
+ne_event_locker_cut_ok,{0} 悄无声息地剪断了锁扣。
+ne_event_patrol_smoke,溜走
+ne_event_patrol_smoke_info,投掷 {0} 趁机溜走
+ne_event_patrol_smoked,{0} 让房间里弥漫起灰雾。你在咳嗽声中从容离开。
+ne_event_dark_intro,这里的灯全坏了。四周伸手不见五指，不远处有水滴落。
+ne_event_dark_light,照亮前路
+ne_event_dark_light_info,使用 {0}
+ne_event_dark_lit,{0} 刺破了黑暗。你找到一条安全的路，还发现了别人错过的藏匿物。
+ne_event_dark_feel,摸黑前行
+ne_event_dark_feel_ok,你贴着墙壁一点点挪动，直到前方重新出现亮光。
+ne_event_dark_feel_fail,你在黑暗中撞上了什么锋利的东西，失去了 {0} 点生命。
+ne_event_sunken_intro,淹水深坑的底部有什么金属的东西在闪光。
+ne_event_sunken_scan,扫描水面
+ne_event_sunken_scan_info,使用 {0}
+ne_event_sunken_scanned,{0} 响了两声。你精准地把探测到的东西捞了上来。
+ne_event_sunken_dive,潜下去捞
+ne_event_sunken_dive_ok,你的肺火辣辣地疼，但总算抓着东西浮了上来。
+ne_event_sunken_dive_fail,你在淤泥里摸索时被废铁划破了手，失去了 {0} 点生命。
+ne_event_door_intro,一道封闭的安保门。旁边的读卡器还亮着红灯。
+ne_event_door_card,刷卡
+ne_event_door_card_info,{0}
+ne_event_door_carded,你刷了 {0}。指示灯变绿，大门轻响着滑开，露出一间存放没收物资的库房。
+ne_event_door_blow,炸开
+ne_event_door_blow_info,使用 {0}
+ne_event_door_blown,{0} 直接把大门从合页上炸飞了。整座附楼都听见了这声巨响。
+ne_event_door_wire,短接面板
+ne_event_door_wire_info,使用 {0}
+ne_event_door_wired,你把 {0} 探进面板里。火花一闪，咔哒一声，大门滑开了。
+ne_event_door_shock,面板漏电反噬了你。你失去了 {0} 点生命，警报也尖叫起来。
+ne_event_move_on,继续前进
+ne_event_leave_0,你没有碰它。
+ne_event_leave_1,不值得冒险。你继续往前走。
+ne_event_barricade_intro,走廊被杂物堵死了：管道、报废的冰箱、卸掉合页的门板。后面有什么东西在窸窣走动。
+ne_event_barricade_pry,撬开杂物堆
+ne_event_barricade_pry_info,使用 {0}
+ne_event_barricade_pried,{0} 伸进最吃劲的地方。杂物堆悄无声息地垮向一边。原本躲在后面的人留下了一批物资。
+ne_event_barricade_pry_slip,{0} 从一根管子上滑开了。你重新卡好位置，换个角度再试。
+ne_event_barricade_pry_stuck,{0} 被死死卡住，杂物堆纹丝不动。你退了回来。
+ne_event_barricade_shove,用肩膀撞开
+ne_event_barricade_shove_info,动静大，可能受伤
+ne_event_barricade_shoved,杂物堆轰然倒塌，巨响传遍了好几个房间。后面有个丢下的背包。
+ne_event_barricade_hurt,杂物堆没动，但一根管子砸了下来，擦伤了你，造成 {0} 点生命损失，声响顺着走廊传了出去。
+ne_event_barricade_smoke,熏出来
+ne_event_barricade_smoke_info,往缝隙里扔 {0}
+ne_event_barricade_smoked,你把 {0} 塞进缝隙。他们咳着跌跌撞撞地冲了出来，而你早已严阵以待。
+ne_event_barricade_flash,闪光突入
+ne_event_barricade_flash_info,往缝隙里扔 {0} 然后冲进去
+ne_event_barricade_flashed,{0} 飞进缝隙。白光一闪，伴随一声惨叫，白光还没散去你就已经翻过了路障。
+ne_event_cooler_intro,闪烁的灯光下放着一只被人丢弃的医疗冷藏箱，泡沫槽里装满了没有标签的小药瓶。
+ne_event_cooler_stim,扎一针
+ne_event_cooler_stim_info,随便挑一支碰碰运气
+ne_event_cooler_test,扫描药瓶
+ne_event_cooler_test_info,先用 {0} 扫描
+ne_event_cooler_tested,{0} 在药瓶上方发出提示音。你把有问题的塞回泡沫槽，挑了一支好用的。
+ne_event_cooler_bleed,针头扎偏了，撕裂了皮肉。你开始流血。
+ne_event_cooler_loud,你的手肘碰倒了箱子。箱子摔在地上，所有药瓶都碎了一地。
+ne_event_cooler_shakes,你的双手开始发抖。接下来好一阵子都很难做精细活了。
+ne_event_cooler_steady,一股冰冷的清明涌上心头。你的双手稳如磐石，连黑暗都清晰了几分。
+ne_event_cooler_heal,一股暖流从针孔蔓延开来。你恢复了 {0} 点生命。
+ne_event_tainted_intro,前方的通道被积水淹没，水面泛着病态的微弱绿光。远端有一处干燥的平台，上面放着几个板条箱。
+ne_event_tainted_wade,涉水过去
+ne_event_tainted_wade_ok,你咬紧牙关涉水而过，爬上了平台。水里没有什么咬你。
+ne_event_tainted_wade_fail,毒水烧穿了你的靴子。你失去了 {0} 点生命。
+ne_event_tainted_sick,你爬上了平台，但胃里翻江倒海。你中毒了，做什么都更加吃力。
+ne_event_tainted_clean,冲洗后过去
+ne_event_tainted_clean_info,用 {0} 冲洗双手和靴子
+ne_event_tainted_clean_ok,你用 {0} 冲净每一处伤口，踩着干燥的石头干干净净地走了过去。
+ne_event_tainted_back,原路折返
+ne_event_tainted_turned,犯不着为了几个箱子蹚这片绿水。你转身离开了。
+ne_event_slots_intro,一间休息室。角落里的老虎机还在闪烁，等着喂硬币。头奖指示灯还亮着。
+ne_event_slots_pull,拉杆：{0} 信用点
+ne_event_slots_ticket,塞入彩票
+ne_event_slots_ticket_info,{0}：免费拉一次，中档奖池
+ne_event_slots_ticket_used,你抚平 {0} 塞进投币口，机器一下子就把它吞了进去。
+ne_event_slots_poor,你的信用点不够拉这一把。
+ne_event_slots_win,转轮停成一线，一托盘物资哐当一声掉了出来。
+ne_event_slots_lose,转轮慢慢停在一排废品图案上。机器发出提示音，催你继续投币。
+ne_event_slots_again,机器闪烁着诱人的光。还能拉 {0} 次。
+ne_event_slots_done,机器安静下来，指示灯也熄灭了。里面已经被掏空了。
+ne_event_slots_jam,摇杆卡住了，机器发出刺耳的防盗警报声。附近不管有什么都已经听见了。
+ne_event_peddler_intro,一个神色紧张的小贩蹲在堆满物资的手推车后面，一只手握着车把，眼睛死死盯着门口。
+ne_event_peddler_trade,换绷带
+ne_event_peddler_trade_info,给出你的 {0}
+ne_event_peddler_traded,对方闻了闻 {0}，二话不说递过来一卷绷带。
+ne_event_peddler_buy,花 {0} 信用点买一件好东西
+ne_event_peddler_bought,你数出 {0} 信用点。对方从车上挑了件东西给你。
+ne_event_peddler_poor,你付不起这个价。
+ne_event_peddler_smokes,换取情报
+ne_event_peddler_smokes_info,给对方 {0}
+ne_event_peddler_smokes_ok,对方从 {0} 里抽出一根点上，放松了下来。“前面那段路很干净，我刚走过。”
+ne_event_peddler_haggle,讨价还价，砍到半价（{1} 信用点）  {0}%
+ne_event_peddler_haggle_ok,对方苦着脸点了点头。价格降到了 {0}。
+ne_event_peddler_haggle_fail,对方一把抄起手推车冲进了黑暗里，车轮刺耳的尖叫声回荡了很久。
+ne_event_peddler_rob,全抢过来
+ne_event_peddler_rob_fight,你逼上前去。小贩尖叫一声，一名放哨人握着刀从管道上跳了下来。
+ne_quiet_kept,小贩没骗你。这一段路确实很安静。
+ne_free_search,你干净的双手摸到了一处别人漏掉的夹缝。你在这里获得一次免费搜索机会。
+ne_action_antitoxin,解毒
+ne_action_antitoxin_info,使用 {0}
+ne_antitoxin_ok,你把 {0} 扎进大腿，体内的毒素随之消退。
+ne_roll_d6,[d6 {0}]
+# Combat
+ne_round,第 {0} 回合
+ne_target_set,你把目光锁定在 {0} 身上。
+ne_shot_misfire,{0} 咔哒一声。哑火了，这发子弹白白浪费。
+ne_shot_miss_0,你的子弹呼啸着擦过 {0}。
+ne_shot_miss_1,子弹打在 {0} 旁边的墙上，溅起一串火花。
+ne_shot_miss_2,{0} 恰到好处地低头躲过。没打中。
+ne_shot_hit_light,你擦伤了 {0}。造成 {1} 点伤害。
+ne_shot_hit_solid,你结结实实地击中了 {0}。造成 {1} 点伤害。
+ne_shot_hit_heavy,子弹撕裂了 {0}！造成 {1} 点伤害。
+ne_shot_hit_crit,暴击！你的子弹正中 {0} 要害。造成 {1} 点伤害！
+ne_melee_rush,你冲向 {0}。
+ne_melee_miss_0,你朝 {0} 挥击，却只打中了空气。
+ne_melee_miss_1,{0} 闪身避开了你的 {1}。
+ne_melee_hit_light,你用 {2} 擦伤了 {0}。造成 {1} 点伤害。
+ne_melee_hit_solid,你用 {2} 结结实实地击中 {0}。造成 {1} 点伤害。
+ne_melee_hit_heavy,你挥起 {2} 重重砸在 {0} 身上！造成 {1} 点伤害。
+ne_melee_hit_crit,暴击！{2} 直击 {0} 的空当。造成 {1} 点伤害！
+ne_aim_ok,你用准星稳稳套住 {0}。下一击 +{1}。
+ne_aim_fail,你的手抖个不停。
+ne_cover_ok_0,你闪身躲到一根柱子后面。
+ne_cover_ok_1,你俯身躲进一块水泥碎块后面。
+ne_cover_fail,四周来不及找到任何可以藏身的地方。
+ne_fall_back_ok,你向后撤步，拉开了彼此的距离。
+ne_fall_back_fail,对方死死咬住你，不给你拉开距离的机会。
+ne_flee_ok,你脱离缠斗拔腿就跑。身后某处响起了警报。
+ne_flee_fail,你转身想跑，却被对方截住了去路！
+ne_stunned,{0} 浑身一僵。被震晕了！
+ne_staggered,{0} 被打得一个踉跄，原有的招式被打断了！
+ne_fight_won_0,四周重归寂静。你的双手还在发抖。
+ne_fight_won_1,结束了。你喘了口气。
+ne_fight_won_2,最后一个敌人倒下了。这个房间归你了。
+# Enemy actions
+ne_do_surprised,{0} 手忙脚乱，还没回过神来。
+ne_do_staggered,{0} 踉跄着试图站稳。
+ne_do_charge,{0} 朝你猛冲过来！
+ne_do_reload,{0} 手忙脚乱地换上新弹匣。
+ne_do_recalibrate,{0} 嗡嗡作响，正在重新校准。
+ne_do_take_aim,{0} 屏息凝神，瞄准了你。
+ne_do_brace,{0} 将护甲板锁死固定。
+ne_do_flee,{0} 崩溃逃跑了！
+ne_do_help_none,{0} 大喊救命，但没有人回应。
+ne_do_help_arrives,{0} 大声呼救，{1} 闻声赶来！
+ne_tell_heavy,  ! {0} 向后蓄力，准备发动重击。
+ne_tell_aim,  ! {0} 正在瞄准你。
+ne_tell_help,  ! {0} 准备呼唤援兵。
+ne_enemy_miss_cover,{0} 的攻击重重打在你的掩体上。
+ne_enemy_heavy_hit,{0} 打出势大力沉的一击！你失去了 {1} 点生命。
+ne_enemy_aimed_hit,{0} 的精准射击正中目标！你失去了 {1} 点生命。
+# Magazines
+ne_mag_start,你把装满 {2} 的弹匣插入 {0}。共 {1} 发。
+ne_reload,你把一匣 {1} 拍进 {0}。
+ne_reload_waste,你退掉剩余的 {2} 发子弹，把 {1} 装进 {0}。
+# Carried items
+ne_feed_ok,你把 {0} 扔进黑暗中。兽群一拥而上，把你抛在了脑后。
+ne_smokes_ok,你递出 {0}。他们接过去点上火，装作没看见你。
+ne_smokes_fail,他们一把抢过 {0}，还是朝你扑了过来。
+ne_smoke_slip,你拔掉 {0} 的保险销。等烟雾散去时，你已经不见踪影。
+ne_smoke_run,你把 {0} 扔在脚下，借着浓烟闷头狂奔。
+ne_flashbang,你扔出 {0}。刺眼的白光与巨响吞没了整个房间。
+ne_flashbang_resist,{0} 连眼皮都没眨一下。
+ne_hint_light,（要是有手电筒，在这里会好办得多。）
+ne_hint_pry,（要是有撬棍，三两下就能搞定。）
+ne_hint_smoke,（要是有烟雾弹，就能全身而退了。）
+ne_hint_scanner,（要是有金属扫描仪，不用下水也能找到它。）
+ne_hint_keycard,（要是有安保门禁卡，就能直接打开这扇门。）
+ne_hint_food,（要是带了食物，场面会好办得多。）
+ne_hint_cooler,（要是有扫描仪，就能看出哪些药瓶是安全的。）
+ne_hint_water,（要是有干净的水，就能安全过去。）
+# Health
+ne_heal,你使用了 {0}。生命 +{1}。
+ne_heal_clumsy,你颤抖着双手勉强用上 {0}。生命仅 +{1}。
+ne_heal_overdose,{0} 产生了严重的不良反应。你失去了 {1} 点生命。
+ne_bleeding_start,你开始流血了。
+ne_bleeding_stop,血止住了。
+ne_bleeding_tick,鲜血顺着手臂流下。生命 -1。
+ne_knocked_out,你的双腿一软倒在冰冷的地上。总会有人发现你的——但未必是好人。
+# Night log
+ne_night_knocked_out,你在探索{0}后重伤醒来，在里面找到的东西全都没了。
+ne_night_returned,你从{0}回来了：击倒 {1} 名敌人，获得 {2} 信用点。
+ne_night_cleared,你肃清了{0}：击倒 {1} 名敌人，获得 {2} 信用点。
+# Enemies
+ne_enemy_stranger,陌生人
+ne_enemy_stranger_look,陌生人紧握着一把短刀。
+ne_enemy_stranger_hit_0,{0} 划伤了你的手臂。你失去了 {1} 点生命。
+ne_enemy_stranger_hit_1,{0} 狠狠顶了你一膝盖。你失去了 {1} 点生命。
+ne_enemy_stranger_miss_0,{0} 胡乱挥刀，没能打中。
+ne_enemy_stranger_miss_1,{0} 猛扑过来，却踉跄着从你身边掠过。
+ne_enemy_stranger_down_0,陌生人瘫倒在地，再也没爬起来。
+ne_enemy_stranger_down_1,陌生人丢下短刀，靠着墙瘫倒，昏死过去。
+ne_enemy_lookout,放哨人
+ne_enemy_lookout_look,放哨人：一个精瘦的身影握着刀，蹲在手推车上方的管道上。
+ne_enemy_lookout_hit_0,{0} 挥刀猛砍。你失去了 {1} 点生命。
+ne_enemy_lookout_hit_1,{0} 从管道上扑下来砸中了你。你失去了 {1} 点生命。
+ne_enemy_lookout_miss_0,{0} 挥刀劈了个空。
+ne_enemy_lookout_miss_1,{0} 扑了个空，差点摔倒。
+ne_enemy_lookout_down_0,放哨人从管道上滑落，一动不动了。
+ne_enemy_lookout_down_1,放哨人从管道上摔下来，重重落地，再也没爬起来。
+ne_enemy_rats,舱底鼠群
+ne_enemy_rats_look,一大群舱底巨鼠从水里涌出，又肥又凶，毫不畏惧。
+ne_enemy_rats_hit_0,鼠群顺着你的裤腿爬上来撕咬。你失去了 {1} 点生命。
+ne_enemy_rats_hit_1,尖牙咬进了你的脚踝。你失去了 {1} 点生命。
+ne_enemy_rats_miss_0,趁鼠群还没扑上来，你一脚把它们踢开。
+ne_enemy_rats_miss_1,鼠群涌上来，在你的靴子周围撞散开来。
+ne_enemy_rats_down_0,最后一只老鼠挣扎了一下，便在水里不动了。
+ne_enemy_rats_down_1,最后一只老鼠也不再抽搐了。
+ne_enemy_scav,亡命拾荒者
+ne_enemy_scav_look,一个瘦削的拾荒者，手里攥着土制手枪，早已穷途末路。
+ne_enemy_scav_hit_0,{0} 开枪擦伤了你。你失去了 {1} 点生命。
+ne_enemy_scav_hit_1,{0} 胡乱打出的一枪击中了你。你失去了 {1} 点生命。
+ne_enemy_scav_miss_0,{0} 的子弹打在管道上呼啸弹开。
+ne_enemy_scav_miss_1,{0} 的手枪卡壳了，气得破口大骂。
+ne_enemy_scav_down_0,拾荒者顺着墙滑倒在地。
+ne_enemy_scav_down_1,拾荒者丢下手枪，一动不动了。
+ne_enemy_knifer,隧道刀客
+ne_enemy_knifer_look,一名隧道刀客压低刀锋，在阴影中绕着你游走。
+ne_enemy_knifer_hit_0,{0} 的刀锋划开了你的侧腹。你失去了 {1} 点生命。
+ne_enemy_knifer_hit_1,{0} 欺身而上刺中了你。你失去了 {1} 点生命。
+ne_enemy_knifer_miss_0,{0} 的刀锋贴着你的喉咙呼啸掠过。
+ne_enemy_knifer_miss_1,你一巴掌拍开了 {0} 持刀的手臂。
+ne_enemy_knifer_down_0,刀客弯腰栽倒，再也没能站起来。
+ne_enemy_knifer_down_1,刀客的短刀哐当一声滑过地面。
+ne_enemy_pump_warden,泵站看守
+ne_enemy_pump_warden_look,泵站看守：身穿补丁工装裤的壮汉，拖着一把足有你腿那么长的管钳。
+ne_enemy_pump_warden_hit_0,管钳重重砸中了你。你失去了 {1} 点生命。
+ne_enemy_pump_warden_hit_1,{0} 一肩膀把你撞在墙上。你失去了 {1} 点生命。
+ne_enemy_pump_warden_miss_0,管钳狠狠砸在你刚才站立的水泥地上。
+ne_enemy_pump_warden_miss_1,{0} 抡偏了，发出一声怒吼。
+ne_enemy_pump_warden_down_0,泵站看守双膝一软，栽倒在积水中。
+ne_enemy_pump_warden_down_1,泵站看守倒下了。没了他，水泵依然在轰鸣运转。
+ne_enemy_drone,哨卫无人机
+ne_enemy_drone_look,一台哨卫无人机悬停在一人高的半空嗡嗡作响，红色的独眼来回扫视。
+ne_enemy_drone_hit_0,{0} 打出一串点射。你失去了 {1} 点生命。
+ne_enemy_drone_hit_1,{0} 射出的飞镖扎进了你身上。你失去了 {1} 点生命。
+ne_enemy_drone_miss_0,{0} 的点射在你身旁的墙上打出一排弹孔。
+ne_enemy_drone_miss_1,{0} 暂时丢失了你的位置。
+ne_enemy_drone_down_0,无人机爆出火花，旋转着一头栽在地上摔得粉碎。
+ne_enemy_drone_down_1,红色的独眼闪烁了几下，彻底熄灭了。
+ne_enemy_looter,武装劫掠者
+ne_enemy_looter_look,身穿赃物防弹衣的劫掠者，手中的卡宾枪已经端平。
+ne_enemy_looter_hit_0,{0} 一枪打中了你。你失去了 {1} 点生命。
+ne_enemy_looter_hit_1,{0} 的卡宾枪喷出火舌。你失去了 {1} 点生命。
+ne_enemy_looter_miss_0,{0} 的子弹打碎了你脑袋旁的门框。
+ne_enemy_looter_miss_1,{0} 这一枪打高了。
+ne_enemy_looter_down_0,劫掠者连同满身抢来的装备一起瘫倒在地。
+ne_enemy_looter_down_1,劫掠者踉跄后退，倒在地上没再起来。
+ne_enemy_enforcer,叛逃执法者
+ne_enemy_enforcer_look,一名还穿着制服的叛逃执法者，手中的电击警棍噼啪作响。
+ne_enemy_enforcer_hit_0,{0} 的警棍狠狠抽在你的肋骨上。你失去了 {1} 点生命。
+ne_enemy_enforcer_hit_1,{0} 用老练的招式将你打翻在地。你失去了 {1} 点生命。
+ne_enemy_enforcer_miss_0,警棍带着电火花擦过你的脸庞。
+ne_enemy_enforcer_miss_1,你扭身挣脱了 {0} 的擒拿。
+ne_enemy_enforcer_down_0,执法者倒下了，警徽顺着地面滑了出去。
+ne_enemy_enforcer_down_1,警棍滋啦一声熄灭了，它的主人也一样。
+ne_enemy_lockdown,封锁机甲
+ne_enemy_lockdown_look,封锁机甲：重甲覆身、双管齐备，嘴里还在机械地背诵逮捕条例。
+ne_enemy_lockdown_hit_0,{0} 双管齐射。你失去了 {1} 点生命。
+ne_enemy_lockdown_hit_1,“放弃抵抗。”一发重弹狠狠轰在你身上。你失去了 {1} 点生命。
+ne_enemy_lockdown_miss_0,{0} 的齐射把你身旁的墙壁打得千疮百孔。
+ne_enemy_lockdown_miss_1,“目标受遮挡。”它暂停了射击。
+ne_enemy_lockdown_down_0,封锁机甲迈步到一半突然卡死，轰然倾倒。
+ne_enemy_lockdown_down_1,“封锁……解除。”它的指示灯彻底熄灭了。
+# The Sump
+ne_sump_title,集水坑
+ne_sump_intro,你顺着梯子爬进被水淹没的底舱下层。积水是温热的——这很不正常。
+ne_enemy_pump_warden_intro,一个身穿补丁工装裤的庞大身影堵在主水泵前。他已经在这里等了太久。
+ne_sump_jackpot,水泵后面堆满了攒了好几年的紧俏物资。
+ne_sump_room_stash,一口密封的维修储物柜，已经好几年没人打开过了。
+ne_sump_room_quiet_0,积水没过膝盖，四周一片死寂。你的手电光只照出斑驳铁锈。
+ne_sump_room_quiet_1,一条狭长的排水道。有什么东西听到动静溜走了。
+ne_sump_room_quiet_2,一处废弃的营地，篝火早在几周前就熄灭了。
+ne_sump_room_quiet_3,一间早已停转的泵房，冷凝水滴答落下，节奏缓慢。
+ne_sump_room_quiet_4,水位线上方的一处干燥石台，有人在上面刻了一排计数刻痕。
+ne_sump_room_cache_0,一间坍塌的储藏室，水位线上方还放着几个板条箱。
+ne_sump_room_cache_1,一名死去的拾荒者趴在一个塞得满满当当的背包上。
+ne_sump_room_cache_2,一间被淹没的工坊，里面的工具柜还关着。
+ne_sump_room_cache_3,一辆沉在水里的送货推车，车上的箱子还有一半是干的。
+ne_sump_room_cache_4,一处暂时空着的拾荒者窝点，他们攒下的家当还留在原地。
+ne_sump_room_hazard_0,脚下腐朽的走道在你的体重下摇摇欲坠。
+ne_sump_room_hazard_1,一根带电的电缆在前方的积水里迸出火花。
+ne_sump_room_hazard_2,阀门突然爆裂，滚烫的热水喷洒在整条走廊上。
+ne_sump_room_hazard_3,脚下的地面突然塌陷，底下是深不见底的黑水。
+ne_sump_room_hazard_4,一团绿色的雾气从水面上缓缓飘起。
+ne_sump_room_fight_0,四条管道在此交汇，形成一片积水的岔口。这里的水被搅成了一滩浑泥。
+ne_sump_room_fight_1,一座坍塌的泵房大厅。碎石有刚被挪动过的痕迹。
+ne_sump_room_fight_2,一条无路可绕的狭窄溢流渠。你的手电光照到尽头有东西在动。
+ne_sump_room_fight_3,一间水闸室，流水声震耳欲聋，吵得什么东西靠近都听不见。
+ne_sump_room_fight_4,一座蓄水池，四周绕着一圈石台。角落里堆着骨头和包装纸，有些还很新。
+# Annex Nine
+ne_annex_title,九号附楼
+ne_annex_intro,你强行撬开旧安保附楼的防爆门。里面的应急灯居然还亮着。
+ne_enemy_lockdown_intro,军械库的大门自动滑开。一台封锁机甲迈步而出，仍在执行早已不复存在的指挥室留下的命令。
+ne_annex_jackpot,军械库里依然物资充足，当年借出的装备再也没人回来登记归还。
+ne_annex_room_stash,一间锁头已经被剪断的证物保管库。
+ne_annex_room_quiet_0,空荡荡的牢房，所有房门都大敞着。
+ne_annex_room_quiet_1,一间简报室，白板上还留着最后下达的命令。
+ne_annex_room_quiet_2,一间弥漫着陈年咖啡和枪油味的值班更衣室。
+ne_annex_room_quiet_3,一间档案室，满地都是没过脚踝的纸张。
+ne_annex_room_quiet_4,一间废弃的监控室，还有一块屏幕闪烁着雪花噪点。
+ne_annex_room_cache_0,一间挂锁已经锈穿的物资铁笼。
+ne_annex_room_cache_1,一辆烧毁的巡逻车，后备箱里还塞得满满当当。
+ne_annex_room_cache_2,一张警官办公桌，抽屉还锁着。
+ne_annex_room_cache_3,一个还没来得及清点处理的没收物品箱。
+ne_annex_room_cache_4,一间被人翻找过的医务室，但还没有被搜刮干净。
+ne_annex_room_hazard_0,一扇自动门猛地朝你夹拢过来。
+ne_annex_room_hazard_1,脚踝高度有一根绊线闪着微光。
+ne_annex_room_hazard_2,天花板上的炮塔抽搐了一下，开始胡乱扫射。
+ne_annex_room_hazard_3,一块地板电弧乱窜，漏出杂散电流。
+ne_annex_room_hazard_4,破裂的气罐里嘶嘶地冒出催泪瓦斯。
+ne_annex_room_fight_0,两条走廊交汇处的一座岗亭。这里的应急灯居然还亮着。
+ne_annex_room_fight_1,一条狭长的牢房区。尽头的一扇门正慢慢关上。
+ne_annex_room_fight_2,一间食堂，桌子全被掀翻，墙上满是焦痕。那些焦痕还是新的。
+ne_annex_room_fight_3,一处入监检查站，隔着一面破裂的玻璃屏。玻璃另一侧有东西在动。
+ne_annex_room_fight_4,两道上锁闸门之间的通道。想往前走，就得经过这里的东西。
+ne_status_alarm,警戒 {0} {1}/{2}
+ne_panel_title,{0} ({1}/{2})
+ne_panel_title_cleared,{0}（已肃清）
+ne_log_title,行动记录
+ne_boss_rumor,有消息说，今晚守在最后一个房间的是{0}：{1} 点生命，{2} 点护甲。带够家伙再去碰硬的。
+ne_boss_header,最终房间：{0}  {1} 生命，护甲 {2}
+ne_boss_shots,对付{0}大约需要 {1} 发子弹。你带了 {2} 发。{3}
+ne_boss_ready,应该够用了。
+ne_boss_tight,有点吃紧，能多带点就多带点。
+ne_boss_short,火力不够。尽早撤退，或者在里面多找点弹药。
+ne_boss_tip,穿甲弹可无视护甲。闪光弹能让头目浪费一回合。重武器所需的枪数更少。
+ne_boss_beaten,最终房间已肃清。
+ne_boss_no_gun,你手里没有枪可以用来对付它。
+ne_drop_body,你搜了搜{0}的口袋。
+ne_drop_carcass,你在{0}的残骸里翻找了一番。
+ne_drop_wreck,你撬开了{0}的残骸。
+ne_drop_nothing,  没有什么值得带走的东西。
+ne_status_haul,收获 +{0}%
+ne_equip,你把 {0} 拿在了手上。
+ne_hands_hint,只有放在背包两侧手持栏里的武器才能用于战斗。把枪械或近战武器拖进去即可切换。
+ne_fists,拳头
+ne_status_no_gun,手上没有枪。把枪拖到背包旁边的手持栏里。
+ne_night_kit_lost,昏迷期间丢失了：{0}。
+ne_enemy_brood_mother,鼠群母体
+ne_enemy_brood_mother_intro,最后一个房间的墙壁在蠕动。成百上千只老鼠簇拥在一起，而正中央有个体型大得离谱的怪物。
+ne_enemy_brood_mother_look,鼠群母体：一只足有恶犬大小、满身伤疤的臃肿巨鼠，脚下沸腾般涌动着鼠群。
+ne_enemy_brood_mother_hit_0,鼠群涌到你身上，{0} 狠狠咬下。你失去了 {1} 点生命。
+ne_enemy_brood_mother_hit_1,{0} 亮着利齿从鼠群中猛扑出来。你失去了 {1} 点生命。
+ne_enemy_brood_mother_miss_0,趁 {0} 还没扑到跟前，你一脚踹开了鼠群。
+ne_enemy_brood_mother_miss_1,{0} 一口咬空，发出嘶嘶怪叫。
+ne_enemy_brood_mother_down_0,鼠群母体尖叫一声便不动了。鼠群四散逃进了黑暗中。
+ne_enemy_brood_mother_down_1,鼠群母体轰然倒地，吱吱叫声消失在管道深处。
+ne_enemy_sluice_boss,水闸头目
+ne_enemy_sluice_boss_intro,水闸门上方的探照灯啪地亮起。上面传来喊话声：这条排水道归他们管，你进门时就该先交买路钱。
+ne_enemy_sluice_boss_look,水闸头目：身穿涉水裤的帮派头目躲在沙袋掩体后面，膝上横着一把步枪。
+ne_enemy_sluice_boss_hit_0,沙袋后面飞来一枪打中了你。你失去了 {1} 点生命。
+ne_enemy_sluice_boss_hit_1,{0} 连开两枪，第二枪打中了你。你失去了 {1} 点生命。
+ne_enemy_sluice_boss_miss_0,{0} 的子弹打在脏水里，溅起一片水花。
+ne_enemy_sluice_boss_miss_1,“别乱动！”{0} 打偏了。
+ne_enemy_sluice_boss_down_0,水闸头目瘫倒在沙袋上。探照灯依旧嗡嗡亮着。
+ne_enemy_sluice_boss_down_1,步枪哐当一声滚下水闸。这条排水道现在谁也不属于了。
+ne_enemy_riot_captain,防暴队长
+ne_enemy_riot_captain_intro,军械库的卷帘门升起，露出一个全副防暴武装的身影。他已经独自坚守这个哨位很久了。
+ne_enemy_riot_captain_look,防暴队长：防暴盾高举，面罩放下，一只手里握着锯齿警棍。
+ne_enemy_riot_captain_hit_0,{0} 用防暴盾迎面猛砸过来。你失去了 {1} 点生命。
+ne_enemy_riot_captain_hit_1,锯齿警棍撕开了你的手臂。你失去了 {1} 点生命。
+ne_enemy_riot_captain_miss_0,你闪身避开了盾牌边缘的猛撞。
+ne_enemy_riot_captain_miss_1,{0} 的警棍砸在墙上铛铛作响。
+ne_enemy_riot_captain_down_0,防暴队长单膝跪地，盾牌啪地拍在地上。
+ne_enemy_riot_captain_down_1,防暴面罩裂开了。队长再也没有站起来。
+ne_enemy_drone_swarm,无人机群
+ne_enemy_drone_swarm_intro,军械库的天花板打开，十几台哨卫无人机同时从挂架上落下，红色的独眼齐刷刷转向了你。
+ne_enemy_drone_swarm_look,无人机群：十几台哨卫无人机整齐划一地协同移动，红眼依次扫掠。
+ne_enemy_drone_swarm_hit_0,无人机群打出连绵不绝的齐射。你失去了 {1} 点生命。
+ne_enemy_drone_swarm_hit_1,{0} 射出密集的飞镖如雨点般落下。你失去了 {1} 点生命。
+ne_enemy_drone_swarm_miss_0,{0} 被货架挡住，失去了你的踪迹。
+ne_enemy_drone_swarm_miss_1,齐射把你身旁的货架打得粉碎。
+ne_enemy_drone_swarm_down_0,最后几台无人机失控旋转着坠毁，挂架彻底暗了下来。
+ne_enemy_drone_swarm_down_1,无人机群分崩离析，化作满地碎片落了一地。
+ne_action_bait,引开一个
+ne_action_bait_info,扔出 {0}
+ne_bait_ok,你把 {0} 顺着地面滚了过去。{1} 死死盯着食物追了上去，一步步走进了黑暗。其余的还留在原地。
+ne_bait_rest,敌人少了一个，但剩下的还在盯着你。
+ne_bait_fail,你扔出 {0}，它却撞在一只靴子上停住了。没人上当，他们直接朝你扑了过来。
+ne_action_read,观察头目
+ne_action_read_info,不消耗回合
+ne_weak_read_ok,你仔细打量着 {0}。沉重的呼吸、习惯性的小动作——看出破绽了。
+ne_weak_read_fail,你观察了 {0} 一番，但没看出什么门道。好在没有耽误时间。
+ne_weak_exposed,你知道该往哪儿下手了。{0} 露出了破绽：更容易被击中了。
+ne_weak_scan_kept,你拿着 {0} 扫过整个房间。它的电量依然充足。
+ne_weak_pump_warden_tell,看守总是把脸撇开，躲着旧通风口吹来的气。烟雾能呛得他睁不开眼。一颗烟雾弹就能搞定。
+ne_weak_pump_warden_action,往看守脚下投掷 {0}
+ne_weak_pump_warden_hit,烟雾弹在泵房地面上炸开一片灰雾。看守呛咳不止，对着黑影胡乱挥舞管钳。
+ne_weak_pump_warden_lost,看守剧烈咳嗽着，对着空气乱挥。
+ne_weak_brood_mother_tell,它的鼻子一直在朝你的背包嗅。这群老鼠饿坏了，扔点食物就能引开它的注意力。
+ne_weak_brood_mother_action,把 {0} 扔给鼠群母体
+ne_weak_brood_mother_hit,你把食物远远扔向一旁。鼠群母体猛扑过去争抢，整群老鼠也随之松懈下来。
+ne_weak_brood_mother_lost,鼠群母体正埋头拱食残渣。
+ne_weak_sluice_boss_tell,他的眼眶通红，水闸灯光每次闪烁都会让他条件反射地眯眼。一颗闪光弹就能让他彻底失明。
+ne_weak_sluice_boss_hit,闪光弹在他眼前凌空爆开。来不及闭眼，也没有掩体。水闸头目两眼失明，踉跄倒退。
+ne_weak_sluice_boss_lost,水闸头目死死捂着眼睛乱抓。
+ne_weak_lockdown_tell,机甲背部的接缝处正闪烁着电火花，还往外渗着液压油。用炸药就能把它彻底炸开。
+ne_weak_lockdown_action,把 {0} 安放在机甲背部的接缝处
+ne_weak_lockdown_hit,炸药在接缝处轰然引爆。封锁机甲剧烈震颤，装甲板成片剥落。
+ne_weak_lockdown_lost,封锁机甲踉跄不稳。
+ne_weak_riot_captain_tell,队长的口袋里露出一包红盒香烟，他的手总是不由自主地往那边摸。递上一根烟或许能让他放下盾牌。
+ne_weak_riot_captain_action,给防暴队长递上 {0}
+ne_weak_riot_captain_hit,你递出一根烟。防暴队长停下动作，放低盾牌，长长地吐了口气。这一刻，他变回了一个活生生的人。
+ne_weak_riot_captain_lost,防暴队长站在原地抽着烟，一动不动。
+ne_weak_drone_swarm_tell,你的扫描仪每次发出脉冲声，无人机群就会微微一颤。它们使用的是公开通讯频段——干扰它。
+ne_weak_drone_swarm_action,用你的 {0} 干扰它们
+ne_weak_drone_swarm_hit,扫描仪发出高频尖啸。无人机彼此失去了同步，原地打转碰撞，红眼一片黯淡。
+ne_weak_drone_swarm_lost,无人机群陷入混乱，四处乱飘。
+# The Foundry
+ne_foundry_title,铸造厂
+ne_foundry_intro,你从废弃矿石冶炼厂的围栏缺口钻了进去。迎面是一堵热浪之墙。深处某个地方，金属仍在自行发出呻吟。
+ne_foundry_jackpot,工头的保险库从来没人搬空过。里面全是发不出去的薪资、备件，以及早已停产机器的零件。
+ne_foundry_room_stash,被炉渣熏黑的铁栅后面藏着一间工具间，再也没人回来取过。
+ne_foundry_room_quiet_0,已经冷却的浇铸车间。铸模一个个敞开着，像一张张空洞的嘴。
+ne_foundry_room_quiet_1,静止不动的传送带廊道，皮带上结着一层灰白色的矿渣壳。
+ne_foundry_room_quiet_2,一间休息室，里面有一把烧焦的水壶和几年前的排班表。
+ne_foundry_room_quiet_3,正在冷却的管道隧道发出咔哒轻响，每一处表面摸上去都是温热的。
+ne_foundry_room_quiet_4,熄火熔炉上方的悬空走道。裂缝里漏出一点橙光，随即又黯淡下去。
+ne_foundry_room_cache_0,一排工头专用的储物柜，已经被人撬开了一半。
+ne_foundry_room_cache_1,帆布下面盖着一托盘金属锭，底下还卡着一只工具箱。
+ne_foundry_room_cache_2,一间焊工工位，挂架上还留着几样值得带走的东西。
+ne_foundry_room_cache_3,高高栓在柱子上的急救箱，周围的焦痕让小偷望而却步。
+ne_foundry_room_cache_4,一辆被压扁的叉车，上面的货物散落一地，没人要。
+ne_foundry_room_hazard_0,破裂的燃烧器里突然喷出一股火舌。
+ne_foundry_room_hazard_1,前方的钢格栅烧得暗红，正在往下塌陷。
+ne_foundry_room_hazard_2,头顶的铁水包松脱晃荡，滴下滚烫的熔渣。
+ne_foundry_room_hazard_3,裂开的管道里猛烈喷出滚烫的蒸汽。
+ne_foundry_room_hazard_4,一摞金属锭轰然倒塌，砸向你的去路。
+ne_foundry_room_fight_0,一座轧钢车间，轧辊还在缓缓转动。噪音盖过了一切声响。
+ne_foundry_room_fight_1,破天窗下的一片矿渣场。地上满是新鲜的痕迹。
+ne_foundry_room_fight_2,一处熔炉区。有一座熔炉被重新点燃了，热浪让空气都在扭曲。
+ne_foundry_room_fight_3,浇铸坑上方的行车桥架。熔炉的火光一闪，这里的每道影子都跟着晃动。
+ne_foundry_room_fight_4,一座仓库，铸锭堆得老高。铸锭堆后面有东西挪动了一下。
+ne_hint_vent,（用剪线钳可以关掉阀门。带了水的话能减轻烫伤。）
+ne_event_vent_intro,前方的散热口彻底爆开了。炽白的蒸汽一阵阵咆哮喷涌，而在蒸汽另一头就有一个生锈的阀门手轮。
+ne_event_vent_dash,冲过去
+ne_event_vent_dash_info,趁喷气间隙
+ne_event_vent_dash_ok,你默数着喷气间隔，找准减弱的空当用袖子捂住脸疾冲而过。毫发无伤。
+ne_event_vent_dash_fail,就在你冲过去的瞬间，散热口喷出热浪。你失去了 {0} 点生命。
+ne_event_vent_dash_wet,散热口在你冲过时喷出热浪，好在你事先用 {0} 浇透了全身。你失去了 {1} 点生命。
+ne_event_vent_valve,关上阀门
+ne_event_vent_valve_info,使用 {0}
+ne_event_vent_valve_ok,{0} 咬住卡死的阀杆。咆哮声化作轻响，你从容走了过去。角落里还丢着一个烧焦的背包。
+ne_event_vent_valve_fail,{0} 从滚烫的阀杆上滑脱。散热口发出刺耳的尖啸，整片车间都听见了。
+ne_event_vent_wait,等它消停
+ne_event_vent_waited,你远远退开坐下等待。等了好半天它才消停，而且每一秒都吵得震耳欲聋。
+ne_enemy_welder,铸造厂焊工
+ne_enemy_welder_look,身穿焦黑围裙的焊工放下了面罩，手里握着喷吐蓝火的焊枪。
+ne_enemy_welder_hit_0,{0} 的焊枪灼伤了你的手臂。你失去了 {1} 点生命。
+ne_enemy_welder_hit_1,{0} 抡起焊枪划出一道短弧。你失去了 {1} 点生命。
+ne_enemy_welder_miss_0,焊枪的火苗贴着你的脸庞掠过。
+ne_enemy_welder_miss_1,{0} 挥低了，在地面上烧出一道焦痕。
+ne_enemy_welder_down_0,焊工丢下焊枪，火苗在格栅上熄灭了。
+ne_enemy_welder_down_1,焊工倒在自己的围裙上，再也不动了。
+ne_enemy_slag_bot,熔渣机器人
+ne_enemy_slag_bot_look,履带式的熔渣机器人，喷嘴里正滴落着发红的熔渣。
+ne_enemy_slag_bot_hit_0,{0} 喷出一团熔渣。你失去了 {1} 点生命。
+ne_enemy_slag_bot_hit_1,{0} 喷出的射流落在你肩头，瞬间烧穿皮肉。你失去了 {1} 点生命。
+ne_enemy_slag_bot_miss_0,{0} 喷出的熔渣溅在你身旁的地上，很快凝固变硬。
+ne_enemy_slag_bot_miss_1,{0} 转动喷嘴，却算偏了你的位置。
+ne_enemy_slag_bot_down_0,熔渣机器人的喷嘴垂落下来，指示灯熄灭了。
+ne_enemy_slag_bot_down_1,熔渣机器人嘎吱一声停住，只有履带还在空转。
+ne_enemy_scrap_hound,废铁猎犬
+ne_enemy_scrap_hound_look,一只精瘦的废铁猎犬，浑身烧得斑驳，肋骨像铁格栅一样凸出。
+ne_enemy_scrap_hound_hit_0,{0} 死死咬住了你的腿。你失去了 {1} 点生命。
+ne_enemy_scrap_hound_hit_1,{0} 猛扑上来抓伤了你。你失去了 {1} 点生命。
+ne_enemy_scrap_hound_miss_0,{0} 朝你的脚踝猛咬，却只咬到空气。
+ne_enemy_scrap_hound_miss_1,你侧身闪开，{0} 顺着格栅滑了出去。
+ne_enemy_scrap_hound_down_0,猎犬惨叫一声，不动了。
+ne_enemy_scrap_hound_down_1,猎犬瘫靠在锅炉边，再也没站起来。
+ne_enemy_scarred_hound,刀疤猎犬
+ne_enemy_scarred_hound_look,少了一半耳朵的刀疤猎犬，正在外围兜圈子截断你的退路。
+ne_enemy_scarred_hound_hit_0,{0} 撕咬着你的小腿。你失去了 {1} 点生命。
+ne_enemy_scarred_hound_hit_1,{0} 压低身子撞上来狠咬一口。你失去了 {1} 点生命。
+ne_enemy_scarred_hound_miss_0,{0} 的利齿在离你的手只有一寸的地方咬合。
+ne_enemy_scarred_hound_miss_1,{0} 在炉渣上脚下一滑，失去了平衡。
+ne_enemy_scarred_hound_down_0,刀疤猎犬当场倒毙。
+ne_enemy_scarred_hound_down_1,刀疤猎犬最后呜咽一声，便一动不动了。
+ne_enemy_foreman,熔炉工头
+ne_enemy_foreman_intro,巨大的炉门嘎吱作响地敞开。一个身穿隔热服的魁梧身影扛着大锤从火光中走出。自从停工那天起，他就再也没离开过生产线。
+ne_enemy_foreman_look,熔炉工头：身穿漆黑隔热服的巨人，肩扛大锤，护甲板上不断蒸腾起热气。
+ne_enemy_foreman_hit_0,大锤迎头砸下。你失去了 {1} 点生命。
+ne_enemy_foreman_hit_1,{0} 一铁拳猛轰在你的胸口。你失去了 {1} 点生命。
+ne_enemy_foreman_miss_0,大锤把你刚才站立的地面砸得粉碎。
+ne_enemy_foreman_miss_1,{0} 一锤抡空，沉重的锤头带得他转了半圈。
+ne_enemy_foreman_down_0,熔炉工头单膝跪地，随后轰然倒下。隔热服在冷却中嘶嘶作响。
+ne_enemy_foreman_down_1,熔炉工头倒下了，大锤滚落一旁。高炉大门缓缓合拢。
+ne_weak_foreman_tell,他的护甲板烧得通红，接缝已经变形。浇上一股冷水就能让隔热服炸裂，打乱他的架势。
+ne_weak_foreman_action,把 {0} 泼向熔炉工头
+ne_weak_foreman_hit,你把水猛泼在滚烫的护甲板上。蒸汽轰然炸开，隔热服扭曲崩裂。工头踉跄后退，全身护甲碎裂一地。
+ne_weak_foreman_lost,熔炉工头徒劳地扒扯着破裂的隔热服。
+ne_enemy_crane_operator,吊车操作员
+ne_enemy_crane_operator_intro,四十英尺高的天车玻璃驾驶室里坐着个人影。巨大的吊钩在半空晃荡，整个车间都在他的枪口之下。
+ne_enemy_crane_operator_look,吊车操作员：身处高处的驾驶室里，步枪架在控制台上，吊钩就在下方摇晃。
+ne_enemy_crane_operator_hit_0,驾驶室里射来的一枪击中了你。你失去了 {1} 点生命。
+ne_enemy_crane_operator_hit_1,{0} 操纵吊钩横扫，撞碎了你的掩体。你失去了 {1} 点生命。
+ne_enemy_crane_operator_miss_0,{0} 的子弹打在钢梁上铛的一声弹开。
+ne_enemy_crane_operator_miss_1,吊钩拖着铁链呼啸着从你身旁掠过。
+ne_enemy_crane_operator_down_0,吊车操作员瘫倒在玻璃窗上，天车彻底停了下来。
+ne_enemy_crane_operator_down_1,吊车操作员从驾驶室里坠落下来，只剩吊钩还在半空独自摇晃。
+ne_weak_crane_operator_tell,驾驶室里满是陈年废气留下的黑渍，所有通风口都被胶带封死了。只要一颗烟雾弹就能让他变成睁眼瞎。
+ne_weak_crane_operator_action,把 {0} 扔向高处的驾驶室
+ne_weak_crane_operator_hit,烟雾弹哐当一声撞进玻璃窗，驾驶室里瞬间充满灰雾。吊车操作员剧烈咳嗽，什么也看不见了。
+ne_weak_crane_operator_lost,吊车操作员隔着浓烟胡乱放枪。
+ne_enemy_slag_leader,熔渣猎犬头领
+ne_enemy_slag_leader_intro,熔渣槽里热气蒸腾。一个庞然大物从里面站了起来：一只足有矮种马大小的巨犬，浑身覆满冷却发黑的金属壳，身后紧跟着整群猎犬。
+ne_enemy_slag_leader_look,熔渣猎犬头领：浑身结满矿渣壳的巨兽，漆黑的吻部露出森白利齿，背上还袅袅冒着黑烟。
+ne_enemy_slag_leader_hit_0,{0} 挟着全身重量撞上来狠咬一口。你失去了 {1} 点生命。
+ne_enemy_slag_leader_hit_1,利齿死死咬住了你的手臂。你失去了 {1} 点生命。
+ne_enemy_slag_leader_miss_0,{0} 猛扑上来，却只咬住了你的袖子。
+ne_enemy_slag_leader_miss_1,{0} 在格栅上打滑，周围的犬群发出低吼。
+ne_enemy_slag_leader_down_0,熔渣猎犬头领轰然倒地，其余的猎犬四散逃进了黑暗中。
+ne_enemy_slag_leader_down_1,猎犬头领长出了一口气，倒地不起。熔渣槽依旧静静流淌。
+ne_weak_slag_leader_tell,它已经饿疯了。矿渣壳下根根肋骨清晰可见，鼻子一直嗅着你的背包。用食物就能引开它。
+ne_weak_slag_leader_action,把 {0} 扔给猎犬头领
+ne_weak_slag_leader_hit,你把食物扔进流槽。猎犬头领扑通一声跳进去争抢，整群猎犬也为了抢食自相残杀起来。
+ne_weak_slag_leader_lost,猎犬头领只顾着撕咬食物，根本不理会你。
+ne_forecast_boss_title,今晚坐镇最终房间：{0}
+ne_forecast_recall,街头的风声说你路上会经过：{0}。
+ne_forecast_found,这就是你之前听说过的那个地方。
+ne_forecast_stranger_name,受伤的陌生人
+ne_forecast_stranger_title,里面藏着一名受伤的陌生人
+ne_forecast_stranger_desc,昨晚有人进去了就再也没出来，也许还活着。
+ne_forecast_stranger_help,有帮助：用于救治的医疗用品，或用来分享的食物
+ne_forecast_locker_name,上锁的储物柜
+ne_forecast_locker_title,一口还没人撬开的储物柜
+ne_forecast_locker_desc,拾荒者们都在传，里面有个储物柜还挂着完好的锁。
+ne_forecast_locker_help,有帮助：撬棍或剪线钳
+ne_forecast_patrol_name,巡逻路线
+ne_forecast_patrol_title,有巡逻队正在清场
+ne_forecast_patrol_desc,今晚有人花钱雇了守卫。小心黑暗里的手电光。
+ne_forecast_patrol_help,有帮助：用来趁机溜过去的烟雾弹
+ne_forecast_dark_name,漆黑路段
+ne_forecast_dark_title,有一侧区域的照明断电了
+ne_forecast_dark_desc,断路器烧了，有一段路伸手不见五指。
+ne_forecast_dark_help,有帮助：手电筒
+ne_forecast_sunken_name,淹水深坑
+ne_forecast_sunken_title,淹水深坑里有东西在闪光
+ne_forecast_sunken_desc,有个拾荒者发誓说看见水底有金属反光。
+ne_forecast_sunken_help,有帮助：金属扫描仪；或者带上手电筒潜水打捞
+ne_forecast_door_name,封闭的安保门
+ne_forecast_door_title,军械库大门紧闭
+ne_forecast_door_desc,那扇安保门还在使用旧的门禁卡系统。
+ne_forecast_door_help,有帮助：门禁卡、剪线钳或 C4 炸药
+ne_forecast_barricade_name,路障
+ne_forecast_barricade_title,有人在走廊里搭了路障
+ne_forecast_barricade_desc,杂物堵住了一条通道，后面有人扎营。
+ne_forecast_barricade_help,有帮助：撬棍；或者用烟雾弹、闪光弹突袭他们
+ne_forecast_cooler_name,医疗冷藏箱
+ne_forecast_cooler_title,有人落下了医疗冷藏箱
+ne_forecast_cooler_desc,冷藏箱里装满了没有标签的药瓶。有些能救命，有些正相反。
+ne_forecast_cooler_help,有帮助：金属扫描仪，可先检测药瓶
+ne_forecast_tainted_name,受污染的积水
+ne_forecast_tainted_title,积水又开始泛绿光了
+ne_forecast_tainted_desc,一段淹水通道变成了绿色，直接蹚水过去可能会中毒。
+ne_forecast_tainted_help,有帮助：干净的水、手电筒，或用来解毒的绿色注射器
+ne_forecast_slots_name,老虎机
+ne_forecast_slots_title,休息室的老虎机还能用
+ne_forecast_slots_desc,要是能摇中奖，它会吐出实物奖品。
+ne_forecast_slots_help,有帮助：信用点，或者用彩票免费拉一次
+ne_forecast_peddler_name,地下小贩
+ne_forecast_peddler_title,有小贩在里面摆摊
+ne_forecast_peddler_desc,一个神色紧张的商贩推着小车，向所有能走到那儿的人兜售物资。
+ne_forecast_peddler_help,有帮助：信用点；用食物换绷带；或者用香烟换情报
+ne_forecast_vent_name,高温散热口
+ne_forecast_vent_title,散热口正在喷射高温蒸汽
+ne_forecast_vent_desc,一个老旧的散热口正往必经之路上喷出滚烫的热浪。
+ne_forecast_vent_help,有帮助：用来防烫伤的水，或用剪线钳关掉阀门
+ne_enemy_pump_warden_rumor,听说看守从不靠近旧通风口，一闻到烟味就会剧烈咳嗽。
+ne_enemy_brood_mother_rumor,听说这礼拜鼠群快饿疯了，哪儿有吃的母体就会带它们扑向哪儿。
+ne_enemy_sluice_boss_rumor,听说水闸头目整天喝酒，最受不了刺眼的强光。
+ne_enemy_lockdown_rumor,听说机甲背上有一道接缝没封死，能炸响的东西或许能把它掀开。
+ne_enemy_riot_captain_rumor,听说队长已经断烟好几天了，馋烟馋得厉害。
+ne_enemy_drone_swarm_rumor,听说无人机群走的是公开频道，任何能发出探测脉冲的设备都能干扰它们。
+ne_enemy_foreman_rumor,听说工头的隔热服烧得滚烫，泼上冷水就能让它裂开。
+ne_enemy_crane_operator_rumor,听说天车驾驶室根本不透气，一颗烟雾弹几秒钟就能把里面灌满。
+ne_enemy_slag_leader_rumor,听说那只猎犬头领饿得半死，全靠鼻子闻着味儿走。
+ne_peddler_name,小贩
+ne_event_peddler_counter,到推车前交易
+ne_event_peddler_counter_open,对方掀开防水布，把货摆了出来。“随便看。碰了就得买。”
+ne_trade_deal,打开交易
+ne_trade_finish,结束交易
+ne_trade_paid,你一共付出了 {0} 信用点。
+ne_trade_earned,你净赚了 {0} 信用点。
+ne_trade_done,对方把防水布重新盖回推车上。
+ne_trade_nothing,什么也没成交。对方把防水布重新盖回推车上。
+ne_enemy_peddler,小贩
+ne_enemy_peddler_look,小贩从防水布下抽出一把短刀。
+ne_enemy_peddler_hit_0,{0}慌乱地朝你乱砍。你失去 {1} 点生命。
+ne_enemy_peddler_hit_1,{0}把推车撞向你的腿。你失去 {1} 点生命。
+ne_enemy_peddler_miss_0,{0}挥了个空。
+ne_enemy_peddler_miss_1,{0}躲到了推车后面。
+ne_enemy_peddler_down_0,小贩趴倒在推车上，再也没起来。
+ne_enemy_peddler_down_1,小贩丢下短刀，瘫坐在车轮边。
+ne_drop_cart,你把推车翻了个遍。
+ne_drop_cart_empty,推车上空空如也。上面的东西早就全被你买走了。
+ne_drop_cart_abandoned,对方丢下推车跑了。
+ne_confirm_press,地上还有 {0} 件物品。继续深入的话，它们就再也拿不回来了。还要继续深入吗？
+ne_confirm_press_yes,继续深入
+ne_confirm_press_no,留下
+ne_event_peddler_rob_alone,你逼上前去。对方尖叫着呼救，却没有人回应。只有他一个人。
+ne_event_peddler_leaves,对方瞥了一眼门口，把防水布往推车上一甩。“今晚就到这儿。”车轮吱呀作响，渐渐消失在黑暗里。
+# --- 0.10: people remember you, rooms react to what you did ---
+ne_comeback,{0} 又回来了：就是之前从你手下逃走的那个。这次是冲着你来的。
+ne_comeback_friend,{0} 又回来了：就是之前从你手下逃走的那个。这次还叫上了帮手，专门冲着你来的。
+ne_stranger_helps,旁边传来一个声音：“这人之前救过我。快走，我来拖住这帮家伙。”{0} 撇下你，朝声音传来的方向追了过去。
+ne_stranger_helps_clear,去路已经没人盯着了。你趁机溜了过去。
+ne_stranger_points,被你抢劫过的那个陌生人闪身出来，抬手直指着你：“就是这家伙！”没人废话，直接动手了。
+ne_late_help,传来一阵脚步声。{0} 听到之前的呼救，直到现在才赶过来。
+ne_morale_break,眼看 {0} 倒下，{1} 拔腿就逃。
+ne_do_surrender,{0} 扔掉武器。“别打了！东西归你，放我一条生路。”
+ne_surrender_prompt,高举双手等着你发落：{0}。
+ne_surrender_spare,放对方走
+ne_surrender_spare_info,收下对方给的东西
+ne_surrender_finish,了结对方
+ne_surrender_finish_info,动静大
+ne_surrender_spared,{0} 掏空口袋把东西留给你，倒退着消失在黑暗里。
+ne_surrender_finished,你没有放对方活着离开。动静小不了。
+ne_surrender_tip_room,临走前对方回头看了一眼。“下个房间有 {0}，自己当心。”
+ne_surrender_tip_boss,临走前对方回头看了一眼。“守在最后一个房间的是 {0}。祝你好运。”
+ne_rumor_wrong,守在这里的根本不是 {0}。街头的风声有误。
+ne_boss_heard,老远就听见你的动静了。{0} 早已严阵以待，就等你上门。
+ne_boss_heard_guard,老远就听见你的动静了。{0} 早已严阵以待，旁边还跟着 {1}。
+ne_boss_unaware,{0} 还没察觉到你。你可以先发制人。
+ne_boss_away,最后一个房间空无一人。守在这里的正主暂时离开了，东西还散落在四周。
+ne_boss_away_search,搜刮后溜走
+ne_boss_away_search_info,趁对方回来前
+ne_boss_away_wait,埋伏等待
+ne_boss_away_wait_alarm,警戒 +2
+ne_boss_away_wait_info,躲在暗处等对方回来
+ne_boss_away_searched,你飞快地把房间翻了一遍。对方随身带走的东西是拿不到了，但剩下的全归了你。
+ne_boss_away_waited,你找了个阴暗的角落潜伏等待。终于传来了脚步声，对方从你身旁径直走了过去。
+ne_forecast_picked_over,别人也听到了同样的风声，还比你先到一步。这里已经被搜刮一空了。
+ne_hot_room,杂沓的靴子声由远及近——大批人马正赶来查看刚才的爆炸。
+ne_event_patrol_straggler,但有一个人落了单。{0} 停下脚步重新点烟，正好背对着你。
+ne_event_straggler_take,悄声偷袭
+ne_event_straggler_take_info,从背后悄声偷袭 {0}
+ne_event_straggler_jump,趁 {0} 毫无察觉，你悄无声息地欺近了身。
+ne_event_locker_owner,“那是我的东西。”{0} 堵在门口，盯着你手里的物资。
+ne_action_hand_back,交出东西
+ne_action_hand_back_info,把刚拿的东西交出去
+ne_hand_back_ok,你把 {0} 交了出去。对方接过东西，一句话没说就退开了。
+ne_hand_back_none,地上已经没有东西可以交出去了。
+ne_event_slots_seen,{0} 从墙边直起身子走过来。“今晚手气不错啊。分点吧。”
+ne_search_body,有人没能活着走出这里。他口袋里还装得满满当当。
+ne_event_dark_body_lit,你的灯光照见一具瘫靠在管道边的躯体，口袋鼓鼓囊囊的。
+ne_event_dark_body_felt,你的手在黑暗中摸到了一截冰冷的衣袖。有人瘫靠在管道旁。
+ne_event_dark_body_search,搜身
+ne_event_dark_body_search_info,搜搜对方的口袋
+ne_event_dark_body_alive,一只手猛地抓住了你的手腕。{0} 根本没死！
+ne_event_door_revoked,你刷了 {0}。红灯亮起，走廊深处传来蜂鸣声。这张卡已经被人挂失注销了。
+ne_home_standoff,有人挡在出去的路上，但还没发现你。
+ne_home_heavy,每走一步背包里都叮当作响。背着这么多战利品，很难不弄出动静。
+ne_event_peddler_refuses,“消息传得很快，我认得你这双靴子。”对方一只手按着推车，拒绝和你做生意。
+ne_event_peddler_wary,“听说我们有个同行在你手上栽了。”对方还愿意交易，但戒心很重，钱袋也捂得很紧。
+ne_event_peddler_friend,“你就是那个跟我朋友规矩做生意的人吧。”对方凑近低声告诉你，下一个房间非常安静。
+ne_event_cooler_another,泡沫槽里还有第二支药瓶，颜色和刚才那支一模一样。
+ne_event_cooler_stim2,再扎一支
+ne_event_cooler_stim2_info,若有问题后果更重
+ne_event_cooler_bleed_loud,你在挣扎中撞翻了冷藏箱。玻璃碎了一地，声响传出去老远。
+ne_event_cooler_loud_worse,你膝盖一软，整个人栽倒在箱子上。刺耳的碎裂声大得连上下好几层都能听见。
+ne_event_cooler_shakes_worse,你的双手抖得厉害，几乎握不住东西。这症状得持续好一阵子了。
+# Action info (beside the buttons)
+ne_info_quiet,安静
+ne_info_loud,动静大
+ne_info_very_loud,动静极大
+ne_event_slots_pull_info,剩余 {0} 次
+ne_action_reload_info,{0} [{1}/{2}]
+ne_action_reload_with,用 {0}（x{1}）
+ne_action_reload_waste_info,丢弃已装填的 {0} 发子弹
+ne_action_press_leave_info,丢下地上的 {0} 件物品
+ne_action_melee_info,使用 {0}
+ne_action_weak_point,攻其弱点

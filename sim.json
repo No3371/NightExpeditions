@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "kits": {
+    "handmade": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4 } },
+        { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "smg": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 4 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "smg-5med": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 5 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "smg-nomed": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 0 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "shotgun": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 85, "accuracy": 50, "recoil": 30, "ergonomics": 50, "reliability": 75, "capacity": 4 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 5 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "knife": {
+      "credits": 60,
+      "items": [
+        { "id": "bandage_item", "count": 3 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "random0": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7 } },
+        { "id": "small_pistol_ammo", "count": 2, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 2 }
+      ]
+    },
+    "random1": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7 } },
+        { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } }
+      ]
+    },
+    "random2": {
+      "credits": 500,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 4 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "sides": 4 } },
+        { "id": "flashlight", "count": 2 },
+        { "id": "crowbar", "count": 2 },
+        { "id": "wire_cutter", "count": 2 },
+        { "id": "metal_scanner", "count": 2 },
+        { "id": "sec_keycard", "count": 2 },
+        { "id": "cup_noodle", "count": 2 },
+        { "id": "packet_red_cigarette", "count": 2 },
+        { "id": "flashbang_grenade", "count": 2 },
+        { "id": "smoke_grenade", "count": 2 },
+        { "id": "c4", "count": 2 },
+        { "id": "bottled_water", "count": 2 },
+        { "id": "green_injector", "count": 2 },
+        { "id": "lottery_ticket", "count": 2 },
+        { "id": "small_pistol_ammo_p", "tags": ["ammo", "armor_piercing"], "props": { "kind": 1 } }
+      ]
+    }
+  },
+  "bots": {
+    "careful": [
+      { "when": "player.hp * 100 <= player.max_hp * 45 || (player.bleeding > 0 && player.hp * 10 <= player.max_hp * 7)", "pick": ["heal"] },
+      { "when": "val.scene.combat && (player.hp <= 5 || (!val.offered.shoot && !val.offered.reload && player.hp * 2 <= player.max_hp))", "pick": ["smoke_run", "flee"] },
+      { "when": "val.scene.combat", "pick": ["read_boss", "weak_point"] },
+      { "when": "val.scene.combat && run.boss_read > 0 && val.foes_with.weak_flash > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0 && player.in_cover == 0 && val.coin", "pick": ["cover"] },
+      { "when": "val.scene.combat && !val.focus_is_weakest", "pick": ["switch_target"], "target": "weakest" },
+      { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
+      { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
+      { "when": "val.scene.standoff", "pick": ["ambush"] },
+      { "when": "val.scene.event", "pick": ["spare", "search"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6 && run.boss_fight == 0 && run.depth == run.rooms", "pick": ["wait"] },
+      { "when": "val.scene.event", "pick": ["card", "scan", "light", "cut", "pry", "food", "wire", "clean", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["rob", "dive", "shove", "wade", "dash"] },
+      { "when": "val.scene.event", "pick": ["wait", "move_on", "back"] },
+      { "when": "val.scene.event", "first_except": ["counter"] },
+      { "when": "val.loaded == 0", "pick": ["reload"] },
+      { "pick": ["search"] },
+      { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 55 || (!val.offered.heal && player.hp * 100 < player.max_hp * 70) || (val.has_gun && val.shots_left <= 2) || (run.depth + 1 == run.rooms && ((val.has_gun && val.shots_left < 8) || player.hp * 10 < player.max_hp * 7))", "pick": ["head_home"] },
+      { "pick": ["press_on"] }
+    ],
+    "greedy": [
+      { "when": "player.hp * 100 <= player.max_hp * 45 || (player.bleeding > 0 && player.hp * 10 <= player.max_hp * 7)", "pick": ["heal"] },
+      { "when": "val.scene.combat && player.hp <= 5", "pick": ["smoke_run", "flee"] },
+      { "when": "val.scene.combat", "pick": ["read_boss", "weak_point"] },
+      { "when": "val.scene.combat && run.boss_read > 0 && val.foes_with.weak_flash > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0 && player.in_cover == 0 && val.coin", "pick": ["cover"] },
+      { "when": "val.scene.combat && !val.focus_is_weakest", "pick": ["switch_target"], "target": "weakest" },
+      { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
+      { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
+      { "when": "val.scene.standoff", "pick": ["ambush"] },
+      { "when": "val.scene.event", "pick": ["spare", "search"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6 && run.boss_fight == 0 && run.depth == run.rooms", "pick": ["wait"] },
+      { "when": "val.scene.event", "pick": ["card", "scan", "light", "cut", "pry", "food", "wire", "clean", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["rob", "dive", "shove", "wade", "dash"] },
+      { "when": "val.scene.event", "pick": ["wait", "move_on", "back"] },
+      { "when": "val.scene.event", "first_except": ["counter"] },
+      { "when": "val.loaded == 0", "pick": ["reload"] },
+      { "pick": ["search"] },
+      { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 30 || (!val.offered.heal && player.hp * 100 < player.max_hp * 40) || (val.has_gun && val.shots_left <= 0)", "pick": ["head_home"] },
+      { "pick": ["press_on"] }
+    ]
+  },
+  "bridge": {
+    "game": { "luck": 50, "roll_luck": "coin" },
+    "trade": { "opens": true, "lose_cash_up_to": 29, "cart": ["cart_goods"] },
+    "take_back": "oldest",
+    "lose_carried": ["something"]
+  },
+  "runs": [
+    { "area": "ne_sump", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 998 },
+    { "area": "ne_annex", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 1029 },
+    { "area": "ne_foundry", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 1091 },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "smg", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_annex", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 1030 },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1030 },
+    { "area": "ne_annex", "kit": "shotgun", "bot": "careful", "runs": 2000, "seed": 1030 },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "shotgun", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_sump", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_annex", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 1030 },
+    { "area": "ne_sump", "kit": "smg-nomed", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "handmade", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_sump", "kit": "smg", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_annex", "kit": "handmade", "bot": "greedy", "runs": 2000, "seed": 1029 },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "greedy", "runs": 2000, "seed": 1029 },
+    { "area": "ne_annex", "kit": "shotgun", "bot": "greedy", "runs": 2000, "seed": 1029 },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "greedy", "runs": 2000, "seed": 1091 },
+    { "area": "ne_foundry", "kit": "shotgun", "bot": "greedy", "runs": 2000, "seed": 1091 },
+    { "area": "ne_sump", "kit": "knife", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_annex", "kit": "knife", "bot": "greedy", "runs": 2000, "seed": 1029 },
+    { "area": "ne_sump", "kit": "smg-nomed", "bot": "greedy", "runs": 2000, "seed": 998 }
+  ],
+  "expect": {
+    "offered": [
+      "press_on", "search", "head_home", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
+      "smoke_run", "flee", "read_boss", "weak_point", "ambush", "sneak", "bribe", "feed", "smokes", "bait", "smoke_slip", "hand_back", "spare", "finish", "take",
+      "give", "food", "rob", "pry", "cut", "pick", "force", "wait", "smoke", "light", "feel", "scan", "dive", "card", "blow", "wire", "shove", "dash", "valve",
+      "stim", "test", "wade", "clean", "back", "pull10", "pull25", "pull50", "ticket", "counter", "move_on", "antitoxin"
+    ],
+    "packing": [
+      { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },
+      { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm", "has_rounds"] } ], "missing": [] },
+      { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm"] } ], "missing": ["ammo for the gun"] },
+      { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm"] }, { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },
+      { "area": "ne_sump", "bag": [ { "id": "bandage_item", "tags": ["medicine"] } ], "missing": ["weapon", "ammo for the gun"] },
+      { "area": "ne_sump", "missing": ["weapon"] }
+    ],
+    "loot": [
+      { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "never_prefix": "gsx_" },
+      { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "mods": ["gunsmith_expansion"],
+        "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] }
+    ]
+  }
+}

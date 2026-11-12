@@ -1,0 +1,738 @@
+{
+  "enemies": {
+    "ne_enemy_stranger": {
+      "name": "ne_enemy_stranger",
+      "tags": [
+        "melee_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 5,
+        "defense": 8,
+        "attack": 1,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 50,
+        "drop_credits": 6
+      },
+      "behavior": "person_melee",
+      "drops": "ne_drop_stranger",
+      "opening": "surprised"
+    },
+    "ne_enemy_peddler": {
+      "name": "ne_enemy_peddler",
+      "tags": [
+        "melee_style",
+        "human",
+        "cart"
+      ],
+      "stats": {
+        "hp": 5,
+        "defense": 8,
+        "attack": 1,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 8
+      },
+      "behavior": "person_melee",
+      "opening": "surprised"
+    },
+    "ne_enemy_lookout": {
+      "name": "ne_enemy_lookout",
+      "tags": [
+        "melee_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 6,
+        "defense": 9,
+        "attack": 1,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 40,
+        "drop_credits": 4
+      },
+      "behavior": "person_melee",
+      "drops": "ne_drop_stranger",
+      "opening": "surprised"
+    },
+    "ne_enemy_rats": {
+      "name": "ne_enemy_rats",
+      "tags": [
+        "melee_style",
+        "animal"
+      ],
+      "stats": {
+        "hp": 6,
+        "defense": 8,
+        "attack": 2,
+        "dice_count": 1,
+        "dice_sides": 3,
+        "armor": 0,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 50,
+        "drop_credits": 0
+      },
+      "behavior": "melee",
+      "drops": "ne_drop_rats",
+      "opening": "surprised"
+    },
+    "ne_enemy_scav": {
+      "name": "ne_enemy_scav",
+      "tags": [
+        "ranged_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 7,
+        "defense": 9,
+        "attack": 2,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 0,
+        "bribe": 25,
+        "drop_chance": 75,
+        "drop_credits": 10
+      },
+      "behavior": "person_ranged",
+      "drops": "ne_drop_scav",
+      "opening": "surprised"
+    },
+    "ne_enemy_knifer": {
+      "name": "ne_enemy_knifer",
+      "tags": [
+        "melee_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 8,
+        "defense": 10,
+        "attack": 3,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 1,
+        "bribe": 40,
+        "drop_chance": 80,
+        "drop_credits": 15
+      },
+      "behavior": "person_melee",
+      "drops": "ne_drop_knifer",
+      "opening": "surprised"
+    },
+    "ne_enemy_pump_warden": {
+      "name": "ne_enemy_pump_warden",
+      "tags": [
+        "melee_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 20,
+        "defense": 10,
+        "attack": 3,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 0,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "drops": "ne_drop_warden",
+      "texts": {
+        "weak": "ne_weak_pump_warden"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_pump_warden_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#smoke",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_brood_mother": {
+      "name": "ne_enemy_brood_mother",
+      "tags": [
+        "melee_style",
+        "animal",
+        "boss"
+      ],
+      "stats": {
+        "hp": 18,
+        "defense": 11,
+        "attack": 3,
+        "dice_count": 2,
+        "dice_sides": 3,
+        "armor": 0,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 0,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "drops": "ne_drop_brood",
+      "texts": {
+        "weak": "ne_weak_brood_mother"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_brood_mother_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#food",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2,
+                "no_bleed": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_sluice_boss": {
+      "name": "ne_enemy_sluice_boss",
+      "tags": [
+        "ranged_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 24,
+        "defense": 10,
+        "attack": 5,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 20,
+        "weak_flash": 1
+      },
+      "behavior": "ranged_boss",
+      "drops": "ne_drop_sluice",
+      "texts": {
+        "weak": "ne_weak_sluice_boss"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        }
+      ]
+    },
+    "ne_enemy_drone": {
+      "name": "ne_enemy_drone",
+      "tags": [
+        "ranged_style"
+      ],
+      "stats": {
+        "hp": 10,
+        "defense": 11,
+        "attack": 3,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 70,
+        "drop_credits": 0
+      },
+      "behavior": "ranged",
+      "drops": "ne_drop_drone",
+      "opening": "surprised"
+    },
+    "ne_enemy_looter": {
+      "name": "ne_enemy_looter",
+      "tags": [
+        "ranged_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 12,
+        "defense": 10,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 0,
+        "bleeds": 0,
+        "bribe": 80,
+        "drop_chance": 85,
+        "drop_credits": 30
+      },
+      "behavior": "person_ranged",
+      "drops": "ne_drop_looter",
+      "opening": "surprised"
+    },
+    "ne_enemy_enforcer": {
+      "name": "ne_enemy_enforcer",
+      "tags": [
+        "melee_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 16,
+        "defense": 11,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 1,
+        "bribe": 150,
+        "drop_chance": 90,
+        "drop_credits": 40
+      },
+      "behavior": "person_melee",
+      "drops": "ne_drop_enforcer",
+      "opening": "surprised"
+    },
+    "ne_enemy_lockdown": {
+      "name": "ne_enemy_lockdown",
+      "tags": [
+        "ranged_style",
+        "boss"
+      ],
+      "stats": {
+        "hp": 32,
+        "defense": 12,
+        "attack": 6,
+        "dice_count": 2,
+        "dice_sides": 4,
+        "armor": 2,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 0,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "drops": "ne_drop_lockdown",
+      "texts": {
+        "weak": "ne_weak_lockdown"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_lockdown_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#explosive",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "blast": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_riot_captain": {
+      "name": "ne_enemy_riot_captain",
+      "tags": [
+        "melee_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 25,
+        "defense": 13,
+        "attack": 6,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 2,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 40,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "drops": "ne_drop_riot",
+      "texts": {
+        "weak": "ne_weak_riot_captain"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_riot_captain_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#smokes",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2,
+                "armor": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_drone_swarm": {
+      "name": "ne_enemy_drone_swarm",
+      "tags": [
+        "ranged_style",
+        "boss"
+      ],
+      "stats": {
+        "hp": 30,
+        "defense": 13,
+        "attack": 6,
+        "dice_count": 2,
+        "dice_sides": 4,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 0,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "drops": "ne_drop_swarm",
+      "texts": {
+        "weak": "ne_weak_drone_swarm"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_drone_swarm_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#scanner",
+            "each": false
+          },
+          "do": [
+            {
+              "say": {
+                "text": "ne_weak_scan_kept",
+                "args": [
+                  "item.name"
+                ]
+              }
+            },
+            {
+              "weak_hit": {
+                "lost": 2,
+                "weaken": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_welder": {
+      "name": "ne_enemy_welder",
+      "tags": [
+        "melee_style",
+        "human"
+      ],
+      "stats": {
+        "hp": 12,
+        "defense": 11,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 1,
+        "bribe": 180,
+        "drop_chance": 90,
+        "drop_credits": 50
+      },
+      "behavior": "person_melee",
+      "drops": "ne_drop_welder",
+      "opening": "surprised"
+    },
+    "ne_enemy_slag_bot": {
+      "name": "ne_enemy_slag_bot",
+      "tags": [
+        "ranged_style"
+      ],
+      "stats": {
+        "hp": 10,
+        "defense": 11,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 90,
+        "drop_credits": 0
+      },
+      "behavior": "ranged",
+      "drops": "ne_drop_slag",
+      "opening": "surprised"
+    },
+    "ne_enemy_scrap_hound": {
+      "name": "ne_enemy_scrap_hound",
+      "tags": [
+        "melee_style",
+        "animal"
+      ],
+      "stats": {
+        "hp": 9,
+        "defense": 11,
+        "attack": 3,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 75,
+        "drop_credits": 0
+      },
+      "behavior": "melee",
+      "drops": "ne_drop_hound",
+      "opening": "surprised"
+    },
+    "ne_enemy_scarred_hound": {
+      "name": "ne_enemy_scarred_hound",
+      "tags": [
+        "melee_style",
+        "animal"
+      ],
+      "stats": {
+        "hp": 9,
+        "defense": 11,
+        "attack": 3,
+        "dice_count": 1,
+        "dice_sides": 4,
+        "armor": 0,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 75,
+        "drop_credits": 0
+      },
+      "behavior": "melee",
+      "drops": "ne_drop_hound",
+      "opening": "surprised"
+    },
+    "ne_enemy_foreman": {
+      "name": "ne_enemy_foreman",
+      "tags": [
+        "melee_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 25,
+        "defense": 14,
+        "attack": 5,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 2,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 50,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "drops": "ne_drop_foreman",
+      "texts": {
+        "weak": "ne_weak_foreman"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_foreman_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#water",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 1,
+                "armor": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_crane_operator": {
+      "name": "ne_enemy_crane_operator",
+      "tags": [
+        "ranged_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 28,
+        "defense": 14,
+        "attack": 6,
+        "dice_count": 2,
+        "dice_sides": 4,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 40,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "drops": "ne_drop_crane",
+      "texts": {
+        "weak": "ne_weak_crane_operator"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_crane_operator_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#smoke",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ne_enemy_slag_leader": {
+      "name": "ne_enemy_slag_leader",
+      "tags": [
+        "melee_style",
+        "animal",
+        "boss"
+      ],
+      "stats": {
+        "hp": 22,
+        "defense": 14,
+        "attack": 5,
+        "dice_count": 2,
+        "dice_sides": 3,
+        "armor": 1,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 0,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "drops": "ne_drop_slag_leader",
+      "texts": {
+        "weak": "ne_weak_slag_leader"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_slag_leader_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#food",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2,
+                "no_bleed": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

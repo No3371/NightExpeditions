@@ -1,0 +1,826 @@
+# Night Expeditions English
+# Map card
+ne_card_missing,{0} (NEEDS: {1})
+ne_need_weapon,weapon
+ne_need_ammo,ammo for the gun
+# Status panel
+ne_status_line,Room {0}/{1}     Alarm {2} {3}/{4}
+ne_status_health,Health {0} {1}/{2}
+ne_status_round,Round {0}
+ne_status_far,Range: FAR
+ne_status_close,Range: CLOSE
+ne_status_cover,IN COVER
+ne_status_aim,AIM +{0}
+ne_status_bleeding,BLEEDING
+ne_status_sick,SICK -1
+ne_status_shaky,SHAKY -2 search
+ne_status_steady,STEADY +{0} shots
+ne_status_gun,{0} [{1}/{2}]
+ne_status_supplies,Spare mags {0}    Medical {1}    Found: {2} cr + {3} items
+ne_status_kit,Kit: {0}
+ne_status_enemy,{0} {1} {2}/{3}{4}
+ne_status_armor,  armor {0}
+ne_status_pending,{0}  ({1} HP) watching you
+ne_status_clear,Nothing moves here.
+# Intents shown under each enemy
+ne_intent_surprised,caught off guard
+ne_intent_staggered,staggered and reeling
+ne_intent_attack,about to attack
+ne_intent_heavy,winding up a HEAVY blow
+ne_intent_takeaim,TAKING AIM at you
+ne_intent_aimedshot,AIMED SHOT incoming
+ne_intent_charge,closing the distance
+ne_intent_reload,reloading
+ne_intent_brace,bracing its plating
+ne_intent_callhelp,shouting for HELP
+ne_intent_flee,looking for a way out
+ne_intent_surrender,about to give up
+# Action groups
+ne_group_explore,- EXPLORE -
+ne_group_attack,- ATTACK -
+ne_group_tactics,- TACTICS -
+ne_group_supplies,- SUPPLIES -
+ne_group_move,- MOVE -
+# Actions ({n}% is the chance shown on the button)
+ne_action_press,Press deeper
+ne_action_final,Enter the final room
+ne_left_behind,You leave {0} items behind. Someone else will have them by morning.
+ne_actions_title,What do you do?
+ne_action_search,Search here
+ne_action_search_info,{0} searches left
+ne_action_home,Head home
+ne_action_leave,Leave
+ne_action_blackout,Everything goes dark...
+ne_action_ambush,Open fire first
+ne_action_ambush_info,They're caught off guard
+ne_action_sneak,Sneak past
+ne_action_bribe,Pay them off
+ne_action_bribe_info,{0} cr
+ne_action_bribe_poor,Pay them off: {0} cr (you can't afford it)
+ne_action_shoot,Shoot
+ne_action_shoot_info,{0}  {1}
+ne_action_reload,Reload
+ne_action_feed,Feed them
+ne_action_feed_info,Throw them your {0}
+ne_action_smokes,Offer smokes
+ne_action_smokes_info,Offer your {0}
+ne_action_smoke_slip,Smoke and slip
+ne_action_smoke_slip_info,Throw {0} and slip past
+ne_action_flashbang,Stun them all
+ne_action_flashbang_info,Throw {0}: stuns everyone
+ne_action_smoke_run,Smoke and run
+ne_action_smoke_run_info,Throw {0} and run
+ne_action_melee,Strike
+ne_action_melee_rush,Rush in
+ne_gun_butt,the gun butt
+ne_action_aim,Steady your aim
+ne_action_cover,Take cover
+ne_action_fall_back,Fall back to range
+ne_action_target,Target {0}
+ne_action_heal,Heal
+ne_action_heal_info,{0} (x{1})
+ne_action_flee,Run for it
+# Rolls: {0} natural, {1} modifier, {2} total, {3} target
+ne_roll,[d20 {0}]
+ne_roll_vs,[d20 {0}{1}={2} vs {3}]
+# Travelling
+ne_room_header,ROOM {0} OF {1}
+ne_travel_0,You wade on through the dark.
+ne_travel_1,You pick your way forward, light low.
+ne_travel_2,You squeeze through a gap and keep going.
+ne_travel_3,Somewhere behind you something drips. You move on.
+ne_travel_4,You stop, listen, and go deeper.
+ne_travel_5,Your boots find the next stretch of floor.
+ne_room_ambush,They were waiting for you. They come at you before you can react!
+ne_jumped,They hear you before you see them. They're already coming at you!
+ne_standoff_prompt,They haven't made their move yet. Neither have you.
+# Hazards
+ne_hazard_pass,You get through untouched.
+ne_hazard_pass_find,You get through cleanly, and spot something worth a look on the way.
+ne_hazard_fail,It catches you. You lose {0} health.
+# Searching
+ne_search_ok_0,Your fingers close on something useful.
+ne_search_ok_1,Under the junk is something worth taking.
+ne_search_ok_2,You pry it open. Not empty.
+ne_search_fail_0,Nothing but rust. The noise carries.
+ne_search_fail_1,You knock something over. It echoes for a long time.
+ne_search_fail_2,Empty. You've been loud about it.
+ne_search_blunder,A whole shelf comes down with a crash. Footsteps, right behind you!
+ne_found_item,  + {0}
+ne_found_credits,  + {0} credits
+# Heading home
+ne_home_clear,You slip back out the way you came.
+ne_home_caught,Someone steps out and blocks your way out!
+# Standoff
+ne_ambush_open,You strike before they know you're there.
+ne_sneak_ok,You hold your breath and slip past. They never look your way.
+ne_sneak_fail,A loose grate clangs under your foot. They turn.
+ne_bribe_ok,You hold up {0} credits. They take it and wave you past.
+ne_bribe_fail,They take your {0} credits... and keep their weapons up.
+ne_bribe_poor,You don't have {0} credits on you.
+# Events
+ne_event_stranger_intro,A figure huddles by a dead lantern, nursing a bad cut. "Got anything for this?"
+ne_event_stranger_give,Give medicine
+ne_event_stranger_give_info,Give them your {0}
+ne_event_stranger_food,Share food
+ne_event_stranger_food_info,Share your {0}
+ne_event_stranger_food_tip,They wolf down the {0}. "First meal in days. Listen. There's a stash nearby." You find it.
+ne_event_stranger_food_thanks,They eat the {0} in silence, then press a few credits into your hand.
+ne_event_stranger_rob,Rob them
+ne_event_stranger_tip,"Thanks. There's a stash behind the far wall. Didn't have the strength for it." You find it.
+ne_event_stranger_thanks,They press a few crumpled credits into your hand and limp off.
+ne_event_stranger_rob_ok,You take everything they have. They curse you loudly as you leave.
+ne_event_stranger_rob_fail,They're not as hurt as they looked. A blade comes out.
+ne_event_locker_intro,A heavy locker stands against the wall, its lock still in place.
+ne_event_locker_pick,Pick the lock
+ne_event_locker_pick_info,{0} tries left
+ne_event_locker_force,Force it open
+ne_event_locker_open,The lock clicks. Inside, untouched.
+ne_event_locker_slip,The pick slips. Metal scrapes on metal.
+ne_event_locker_jammed,The lock jams for good. You leave it.
+ne_event_locker_forced,The door tears open with a shriek that carries for floors.
+ne_event_locker_hurt,The bar slips and smashes your hand. You lose {0} health.
+ne_event_patrol_intro,Lights sweep the far end of the room. A patrol, coming this way.
+ne_event_patrol_wait,Hide
+ne_event_patrol_wait_info,Let them pass
+ne_event_patrol_pass,You stay still in the dark. They pass, and things go quiet for a while.
+ne_event_patrol_found,A light lands on you. "Hey!"
+ne_event_locker_pry,Pry it open
+ne_event_locker_pry_info,with {0}
+ne_event_locker_pried,{0} bites under the door. One heave and it pops.
+ne_event_locker_pry_slip,{0} slips off the edge with a clang. Try again?
+ne_event_locker_cut,Cut the hasp
+ne_event_locker_cut_info,with {0}
+ne_event_locker_cut_ok,{0} snips through the hasp without a sound.
+ne_event_patrol_smoke,Slip away
+ne_event_patrol_smoke_info,Throw {0} and slip away
+ne_event_patrol_smoked,{0} fills the room with grey. You walk out through the coughing.
+ne_event_dark_intro,The lights are dead here. Pitch black, and something drips close by.
+ne_event_dark_light,Light the way
+ne_event_dark_light_info,with {0}
+ne_event_dark_lit,{0} cuts through the dark. You pick a safe path, and spot a stash others walked past.
+ne_event_dark_feel,Feel your way
+ne_event_dark_feel_ok,You inch along the wall until there is light again.
+ne_event_dark_feel_fail,You walk into something sharp in the dark. You lose {0} health.
+ne_event_sunken_intro,Something metal glints at the bottom of a flooded pit.
+ne_event_sunken_scan,Sweep the water
+ne_event_sunken_scan_info,with {0}
+ne_event_sunken_scanned,{0} pings twice. You fish out exactly what it found.
+ne_event_sunken_dive,Dive for it
+ne_event_sunken_dive_ok,Your lungs burn, but you come up holding it.
+ne_event_sunken_dive_fail,You grope through the silt and slice your hand on scrap. You lose {0} health.
+ne_event_door_intro,A sealed security door. The card reader beside it still glows red.
+ne_event_door_card,Swipe a card
+ne_event_door_card_info,{0}
+ne_event_door_carded,You swipe {0}. The light turns green and the door sighs open on a store of confiscated goods.
+ne_event_door_blow,Blow it open
+ne_event_door_blow_info,with {0}
+ne_event_door_blown,{0} takes the door off its hinges. Everything in the building heard that.
+ne_event_door_wire,Hotwire it
+ne_event_door_wire_info,with {0}
+ne_event_door_wired,You work {0} into the panel. Sparks, a click, and the door slides open.
+ne_event_door_shock,The panel bites back. You lose {0} health and an alarm starts whooping.
+ne_event_move_on,Move on
+ne_event_leave_0,You leave it be.
+ne_event_leave_1,Not worth it. You move on.
+ne_event_barricade_intro,Debris is heaped across the corridor: pipes, a dead fridge, a door off its hinges. Something shuffles behind it.
+ne_event_barricade_pry,Lever it apart
+ne_event_barricade_pry_info,with {0}
+ne_event_barricade_pried,{0} bites under the worst of it. The pile slumps aside without a sound. Whoever was hiding back there left a stash.
+ne_event_barricade_pry_slip,{0} skids off a pipe. You reset it and try another angle.
+ne_event_barricade_pry_stuck,{0} is wedged solid and the pile won't give. You back away.
+ne_event_barricade_shove,Shoulder through
+ne_event_barricade_shove_info,Loud, can hurt
+ne_event_barricade_shoved,The pile goes over with a crash that carries for rooms. Behind it, a dropped bag.
+ne_event_barricade_hurt,The pile doesn't move, but a pipe does. It clips you for {0} health, and the noise rolls down the corridor.
+ne_event_barricade_smoke,Smoke them out
+ne_event_barricade_smoke_info,Smoke the gap with {0}
+ne_event_barricade_smoked,You pop {0} through the gap. Coughing, they stumble out into the open, and you're ready for them.
+ne_event_barricade_flash,Flash and rush
+ne_event_barricade_flash_info,Throw {0} through the gap and rush in
+ne_event_barricade_flashed,{0} goes through the gap. White light, a scream, and you're over the pile before it fades.
+ne_event_cooler_intro,A medic's cold box sits abandoned under a flickering light, full of unlabeled vials in little foam beds.
+ne_event_cooler_stim,Jab a vial
+ne_event_cooler_stim_info,Pick one and hope
+ne_event_cooler_test,Scan the vials
+ne_event_cooler_test_info,with {0} first
+ne_event_cooler_tested,{0} chirps over the vials. The worst ones go back in the foam. You pick a good one.
+ne_event_cooler_bleed,The needle goes in wrong and something tears. You are bleeding.
+ne_event_cooler_loud,Your elbow catches the box. It crashes over, and every vial shatters on the floor.
+ne_event_cooler_shakes,Your hands start to tremble. Fine work is going to be hard for a while.
+ne_event_cooler_steady,Cold clarity floods in. Your hands go perfectly still and the dark looks sharper.
+ne_event_cooler_heal,Warmth spreads from the jab. You recover {0} health.
+ne_event_tainted_intro,The passage ahead is flooded and the water glows a faint, sick green. At the far end, a dry ledge with crates on it.
+ne_event_tainted_wade,Wade through
+ne_event_tainted_wade_ok,You wade across, jaw clenched, and haul yourself onto the ledge. Nothing bites.
+ne_event_tainted_wade_fail,The water burns through your boots. You lose {0} health.
+ne_event_tainted_sick,You reach the ledge, but your stomach is turning. You feel sick and everything is harder.
+ne_event_tainted_clean,Rinse and cross
+ne_event_tainted_clean_info,Rinse your hands and boots with {0}
+ne_event_tainted_clean_ok,You rinse every cut with {0} and cross on the dry stones, clean.
+ne_event_tainted_back,Turn back
+ne_event_tainted_turned,Not worth the glow. You turn around and leave the crates.
+ne_event_slots_intro,A break room. A slot machine in the corner still flickers, hungry for coins. It has the jackpot lamp lit.
+ne_event_slots_pull,Pull: {0} cr
+ne_event_slots_ticket,Feed it a ticket
+ne_event_slots_ticket_info,{0}: free pull, mid stakes
+ne_event_slots_ticket_used,You smooth out {0} and feed it into the slot. The machine swallows it.
+ne_event_slots_poor,You can't afford that pull.
+ne_event_slots_win,The reels line up and a tray of salvage clatters out.
+ne_event_slots_lose,The reels spin down and stop on junk. The machine chirps for more.
+ne_event_slots_again,It beckons. {0} more pulls.
+ne_event_slots_done,The machine goes quiet and its lamp dies. That's all it has.
+ne_event_slots_jam,The lever jams and the machine shrieks an alarm jingle. Whatever was nearby just heard it.
+ne_event_peddler_intro,A nervous trader crouches behind a handcart piled with salvage. They keep one hand on the handle and an eye on the door.
+ne_event_peddler_trade,Swap for a bandage
+ne_event_peddler_trade_info,Give your {0}
+ne_event_peddler_traded,They sniff the {0} and hand over a bandage without a word.
+ne_event_peddler_buy,Buy a good item for {0} credits
+ne_event_peddler_bought,You count out {0} credits. They pick something off the cart.
+ne_event_peddler_poor,You can't cover that.
+ne_event_peddler_smokes,Buy a tip
+ne_event_peddler_smokes_info,Offer them your {0}
+ne_event_peddler_smokes_ok,They light up one of the {0} and relax. "Next stretch is clear. I walked it myself."
+ne_event_peddler_haggle,Haggle, half price ({1} credits)  {0}%
+ne_event_peddler_haggle_ok,They grimace and nod. The price drops to {0}.
+ne_event_peddler_haggle_fail,They snatch up the cart and bolt into the dark. The squeal of its wheels echoes for a long time.
+ne_event_peddler_rob,Take it all
+ne_event_peddler_rob_fight,You step in. The trader screams, and a lookout drops from the pipes with a blade.
+ne_quiet_kept,Their word holds. This stretch is quiet.
+ne_free_search,Your clean hands find a gap others missed. You get one free search here.
+ne_action_antitoxin,Cure the sickness
+ne_action_antitoxin_info,Take {0}
+ne_antitoxin_ok,You jab {0} into your thigh. The sickness washes out of you.
+ne_roll_d6,[d6 {0}]
+# Combat
+ne_round,ROUND {0}
+ne_target_set,You fix your eyes on {0}.
+ne_shot_misfire,{0} clicks. Misfire, and the round is wasted.
+ne_shot_miss_0,Your shot cracks past {0}.
+ne_shot_miss_1,The round sparks off the wall beside {0}.
+ne_shot_miss_2,{0} ducks at the right moment. Miss.
+ne_shot_hit_light,You clip {0}. {1} damage.
+ne_shot_hit_solid,Your shot hits {0} square. {1} damage.
+ne_shot_hit_heavy,The round tears into {0}! {1} damage.
+ne_shot_hit_crit,CRITICAL! Your shot catches {0} dead centre. {1} damage!
+ne_melee_rush,You close in on {0}.
+ne_melee_miss_0,You swing at {0} and only hit air.
+ne_melee_miss_1,{0} slips aside from your {1}.
+ne_melee_hit_light,You nick {0} with {2}. {1} damage.
+ne_melee_hit_solid,You drive {2} into {0}. {1} damage.
+ne_melee_hit_heavy,You bring {2} down hard on {0}! {1} damage.
+ne_melee_hit_crit,CRITICAL! {2} finds a gap in {0}. {1} damage!
+ne_aim_ok,You settle your sights on {0}. Next shot +{1}.
+ne_aim_fail,Your hands won't stop shaking.
+ne_cover_ok_0,You throw yourself behind a pillar.
+ne_cover_ok_1,You drop behind a slab of rubble.
+ne_cover_fail,There's nothing to hide behind in time.
+ne_fall_back_ok,You back off and put some distance between you.
+ne_fall_back_fail,They stay on top of you.
+ne_flee_ok,You break away and run. Somewhere behind you, alarms.
+ne_flee_fail,You turn to run, and they cut you off!
+ne_stunned,{0} jerks and stiffens. Stunned!
+ne_staggered,{0} reels from the hit. Their move is broken!
+ne_fight_won_0,Silence again. Your hands are still shaking.
+ne_fight_won_1,It's over. You catch your breath.
+ne_fight_won_2,The last one drops. The room is yours.
+# Enemy actions
+ne_do_surprised,{0} is still scrambling to react.
+ne_do_staggered,{0} stumbles, trying to recover.
+ne_do_charge,{0} rushes at you!
+ne_do_reload,{0} fumbles a fresh magazine in.
+ne_do_recalibrate,{0} whirs and recalibrates.
+ne_do_take_aim,{0} goes still and lines up a shot.
+ne_do_brace,{0} locks its plates into place.
+ne_do_flee,{0} breaks and runs!
+ne_do_help_none,{0} shouts for help. Nobody comes.
+ne_do_help_arrives,{0} shouts, and {1} answers!
+ne_tell_heavy,  ! {0} draws back for a heavy blow.
+ne_tell_aim,  ! {0} is lining up a shot on you.
+ne_tell_help,  ! {0} is about to call for help.
+ne_enemy_miss_cover,{0}'s attack smacks into your cover.
+ne_enemy_heavy_hit,{0} lands a crushing blow! You lose {1} health.
+ne_enemy_aimed_hit,{0}'s aimed shot hits home! You lose {1} health.
+# Magazines
+ne_mag_start,You seat a magazine of {2} in {0}. {1} shots.
+ne_reload,You slam a magazine of {1} into {0}.
+ne_reload_waste,You dump {2} rounds and load {1} into {0}.
+# Carried items
+ne_feed_ok,You toss the {0} into the dark. The swarm goes after it and forgets about you.
+ne_smokes_ok,You hold out the {0}. They take it, light up, and look the other way.
+ne_smokes_fail,They snatch the {0} and come at you anyway.
+ne_smoke_slip,You pull the pin on {0}. By the time it clears, you're gone.
+ne_smoke_run,You drop {0} at your feet and run blind through the smoke.
+ne_flashbang,You throw {0}. A white bang fills the room.
+ne_flashbang_resist,{0} doesn't even flinch.
+ne_hint_light,(A flashlight would help down here.)
+ne_hint_pry,(A crowbar would make short work of this.)
+ne_hint_smoke,(A smoke grenade would get you out of this.)
+ne_hint_scanner,(A metal scanner would find it without getting wet.)
+ne_hint_keycard,(A security keycard would open this.)
+ne_hint_food,(Some food could make this go a lot better.)
+ne_hint_cooler,(A scanner would show which vials are safe.)
+ne_hint_water,(Clean water would get you across safely.)
+# Health
+ne_heal,You use {0}. +{1} health.
+ne_heal_clumsy,You fumble {0} with shaking hands. Only +{1} health.
+ne_heal_overdose,{0} hits you badly. You lose {1} health.
+ne_bleeding_start,You are bleeding.
+ne_bleeding_stop,The bleeding stops.
+ne_bleeding_tick,Blood runs down your arm. -1 health.
+ne_knocked_out,Your legs give out. The floor is cold. Someone will find you. Maybe not someone kind.
+# Night log
+ne_night_knocked_out,You woke up badly hurt after {0}. Everything you found there was gone.
+ne_night_returned,You came back from {0}: {1} enemies down and {2} credits found.
+ne_night_cleared,You cleared {0}: {1} enemies down and {2} credits found.
+# Enemies
+ne_enemy_stranger,The stranger
+ne_enemy_stranger_look,The stranger grips a short blade.
+ne_enemy_stranger_hit_0,{0} slashes your arm. You lose {1} health.
+ne_enemy_stranger_hit_1,{0} drives a knee into you. You lose {1} health.
+ne_enemy_stranger_miss_0,{0} swipes wildly and misses.
+ne_enemy_stranger_miss_1,{0} lunges and stumbles past you.
+ne_enemy_stranger_down_0,The stranger crumples and stays down.
+ne_enemy_stranger_down_1,The stranger drops the blade and slumps against the wall, out cold.
+ne_enemy_lookout,The lookout
+ne_enemy_lookout_look,The lookout: a wiry figure with a blade, crouched on a pipe above the cart.
+ne_enemy_lookout_hit_0,{0} lashes out with the blade. You lose {1} health.
+ne_enemy_lookout_hit_1,{0} drops onto you from the pipe. You lose {1} health.
+ne_enemy_lookout_miss_0,{0} slashes at the air.
+ne_enemy_lookout_miss_1,{0} misses and nearly falls.
+ne_enemy_lookout_down_0,The lookout slides off the pipe and does not move.
+ne_enemy_lookout_down_1,The lookout falls off the pipe and lands hard. They do not get up.
+ne_enemy_rats,Bilge rat swarm
+ne_enemy_rats_look,A swarm of bilge rats boils out of the water, fat and fearless.
+ne_enemy_rats_hit_0,The rats swarm up your legs and bite. You lose {1} health.
+ne_enemy_rats_hit_1,Teeth sink into your ankle. You lose {1} health.
+ne_enemy_rats_miss_0,You kick the rats back before they reach you.
+ne_enemy_rats_miss_1,The swarm surges and breaks around your boots.
+ne_enemy_rats_down_0,The swarm thrashes once more, then goes still in the water.
+ne_enemy_rats_down_1,The last rat stops twitching.
+ne_enemy_scav,Desperate scav
+ne_enemy_scav_look,A thin scav with a homemade pistol and nothing left to lose.
+ne_enemy_scav_hit_0,{0} fires and the shot grazes you. You lose {1} health.
+ne_enemy_scav_hit_1,A wild shot from {0} finds you. You lose {1} health.
+ne_enemy_scav_miss_0,{0}'s shot whines off the pipes.
+ne_enemy_scav_miss_1,{0}'s pistol jams and they swear at it.
+ne_enemy_scav_down_0,The scav slumps against the wall.
+ne_enemy_scav_down_1,The scav drops the pistol and goes still.
+ne_enemy_knifer,Tunnel knifer
+ne_enemy_knifer_look,A tunnel knifer, blade low, circling in the shadows.
+ne_enemy_knifer_hit_0,{0}'s blade opens your side. You lose {1} health.
+ne_enemy_knifer_hit_1,{0} slips in and cuts you. You lose {1} health.
+ne_enemy_knifer_miss_0,{0}'s blade hisses past your throat.
+ne_enemy_knifer_miss_1,You knock {0}'s knife arm aside.
+ne_enemy_knifer_down_0,The knifer folds over and doesn't get up.
+ne_enemy_knifer_down_1,The knifer's blade clatters across the floor.
+ne_enemy_pump_warden,The Pump Warden
+ne_enemy_pump_warden_look,The Pump Warden: a giant in patched coveralls, dragging a pipe wrench as long as your leg.
+ne_enemy_pump_warden_hit_0,The wrench catches you. You lose {1} health.
+ne_enemy_pump_warden_hit_1,{0} shoulders you into the wall. You lose {1} health.
+ne_enemy_pump_warden_miss_0,The wrench bites into the concrete where you stood.
+ne_enemy_pump_warden_miss_1,{0} swings wide and roars.
+ne_enemy_pump_warden_down_0,The Pump Warden sinks to their knees, then into the water.
+ne_enemy_pump_warden_down_1,The Pump Warden falls. The pumps keep running without them.
+ne_enemy_drone,Sentry drone
+ne_enemy_drone_look,A sentry drone hums at head height, red eye sweeping.
+ne_enemy_drone_hit_0,{0} fires a burst. You lose {1} health.
+ne_enemy_drone_hit_1,A dart from {0} punches into you. You lose {1} health.
+ne_enemy_drone_miss_0,{0}'s burst stitches the wall beside you.
+ne_enemy_drone_miss_1,{0} loses track of you for a moment.
+ne_enemy_drone_down_0,The drone sparks, spins, and smashes into the floor.
+ne_enemy_drone_down_1,The red eye flickers out.
+ne_enemy_looter,Armed looter
+ne_enemy_looter_look,A looter in stolen body armor, carbine at the ready.
+ne_enemy_looter_hit_0,{0} puts a round into you. You lose {1} health.
+ne_enemy_looter_hit_1,{0}'s carbine barks. You lose {1} health.
+ne_enemy_looter_miss_0,{0}'s round chips the doorframe by your head.
+ne_enemy_looter_miss_1,{0} fires high.
+ne_enemy_looter_down_0,The looter goes down in a heap of stolen gear.
+ne_enemy_looter_down_1,The looter staggers back and doesn't get up.
+ne_enemy_enforcer,Rogue enforcer
+ne_enemy_enforcer_look,A rogue enforcer, still in uniform, shock baton crackling.
+ne_enemy_enforcer_hit_0,{0}'s baton cracks across your ribs. You lose {1} health.
+ne_enemy_enforcer_hit_1,{0} drives you down with a practiced strike. You lose {1} health.
+ne_enemy_enforcer_miss_0,The baton crackles past your face.
+ne_enemy_enforcer_miss_1,You twist out of {0}'s grip.
+ne_enemy_enforcer_down_0,The enforcer goes down. Their badge skids across the floor.
+ne_enemy_enforcer_down_1,The baton dies with a fizz. So does its owner.
+ne_enemy_lockdown,Lockdown Unit
+ne_enemy_lockdown_look,The Lockdown Unit: armored, twin-barrelled, still reciting arrest codes.
+ne_enemy_lockdown_hit_0,{0} opens up with both barrels. You lose {1} health.
+ne_enemy_lockdown_hit_1,"COMPLY." A round slams into you. You lose {1} health.
+ne_enemy_lockdown_miss_0,{0}'s volley chews up the wall beside you.
+ne_enemy_lockdown_miss_1,"TARGET OBSCURED." It holds fire.
+ne_enemy_lockdown_down_0,The Lockdown Unit locks up mid-step and topples.
+ne_enemy_lockdown_down_1,"LOCKDOWN... LIFTED." Its lights die.
+# The Sump
+ne_sump_title,The Sump
+ne_sump_intro,You climb down into the flooded underlevel. The water is warm and it shouldn't be.
+ne_enemy_pump_warden_intro,A huge shape in patched coveralls blocks the main pump. It has been waiting a long time.
+ne_sump_jackpot,Behind the pump is years of hoarded salvage.
+ne_sump_room_stash,A sealed maintenance locker. Nobody has opened this in years.
+ne_sump_room_quiet_0,Knee-deep water and silence. Your light finds rust and nothing else.
+ne_sump_room_quiet_1,A long drainage run. Something scurries away from you.
+ne_sump_room_quiet_2,An abandoned camp. The fire went out weeks ago.
+ne_sump_room_quiet_3,A pump room, long dead. Condensation drips in a slow rhythm.
+ne_sump_room_quiet_4,A dry ledge above the waterline. Somebody carved tally marks here.
+ne_sump_room_cache_0,A collapsed storeroom with crates above the waterline.
+ne_sump_room_cache_1,A dead scav slumped over a full pack.
+ne_sump_room_cache_2,A flooded workshop with its tool lockers still shut.
+ne_sump_room_cache_3,A sunken delivery cart, half its boxes still dry.
+ne_sump_room_cache_4,A scav nest, empty for now. They left their pile behind.
+ne_sump_room_hazard_0,A rotten catwalk sags under your weight.
+ne_sump_room_hazard_1,A live cable sparks in the water ahead.
+ne_sump_room_hazard_2,A valve bursts and scalding water sprays the corridor.
+ne_sump_room_hazard_3,The floor drops away into deep, black water.
+ne_sump_room_hazard_4,A cloud of something green drifts off the surface.
+ne_sump_room_fight_0,A flooded junction where four pipes meet. The water here has been churned to mud.
+ne_sump_room_fight_1,A collapsed pump hall. The rubble has been disturbed recently.
+ne_sump_room_fight_2,A narrow overflow channel with no way around. Your light catches movement at the far end.
+ne_sump_room_fight_3,A sluice chamber, loud with running water. Too loud to hear anything coming.
+ne_sump_room_fight_4,A cistern with a ledge running round it. Bones and wrappers are heaped in one corner, and some are fresh.
+# Annex Nine
+ne_annex_title,Annex Nine
+ne_annex_intro,You force the blast door of the old security annex. Its emergency lights still work.
+ne_enemy_lockdown_intro,The armory door opens by itself. A Lockdown Unit steps out, still following orders from a dead office.
+ne_annex_jackpot,The armory is still stocked. Nobody ever signed any of this back in.
+ne_annex_room_stash,An evidence vault with its lock already cut.
+ne_annex_room_quiet_0,Empty cells. The doors all stand open.
+ne_annex_room_quiet_1,A briefing room with the final orders still on the board.
+ne_annex_room_quiet_2,A locker room that smells of old coffee and gun oil.
+ne_annex_room_quiet_3,A records office. Paper everywhere, ankle-deep.
+ne_annex_room_quiet_4,A dead monitoring station. One screen still shows static.
+ne_annex_room_cache_0,A supply cage with its padlock rusted through.
+ne_annex_room_cache_1,A burned-out patrol cart with a full trunk.
+ne_annex_room_cache_2,An officer's desk with the drawers still locked.
+ne_annex_room_cache_3,A confiscation bin, never processed.
+ne_annex_room_cache_4,A medical bay, ransacked but not thoroughly.
+ne_annex_room_hazard_0,An automatic door slams toward you.
+ne_annex_room_hazard_1,A tripwire glints at ankle height.
+ne_annex_room_hazard_2,A ceiling turret twitches and fires blind.
+ne_annex_room_hazard_3,A floor panel arcs with stray current.
+ne_annex_room_hazard_4,Tear gas hisses from a cracked canister.
+ne_annex_room_fight_0,A guard post where two corridors cross. The emergency lights are still on here.
+ne_annex_room_fight_1,A long cell block. A door at the far end slowly swings shut.
+ne_annex_room_fight_2,A mess hall with the tables tipped over and scorch marks on the walls. The scorch marks are new.
+ne_annex_room_fight_3,An intake checkpoint behind a cracked glass screen. Something moves on the other side.
+ne_annex_room_fight_4,A sally port between two locked gates. The only way on is past whatever is in here.
+ne_status_alarm,Alarm {0} {1}/{2}
+ne_panel_title,{0} ({1}/{2})
+ne_panel_title_cleared,{0} (cleared)
+ne_log_title,What happened
+ne_boss_rumor,Word is, {0} holds the last room tonight: {1} health, armor {2}. Bring enough to put it down.
+ne_boss_header,Final room: {0}  {1} HP, armor {2}
+ne_boss_shots,{0} needs about {1} shots. You carry {2}. {3}
+ne_boss_ready,Should be enough.
+ne_boss_tight,Tight. Bring more if you can.
+ne_boss_short,Not enough. Go home or find more ammo.
+ne_boss_tip,Armor-piercing rounds ignore armor. A flashbang can cost it a turn. Heavier guns need fewer shots.
+ne_boss_beaten,The final room is cleared.
+ne_boss_no_gun,You have no gun to fight it with.
+ne_drop_body,You go through {0}'s pockets.
+ne_drop_carcass,You pick through what's left of {0}.
+ne_drop_wreck,You pry open what's left of {0}.
+ne_drop_nothing,  Nothing worth taking.
+ne_status_haul,Haul +{0}%
+ne_equip,You take {0} in hand.
+ne_hands_hint,Only what you hold in the two hand slots beside the backpack can be fought with. Drag a gun or blade there to switch.
+ne_fists,your fists
+ne_status_no_gun,No gun in hand. Drag one into a hand slot beside the backpack.
+ne_night_kit_lost,Lost while you were out cold: {0}.
+ne_enemy_brood_mother,The Brood Mother
+ne_enemy_brood_mother_intro,The walls of the last chamber are moving. Rats, hundreds of them, and in the middle something far too big to be one.
+ne_enemy_brood_mother_look,The Brood Mother: a bloated, scarred rat the size of a dog, her brood boiling around her.
+ne_enemy_brood_mother_hit_0,The swarm pours over you and {0} bites deep. You lose {1} health.
+ne_enemy_brood_mother_hit_1,{0} lunges out of the swarm, teeth first. You lose {1} health.
+ne_enemy_brood_mother_miss_0,You kick the brood back before {0} can reach you.
+ne_enemy_brood_mother_miss_1,{0} snaps at empty air and hisses.
+ne_enemy_brood_mother_down_0,The Brood Mother shrieks and goes still. The swarm scatters into the dark.
+ne_enemy_brood_mother_down_1,The Brood Mother collapses. The squeaking fades into the pipes.
+ne_enemy_sluice_boss,The Sluice Boss
+ne_enemy_sluice_boss_intro,Floodlights snap on over the sluice gate. A voice calls down: this is their drain, and you should have paid at the door.
+ne_enemy_sluice_boss_look,The Sluice Boss: a gang leader in waders behind a barricade of sandbags, a rifle across their knees.
+ne_enemy_sluice_boss_hit_0,A shot from behind the sandbags finds you. You lose {1} health.
+ne_enemy_sluice_boss_hit_1,{0} fires twice. The second one connects. You lose {1} health.
+ne_enemy_sluice_boss_miss_0,{0}'s shot sends up a spray of filthy water.
+ne_enemy_sluice_boss_miss_1,"Hold still!" {0} misses.
+ne_enemy_sluice_boss_down_0,The Sluice Boss slumps over the sandbags. The floodlights hum on.
+ne_enemy_sluice_boss_down_1,The rifle clatters down the sluice. The drain is nobody's now.
+ne_enemy_riot_captain,The Riot Captain
+ne_enemy_riot_captain_intro,The armory gate rolls up on a single figure in full riot gear. They have been holding this post alone for a long time.
+ne_enemy_riot_captain_look,The Riot Captain: shield up, visor down, a serrated baton in one hand.
+ne_enemy_riot_captain_hit_0,{0} smashes the shield into your face. You lose {1} health.
+ne_enemy_riot_captain_hit_1,The serrated baton tears across your arm. You lose {1} health.
+ne_enemy_riot_captain_miss_0,You slip past the shield's edge.
+ne_enemy_riot_captain_miss_1,{0}'s baton rings off the wall.
+ne_enemy_riot_captain_down_0,The Riot Captain drops to one knee and the shield falls flat.
+ne_enemy_riot_captain_down_1,The visor cracks. The Captain doesn't get up.
+ne_enemy_drone_swarm,Drone swarm
+ne_enemy_drone_swarm_intro,The armory ceiling opens, and a dozen sentry drones drop out of their racks at once, red eyes turning to you.
+ne_enemy_drone_swarm_look,A drone swarm: a dozen sentry drones moving as one, red eyes sweeping in sequence.
+ne_enemy_drone_swarm_hit_0,The swarm fires in a rolling volley. You lose {1} health.
+ne_enemy_drone_swarm_hit_1,Darts rain down from {0}. You lose {1} health.
+ne_enemy_drone_swarm_miss_0,{0} loses you behind a shelf.
+ne_enemy_drone_swarm_miss_1,The volley shreds the shelving beside you.
+ne_enemy_drone_swarm_down_0,The last drones spin out and crash. The racks go dark.
+ne_enemy_drone_swarm_down_1,The swarm breaks apart and rains onto the floor in pieces.
+ne_action_bait,Draw one off
+ne_action_bait_info,Toss your {0}
+ne_bait_ok,You roll the {0} across the floor. {1} goes after it, eyes down, and wanders off into the dark. The rest stay put.
+ne_bait_rest,Fewer of them now. They're still watching you.
+ne_bait_fail,You throw the {0} and it skids into a boot. Nobody goes for it. They come at you.
+ne_action_read,Read the boss
+ne_action_read_info,Free: takes no turn
+ne_weak_read_ok,You size up {0}. Slow breaths, bad habits, a tell.
+ne_weak_read_fail,You study {0} and learn nothing. At least it cost you no time.
+ne_weak_exposed,You know where to press. {0} is exposed: easier to hit.
+ne_weak_scan_kept,You run the {0} over the room. It keeps its charge.
+ne_weak_pump_warden_tell,The Warden keeps turning their face from the old vents. Smoke makes them cough blind. A smoke grenade would do it.
+ne_weak_pump_warden_action,Throw {0} at the Warden's feet
+ne_weak_pump_warden_hit,The grenade blows grey across the pump floor. The Warden swings at shapes and chokes.
+ne_weak_pump_warden_lost,The Warden hacks and swings at nothing.
+ne_weak_brood_mother_tell,She keeps sniffing at your bag. The brood is starving. Food would turn her head.
+ne_weak_brood_mother_action,Throw {0} to the Brood Mother
+ne_weak_brood_mother_hit,You throw the food wide. The Brood Mother lunges after it, and the brood goes slack and quiet.
+ne_weak_brood_mother_lost,The Brood Mother roots through the scraps.
+ne_weak_sluice_boss_tell,Their eyes are red-rimmed and they flinch at every flicker of the sluice lights. A flashbang would cripple them.
+ne_weak_sluice_boss_hit,The flashbang goes off right in their face. No flinch in time, no cover. The Sluice Boss reels blind.
+ne_weak_sluice_boss_lost,The Sluice Boss claws at their eyes.
+ne_weak_lockdown_tell,A seam at the Unit's back sparks and weeps fluid. Something explosive would break it open.
+ne_weak_lockdown_action,Plant {0} on the Unit's back seam
+ne_weak_lockdown_hit,The charge goes off in the seam. The Lockdown Unit shudders and its plating peels away.
+ne_weak_lockdown_lost,The Lockdown Unit staggers.
+ne_weak_riot_captain_tell,A pack of red cigarettes sticks out of the Captain's pocket. Their hand keeps drifting there. A cigarette offer would make them lower the shield.
+ne_weak_riot_captain_action,Offer the Captain your {0}
+ne_weak_riot_captain_hit,You hold out a cigarette. The Riot Captain stops, lowers the shield and just breathes. For a moment, a person.
+ne_weak_riot_captain_lost,The Riot Captain stands there, smoking, not moving.
+ne_weak_drone_swarm_tell,The swarm shivers whenever your scanner pings. Its drones talk on an open channel. Jam it.
+ne_weak_drone_swarm_action,Jam them with your {0}
+ne_weak_drone_swarm_hit,The scanner whines. The drones lose each other, spinning and bumping, their red eyes dark.
+ne_weak_drone_swarm_lost,The swarm drifts in confusion.
+# The Foundry
+ne_foundry_title,The Foundry
+ne_foundry_intro,You slip through a gap in the fence of the dead ore smelter. The air is a wall of heat. Somewhere deep inside, metal groans on its own.
+ne_foundry_jackpot,The foreman's strongroom was never emptied. Payroll, spares and parts for machines that no longer run.
+ne_foundry_room_stash,A tool crib behind a slag-blackened grate. Nobody came back for it.
+ne_foundry_room_quiet_0,A cold casting floor. The molds stand open like empty mouths.
+ne_foundry_room_quiet_1,A conveyor gallery, motionless. The belt is crusted with grey ore.
+ne_foundry_room_quiet_2,A break room with a scorched kettle and a shift roster from years back.
+ne_foundry_room_quiet_3,A pipe tunnel ticking as it cools. Every surface is warm to the touch.
+ne_foundry_room_quiet_4,A catwalk above a dead furnace. Orange light leaks from the cracks and then thinks better of it.
+ne_foundry_room_cache_0,A foreman's locker row, half pried open already.
+ne_foundry_room_cache_1,A pallet of ingots under a tarp, with a toolbox wedged beneath.
+ne_foundry_room_cache_2,A welder's bay. The racks still hold a few things worth carrying.
+ne_foundry_room_cache_3,A first-aid cabinet bolted high on a pillar. The scorch marks kept thieves away.
+ne_foundry_room_cache_4,A crushed forklift. Its cargo spilled across the floor and nobody wanted it.
+ne_foundry_room_hazard_0,A gout of flame bursts from a cracked burner.
+ne_foundry_room_hazard_1,The grating ahead glows dull red and sags.
+ne_foundry_room_hazard_2,A ladle swings loose overhead and drips molten slag.
+ne_foundry_room_hazard_3,Scalding steam hammers out of a split pipe.
+ne_foundry_room_hazard_4,A stack of ingots topples across your path.
+ne_foundry_room_fight_0,A rolling mill, its rollers still turning slowly. The noise hides everything.
+ne_foundry_room_fight_1,A slag yard under a broken skylight. The ground is covered in fresh tracks.
+ne_foundry_room_fight_2,A furnace bay. One furnace has been relit, and the heat makes the air ripple.
+ne_foundry_room_fight_3,A crane gantry over a casting pit. Every shadow up here moves when the furnace flickers.
+ne_foundry_room_fight_4,A storage hall stacked high with ingots. Something shifts behind the stacks.
+ne_hint_vent,(A wire cutter could shut the valve. Water would take the sting out of a scald.)
+ne_event_vent_intro,A heat vent has blown wide across the way. White-hot steam roars out in pulses, and a rusted valve wheel sits just beyond it.
+ne_event_vent_dash,Dash through
+ne_event_vent_dash_info,Between bursts
+ne_event_vent_dash_ok,You count the pulses, wait for the dip and sprint through with your sleeve over your face. Untouched.
+ne_event_vent_dash_fail,The vent coughs just as you pass. You lose {0} health.
+ne_event_vent_dash_wet,The vent coughs as you pass, but you soaked yourself with {0} first. You lose {1} health.
+ne_event_vent_valve,Shut the valve
+ne_event_vent_valve_info,with {0}
+ne_event_vent_valve_ok,{0} bites into the seized spindle. The roar dies to a hiss and you walk through. A scorched pack lies in the corner.
+ne_event_vent_valve_fail,{0} slips off the hot spindle. The vent shrieks and the whole floor hears it.
+ne_event_vent_wait,Wait it out
+ne_event_vent_waited,You sit well back and wait. It takes a long while, and every second of it is loud.
+ne_enemy_welder,Foundry welder
+ne_enemy_welder_look,A welder in a scorched apron, mask down, torch hissing blue in one hand.
+ne_enemy_welder_hit_0,{0}'s torch sears your arm. You lose {1} health.
+ne_enemy_welder_hit_1,{0} swings the torch in a short arc. You lose {1} health.
+ne_enemy_welder_miss_0,The torch flares past your face.
+ne_enemy_welder_miss_1,{0} swings low and burns a scar into the floor.
+ne_enemy_welder_down_0,The welder drops the torch and it goes out on the grating.
+ne_enemy_welder_down_1,The welder folds over their own apron and is still.
+ne_enemy_slag_bot,Slag bot
+ne_enemy_slag_bot_look,A slag bot on tank treads, its nozzle dripping glowing slag.
+ne_enemy_slag_bot_hit_0,{0} spits a gob of slag. You lose {1} health.
+ne_enemy_slag_bot_hit_1,A jet from {0} lands on your shoulder and burns through. You lose {1} health.
+ne_enemy_slag_bot_miss_0,{0}'s slag splashes on the floor beside you and hardens.
+ne_enemy_slag_bot_miss_1,{0} swings the nozzle and misjudges you.
+ne_enemy_slag_bot_down_0,The slag bot's nozzle droops and its lamp dies.
+ne_enemy_slag_bot_down_1,The slag bot grinds to a halt with its tread still turning.
+ne_enemy_scrap_hound,Scrap hound
+ne_enemy_scrap_hound_look,A scrap hound, lean and burned patchy, ribs like a grate.
+ne_enemy_scrap_hound_hit_0,{0} clamps onto your leg. You lose {1} health.
+ne_enemy_scrap_hound_hit_1,{0} lunges and rakes you. You lose {1} health.
+ne_enemy_scrap_hound_miss_0,{0} snaps at your ankle and gets only air.
+ne_enemy_scrap_hound_miss_1,You sidestep and {0} skids across the grating.
+ne_enemy_scrap_hound_down_0,The hound yelps and goes still.
+ne_enemy_scrap_hound_down_1,The hound slumps against a boiler and does not get up.
+ne_enemy_scarred_hound,Scarred hound
+ne_enemy_scarred_hound_look,A scarred hound with half an ear, circling wide to cut off your retreat.
+ne_enemy_scarred_hound_hit_0,{0} tears at your calf. You lose {1} health.
+ne_enemy_scarred_hound_hit_1,{0} hits you low and bites. You lose {1} health.
+ne_enemy_scarred_hound_miss_0,{0}'s jaws snap shut an inch from your hand.
+ne_enemy_scarred_hound_miss_1,{0} slips on the slag and loses its footing.
+ne_enemy_scarred_hound_down_0,The scarred hound drops where it stood.
+ne_enemy_scarred_hound_down_1,The scarred hound gives a last whine and lies still.
+ne_enemy_foreman,Furnace Foreman
+ne_enemy_foreman_intro,The great furnace door grinds open. A hulking figure in a heat suit steps out of the glow, hauling a sledge. They have not left the line since the day it stopped.
+ne_enemy_foreman_look,The Furnace Foreman: a giant in a sooty heat suit, sledgehammer on their shoulder, steam rising off their plates.
+ne_enemy_foreman_hit_0,The sledge comes down on you. You lose {1} health.
+ne_enemy_foreman_hit_1,{0} drives a gauntlet into your chest. You lose {1} health.
+ne_enemy_foreman_miss_0,The sledge cracks the floor where you stood.
+ne_enemy_foreman_miss_1,{0} swings wide and the weight pulls them round.
+ne_enemy_foreman_down_0,The Furnace Foreman goes to one knee, then over. The suit hisses as it cools.
+ne_enemy_foreman_down_1,The Furnace Foreman falls and the sledge rolls away. The furnace door swings shut.
+ne_weak_foreman_tell,Their plates are glowing and the seams are warped. A cold dousing would crack the suit and make them stagger.
+ne_weak_foreman_action,Douse the Foreman with {0}
+ne_weak_foreman_hit,You hurl the water over the hot plates. It explodes into steam, and the suit buckles and cracks. The Foreman reels, their armor in pieces.
+ne_weak_foreman_lost,The Furnace Foreman claws at the wrecked suit.
+ne_enemy_crane_operator,Crane Operator
+ne_enemy_crane_operator_intro,A shape sits in the glass cab of the overhead crane, forty feet up. The hook swings. They have the whole floor in their sights.
+ne_enemy_crane_operator_look,The Crane Operator: up in the cab, a rifle laid across the controls, the hook swaying under them.
+ne_enemy_crane_operator_hit_0,A shot from the cab finds you. You lose {1} health.
+ne_enemy_crane_operator_hit_1,{0} swings the hook through your cover. You lose {1} health.
+ne_enemy_crane_operator_miss_0,{0}'s shot rings off the girder.
+ne_enemy_crane_operator_miss_1,The hook sweeps past with a howl of chain.
+ne_enemy_crane_operator_down_0,The Crane Operator slumps against the glass and the crane goes still.
+ne_enemy_crane_operator_down_1,The Crane Operator falls from the cab. The hook swings on alone.
+ne_weak_crane_operator_tell,The cab is full of old exhaust stains and the vents are all taped shut. Smoke would blind them in there.
+ne_weak_crane_operator_action,Throw {0} up at the cab
+ne_weak_crane_operator_hit,The grenade clangs against the glass and the cab fills with grey. The Crane Operator coughs, and loses sight of everything.
+ne_weak_crane_operator_lost,The Crane Operator fires blind into the smoke.
+ne_enemy_slag_leader,Slag Hound pack leader
+ne_enemy_slag_leader_intro,Slag steams in the channel. Something huge rises out of it: a hound the size of a pony, black with cooled metal, and the pack at its heels.
+ne_enemy_slag_leader_look,The Slag Hound: a massive animal crusted in slag, white teeth in a black muzzle, smoke curling from its back.
+ne_enemy_slag_leader_hit_0,{0} hits you with its full weight and bites down. You lose {1} health.
+ne_enemy_slag_leader_hit_1,Jaws close on your arm. You lose {1} health.
+ne_enemy_slag_leader_miss_0,{0} lunges and the jaws close on your sleeve, not you.
+ne_enemy_slag_leader_miss_1,{0} skids on the grating and the pack growls.
+ne_enemy_slag_leader_down_0,The Slag Hound pack leader collapses. The pack scatters into the dark.
+ne_enemy_slag_leader_down_1,The pack leader drops with a long breath. The channel runs on without it.
+ne_weak_slag_leader_tell,It is starving. Its ribs show through the crust, and its nose follows your pack. Food would draw it off.
+ne_weak_slag_leader_action,Throw {0} to the pack leader
+ne_weak_slag_leader_hit,You throw the food into the channel. The pack leader splashes after it, and the pack tears itself apart over the rest.
+ne_weak_slag_leader_lost,The pack leader worries at the food and ignores you.
+ne_forecast_boss_title,Holding the last room: {0}
+ne_forecast_recall,Word on the street says you will pass: {0}.
+ne_forecast_found,This is the room you heard about.
+ne_forecast_stranger_name,a hurt stranger
+ne_forecast_stranger_title,A hurt stranger is hiding inside
+ne_forecast_stranger_desc,Someone went in last night and never came out. They may still be alive.
+ne_forecast_stranger_help,Helps: medicine to treat them, or food to share
+ne_forecast_locker_name,a locked locker
+ne_forecast_locker_title,A locker nobody has cracked
+ne_forecast_locker_desc,Scavengers talk about a locker that still has its lock on.
+ne_forecast_locker_help,Helps: a crowbar or a wire cutter
+ne_forecast_patrol_name,a patrol route
+ne_forecast_patrol_title,Patrols are sweeping through
+ne_forecast_patrol_desc,Someone has been paying for guards tonight. Expect lights in the dark.
+ne_forecast_patrol_help,Helps: a smoke grenade to slip past
+ne_forecast_dark_name,a dark stretch
+ne_forecast_dark_title,The lights are out in one wing
+ne_forecast_dark_desc,A breaker blew. One stretch is pitch black.
+ne_forecast_dark_help,Helps: a flashlight
+ne_forecast_sunken_name,a flooded pit
+ne_forecast_sunken_title,Something glints in a flooded pit
+ne_forecast_sunken_desc,A scavenger swears they saw metal at the bottom of the water.
+ne_forecast_sunken_help,Helps: a metal scanner; a flashlight for the dive
+ne_forecast_door_name,a sealed security door
+ne_forecast_door_title,The armory door is sealed
+ne_forecast_door_desc,The security door still runs on the old card system.
+ne_forecast_door_help,Helps: a keycard, a wire cutter, or C4
+ne_forecast_barricade_name,a barricade
+ne_forecast_barricade_title,Someone has barricaded a corridor
+ne_forecast_barricade_desc,Debris blocks one way through, and somebody is camped behind it.
+ne_forecast_barricade_help,Helps: a crowbar; a smoke grenade or flashbang to ambush them
+ne_forecast_cooler_name,a medic's cooler
+ne_forecast_cooler_title,A medic's cooler was left behind
+ne_forecast_cooler_desc,Unlabeled vials in a cold box. Some help. Some don't.
+ne_forecast_cooler_help,Helps: a metal scanner to test the vials first
+ne_forecast_tainted_name,tainted water
+ne_forecast_tainted_title,The water is glowing again
+ne_forecast_tainted_desc,A flooded passage has turned green. Wading through it can make you sick.
+ne_forecast_tainted_help,Helps: clean water, a flashlight, or a green injector for the sickness
+ne_forecast_slots_name,a slot machine
+ne_forecast_slots_title,The break-room slot machine still works
+ne_forecast_slots_desc,It pays out in prizes, if it pays out at all.
+ne_forecast_slots_help,Helps: credits to play, or a lottery ticket for a free pull
+ne_forecast_peddler_name,a peddler
+ne_forecast_peddler_title,A peddler has set up inside
+ne_forecast_peddler_desc,A nervous trader with a cart is selling to anyone who gets that far.
+ne_forecast_peddler_help,Helps: credits; food for a bandage; cigarettes for a tip
+ne_forecast_vent_name,a heat vent
+ne_forecast_vent_title,A heat vent is venting
+ne_forecast_vent_desc,One of the old vents is blowing scalding air across the way through.
+ne_forecast_vent_help,Helps: water against the scald, or a wire cutter to shut the valve
+ne_enemy_pump_warden_rumor,They say the Warden never goes near the old vents, and coughs at the first whiff of smoke.
+ne_enemy_brood_mother_rumor,They say the brood is starving this week, and she leads them wherever food is.
+ne_enemy_sluice_boss_rumor,They say the Sluice Boss drinks all day and can't stand bright light.
+ne_enemy_lockdown_rumor,They say a seam on the Unit's back never sealed. Something that goes bang might open it.
+ne_enemy_riot_captain_rumor,They say the Captain has been out of cigarettes for days and is twitchy for one.
+ne_enemy_drone_swarm_rumor,They say the swarm talks on an open channel. Anything that pings could jam it.
+ne_enemy_foreman_rumor,They say the Foreman's suit runs red hot, and cold water could crack it.
+ne_enemy_crane_operator_rumor,They say the crane cab has no air, and smoke would fill it in seconds.
+ne_enemy_slag_leader_rumor,They say the pack leader is half starved and follows its nose.
+ne_peddler_name,Peddler
+ne_event_peddler_counter,Trade at the cart
+ne_event_peddler_counter_open,They flip back the tarp and lay their goods out. "Look all you like. Touch, you pay."
+ne_trade_deal,Open the deal
+ne_trade_finish,Done trading
+ne_trade_paid,You paid out {0} credits in all.
+ne_trade_earned,You came out {0} credits ahead.
+ne_trade_done,They pull the tarp back over the cart.
+ne_trade_nothing,Nothing changes hands. They pull the tarp back over the cart.
+ne_enemy_peddler,The peddler
+ne_enemy_peddler_look,The peddler pulls a short blade from under the tarp.
+ne_enemy_peddler_hit_0,{0} slashes at you in a panic. You lose {1} health.
+ne_enemy_peddler_hit_1,{0} shoves the cart into your legs. You lose {1} health.
+ne_enemy_peddler_miss_0,{0} swings wide and misses.
+ne_enemy_peddler_miss_1,{0} ducks behind the cart.
+ne_enemy_peddler_down_0,The peddler folds over the cart and stays down.
+ne_enemy_peddler_down_1,The peddler drops the blade and sinks down beside the wheels.
+ne_drop_cart,You go through the cart.
+ne_drop_cart_empty,The cart is bare. You already bought everything on it.
+ne_drop_cart_abandoned,They leave the cart behind.
+ne_confirm_press,{0} item(s) are still on the ground. Pressing on leaves them behind for good. Press deeper anyway?
+ne_confirm_press_yes,Press deeper
+ne_confirm_press_no,Stay
+ne_event_peddler_rob_alone,You step in. The trader screams for help, but nobody answers. They are on their own.
+ne_event_peddler_leaves,They glance at the door and throw the tarp over the cart. "That is enough for tonight." The wheels squeal away into the dark.
+# --- 0.10: people remember you, rooms react to what you did ---
+ne_comeback,{0} is back: the one who ran from you earlier. They're looking for you this time.
+ne_comeback_friend,{0} is back: the one who ran from you earlier. They brought a friend, and they're looking for you this time.
+ne_stranger_helps,A voice from the side: "That's the one who patched me up. Go on, I'll keep this lot busy." {0} goes after the voice instead of you.
+ne_stranger_helps_clear,Nobody is left watching the way through. You slip past.
+ne_stranger_points,The stranger you robbed steps out and points straight at you. "That's them!" Nobody waits to talk.
+ne_late_help,Footsteps. {0} is only now answering that call for help from earlier.
+ne_morale_break,Seeing {0} drop, {1} bolts.
+ne_do_surrender,{0} throws down their weapon. "Enough! Take it, just let me walk."
+ne_surrender_prompt,Hands up and waiting on you: {0}.
+ne_surrender_spare,Let them go
+ne_surrender_spare_info,Take what they offer
+ne_surrender_finish,Finish it
+ne_surrender_finish_info,Loud
+ne_surrender_spared,{0} empties their pockets for you and backs away into the dark.
+ne_surrender_finished,You don't let them walk. It isn't quiet.
+ne_surrender_tip_room,At the last moment they look back. "Next room over, there's {0}. Watch yourself."
+ne_surrender_tip_boss,At the last moment they look back. "The last room's held by {0}. Good luck."
+ne_rumor_wrong,This isn't {0}'s room after all. Word on the street was wrong.
+ne_boss_heard,They heard you coming a long way off. {0} is dug in and ready for you.
+ne_boss_heard_guard,They heard you coming a long way off. {0} is dug in and ready, and {1} is here too.
+ne_boss_unaware,{0} hasn't noticed you yet. You have the first move.
+ne_boss_away,The last room is empty. Whoever holds it has stepped out, and their things are still lying around.
+ne_boss_away_search,Search and slip out
+ne_boss_away_search_info,Before they're back
+ne_boss_away_wait,Wait for them
+ne_boss_away_wait_alarm,Alarm +2
+ne_boss_away_wait_info,In the dark, for them to come back
+ne_boss_away_searched,You go through the room fast. Whatever they carry on them went with them, but the rest is yours.
+ne_boss_away_waited,You find a dark corner and wait. Footsteps, at last. They walk right past you.
+ne_forecast_picked_over,Someone else heard the same rumour and got here first. The room has been stripped bare.
+ne_hot_room,Boots, lots of them, coming to see what blew.
+ne_event_patrol_straggler,All but one. {0} stops to relight a cigarette, back turned to you.
+ne_event_straggler_take,Take them down
+ne_event_straggler_take_info,Take {0} quietly from behind
+ne_event_straggler_jump,You close the distance before {0} hears a thing.
+ne_event_locker_owner,"That's mine." {0} stands in the doorway, watching you hold their things.
+ne_action_hand_back,Hand it back
+ne_action_hand_back_info,Hand back what you just took
+ne_hand_back_ok,You hand over the {0}. They take it and back off without a word.
+ne_hand_back_none,There's nothing on the ground to hand over.
+ne_event_slots_seen,{0} peels off the wall. "Lucky night. Share it."
+ne_search_body,Someone didn't make it out of here. Their pockets are still full.
+ne_event_dark_body_lit,Your light catches a body slumped against the pipes, pockets bulging.
+ne_event_dark_body_felt,Your hand finds a cold sleeve in the dark. Someone is slumped against the pipes.
+ne_event_dark_body_search,Search the body
+ne_event_dark_body_search_info,Go through their pockets
+ne_event_dark_body_alive,It grabs your wrist. {0} isn't dead after all.
+ne_event_door_revoked,You swipe {0}. Red light, and a buzz somewhere down the hall. Someone reported this card.
+ne_home_standoff,Someone is standing in the way out. They haven't seen you yet.
+ne_home_heavy,Your bag clinks with every step. That much loot is hard to carry quietly.
+ne_event_peddler_refuses,"Word travels. I know your boots." They keep one hand on the cart and won't deal with you.
+ne_event_peddler_wary,"Heard what happened to the last one of us." They'll deal, but warily, and they're keeping their purse close.
+ne_event_peddler_friend,"You're the one who dealt straight with my friend." They lean in close and tell you the next room is dead quiet.
+ne_event_cooler_another,There's a second vial in the foam, the same colour as the first.
+ne_event_cooler_stim2,Jab the second
+ne_event_cooler_stim2_info,Worse if it's bad
+ne_event_cooler_bleed_loud,You knock the box over in the struggle. Glass everywhere, and the noise carries.
+ne_event_cooler_loud_worse,Your knee buckles and you go down into the box. It smashes loud enough to be heard floors away.
+ne_event_cooler_shakes_worse,Your hands shake so hard you can barely grip. This will last a while.
+# Action info (beside the buttons)
+ne_info_quiet,Quiet
+ne_info_loud,Loud
+ne_info_very_loud,Very loud
+ne_event_slots_pull_info,{0} pulls left
+ne_action_reload_info,{0} [{1}/{2}]
+ne_action_reload_with,with {0} (x{1})
+ne_action_reload_waste_info,Dumps {0} loaded rounds
+ne_action_press_leave_info,Leaves {0} items on the ground
+ne_action_melee_info,with {0}
+ne_action_weak_point,Exploit the weakness

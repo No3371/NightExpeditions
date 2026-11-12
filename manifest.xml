@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>night_expeditions_reborn</ID>
+  <Name>Night Expeditions Reborn</Name>
+  <Author>developer</Author>
+  <ModVersion>0.1.0</ModVersion>
+  <Description>Night Expeditions rebuilt as data on the Expedition Framework.</Description>
+  <GameVersions>
+    <Version>0.46</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>expedition_framework</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>NightExpeditionsReborn.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

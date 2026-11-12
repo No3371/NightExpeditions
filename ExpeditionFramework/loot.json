@@ -1,0 +1,630 @@
+{
+  "loot": {
+    "ne_supplies": {
+      "items": [
+        {
+          "item": "small_pistol_ammo",
+          "weight": 4
+        },
+        {
+          "item": "heavy_pistol_ammo",
+          "weight": 3
+        },
+        {
+          "item": "small_pistol_ammo_p",
+          "weight": 1
+        },
+        {
+          "item": "heavy_pistol_ammo_p",
+          "weight": 1
+        },
+        {
+          "item": "bandage_item",
+          "weight": 4
+        },
+        {
+          "item": "topical_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "gsx_ammo_10_reload",
+          "weight": 3,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_22_reload",
+          "weight": 3,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_10_steel",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_arms": {
+      "items": [
+        {
+          "item": "printed_gun",
+          "weight": 6
+        },
+        {
+          "item": "handmade_pistol",
+          "weight": 6
+        },
+        {
+          "item": "heavy_handmade_pistol",
+          "weight": 4
+        },
+        {
+          "item": "combat_knife",
+          "weight": 4
+        },
+        {
+          "item": "glock_receiver",
+          "weight": 2
+        },
+        {
+          "item": "smg",
+          "weight": 1
+        },
+        {
+          "item": "heavy_pistol_ammo_p",
+          "weight": 6
+        },
+        {
+          "item": "gsx_crate_parts",
+          "weight": 2,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_crate_weapon",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_drop_stranger": {
+      "items": [
+        {
+          "item": "bandage_item",
+          "weight": 3
+        },
+        {
+          "item": "cup_noodle",
+          "weight": 2
+        },
+        {
+          "item": "packet_red_cigarette",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_rats": {
+      "items": [
+        {
+          "item": "small_raw_meat",
+          "weight": 3
+        },
+        {
+          "item": "meat_scrap",
+          "weight": 3
+        },
+        {
+          "item": "raw_meat",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_scav": {
+      "items": [
+        {
+          "item": "small_pistol_ammo",
+          "weight": 4
+        },
+        {
+          "item": "heavy_pistol_ammo",
+          "weight": 2
+        },
+        {
+          "item": "bandage_item",
+          "weight": 3
+        },
+        {
+          "item": "packet_red_cigarette",
+          "weight": 2
+        },
+        {
+          "item": "cup_noodle",
+          "weight": 2
+        },
+        {
+          "item": "flashlight",
+          "weight": 1
+        },
+        {
+          "item": "gsx_ammo_10_reload",
+          "weight": 2,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_22_reload",
+          "weight": 2,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_crate_ammo",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_drop_knifer": {
+      "items": [
+        {
+          "item": "combat_knife",
+          "weight": 3
+        },
+        {
+          "item": "bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "smoke_grenade",
+          "weight": 1
+        },
+        {
+          "item": "crowbar",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_warden": {
+      "items": [
+        {
+          "item": "crowbar",
+          "weight": 2
+        },
+        {
+          "item": "flashlight",
+          "weight": 2
+        },
+        {
+          "item": "metal_scanner",
+          "weight": 1
+        },
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "heavy_pistol_ammo_p",
+          "weight": 2
+        }
+      ]
+    },
+    "ne_drop_enforcer_kit": {
+      "items": [
+        {
+          "item": "heavy_pistol_ammo_p",
+          "weight": 3
+        },
+        {
+          "item": "heavy_pistol_ammo",
+          "weight": 3
+        },
+        {
+          "item": "sec_keycard",
+          "weight": 2
+        },
+        {
+          "item": "flashbang_grenade",
+          "weight": 2
+        },
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "smoke_grenade",
+          "weight": 1
+        },
+        {
+          "item": "gsx_ammo_10_steel",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_crate_ammo",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_drop_brood": {
+      "items": [
+        {
+          "item": "bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 1
+        },
+        {
+          "item": "small_pistol_ammo",
+          "weight": 2
+        },
+        {
+          "item": "flashlight",
+          "weight": 1
+        },
+        {
+          "item": "cat_bar",
+          "weight": 2
+        }
+      ]
+    },
+    "ne_drop_sluice": {
+      "items": [
+        {
+          "item": "small_pistol_ammo_p",
+          "weight": 2
+        },
+        {
+          "item": "heavy_pistol_ammo",
+          "weight": 2
+        },
+        {
+          "item": "wire_cutter",
+          "weight": 1
+        },
+        {
+          "item": "topical_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "packet_red_cigarette",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_welder": {
+      "items": [
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "crowbar",
+          "weight": 2
+        },
+        {
+          "item": "flashlight",
+          "weight": 1
+        },
+        {
+          "item": "combat_knife",
+          "weight": 1
+        },
+        {
+          "item": "smoke_grenade",
+          "weight": 1
+        },
+        {
+          "item": "wire_cutter",
+          "weight": 1
+        },
+        {
+          "item": "gsx_crate_parts",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_drop_hound": {
+      "items": [
+        {
+          "item": "raw_meat",
+          "weight": 2
+        },
+        {
+          "item": "meat_scrap",
+          "weight": 3
+        },
+        {
+          "item": "small_raw_meat",
+          "weight": 3
+        }
+      ]
+    },
+    "ne_drop_slag_leader": {
+      "items": [
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "bandage_item",
+          "weight": 2
+        },
+        {
+          "item": "cat_bar",
+          "weight": 2
+        },
+        {
+          "item": "raw_meat",
+          "weight": 2
+        },
+        {
+          "item": "gsx_crate_collector",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_drop_drone": {
+      "items": [
+        {
+          "table": "t1moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "materialTable",
+          "weight": 3
+        }
+      ]
+    },
+    "ne_drop_looter": {
+      "items": [
+        {
+          "loot": "ne_supplies",
+          "weight": 2
+        },
+        {
+          "table": "toolTable",
+          "weight": 2
+        },
+        {
+          "table": "t1moduleTable",
+          "weight": 1
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        },
+        {
+          "table": "packedFoodTable",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_enforcer": {
+      "items": [
+        {
+          "loot": "ne_drop_enforcer_kit",
+          "weight": 3
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_riot": {
+      "items": [
+        {
+          "loot": "ne_drop_enforcer_kit",
+          "weight": 2
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 2
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_swarm": {
+      "items": [
+        {
+          "table": "t2moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "t1moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "materialTable",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_lockdown": {
+      "items": [
+        {
+          "table": "t2moduleTable",
+          "weight": 2
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 2
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_slag": {
+      "items": [
+        {
+          "table": "materialTable",
+          "weight": 4
+        },
+        {
+          "table": "t1moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "t2moduleTable",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_foreman": {
+      "items": [
+        {
+          "loot": "ne_drop_welder",
+          "weight": 2
+        },
+        {
+          "table": "t2moduleTable",
+          "weight": 2
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 2
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        },
+        {
+          "item": "gsx_crate_collector",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_drop_crane": {
+      "items": [
+        {
+          "table": "t2moduleTable",
+          "weight": 3
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 2
+        },
+        {
+          "loot": "ne_drop_enforcer_kit",
+          "weight": 2
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        },
+        {
+          "item": "gsx_crate_collector",
+          "weight": 1,
+          "when": "mod(gunsmith_expansion)"
+        }
+      ]
+    },
+    "ne_tier0": {
+      "items": [
+        {
+          "table": "junkTable",
+          "weight": 3
+        },
+        {
+          "table": "materialTable",
+          "weight": 3
+        },
+        {
+          "table": "householdTable",
+          "weight": 2
+        },
+        {
+          "table": "packedFoodTable",
+          "weight": 1
+        },
+        {
+          "table": "toolTable",
+          "weight": 1
+        },
+        {
+          "table": "medicalTable",
+          "weight": 1
+        },
+        {
+          "loot": "ne_supplies",
+          "weight": 3
+        }
+      ]
+    },
+    "ne_tier1": {
+      "items": [
+        {
+          "table": "materialTable",
+          "weight": 2
+        },
+        {
+          "table": "toolTable",
+          "weight": 2
+        },
+        {
+          "table": "medicalTable",
+          "weight": 2
+        },
+        {
+          "table": "makeshiftWeaponTable",
+          "weight": 2
+        },
+        {
+          "table": "t1moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        },
+        {
+          "loot": "ne_supplies",
+          "weight": 3
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_tier2": {
+      "items": [
+        {
+          "table": "t1moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "t2moduleTable",
+          "weight": 2
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1
+        },
+        {
+          "table": "medicalTable",
+          "weight": 1
+        },
+        {
+          "loot": "ne_arms",
+          "weight": 3
+        }
+      ]
+    }
+  }
+}

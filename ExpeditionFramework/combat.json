@@ -1,0 +1,513 @@
+// How fights work: what the player can do, what enemies intend, and how each outcome plays out.
+{
+  "effects": {
+    // After a hit that didn't kill: a stun, or a hard enough hit, breaks what the target was winding up to.
+    "after_hit": [
+      { "if": { "when": "target.hp > 0", "then": [ { "cond": [
+        { "when": "run.stun", "do": [
+          { "intent": { "id": "staggered" } },
+          { "say": { "text": "ne_stunned", "args": ["target.name"], "tone": "good" } }
+        ] },
+        { "when": [ { "intent_interruptible": {} }, "run.dmg >= 3" ], "do": [
+          { "intent": { "id": "staggered" } },
+          { "say": { "text": "ne_staggered", "args": ["target.name"], "tone": "good" } }
+        ] }
+      ] } ] } }
+    ],
+
+    "land_hit": [
+      { "damage": { "amount": "run.dmg", "armor": "ignore" } },
+      { "after_hit": {} }
+    ],
+
+    "shot_hit": [
+      { "set": { "var": "run.dmg", "value": "val.gun_damage + (val.heavy_gun && run.close ? 2 : 0)" } },
+      { "set": { "var": "run.stun", "value": 0 } },
+      { "if": { "when": "item.round_soft", "then": [
+        { "set": { "var": "run.dmg", "value": "max(1, run.dmg / 2)" } },
+        { "set": { "var": "run.stun", "value": "dice(1, 2) == 2" } }
+      ] } },
+      { "if": { "when": "run.natural == 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
+      { "set": { "var": "run.dmg", "value": "max(1, run.dmg - (item.round_ap ? 0 : val.armor))" } },
+      { "say": { "cases": [
+        { "when": "run.natural == 20", "text": "ne_shot_hit_crit", "args": ["target.name", "run.dmg"], "tone": "good" },
+        { "when": "run.dmg * 2 >= target.max_hp", "text": "ne_shot_hit_heavy", "args": ["target.name", "run.dmg"] },
+        { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_shot_hit_solid", "args": ["target.name", "run.dmg"] },
+        { "text": "ne_shot_hit_light", "args": ["target.name", "run.dmg"] }
+      ] } },
+      { "land_hit": {} }
+    ],
+
+    "start_swing": [
+      { "set": { "var": "run.rushing", "value": "!run.close" } },
+      { "if": { "when": "run.rushing", "then": [
+        { "set": { "var": "run.close", "value": 1 } },
+        { "say": { "text": "ne_melee_rush", "args": ["target.name"] } }
+      ] } },
+      { "status": { "to": "player", "id": "exposed" } }
+    ],
+
+    "swing_hit": {
+      "params": { "sides": 3, "stuns": 0 },
+      "do": [
+        { "set": { "var": "run.dmg", "value": "max(1, dice(1, arg.sides) * (run.natural == 20 ? 2 : 1) - val.armor)" } },
+        { "set": { "var": "run.stun", "value": "arg.stuns && dice(1, 2) == 2" } },
+        { "say": { "cases": [
+          { "when": "run.natural == 20", "text": "ne_melee_hit_crit", "args": ["target.name", "run.dmg", "run.$weapon"], "tone": "good" },
+          { "when": "run.dmg * 2 >= target.max_hp", "text": "ne_melee_hit_heavy", "args": ["target.name", "run.dmg", "run.$weapon"] },
+          { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_melee_hit_solid", "args": ["target.name", "run.dmg", "run.$weapon"] },
+          { "text": "ne_melee_hit_light", "args": ["target.name", "run.dmg", "run.$weapon"] }
+        ] } },
+        { "land_hit": {} }
+      ]
+    },
+
+    "swing_miss": [
+      { "say": { "text": "ne_melee_miss", "variants": 2, "args": ["target.name", "run.$weapon"] } }
+    ],
+
+    // The enemy in self attacks. kind: 0 normal, 1 heavy, 2 aimed.
+    "enemy_attack": {
+      "params": { "kind": 0 },
+      "do": [ { "cond": [
+        { "when": "self.#melee_style && !run.close", "do": [
+          { "set": { "var": "run.close", "value": 1 } },
+          { "say": { "text": "ne_do_charge", "args": ["self.name"], "tone": "enemy" } }
+        ] },
+        { "do": [ { "check": {
+          "die": 20, "mod": "self.attack + (arg.kind == 1 ? 2 : arg.kind == 2 ? 5 : 0)", "dc": "player.defense", "fail_at": 1,
+          "success": [
+            { "set": { "var": "run.harm", "value": "(dice(self.dice_count, self.dice_sides) * (arg.kind == 1 ? 2 : 1) + (arg.kind == 2 ? 2 : 0)) * (run.natural == 20 ? 2 : 1)" } },
+            { "set": { "var": "run.crit", "value": "run.natural == 20" } },
+            { "say": { "cases": [
+              { "when": "arg.kind == 1", "text": "ne_enemy_heavy_hit", "args": ["self.name", "run.harm"], "tone": "bad" },
+              { "when": "arg.kind == 2", "text": "ne_enemy_aimed_hit", "args": ["self.name", "run.harm"], "tone": "bad" },
+              { "text": "{self}_hit", "variants": 2, "args": ["self.name", "run.harm"], "tone": "bad" }
+            ] } },
+            { "hurt": "run.harm" },
+            { "if": { "when": "run.crit || (self.bleeds && !self.no_bleed && dice(1, arg.kind == 1 ? 2 : 4) == 1)", "then": [ { "start_bleeding": {} } ] } }
+          ],
+          "failure": [
+            { "say": { "cases": [
+              { "when": "player.in_cover", "text": "ne_enemy_miss_cover", "args": ["self.name"], "tone": "enemy" },
+              { "text": "{self}_miss", "variants": 2, "args": ["self.name"], "tone": "enemy" }
+            ] } }
+          ]
+        } } ] }
+      ] } ]
+    },
+
+    "call_for_help": [
+      { "set": { "var": "self.called_help", "value": 1 } },
+      { "cond": [
+        { "when": "count_enemies() >= 4 || dice(1, 2) == 1", "do": [
+          { "say": { "text": "ne_do_help_none", "args": ["self.name"], "tone": "enemy" } },
+          { "if": { "when": "count_enemies() < 4 && !run.boss_fight && dice(1, 100) <= 20", "then": [
+            { "cast": { "as": "late", "encounters": "fights" } }
+          ] } }
+        ] },
+        { "do": [
+          { "spawn": {
+            "encounters": "fights", "surprised": true,
+            "then": [ { "say": { "text": "ne_do_help_arrives", "args": ["self.name", "target.name"], "tone": "bad" } } ],
+            "else": [ { "say": { "text": "ne_do_help_none", "args": ["self.name"], "tone": "enemy" } } ]
+          } }
+        ] }
+      ] }
+    ],
+
+    // A boss's weak point lands. The boss is target.
+    "weak_hit": {
+      "params": { "lost": 0, "armor": 0, "no_bleed": 0, "weaken": 0, "blast": 0 },
+      "do": [
+        { "set": { "var": "run.weak_used", "value": 1 } },
+        { "say": { "text": "{target.$weak}_hit", "tone": "good" } },
+        { "if": { "when": "arg.lost > 0", "then": [ { "status": { "to": "target", "id": "lost_move", "turns": "arg.lost" } } ] } },
+        { "if": { "when": "arg.armor", "then": [ { "set": { "var": "target.armor_broken", "value": 1 } } ] } },
+        { "if": { "when": "arg.no_bleed", "then": [ { "set": { "var": "target.no_bleed", "value": 1 } } ] } },
+        { "if": { "when": "arg.weaken", "then": [ { "set": { "var": "target.weakened", "value": 1 } } ] } },
+        { "if": { "when": "arg.blast > 0", "then": [
+          { "set": { "var": "run.dmg", "value": "arg.blast" } },
+          { "set": { "var": "run.stun", "value": 0 } },
+          { "land_hit": {} }
+        ] } },
+        { "if": { "when": "target.hp > 0 && arg.lost > 0", "then": [ { "intent": { "id": "staggered" } } ] } }
+      ]
+    }
+  },
+
+  "interactions": {
+    "read_boss": {
+      "id": "read_boss",
+      "label": "ne_action_read", "info": [ { "text": "ne_action_read_info", "tone": "good" } ],
+      "group": "tactics",
+      "when": "run.boss_fight && run.turn == 1",
+      "once": true,
+      "turn": false,
+      "check": {
+        "die": 20, "mod": "val.read_mod", "dc": 11,
+        "success": [
+          { "say": { "text": "ne_weak_read_ok", "args": ["target.name"], "tone": "good" } },
+          { "say": { "text": "{target.$weak}_tell", "tone": "hint" } },
+          { "set": { "var": "target.weakened", "value": 1 } },
+          { "set": { "var": "run.boss_read", "value": 1 } },
+          { "say": { "text": "ne_weak_exposed", "args": ["target.name"], "tone": "good" } }
+        ],
+        "failure": [ { "say": { "text": "ne_weak_read_fail", "args": ["target.name"] } } ]
+      }
+    }
+  },
+
+  "kits": {
+    "fighting": {
+      "interactions": [
+        {
+          "id": "shoot",
+          "label": "ne_action_shoot",
+          "info": [
+            { "icon": "item" },
+            { "text": "ne_action_shoot_info", "args": [ "item.name", "item.$round" ] },
+            { "bar": "item.loaded", "max": "item.capacity" }
+          ],
+          "group": "attack", "in": "combat", "targets": "focus",
+          "uses": { "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2 },
+          "when": "item.loaded > 0",
+          "sound": "item", "sound_else": "pistol_fire",
+          "do": [
+            { "add": { "var": "item.loaded", "value": -1 } },
+            { "alarm": "item.suppressed ? 0 : 1" }
+          ],
+          "check": {
+            "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam",
+            "success": [ { "shot_hit": {} } ],
+            "failure": [ { "cond": [
+              { "when": "run.natural <= val.jam", "do": [ { "say": { "text": "ne_shot_misfire", "args": ["item.name"], "tone": "bad" } } ] },
+              { "do": [ { "say": { "text": "ne_shot_miss", "variants": 3, "args": ["target.name"] } } ] }
+            ] } ]
+          },
+          "after": [ { "set": { "var": "run.aim", "value": 0 } } ]
+        },
+        {
+          "id": "melee",
+          "label": { "cases": [ { "when": "run.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },
+          "info": [
+            { "icon": "item" },
+            { "text": "ne_action_melee_info", "args": [ "item.name" ] }
+          ],
+          "group": "attack", "in": "combat", "targets": "focus",
+          "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-item.sides - item.bonus", "limit": 1 },
+          "sound": "item", "sound_else": "blunt_impact",
+          "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
+          "check": {
+            "die": 20, "mod": "item.bonus + val.melee_mod", "dc": "val.defense", "fail_at": 1,
+            "success": [ { "swing_hit": { "sides": "item.sides", "stuns": "item.stuns" } } ],
+            "failure": [ { "swing_miss": {} } ]
+          },
+          "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]
+        },
+        {
+          "id": "gun_butt",
+          "label": { "cases": [ { "when": "run.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },
+          "info": [
+            { "cases": [ { "when": "carried(#firearm+in_hand) > 0", "text": "ne_action_melee_info", "args": [ { "text": "ne_gun_butt" } ] }, { "text": "ne_action_melee_info", "args": [ { "text": "ne_fists" } ] } ] }
+          ],
+          "group": "attack", "in": "combat", "targets": "focus",
+          "when": "carried(#melee+in_hand) == 0",
+          "sound": "blunt_impact",
+          "do": [
+            { "set_text": { "var": "run.$weapon", "line": { "cases": [
+              { "when": "carried(#firearm+in_hand) > 0", "text": "ne_gun_butt" },
+              { "text": "ne_fists" }
+            ] } } },
+            { "start_swing": {} }
+          ],
+          "check": {
+            "die": 20, "mod": "val.melee_mod - 1", "dc": "val.defense", "fail_at": 1,
+            "success": [ { "swing_hit": { "sides": 3 } } ],
+            "failure": [ { "swing_miss": {} } ]
+          },
+          "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]
+        },
+        {
+          "id": "aim",
+          "label": "ne_action_aim",
+          "group": "tactics", "in": "combat", "targets": "focus",
+          "when": "run.aim < 5 && best_item(#firearm+in_hand, item.loaded, 0) > 0",
+          "check": {
+            "die": 20, "dc": 4,
+            "success": [
+              { "set": { "var": "run.aim", "value": "min(5, run.aim + (run.natural >= 15 ? 5 : 3))" } },
+              { "say": { "text": "ne_aim_ok", "args": ["target.name", "run.aim"], "tone": "good" } }
+            ],
+            "failure": [ { "say": { "text": "ne_aim_fail", "tone": "bad" } } ]
+          }
+        },
+        {
+          "id": "cover",
+          "label": "ne_action_cover",
+          "group": "tactics", "in": "combat",
+          "check": {
+            "die": 20, "dc": 6,
+            "success": [
+              { "status": { "to": "player", "id": "cover" } },
+              { "say": { "text": "ne_cover_ok", "variants": 2, "tone": "good" } }
+            ],
+            "failure": [
+              { "clear_status": { "to": "player", "id": "cover" } },
+              { "say": { "text": "ne_cover_fail", "tone": "bad" } }
+            ]
+          }
+        },
+        {
+          "id": "fall_back",
+          "label": "ne_action_fall_back",
+          "group": "tactics", "in": "combat",
+          "when": "run.close",
+          "check": {
+            "die": 20, "mod": "val.ergo", "dc": "val.fall_back_dc", "fail_at": 1, "pass_at": 21,
+            "success": [
+              { "set": { "var": "run.close", "value": 0 } },
+              { "say": { "text": "ne_fall_back_ok", "tone": "good" } }
+            ],
+            "failure": [ { "say": { "text": "ne_fall_back_fail", "tone": "bad" } } ]
+          }
+        },
+        {
+          "id": "flashbang",
+          "label": "ne_action_flashbang", "info": [ { "icon": "item" }, { "text": "ne_action_flashbang_info", "args": [ "item.name" ] } ],
+          "group": "tactics", "in": "combat",
+          "uses": { "select": "#flashbang", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_flashbang", "args": ["item.name"], "tone": "good" } },
+            { "for_each": { "do": [ { "cond": [
+              { "when": "run.boss_read && !run.weak_used && target.weak_flash", "do": [ { "weak_hit": { "lost": 2 } } ] },
+              { "when": "target.#boss", "do": [ { "check": {
+                "die": 20, "dc": 11,
+                "success": [ { "intent": { "id": "staggered" } }, { "say": { "text": "ne_staggered", "args": ["target.name"], "tone": "good" } } ],
+                "failure": [ { "say": { "text": "ne_flashbang_resist", "args": ["target.name"], "tone": "bad" } } ]
+              } } ] },
+              { "do": [ { "intent": { "id": "staggered" } }, { "say": { "text": "ne_staggered", "args": ["target.name"], "tone": "good" } } ] }
+            ] } ] } }
+          ]
+        },
+        {
+          "id": "switch_target",
+          "label": { "text": "ne_action_target", "args": [ "target.name" ] },
+          "group": "tactics", "in": "combat", "targets": "enemy",
+          "where": "!target.focused",
+          "turn": false,
+          "do": [
+            { "focus": {} },
+            { "say": { "text": "ne_target_set", "args": ["target.name"] } }
+          ]
+        },
+        {
+          "id": "smoke_run",
+          "label": "ne_action_smoke_run", "info": [ { "icon": "item" }, { "text": "ne_action_smoke_run_info", "args": [ "item.name" ] } ],
+          "group": "move", "in": "combat",
+          "uses": { "select": "#smoke", "each": false, "consume": 1 },
+          "do": [
+            { "say": { "text": "ne_smoke_run", "args": ["item.name"], "tone": "good" } },
+            { "alarm": 1 },
+            { "end_fight": { "won": false } }
+          ]
+        },
+        {
+          "id": "flee",
+          "label": "ne_action_flee",
+          "group": "move", "in": "combat",
+          "check": {
+            "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21,
+            "success": [
+              { "alarm": 2 },
+              { "say": { "text": "ne_flee_ok", "tone": "good" } },
+              { "end_fight": { "won": false } }
+            ],
+            "failure": [ { "say": { "text": "ne_flee_fail", "tone": "bad" } } ]
+          }
+        }
+      ],
+      "on": {
+        "combat_start": [
+          { "set": { "var": "run.aim", "value": 0 } },
+          { "set": { "var": "run.boss_read", "value": 0 } },
+          { "set": { "var": "run.weak_used", "value": 0 } },
+          { "set": { "var": "run.claimant", "value": 0 } },
+          { "clear_status": { "to": "player", "id": "cover" } },
+          { "clear_status": { "to": "player", "id": "exposed" } },
+          { "list_clear": "surrendered" },
+          { "say": { "text": "ne_round", "args": ["run.turn"], "tone": "heading" } }
+        ],
+
+        "turn_start": [
+          { "if": { "when": "self.#player", "then": [ { "say": { "text": "ne_round", "args": ["run.turn"], "tone": "heading" } } ] } }
+        ],
+
+        "defeated": [
+          { "add": { "var": "run.kills", "value": 1 } },
+          { "say": { "text": "{self}_down", "variants": 2, "tone": "good" } },
+          { "drop": {} },
+          { "if": { "when": "self.#human", "then": [
+            { "for_each": {
+              "where": "target.#human && !target.#boss && dice(1, 100) <= (target.hp * 10 <= target.max_hp * 6 ? 30 : 10)",
+              "do": [
+                { "say": { "text": "ne_morale_break", "args": ["self.name", "target.name"], "tone": "good" } },
+                { "bind": { "self": "target", "do": [ { "run_off": {} } ] } }
+              ]
+            } }
+          ] } }
+        ],
+
+        "combat_end": [
+          { "set": { "var": "run.aim", "value": 0 } },
+          { "set": { "var": "run.close", "value": 0 } },
+          { "clear_status": { "to": "player", "id": "cover" } },
+          { "clear_status": { "to": "player", "id": "exposed" } },
+          { "cond": [
+            { "when": "!run.won", "do": [
+              { "list_clear": "surrendered" },
+              { "set": { "var": "run.searches", "value": 0 } },
+              { "if": { "when": "run.boss_fight", "then": [
+                { "retreat": {} },
+                { "set": { "var": "run.boss_fight", "value": 0 } }
+              ] } }
+            ] },
+            { "do": [
+              { "say": { "text": "ne_fight_won", "variants": 3, "tone": "good" } },
+              { "set": { "var": "run.searches", "value": "max(run.searches, 1)" } },
+              { "if": { "when": "run.boss_fight", "then": [
+                { "set": { "var": "run.boss_fight", "value": 0 } },
+                { "set": { "var": "run.cleared", "value": 1 } },
+                { "set": { "var": "run.searches", "value": 0 } },
+                { "say": { "text": "{area}_jackpot", "tone": "good" } },
+                { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
+                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 101)) / 100", "deeper": 0 } }
+              ] } },
+              { "if": { "when": "list_size(surrendered) > 0", "then": [
+                { "say": { "text": "ne_surrender_prompt", "args": [ { "list": "surrendered" } ] } },
+                { "event": "surrender" }
+              ] } }
+            ] }
+          ] }
+        ]
+      }
+    }
+  },
+
+  "intents": {
+    "surprised": {
+      "label": "ne_intent_surprised", "tone": "good",
+      "do": [ { "say": { "text": "ne_do_surprised", "args": ["self.name"], "tone": "enemy" } } ]
+    },
+    "staggered": {
+      "label": "ne_intent_staggered", "tone": "good",
+      "do": [ { "say": { "cases": [
+        { "when": { "has_status": { "who": "self", "status": "lost_move" } }, "text": "{self.$weak}_lost", "args": ["self.name"], "tone": "enemy" },
+        { "text": "ne_do_staggered", "args": ["self.name"], "tone": "enemy" }
+      ] } } ]
+    },
+    "attack": { "label": "ne_intent_attack", "tone": "enemy", "do": [ { "enemy_attack": {} } ] },
+    "heavy": {
+      "label": "ne_intent_heavy", "tone": "bad", "interruptible": true,
+      "tell": { "text": "ne_tell_heavy", "args": ["self.name"], "tone": "bad" },
+      "do": [ { "enemy_attack": { "kind": 1 } } ]
+    },
+    "take_aim": {
+      "label": "ne_intent_takeaim", "tone": "bad", "interruptible": true, "next": "aimed_shot",
+      "tell": { "text": "ne_tell_aim", "args": ["self.name"], "tone": "bad" },
+      "do": [ { "say": { "text": "ne_do_take_aim", "args": ["self.name"], "tone": "enemy" } } ]
+    },
+    "aimed_shot": {
+      "label": "ne_intent_aimedshot", "tone": "bad", "interruptible": true,
+      "do": [ { "enemy_attack": { "kind": 2 } } ]
+    },
+    "charge": {
+      "label": "ne_intent_charge", "tone": "enemy",
+      "do": [
+        { "set": { "var": "run.close", "value": 1 } },
+        { "say": { "text": "ne_do_charge", "args": ["self.name"], "tone": "enemy" } }
+      ]
+    },
+    "reload": {
+      "label": "ne_intent_reload", "tone": "good",
+      "do": [ { "say": { "cases": [
+        { "when": "self.#human", "text": "ne_do_reload", "args": ["self.name"], "tone": "enemy" },
+        { "text": "ne_do_recalibrate", "args": ["self.name"], "tone": "enemy" }
+      ] } } ]
+    },
+    "brace": {
+      "label": "ne_intent_brace", "tone": "good",
+      "do": [
+        { "status": { "to": "self", "id": "braced" } },
+        { "say": { "text": "ne_do_brace", "args": ["self.name"], "tone": "enemy" } }
+      ]
+    },
+    "call_help": {
+      "label": "ne_intent_callhelp", "tone": "bad", "interruptible": true,
+      "tell": { "text": "ne_tell_help", "args": ["self.name"], "tone": "bad" },
+      "do": [ { "call_for_help": {} } ]
+    },
+    "flee": {
+      "label": "ne_intent_flee", "tone": "good",
+      "do": [
+        { "say": { "text": "ne_do_flee", "args": ["self.name"], "tone": "good" } },
+        { "run_off": {} }
+      ]
+    },
+    "surrender": {
+      "label": "ne_intent_surrender", "tone": "good",
+      "do": [
+        { "remove": { "who": "self" } },
+        { "list_add": { "list": "surrendered" } },
+        { "say": { "text": "ne_do_surrender", "args": ["self.name"], "tone": "good" } }
+      ]
+    }
+  },
+
+  "behaviors": {
+    "melee": [
+      { "intent": "charge", "weight": 100, "when": "!run.close" },
+      { "intent": "heavy", "weight": 25, "when": "run.close" },
+      { "intent": "attack", "weight": 75, "when": "run.close" }
+    ],
+    "melee_boss": [
+      { "intent": "charge", "weight": 100, "when": "!run.close" },
+      { "intent": "heavy", "weight": 30, "when": "run.close" },
+      { "intent": "attack", "weight": 70, "when": "run.close" }
+    ],
+    "ranged": [
+      { "intent": "take_aim", "weight": 20 },
+      { "intent": "reload", "weight": 15 },
+      { "intent": "attack", "weight": 65 }
+    ],
+    "ranged_boss": [
+      { "intent": "take_aim", "weight": 25 },
+      { "intent": "brace", "weight": 15 },
+      { "intent": "attack", "weight": 60 }
+    ],
+
+    // A badly hurt person may give up, run or shout before they fight on.
+    "hurt_melee": [
+      { "intent": "surrender", "weight": 10 },
+      { "intent": "flee", "weight": 15 },
+      { "intent": "call_help", "weight": 25, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 50, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 75, "when": "self.called_help" }
+    ],
+    "hurt_ranged": [
+      { "intent": "surrender", "weight": 10 },
+      { "intent": "flee", "weight": 15 },
+      { "intent": "call_help", "weight": 25, "when": "!self.called_help" },
+      { "behavior": "ranged", "weight": 50, "when": "!self.called_help" },
+      { "behavior": "ranged", "weight": 75, "when": "self.called_help" }
+    ],
+    "person_melee": [
+      { "behavior": "hurt_melee", "when": "self.hp * 10 <= self.max_hp * 4" },
+      { "behavior": "melee", "when": "self.hp * 10 > self.max_hp * 4" }
+    ],
+    "person_ranged": [
+      { "behavior": "hurt_ranged", "when": "self.hp * 10 <= self.max_hp * 4" },
+      { "behavior": "ranged", "when": "self.hp * 10 > self.max_hp * 4" }
+    ]
+  }
+}
