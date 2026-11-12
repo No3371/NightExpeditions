@@ -71,6 +71,45 @@ meeting you got past by bribing, sneaking, throwing smokes or baiting him still 
 ending, so `rival_met` can be more than the endings added up. A new game has no Kade. He adds nothing to the Ledger of the Night beyond what any fight does: letting him go is mercy
 like any other spare, and running from him makes the same noise as running from anyone.
 
+## The city hears
+
+At the end of every night, knocked out or not, what you did there can reach the city's factions and move your
+reputation with them, the same reputation the game's own events, trades and perks use. NER moves these:
+
+| What you did that night | Faction | Amount |
+|---|---|---|
+| Spared, fed or helped someone (the Ledger's mercy) | Lower level | +0.25 each |
+| Robbed a stranger, or finished off people who gave up | Lower level | -0.25 each |
+| Paid a bribe, handed over smokes, or paid a claimant (the Ledger's debts) | Black market | +0.25 each |
+| Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
+| Beat the Annex boss | Security | +0.5 |
+| A loud night in the Annex (half the district heard you) | Security | -0.75 |
+| Beat the Foundry boss, whichever it is | Upper level | +0.5 |
+| Beat the slag leader, the workers' boss, in the Foundry | Revolution | -0.5 |
+
+Each faction settles at most once a night, and only if it hears: a rolled chance of 40%, plus 5% per point of the
+night's noise up to +30%, plus 15% on its own turf (the Sump for the lower level, the Annex for security, the Foundry
+for the upper level and the revolution) or 20% for the black market when you met the peddler that night, minus up to
+30% as a faction loses interest in this week's gains (gains only), halved for a gain when you were in the same area the night
+before, and never below 10% or above 90%. A night nobody hears changes nothing and logs nothing. Heard, the amount is
+rolled between 75% and 125% of the table and capped at 1.5 points per faction per night. Gains also have a weekly
+budget of 2.0 points per faction (the week is the game's day / 7) and stop at a standing of 100; losses are never cut by
+either, so a bad night that is heard always costs. The amounts sit on the trade scale (a 200-credit sale is +0.5), well under the
+game's own events. Each change logs its own night log line saying who heard.
+
+The city's standing also colors three scenes, each only past 50 either way:
+
+- The peddler, at black market 50 or more, greets you as a regular (and is friendly); at -50 or less keeps the cart
+  half shut (and is wary). Neither ever refuses to trade; a robbery that night still wins over both.
+- A patrol, at security -50 or less, is calling your name and the hide check is 12; at 50 or more they look away and
+  it is 5; otherwise it stays 8.
+- In a standoff against rogue enforcers only, at security 50 or more, you can talk them down: a d20 check against 7
+  that sends them off like a bribe, without paying, or starts the fight.
+
+At a standing of 0 nothing here changes a night. Your save keeps the weekly budget in `memory.rep_week`,
+`memory.rep_gain_lower`, `memory.rep_gain_black`, `memory.rep_gain_security` and `memory.rep_gain_upper` (gains this
+week, in hundredths), and the last night's area in `memory.rep_last_area` (1 Sump, 2 Annex, 3 Foundry).
+
 ## Testing
 
 From the `ExpeditionFramework` folder:
@@ -85,12 +124,19 @@ row, and checks that each listed option gets offered, plus the packing and Gunsm
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
-The last four rows of `sim.json` use memory. The first (Sump) carries it from night to night, starting empty, and checks
+The last five rows of `sim.json` use memory. The first (Sump) carries it from night to night, starting empty, and checks
 that the ledger totals grow. The second (Annex) does not carry: it starts every night with high totals, so the boss's
 "again" lines come up. The third plays Annex nights in a row from no rival, so an enforcer has to walk away and Kade
 has to come back, be beaten and sometimes win or run; its minimums fail if his run-off, defeat or knock-out record
 goes missing. The fourth plays Foundry nights in a row after you let Kade go once, and requires `memory.rival_spared`
 to stay at 1: if he ever gave up, the surrender would be recorded as a second spare and the row would fail.
+The fifth plays Annex nights in a row with a random player and checks the reputation memory: the lower level's weekly
+gain has to land (at least 1) and never pass the budget of 200, security's and the black market's stay within it, the
+upper level gains nothing in the Annex, and the last area is the Annex. The simulator's `game.day` is 0, so the week
+never turns over and the budget is what's under test. The `sim.json` bridge sets one reputation for every row, and every
+committed row plays at 0, so the reads past 50 either way are checked on scratch copies with the bridge set to
+`"rep.security": 80, "rep.black_market": 80` (talk-down and trading get offered), to -80 for both, and to
+`"rep.lower_level": 150` on a carried Sump row (no gain is ever booked above 100).
 The rows before these start every run with an empty save, so the rival never changes the balance table below.
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
@@ -137,3 +183,5 @@ The Sump with a handmade gun is somewhat easier than the original. Other rows ar
 - The Ledger of the Night is new. It only adds lines; nothing that decides a fight, a search or loot reads it.
 - The rival, Kade, is new. Until a rogue enforcer walks away from you nothing changes; after that he can take the
   place of a room fight in the Annex or the Foundry.
+- NER nights move the player's faction reputation (the original had none), as in "The city hears". Every balance row
+  above plays at a standing of 0, where nothing that decides a night reads it.

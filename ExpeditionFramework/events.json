@@ -169,6 +169,19 @@
             "failure": [ { "say": { "text": "ne_smokes_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
+        // Security's own deserters hear your name out when the city's security likes you: offered only against a group
+        // that is all enforcers and only at a standing of 50 or more, so no balance row ever sees it. Success sends them
+        // off the way a bribe does, without a credit paid; it goes through nobody's run_off, so none of them becomes
+        // the rival from it.
+        {
+          "id": "talk_down", "label": "ne_action_talk_down", "info": [ { "text": "ne_action_talk_down_info" } ], "group": "tactics",
+          "when": "game.rep.security >= 50 && all_enemies(target.#enforcer)",
+          "check": {
+            "die": 20, "dc": 7,
+            "success": [ { "say": { "text": "ne_talk_down_ok", "tone": "good" } } ],
+            "failure": [ { "say": { "text": "ne_talk_down_fail", "tone": "bad" } }, { "fight_now": {} } ]
+          }
+        },
         {
           "id": "bait", "label": "ne_action_bait", "info": [ { "icon": "item" }, { "text": "ne_action_bait_info", "args": [ "item.name" ] } ], "group": "tactics",
           "when": "count_enemies() >= 2 && any_enemy(target.#human)",
@@ -223,6 +236,9 @@
           "id": "finish", "label": "ne_surrender_finish", "info": [ { "text": "ne_surrender_finish_info", "tone": "bad" } ], "group": "attack",
           "do": [
             { "add": { "var": "run.ledger_greed", "value": 1 } },
+            // run.rep_robbed counts only what the lower level resents. run.ledger_greed also counts slot pulls and heavy
+            // bags, so settling the lower level from it would punish nights that took nothing from anyone.
+            { "add": { "var": "run.rep_robbed", "value": 1 } },
             { "alarm": 2 },
             { "say": { "text": "ne_surrender_finished", "tone": "bad" } },
             { "for_each": { "in": "surrendered", "do": [
@@ -317,7 +333,7 @@
         },
         {
           "id": "rob", "label": "ne_event_stranger_rob", "group": "attack",
-          "do": [ { "add": { "var": "run.ledger_greed", "value": 1 } } ],
+          "do": [ { "add": { "var": "run.ledger_greed", "value": 1 } }, { "add": { "var": "run.rep_robbed", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 9,
             "success": [
@@ -419,7 +435,11 @@
 
     "patrol": {
       "text": "ne_event_patrol_intro",
-      "enter": [ { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } } ],
+      "enter": [
+        { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } },
+        { "if": { "when": "game.rep.security <= -50", "then": [ { "say": { "text": "ne_event_patrol_hunting", "tone": "bad" } } ] } },
+        { "if": { "when": "game.rep.security >= 50", "then": [ { "say": { "text": "ne_event_patrol_lax", "tone": "hint" } } ] } }
+      ],
       "choices": [
         {
           "id": "smoke", "label": "ne_event_patrol_smoke", "info": [ { "icon": "item" }, { "text": "ne_event_patrol_smoke_info", "args": [ "item.name" ] } ], "group": "tactics",
@@ -431,8 +451,9 @@
         },
         {
           "id": "wait", "label": "ne_event_patrol_wait", "info": [ { "text": "ne_event_patrol_wait_info" } ], "group": "tactics",
+          // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise.
           "check": {
-            "die": 20, "dc": 8,
+            "die": 20, "dc": "game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8",
             "success": [
               { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
               { "alarm": -4 },
@@ -793,12 +814,25 @@
     "peddler": {
       "text": "ne_event_peddler_intro",
       "enter": [
+        { "set": { "var": "run.rep_peddler", "value": 1 } },
         { "set": { "var": "run.peddler_refuses", "value": 0 } },
         { "set": { "var": "run.peddler_wary", "value": 0 } },
         { "set": { "var": "run.peddler_gone", "value": 0 } },
         { "set": { "var": "run.peddler_dealt", "value": 0 } },
         { "set": { "var": "run.peddler_food", "value": 0 } },
         { "set": { "var": "run.peddler_smokes", "value": 0 } },
+        // The black market's standing colors the peddler before tonight's events do; a robbery tonight still wins
+        // below, since that cond comes after. Neither branch refuses trade: standing changes terms and words, never
+        // whether the cart opens. A regular does not set run.peddler_friendly: that flag arms the 30% tip-off branch below,
+        // and arming it here would stack a second greeting on the same visit. At a standing of 0 (every balance row) nothing here runs. These sit after the resets
+        // above, which would otherwise clear run.peddler_wary again.
+        { "if": { "when": "game.rep.black_market >= 50 && !run.peddler_robbed", "then": [
+          { "say": { "text": "ne_event_peddler_regular", "tone": "good" } }
+        ] } },
+        { "if": { "when": "game.rep.black_market <= -50 && !run.peddler_robbed", "then": [
+          { "set": { "var": "run.peddler_wary", "value": 1 } },
+          { "say": { "text": "ne_event_peddler_cold", "tone": "bad" } }
+        ] } },
         { "cond": [
           { "when": "run.peddler_robbed", "do": [
             { "set": { "var": "run.peddler_refuses", "value": "dice(1, 100) <= 50" } },

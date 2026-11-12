@@ -866,3 +866,20 @@ ne_rival_again_beaten,又是凯德，被你打倒的地方还缠着胶带。你�
 ne_rival_again_won,又是凯德。上次他占了你的上风，走进来的样子像是笃定这次也一样。
 ne_rival_again_spared,又是凯德。你放过他一次，他到现在也没想明白这让你成了什么样的人。
 ne_rival_again_fled,又是凯德。上次他从你面前逃走了，这次他不跑了。
+# Reputation: the night reaches the city ({0} is the amount), and the city's standing reaches the night
+ne_rep_up_lower,消息在下层区传开了。那底下有人欠你一个人情。（{0}）
+ne_rep_down_lower,消息在下层区传开了。他们知道你拿了什么，又是从谁手里拿的。（{0}）
+ne_rep_up_black,夜市的贩子们听说你做买卖很实在。（{0}）
+ne_rep_down_black,那个小贩的朋友们听说了你对他们同行干的事。（{0}）
+ne_rep_up_security,安保部门听说你替他们收拾了附楼的烂摊子。（{0}）
+ne_rep_down_security,安保部门听说附楼闹出了大动静，也知道是谁的靴子踩在里面。（{0}）
+ne_rep_up_upper,铸造厂的老板们听说了是谁清空了他们的车间。（{0}）
+ne_rep_down_revolution,占领铸造厂的工人们听说了你对他们的人做了什么。（{0}）
+ne_event_peddler_regular,“我认得你这双靴子，也知道它们付得起钱。”对方朝手推车点了点头，让你过去。
+ne_event_peddler_cold,“我认得你这双靴子。”对方把手推车只敞开了一半，钱袋也藏得严严实实。
+ne_event_patrol_hunting,他们在队伍里一路喊着一个名字。是你的名字。
+ne_event_patrol_lax,他们没怎么认真找。有人吩咐过他们别太较真。
+ne_action_talk_down,劝他们退下
+ne_action_talk_down_info,说出几个安保部门里的名字。他们也许会听
+ne_talk_down_ok,你报出那几个名字。他们面面相觑，然后原路退了回去。
+ne_talk_down_fail,你报出那几个名字。报错了。

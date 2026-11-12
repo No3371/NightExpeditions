@@ -136,7 +136,7 @@
     "ne_sump": {
       "extends": "night_area",
       "title": "ne_sump_title",
-      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200 },
+      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1 },
       "pools": {
         "fights": ["rats", "scav", "knifer", "rats_scav"],
         "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
@@ -147,7 +147,7 @@
       "extends": "night_area",
       "title": "ne_annex_title",
       "unlocked_by": "ne_sump",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1 },
       "pools": {
         "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter"],
         "bosses": ["ne_enemy_lockdown", "ne_enemy_riot_captain", "ne_enemy_drone_swarm"],
@@ -158,7 +158,7 @@
       "extends": "night_area",
       "title": "ne_foundry_title",
       "unlocked_by": "ne_annex",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1 },
       "pools": {
         "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],

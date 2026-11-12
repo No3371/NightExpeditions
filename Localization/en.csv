@@ -866,3 +866,20 @@ ne_rival_again_beaten,Kade again, taped up where you put him down. He got up aft
 ne_rival_again_won,Kade again. He had the better of you last time, and he walks in like he expects it again.
 ne_rival_again_spared,Kade again. You let him walk once, and he still hasn't decided what that makes you.
 ne_rival_again_fled,Kade again. Last time he ran from you. He isn't running now.
+# Reputation: the night reaches the city ({0} is the amount), and the city's standing reaches the night
+ne_rep_up_lower,Word gets around the underlevel. Somebody down there owes you one. ({0})
+ne_rep_down_lower,Word gets around the underlevel. They know what you took and who you took it from. ({0})
+ne_rep_up_black,The night traders heard you deal straight. ({0})
+ne_rep_down_black,The peddler's friends heard what you did to one of their own. ({0})
+ne_rep_up_security,Security heard you cleaned up their mess in the annex. ({0})
+ne_rep_down_security,Security heard the annex go loud, and whose boots were in it. ({0})
+ne_rep_up_upper,The plant's owners heard who cleared their floor. ({0})
+ne_rep_down_revolution,The crews who took the plant heard what you did to theirs. ({0})
+ne_event_peddler_regular,"I know your boots, and I know they pay." They nod you over to the cart.
+ne_event_peddler_cold,"I know your boots." They keep the cart half shut and the purse out of sight.
+ne_event_patrol_hunting,They are calling a name down the line. Yours.
+ne_event_patrol_lax,They are not looking hard. Someone told them not to.
+ne_action_talk_down,Talk them down
+ne_action_talk_down_info,Name names in security. They might listen
+ne_talk_down_ok,You say the names. They look at each other and go back the way they came.
+ne_talk_down_fail,You say the names. The wrong ones.

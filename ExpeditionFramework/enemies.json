@@ -729,6 +729,8 @@
         "armor": 1,
         "bleeds": 1,
         "bribe": 0,
+        // rep_rev: the slag leader is the workers' boss; beating him costs revolution standing at night end, the owners' bosses don't.
+        "rep_rev": 1,
         "drop_chance": 100,
         "drop_credits": 0,
         "weak_flash": 0

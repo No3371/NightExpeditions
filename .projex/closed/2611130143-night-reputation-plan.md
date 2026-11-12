@@ -1,11 +1,14 @@
 # Night Reputation: nights settle into the city's factions, and the city answers back
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Fable 5.1 (plan step, orchestrated)
 > **Parent:** 2611122348-night-reputation-proposal.md
 > **Source:** 2611122348-night-reputation-proposal.md (Status `Draft`, not `Complete (Accepted)` — see Notes § Deviation)
 > **Related Projex:** 2611122249-night-ledger-sprint.md (ledger counters, totals, rival this builds on) | 2611130031-night-ledger-rival-plan.md (memory-row and baseline-compare pattern) | 2611120240-content-expansion-synthesis-eval.md
 > **Worktree:** Yes — base checkout is dirty (untracked `.projex/` docs) and `projex/sprint/2611122249-night-ledger` still exists (branch deletion is hook-blocked). Same pattern as the ledger sprint: `.projexwt/` worktree, squash-close into `master`.
+> **Completed:** 2026-11-13
+> **Walkthrough:** 2611130143-night-reputation-walkthrough.md
+> **Log:** 2611130143-night-reputation-log.md
 
 ---
 

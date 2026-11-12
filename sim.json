@@ -189,7 +189,10 @@
                   "expect": { "rival_met": { "min": 50 }, "rival_fled": { "min": 55 }, "rival_spared": { "max": 1 }, "rival_beaten": { "min": 25 }, "rival_won": { "min": 15 }, "rival_last": { "min": 1, "max": 4 } } } },
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "greedy", "runs": 2000, "seed": 2004,
       "memory": { "start": { "rival_met": 1, "rival_spared": 1, "rival_last": 2 }, "carry": true,
-                  "expect": { "rival_met": { "min": 50 }, "rival_fled": { "min": 55 }, "rival_spared": 1, "rival_beaten": { "min": 25 }, "rival_won": { "min": 25 } } } }
+                  "expect": { "rival_met": { "min": 50 }, "rival_fled": { "min": 55 }, "rival_spared": 1, "rival_beaten": { "min": 25 }, "rival_won": { "min": 25 } } } },
+    { "area": "ne_annex", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 2005,
+      "memory": { "carry": true,
+                  "expect": { "rep_week": 0, "rep_last_area": 2, "rep_gain_lower": { "min": 1, "max": 200 }, "rep_gain_security": { "max": 200 }, "rep_gain_black": { "max": 200 }, "rep_gain_upper": 0 } } }
   ],
   "expect": {
     "offered": [

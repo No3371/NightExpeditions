@@ -349,6 +349,36 @@
       ], "color": "8c8577" } }
     ],
 
+    // Night reputation. rep_settle turns one faction's pending change (n, in hundredths) into run.rep_out, the amount
+    // that reaches the game, or 0. The faction hears with a rolled chance: 40, plus 5 per point of noise up to 30, plus
+    // home (its own turf), minus fading interest for a gain only (spent / 5, up to 30, spent being this week's gain x100),
+    // halved for a gain when last night's settle was the same area, clamped 10..90. Heard, the amount is n x 0.75..1.25, capped at
+    // +-150 (1.5 points, under any client event); a gain is cut to the week's remaining budget of 200 and to 0 at a
+    // standing of 100 or more; a loss is never cut by fading, the weekly budget or the ceiling, or consequences stop being real (it still has to be
+    // heard). Everything draws from the run's
+    // random at run_end, after play is over, so the night itself is unchanged; the next night in an ef-sim row starts
+    // from a shifted stream, which is why the balance table is compared against a reseeded control rather than byte for byte.
+    // A per-kill settle (every enforcer -1 security) was rejected: farmable and it spams the night log.
+    "rep_settle": {
+      "params": { "n": 0, "home": 0, "spent": 0, "cur": 0 },
+      "do": [
+        { "set": { "var": "run.rep_out", "value": 0 } },
+        { "if": { "when": "arg.n != 0", "then": [
+          { "set": { "var": "run.rep_chance", "value": "40 + min(30, run.ledger_noise * 5) + arg.home - (arg.n > 0 ? min(30, arg.spent / 5) : 0)" } },
+          { "if": { "when": "arg.n > 0 && memory.rep_last_area == run.area_no", "then": [
+            { "set": { "var": "run.rep_chance", "value": "run.rep_chance / 2" } }
+          ] } },
+          { "set": { "var": "run.rep_chance", "value": "clamp(run.rep_chance, 10, 90)" } },
+          { "if": { "when": "dice(1, 100) <= run.rep_chance", "then": [
+            { "set": { "var": "run.rep_out", "value": "clamp(arg.n * (74 + dice(1, 51)) / 100, -150, 150)" } },
+            { "if": { "when": "run.rep_out > 0", "then": [
+              { "set": { "var": "run.rep_out", "value": "arg.cur >= 100 ? 0 : min(run.rep_out, max(0, 200 - arg.spent))" } }
+            ] } }
+          ] } }
+        ] } }
+      ]
+    },
+
     // What someone who gave up hands over to walk away. The surrendered enemy is self.
     "spare": [
       { "say": { "text": "ne_surrender_spared", "args": ["self.name"] } },

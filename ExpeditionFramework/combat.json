@@ -380,6 +380,7 @@
               { "if": { "when": "run.boss_fight", "then": [
                 { "set": { "var": "run.boss_fight", "value": 0 } },
                 { "set": { "var": "run.cleared", "value": 1 } },
+                { "set": { "var": "run.rep_rev_boss", "value": "role.boss.rep_rev" } },
                 { "set": { "var": "run.searches", "value": 0 } },
                 { "say": { "text": "{area}_jackpot", "tone": "good" } },
                 { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
