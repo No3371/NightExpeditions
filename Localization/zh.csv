@@ -771,6 +771,18 @@ ne_surrender_spared,{0} 掏空口袋把东西留给你，倒退着消失在黑�
 ne_surrender_finished,你没有放对方活着离开。动静小不了。
 ne_surrender_tip_room,临走前对方回头看了一眼。“下个房间有 {0}，自己当心。”
 ne_surrender_tip_boss,临走前对方回头看了一眼。“守在最后一个房间的是 {0}。祝你好运。”
+ne_down_soft_0,{0} 蜷缩着倒下，没再起来，还有呼吸。
+ne_down_soft_1,{0} 摔在地上爬不起来。只是昏过去了，没死。
+ne_down_soft_2,{0} 顺着墙滑坐下去，翻着白眼，还在喘气。
+ne_down_soft_boss,{0} 倒下后再没起来。不管对方在这里管着什么，今晚都管不了了。
+ne_subdued_prompt,昏倒在你脚边：{0}。
+ne_subdued_strip,拿走对方的装备
+ne_subdued_strip_info,趁人之危。对方醒来后可能会来找你
+ne_subdued_leave,随对方去吧
+ne_subdued_leave_info,空手离开
+ne_subdued_stripped,趁对方昏迷，你把值钱的东西搜刮一空。
+ne_subdued_left,你跨过对方，任其躺在原地，还在喘气。
+ne_subdued_finished,对方再也没醒过来。动静小不了。
 ne_rumor_wrong,守在这里的根本不是 {0}。街头的风声有误。
 ne_boss_heard,老远就听见你的动静了。{0} 早已严阵以待，就等你上门。
 ne_boss_heard_guard,老远就听见你的动静了。{0} 早已严阵以待，旁边还跟着 {1}。
@@ -865,6 +877,7 @@ ne_rival_again_beaten,又是凯德，被你打倒的地方还缠着胶带。你�
 ne_rival_again_won,又是凯德。上次他占了你的上风，走进来的样子像是笃定这次也一样。
 ne_rival_again_spared,又是凯德。你放过他一次，他到现在也没想明白这让你成了什么样的人。
 ne_rival_again_fled,又是凯德。上次他从你面前逃走了，这次他不跑了。
+ne_rival_again_subdued,又是凯德。上次你把他打倒却没要他的命，他还没想好该不该谢你。
 # Reputation: the night reaches the city ({0} is the amount), and the city's standing reaches the night
 ne_rep_up_lower,消息在下层区传开了。那底下有人欠你一个人情。（{0}）
 ne_rep_down_lower,消息在下层区传开了。他们知道你拿了什么，又是从谁手里拿的。（{0}）

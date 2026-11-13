@@ -223,6 +223,10 @@
           "weight": 3
         },
         {
+          "item": "heavy_pistol_ammo_nl",
+          "weight": 1
+        },
+        {
           "item": "sec_keycard",
           "weight": 2
         },

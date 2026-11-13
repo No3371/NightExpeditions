@@ -22,6 +22,14 @@
     ]
   },
 
+  // NER's own stun weapons count as non-lethal through the same tag any pack can give its items
+  // (item_stats tags add up across packs). Combat logic only ever reads the tag or the stuns stat, never item ids.
+  "item_stats": {
+    "tazer": { "tags": ["non_lethal"] },
+    "stun_baton": { "tags": ["non_lethal"] },
+    "stun_gun": { "tags": ["non_lethal"] }
+  },
+
   "values": {
     "haul": "max(0, run.depth - 1) * 25",
     "sick": "player.sick_mod",
@@ -214,7 +222,7 @@
     // rival_fled, rival_spared, rival_beaten and rival_won count how those meetings ended; rival_last is the latest
     // ending (1 he ran, 2 you let him go, 3 you put him down, 4 he beat you). An enforcer you kill before then never
     // becomes him, and Kade himself never gives up, so beaten only comes from a later night and spared only from the
-    // first. Whatever changes play needs rival_met > 0 on a night that started that way (run.rival_seen covers the night
+    // first. memory.rival_soft is 1 when the latest time you put him down was a non-lethal hit (enemies.json). Whatever changes play needs rival_met > 0 on a night that started that way (run.rival_seen covers the night
     // he first walks away), so until he exists a night plays exactly as it did before the rival.
     "rival_outcome": {
       "params": { "outcome": 0 },
@@ -259,6 +267,7 @@
         { "when": "memory.rival_met == 1 && memory.rival_last == 1", "text": "ne_rival_back_fled" },
         { "when": "memory.rival_met == 1 && memory.rival_last == 2", "text": "ne_rival_back_spared" },
         { "when": "memory.rival_met == 1", "text": "ne_rival_back_won" },
+        { "when": "memory.rival_last == 3 && memory.rival_soft", "text": "ne_rival_again_subdued" },
         { "when": "memory.rival_last == 3", "text": "ne_rival_again_beaten" },
         { "when": "memory.rival_last == 4", "text": "ne_rival_again_won" },
         { "when": "memory.rival_last == 2", "text": "ne_rival_again_spared" },
@@ -398,6 +407,28 @@
       ] } },
       { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 2 } } ] } },
       { "if": { "when": "self.#rival", "then": [ { "rival_outcome": { "outcome": 2 } } ] } }
+    ],
+
+    // Anyone knocked out cold in the fight just won (list subdued) waits on the player. Called from combat_end, and from
+    // the surrender choices when both happened, since one event replaces another.
+    "subdued_check": [
+      { "if": { "when": "list_size(subdued) > 0", "then": [
+        { "say": { "text": "ne_subdued_prompt", "args": [ { "list": "subdued" } ] } },
+        { "event": "subdued" }
+      ] } }
+    ],
+    // Robbing someone out cold. The subdued enemy is self. They wake up and may come back later tonight, like someone
+    // who ran (the peddler can't: the cart is left behind).
+    "subdued_strip": [
+      { "add": { "var": "run.subdued", "value": 1 } },
+      { "drop": {} },
+      { "if": { "when": "!self.#cart", "then": [ { "list_add": { "list": "fled" } } ] } },
+      { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 2 } } ] } }
+    ],
+    // Leaving someone out cold where they fell. The subdued enemy is self.
+    "subdued_leave": [
+      { "add": { "var": "run.subdued", "value": 1 } },
+      { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 2 } } ] } }
     ],
 
     "hazard": [

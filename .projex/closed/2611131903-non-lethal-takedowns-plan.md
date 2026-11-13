@@ -1,10 +1,13 @@
 # Non-Lethal Takedowns
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (projex plan subagent)
 > **Parent:** 2611131842-non-lethal-takedowns-proposal.md
 > **Source:** 2611131842-non-lethal-takedowns-proposal.md (Complete (Accepted); nine answers + pack-extensibility requirement recorded in it)
 > **Related Projex:** 2611130143-night-reputation-plan.md (closed) | 2611130031-night-ledger-rival-plan.md (closed) | 2611120214-combat-depth-foes-and-bosses-imagine.md
+> **Completed:** 2026-11-13
+> **Walkthrough:** 2611131903-non-lethal-takedowns-walkthrough.md
+> **Log:** 2611131903-non-lethal-takedowns-log.md
 > **Worktree:** Yes (base checkout has untracked `.projex/` docs; previous NER sprints used a `.projexwt/` worktree)
 
 ---

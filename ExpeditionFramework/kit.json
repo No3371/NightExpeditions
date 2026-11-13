@@ -245,7 +245,8 @@
           { "if": { "when": "run.rep_out < 0", "then": [
             { "reputation": { "faction": "black_market", "value_x100": "run.rep_out", "night_log": { "text": "ne_rep_down_black", "args": ["run.$rep"] } } }
           ] } },
-          { "rep_settle": { "n": "run.turf_security ? (run.cleared ? 50 : 0) - (run.ledger_noise >= 12 ? 75 : 0) : 0", "home": "run.turf_security ? 15 : 0", "spent": "memory.rep_gain_security", "cur": "game.rep.security" } },
+          // Security also likes clean work: someone put down and left alive (run.subdued), and nobody killed, adds 25 once a night.
+          { "rep_settle": { "n": "run.turf_security ? (run.cleared ? 50 : 0) + (run.subdued > 0 && run.kills_human == 0 ? 25 : 0) - (run.ledger_noise >= 12 ? 75 : 0) : 0", "home": "run.turf_security ? 15 : 0", "spent": "memory.rep_gain_security", "cur": "game.rep.security" } },
           { "if": { "when": "run.rep_out > 0", "then": [
             { "add": { "var": "memory.rep_gain_security", "value": "run.rep_out" } },
             { "reputation": { "faction": "security", "value_x100": "run.rep_out", "night_log": { "text": "ne_rep_up_security", "args": ["run.$rep"] } } }

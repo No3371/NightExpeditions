@@ -28,8 +28,8 @@ alarm value reads them, so they leave the balance table below as it was.
 
 | Count | Goes up when you |
 |---|---|
-| Mercy (`run.ledger_mercy`) | spare someone who surrendered, give the stranger something or share food with them, feed animals in a standoff, or hand back what someone came to claim |
-| Greed (`run.ledger_greed`) | finish someone who surrendered, rob the stranger or the peddler, pay for a slot pull (the free ticket doesn't count), or search on with six or more finds already in the bag |
+| Mercy (`run.ledger_mercy`) | spare someone who surrendered, give the stranger something or share food with them, feed animals in a standoff, or hand back what someone came to claim, or leave someone you knocked out where they fell |
+| Greed (`run.ledger_greed`) | finish someone who surrendered, take the gear of or finish someone you knocked out, rob the stranger or the peddler, pay for a slot pull (the free ticket doesn't count), or search on with six or more finds already in the bag |
 | Noise (`run.ledger_noise`) | raise the alarm, by every point raised. It never goes down, even when the alarm does |
 | Debts (`run.ledger_debts`) | pay a bribe or offer smokes in a standoff, or have someone come for what you took. Handing it back settles one |
 
@@ -63,13 +63,43 @@ place of whoever was there, at most once a night: about one night in four there.
 meeting ended (he ran, you let him go, you put him down, or he got the better of you), and the first time he comes back
 he gives his name. He fights like any rogue enforcer, with two differences: he is never caught off guard, so an ambush
 gets no free turn on him, and he never gives up. Hurt, he runs or shouts for help instead. When you put him down he
-lives, and he comes back another night.
+lives, and he comes back another night. If the hit that put him down was non-lethal, his next line notes you
+didn't kill him.
 
 Your save keeps him in `memory.rival_met` (the nights you met him), `memory.rival_fled`, `memory.rival_spared`,
-`memory.rival_beaten` and `memory.rival_won` (how those meetings ended) and `memory.rival_last` (the latest ending). A
+`memory.rival_beaten` and `memory.rival_won` (how those meetings ended), `memory.rival_last` (the latest ending) and
+`memory.rival_soft` (1 when the latest time you put him down was a non-lethal hit, otherwise 0). A
 meeting you got past by bribing, sneaking, throwing smokes or baiting him still counts in `rival_met` but records no
 ending, so `rival_met` can be more than the endings added up. A new game has no Kade. He adds nothing to the Ledger of the Night beyond what any fight does: letting him go is mercy
 like any other spare, and running from him makes the same noise as running from anyone.
+
+## Non-lethal takedowns
+
+A hit is soft when it comes from a gun or a round tagged `non_lethal`, a melee weapon tagged `non_lethal` or with the
+`stuns` stat (tazer, stun baton, stun gun), or bare fists and a gun butt. A soft round takes armor off first and then
+halves what is left, and may stun. A person who is not a boss and not Kade, brought to 0 health by a soft hit, is out
+cold, not dead: they give no kill and drop nothing yet. Animals and machines are still only stunned, and a boss put down
+softly gets its own line but otherwise goes down as before (it counts as a kill and drops its loot).
+
+After a won fight, you choose what to do with everyone you knocked out (after the surrender choice, when both
+happened):
+
+| Choice | Ledger | City | Kade | Comes back | Loot |
+|---|---|---|---|---|---|
+| Take their gear | Greed +1 | Lower level -0.25 | An enforcer walks away: he can become Kade | Yes, like someone who ran | Yes |
+| Leave them be | Mercy +1 | Nothing | An enforcer walks away: he can become Kade | No | None |
+| Finish it | Greed +1, alarm +2 | Lower level -0.25 | Counts as a kill | No | Yes |
+
+Each choice counts once for the whole group. Leaving the fight any other way (losing, fleeing, running with smoke, being
+knocked out) counts nothing: no mercy, no kill. In the Annex, a night with at least one person left alive that way and
+nobody killed adds +0.25 to security once at the end of the night. Enforcers rarely carry 10mm non-lethal rounds.
+
+### Making an item non-lethal from another pack
+
+Combat never names an item. Add `{"item_stats": {"my_taser": {"tags": ["non_lethal"]}}}` in that pack's own data
+(melee items also need `melee` and `sides`), and its hits knock people out: no change to NER or the framework. NER does
+the same for `tazer`, `stun_baton` and `stun_gun`; Gunsmith Expansion's `gsx_ll_pistol` and `gsx_riot_gun` already work
+this way.
 
 ## The city hears
 
@@ -79,11 +109,12 @@ reputation with them, the same reputation the game's own events, trades and perk
 | What you did that night | Faction | Amount |
 |---|---|---|
 | Spared, fed or helped someone (the Ledger's mercy) | Lower level | +0.25 each |
-| Robbed a stranger, or finished off people who gave up | Lower level | -0.25 each |
+| Robbed a stranger, finished off people who gave up, or robbed or finished someone you knocked out | Lower level | -0.25 each |
 | Paid a bribe or handed over smokes in a standoff | Black market | +0.25 each |
 | Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
 | Beat the Annex boss | Security | +0.5 |
 | A loud night in the Annex (half the district heard you) | Security | -0.75 |
+| In the Annex, knocked someone out and killed nobody | Security | +0.25 |
 | Beat the Foundry boss, whichever it is | Upper level | +0.5 |
 | Beat the slag leader, the workers' boss, in the Foundry | Revolution | -0.5 |
 
@@ -124,11 +155,11 @@ row, and checks that each listed option gets offered, plus the packing and Gunsm
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
-The last five rows of `sim.json` use memory. The first (Sump) carries it from night to night, starting empty, and checks
+The last six rows of `sim.json` use memory. The first (Sump) carries it from night to night, starting empty, and checks
 that the ledger totals grow. The second (Annex) does not carry: it starts every night with high totals, so the boss's
 "again" lines come up. The third plays Annex nights in a row from no rival, so an enforcer has to walk away and Kade
 has to come back, be beaten and sometimes win or run; its minimums fail if his run-off, defeat or knock-out record
-goes missing. The fourth plays Foundry nights in a row after you let Kade go once, and requires `memory.rival_spared`
+goes missing, and it requires `memory.rival_soft` to stay 0, since a knife-and-gun kit never puts him down softly. The fourth plays Foundry nights in a row after you let Kade go once, and requires `memory.rival_spared`
 to stay at 1: if he ever gave up, the surrender would be recorded as a second spare and the row would fail.
 The fifth plays Annex nights in a row with a random player and checks the reputation memory: the lower level's weekly
 gain has to land (at least 1) and never pass the budget of 200, security's and the black market's stay within it, the
@@ -137,6 +168,9 @@ never turns over and the budget is what's under test. The `sim.json` bridge sets
 committed row plays at 0, so the reads past 50 either way are checked on scratch copies with the bridge set to
 `"rep.security": 80, "rep.black_market": 80` (talk-down and trading get offered), to -80 for both, and to
 `"rep.lower_level": 150` on a carried Sump row (no gain is ever booked above 100).
+The sixth plays Annex nights in a row with a fictional melee item, `pack_baton`, that is tagged `non_lethal` in the
+kit and has no `stuns`: it stands in for another pack's item, so only the tag can make its hits soft. Kade has to be
+beaten at least once and `memory.rival_soft` has to end at 1.
 The rows before these start every run with an empty save, so the rival never changes the balance table below.
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
@@ -148,15 +182,18 @@ brings 8 to 16 rounds: SMG and shotgun 4 ammo items, handmade gun 3, at 4 rounds
 
 | Area and gun | Careful KO | Careful clear | Pushing KO | Pushing clear | Original (same order) |
 |---|---|---|---|---|---|
-| Sump, SMG | 2 | 92 | 2 | 97 | 2, 91, 3, 96 |
-| Sump, handmade | 7 | 42.5 | 21 | 62 | 9, 36, 23, 58 |
-| Annex, SMG | 15 | 41 | 30 | 53 | 14, 40, 30, 54 |
-| Annex, shotgun | 13 | 46 | 25.5 | 61 | 13, 44, 25, 62 |
-| Annex, handmade | 18 | 3.5 | 47 | 5.5 | 21, 2, 49, 3 |
-| Foundry, SMG | 20.5 | 32 | 37.5 | 45 | 19, 32, 35, 47 |
-| Foundry, shotgun | 17 | 39 | 30 | 56 | 17, 39, 30, 56 |
+| Sump, SMG | 2 | 92.5 | 2.5 | 97 | 2, 91, 3, 96 |
+| Sump, handmade | 6.5 | 42.5 | 20 | 63.5 | 9, 36, 23, 58 |
+| Annex, SMG | 14.5 | 39.5 | 30 | 53.5 | 14, 40, 30, 54 |
+| Annex, shotgun | 14.5 | 46.5 | 25.5 | 61 | 13, 44, 25, 62 |
+| Annex, handmade | 19 | 4 | 46.5 | 5.5 | 21, 2, 49, 3 |
+| Foundry, SMG | 19 | 34 | 37 | 45 | 19, 32, 35, 47 |
+| Foundry, shotgun | 17 | 39 | 31 | 54.5 | 17, 39, 30, 56 |
 
 The Sump with a handmade gun is somewhat easier than the original. Other rows are within a few points.
+
+Non-lethal takedowns leave these rows exactly as they were before them: the careful and pushing players carry a knife,
+so they never punch or use a gun butt, and a lethal knife blow is never soft.
 
 ## Differences from the original
 
@@ -180,6 +217,10 @@ The Sump with a handmade gun is somewhat easier than the original. Other rows ar
 - With Gunsmith Expansion installed, its loot joins the tables in `loot.json`: reload and steel ammo in supplies and
   scavenger and enforcer drops, its ammo, parts and weapon crates in drops and the arms table, and a rare collector crate
   from the Foundry bosses. Crates open at home with Gunsmith's own odds. Without Gunsmith these entries never roll.
+- A soft round takes armor off first and then halves what is left (the original halved first, then took armor).
+- A person (not a boss, not Kade) knocked out by a non-lethal hit is down, not dead, and you choose what to do with them
+  afterwards; see "Non-lethal takedowns". Fists and a gun butt knock people out. Enforcers rarely carry 10mm non-lethal
+  rounds.
 - The Ledger of the Night is new. It only adds lines; nothing that decides a fight, a search or loot reads it.
 - The rival, Kade, is new. Until a rogue enforcer walks away from you nothing changes; after that he can take the
   place of a room fight in the Annex or the Foundry.

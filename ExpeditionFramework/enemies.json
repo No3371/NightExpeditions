@@ -360,7 +360,11 @@
       "behavior": "rival",
       "drops": "ne_drop_enforcer",
       "on": {
-        "defeated": [ { "rival_outcome": { "outcome": 3 } } ]
+        // Runs inside the same damage as the kit's defeated hook, so run.soft is still this hit's.
+        "defeated": [
+          { "set": { "var": "memory.rival_soft", "value": "run.soft" } },
+          { "rival_outcome": { "outcome": 3 } }
+        ]
       }
     },
     "ne_enemy_lockdown": {

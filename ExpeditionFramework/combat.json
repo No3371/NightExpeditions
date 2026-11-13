@@ -15,27 +15,35 @@
       ] } ] } }
     ],
 
-    "land_hit": [
-      { "damage": { "amount": "run.dmg", "armor": "ignore" } },
-      { "after_hit": {} }
-    ],
+    // run.soft is 1 only while this hit's damage lands, so the kit's defeated hook (which fires inside damage) can tell a
+    // non-lethal takedown from a kill. Every other path that could defeat someone sees 0.
+    "land_hit": {
+      "params": { "soft": 0 },
+      "do": [
+        { "set": { "var": "run.soft", "value": "arg.soft" } },
+        { "damage": { "amount": "run.dmg", "armor": "ignore" } },
+        { "set": { "var": "run.soft", "value": 0 } },
+        { "after_hit": {} }
+      ]
+    },
 
     "shot_hit": [
       { "set": { "var": "run.dmg", "value": "val.gun_damage + (val.heavy_gun && run.close ? 2 : 0)" } },
       { "set": { "var": "run.stun", "value": 0 } },
+      { "if": { "when": "run.natural == 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
+      { "set": { "var": "run.dmg", "value": "max(1, run.dmg - (item.round_ap ? 0 : val.armor))" } },
+      // A soft round loses half of what gets through armor, so it lands at about half a normal hit.
       { "if": { "when": "item.round_soft", "then": [
         { "set": { "var": "run.dmg", "value": "max(1, run.dmg / 2)" } },
         { "set": { "var": "run.stun", "value": "dice(1, 2) == 2" } }
       ] } },
-      { "if": { "when": "run.natural == 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
-      { "set": { "var": "run.dmg", "value": "max(1, run.dmg - (item.round_ap ? 0 : val.armor))" } },
       { "say": { "cases": [
         { "when": "run.natural == 20", "text": "ne_shot_hit_crit", "args": ["target.name", "run.dmg"], "tone": "good" },
         { "when": "run.dmg * 2 >= target.max_hp", "text": "ne_shot_hit_heavy", "args": ["target.name", "run.dmg"] },
         { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_shot_hit_solid", "args": ["target.name", "run.dmg"] },
         { "text": "ne_shot_hit_light", "args": ["target.name", "run.dmg"] }
       ] } },
-      { "land_hit": {} }
+      { "land_hit": { "soft": "item.round_soft" } }
     ],
 
     "start_swing": [
@@ -48,7 +56,7 @@
     ],
 
     "swing_hit": {
-      "params": { "sides": 3, "stuns": 0 },
+      "params": { "sides": 3, "stuns": 0, "soft": 0 },
       "do": [
         { "set": { "var": "run.dmg", "value": "max(1, dice(1, arg.sides) * (run.natural == 20 ? 2 : 1) - val.armor)" } },
         { "set": { "var": "run.stun", "value": "arg.stuns && dice(1, 2) == 2" } },
@@ -58,7 +66,7 @@
           { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_melee_hit_solid", "args": ["target.name", "run.dmg", "run.$weapon"] },
           { "text": "ne_melee_hit_light", "args": ["target.name", "run.dmg", "run.$weapon"] }
         ] } },
-        { "land_hit": {} }
+        { "land_hit": { "soft": "arg.soft" } }
       ]
     },
 
@@ -200,7 +208,8 @@
           "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
           "check": {
             "die": 20, "mod": "item.bonus + val.melee_mod", "dc": "val.defense", "fail_at": 1,
-            "success": [ { "swing_hit": { "sides": "item.sides", "stuns": "item.stuns" } } ],
+            // Tag first: any pack opts a weapon in with item_stats tags ["non_lethal"]; stuns covers stun weapons that only carry the stat.
+            "success": [ { "swing_hit": { "sides": "item.sides", "stuns": "item.stuns", "soft": "item.#non_lethal || item.stuns" } } ],
             "failure": [ { "swing_miss": {} } ]
           },
           "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]
@@ -223,7 +232,8 @@
           ],
           "check": {
             "die": 20, "mod": "val.melee_mod - 1", "dc": "val.defense", "fail_at": 1,
-            "success": [ { "swing_hit": { "sides": 3 } } ],
+            // Fists and a gun butt knock people out.
+            "success": [ { "swing_hit": { "sides": 3, "soft": 1 } } ],
             "failure": [ { "swing_miss": {} } ]
           },
           "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]
@@ -338,6 +348,7 @@
           { "clear_status": { "to": "player", "id": "cover" } },
           { "clear_status": { "to": "player", "id": "exposed" } },
           { "list_clear": "surrendered" },
+          { "list_clear": "subdued" },
           { "say": { "text": "ne_round", "args": ["run.turn"], "tone": "heading" } }
         ],
 
@@ -346,9 +357,24 @@
         ],
 
         "defeated": [
-          { "add": { "var": "run.kills", "value": 1 } },
-          { "say": { "text": "{self}_down", "variants": 2, "tone": "good" } },
-          { "drop": {} },
+          // A person put down by a soft hit (run.soft, set by land_hit around its damage) is out cold, not dead: no kill and no
+          // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
+          // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.
+          { "cond": [
+            { "when": "run.soft && self.#human && !self.#boss && !self.#rival", "do": [
+              { "say": { "text": "ne_down_soft", "variants": 3, "args": ["self.name"], "tone": "good" } },
+              { "list_add": { "list": "subdued" } }
+            ] },
+            { "do": [
+              { "add": { "var": "run.kills", "value": 1 } },
+              { "add": { "var": "run.kills_human", "value": "self.#human && !self.#rival" } },
+              { "say": { "cases": [
+                { "when": "run.soft && self.#human && self.#boss", "text": "ne_down_soft_boss", "args": ["self.name"], "tone": "good" },
+                { "text": "{self}_down", "variants": 2, "tone": "good" }
+              ] } },
+              { "drop": {} }
+            ] }
+          ] },
           { "if": { "when": "self.#human", "then": [
             { "for_each": {
               "where": "target.#human && !target.#boss && dice(1, 100) <= (target.hp * 10 <= target.max_hp * 6 ? 30 : 10)",
@@ -368,6 +394,7 @@
           { "cond": [
             { "when": "!run.won", "do": [
               { "list_clear": "surrendered" },
+              { "list_clear": "subdued" },
               { "set": { "var": "run.searches", "value": 0 } },
               { "if": { "when": "run.boss_fight", "then": [
                 { "retreat": {} },
@@ -387,10 +414,14 @@
                 { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 101)) / 100", "deeper": 0 } },
                 { "ledger_final": {} }
               ] } },
-              { "if": { "when": "list_size(surrendered) > 0", "then": [
-                { "say": { "text": "ne_surrender_prompt", "args": [ { "list": "surrendered" } ] } },
-                { "event": "surrender" }
-              ] } }
+              // One event replaces another, so the subdued choice waits for the surrender choice (see events.json).
+              { "cond": [
+                { "when": "list_size(surrendered) > 0", "do": [
+                  { "say": { "text": "ne_surrender_prompt", "args": [ { "list": "surrendered" } ] } },
+                  { "event": "surrender" }
+                ] },
+                { "do": [ { "subdued_check": {} } ] }
+              ] }
             ] }
           ] }
         ]

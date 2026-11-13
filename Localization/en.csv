@@ -771,6 +771,18 @@ ne_surrender_spared,{0} empties their pockets for you and backs away into the da
 ne_surrender_finished,You don't let them walk. It isn't quiet.
 ne_surrender_tip_room,At the last moment they look back. "Next room over, there's {0}. Watch yourself."
 ne_surrender_tip_boss,At the last moment they look back. "The last room's held by {0}. Good luck."
+ne_down_soft_0,{0} folds up and stays down, still breathing.
+ne_down_soft_1,{0} hits the floor and doesn't get up. Out cold, not dead.
+ne_down_soft_2,{0} slumps against the wall, eyes rolled back. Still breathing.
+ne_down_soft_boss,{0} goes down and doesn't get up. Whatever they ran here, they're done running it tonight.
+ne_subdued_prompt,Out cold at your feet: {0}.
+ne_subdued_strip,Take their gear
+ne_subdued_strip_info,Robbing the helpless. They'll wake up and may come looking
+ne_subdued_leave,Leave them be
+ne_subdued_leave_info,Walk away with nothing
+ne_subdued_stripped,While they sleep it off you take anything worth having.
+ne_subdued_left,You step over them and leave them where they fell, still breathing.
+ne_subdued_finished,They never wake up. It isn't quiet.
 ne_rumor_wrong,This isn't {0}'s room after all. Word on the street was wrong.
 ne_boss_heard,They heard you coming a long way off. {0} is dug in and ready for you.
 ne_boss_heard_guard,They heard you coming a long way off. {0} is dug in and ready, and {1} is here too.
@@ -865,6 +877,7 @@ ne_rival_again_beaten,Kade again, taped up where you put him down. He got up aft
 ne_rival_again_won,Kade again. He had the better of you last time, and he walks in like he expects it again.
 ne_rival_again_spared,Kade again. You let him walk once, and he still hasn't decided what that makes you.
 ne_rival_again_fled,Kade again. Last time he ran from you. He isn't running now.
+ne_rival_again_subdued,Kade again. Last time you put him down without killing him, and he still hasn't decided whether to thank you for it.
 # Reputation: the night reaches the city ({0} is the amount), and the city's standing reaches the night
 ne_rep_up_lower,Word gets around the underlevel. Somebody down there owes you one. ({0})
 ne_rep_down_lower,Word gets around the underlevel. They know what you took and who you took it from. ({0})

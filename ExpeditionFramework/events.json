@@ -230,7 +230,8 @@
           "do": [
             { "add": { "var": "run.ledger_mercy", "value": 1 } },
             { "for_each": { "in": "surrendered", "do": [ { "bind": { "self": "target", "do": [ { "spare": {} } ] } } ] } },
-            { "list_clear": "surrendered" }
+            { "list_clear": "surrendered" },
+            { "subdued_check": {} }
           ]
         },
         {
@@ -244,9 +245,53 @@
             { "say": { "text": "ne_surrender_finished", "tone": "bad" } },
             { "for_each": { "in": "surrendered", "do": [
               { "add": { "var": "run.kills", "value": 1 } },
+              { "add": { "var": "run.kills_human", "value": 1 } },
               { "bind": { "self": "target", "do": [ { "drop": {} } ] } }
             ] } },
-            { "list_clear": "surrendered" }
+            { "list_clear": "surrendered" },
+            { "subdued_check": {} }
+          ]
+        }
+      ]
+    },
+
+    // Someone you knocked out cold (list subdued) lies at your feet after the fight. Every choice costs something: their
+    // gear is robbing the helpless and they may come back for you, leaving them gives up the loot, finishing it is loud.
+    // Leaving the fight any other way leaves them out of the ledger (combat_end clears the list).
+    "subdued": {
+      "choices": [
+        {
+          "id": "strip", "label": "ne_subdued_strip", "info": [ { "text": "ne_subdued_strip_info", "tone": "bad" } ], "group": "explore",
+          "do": [
+            { "add": { "var": "run.ledger_greed", "value": 1 } },
+            { "add": { "var": "run.rep_robbed", "value": 1 } },
+            { "say": "ne_subdued_stripped" },
+            { "for_each": { "in": "subdued", "do": [ { "bind": { "self": "target", "do": [ { "subdued_strip": {} } ] } } ] } },
+            { "list_clear": "subdued" }
+          ]
+        },
+        {
+          "id": "leave_be", "label": "ne_subdued_leave", "info": [ { "text": "ne_subdued_leave_info" } ], "group": "explore",
+          "do": [
+            { "add": { "var": "run.ledger_mercy", "value": 1 } },
+            { "say": "ne_subdued_left" },
+            { "for_each": { "in": "subdued", "do": [ { "bind": { "self": "target", "do": [ { "subdued_leave": {} } ] } } ] } },
+            { "list_clear": "subdued" }
+          ]
+        },
+        {
+          "id": "finish_off", "label": "ne_surrender_finish", "info": [ { "text": "ne_surrender_finish_info", "tone": "bad" } ], "group": "attack",
+          "do": [
+            { "add": { "var": "run.ledger_greed", "value": 1 } },
+            { "add": { "var": "run.rep_robbed", "value": 1 } },
+            { "alarm": 2 },
+            { "say": { "text": "ne_subdued_finished", "tone": "bad" } },
+            { "for_each": { "in": "subdued", "do": [
+              { "add": { "var": "run.kills", "value": 1 } },
+              { "add": { "var": "run.kills_human", "value": 1 } },
+              { "bind": { "self": "target", "do": [ { "drop": {} } ] } }
+            ] } },
+            { "list_clear": "subdued" }
           ]
         }
       ]
