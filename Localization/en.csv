@@ -909,5 +909,5 @@ ne_event_stranger_known_intro,A figure by a dead lantern looks up and grins. "I 
 ne_event_stranger_away_intro,A figure by a dead lantern sees you coming and slips off into the dark. Word about you got down here first.
 ne_event_stranger_hear,Hear them out
 ne_event_stranger_hear_info,They know what is ahead
-ne_event_stranger_known_room,"Next room over, there's {0}. Thought you should know."
-ne_event_stranger_known_boss,"The last room's held by {0}. Go careful."
+ne_event_stranger_known_room,"""Next room over, there's {0}. Thought you should know."""
+ne_event_stranger_known_boss,"""The last room's held by {0}. Go careful."""
