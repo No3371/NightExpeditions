@@ -1,6 +1,6 @@
 # Night Reputation Reads: Stranger and Forecast (Stage 3)
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (projex plan subagent, orchestrated)
 > **Parent:** 2611122348-night-reputation-proposal.md
 > **Source:** 2611122348-night-reputation-proposal.md (Complete (Accepted); § Reads, § Recommendation stage 3) + human decisions for stage 3 (2026-11-13, via orchestrator)
