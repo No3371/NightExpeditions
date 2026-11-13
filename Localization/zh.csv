@@ -844,7 +844,6 @@ ne_ledger_log_debts,那一晚，你的名字记进了别人的账本。
 ne_ledger_log_noise,那一晚，半个城区都听见了你的动静。
 ne_ledger_log_quiet,你悄无声息地来，又悄无声息地走。
 ne_ledger_log_even,平平常常的一夜，没什么要清算的。
-ne_ledger_log_down,那一晚你没能自己走出来，带着的东西也没能出来。
 # Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
 ne_ledger_boss_greed_again,以前你就总是拿得比需要的多，今晚也不例外。{0} 身上的东西，是你今晚还没拿到的。
 ne_ledger_boss_mercy_again,这已经不是你第一次、也不是第二次放人走了。可这些在 {0} 面前一文不值。

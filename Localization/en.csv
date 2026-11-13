@@ -844,7 +844,6 @@ ne_ledger_log_debts,Your name went into someone's book that night.
 ne_ledger_log_noise,Half the district heard you that night.
 ne_ledger_log_quiet,You came and went without a sound.
 ne_ledger_log_even,A night like any other. Nothing left to settle.
-ne_ledger_log_down,You did not walk out of that night, and what you carried did not either.
 # Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
 ne_ledger_boss_greed_again,You've reached for more than you need before, and tonight was no different. {0} is all that's left to take.
 ne_ledger_boss_mercy_again,This isn't the first time you've let someone walk away, or the second. None of it counts for anything with {0}.

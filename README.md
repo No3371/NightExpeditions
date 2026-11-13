@@ -39,8 +39,8 @@ Three places read the night back, each taking the first case that holds:
   debts, and noise (8 or more, unless the boss already heard you coming). A night with none of these adds no line.
 - **Final room:** when the boss is beaten, or when you search the room the boss left. The same order, with noise at 12
   or more, then a quiet night (noise 3 or less), then an even one.
-- **Night log:** a line after the night's own. A knocked-out night always gets its own; otherwise the same order as the
-  final room.
+- **Night log:** a line after the night's own, in the same order as the final room. A knocked-out night already
+  says what was lost, so its ledger line only says how you played (never "quiet").
 
 ### Across nights
 
@@ -80,7 +80,7 @@ reputation with them, the same reputation the game's own events, trades and perk
 |---|---|---|
 | Spared, fed or helped someone (the Ledger's mercy) | Lower level | +0.25 each |
 | Robbed a stranger, or finished off people who gave up | Lower level | -0.25 each |
-| Paid a bribe, handed over smokes, or paid a claimant (the Ledger's debts) | Black market | +0.25 each |
+| Paid a bribe or handed over smokes in a standoff | Black market | +0.25 each |
 | Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
 | Beat the Annex boss | Security | +0.5 |
 | A loud night in the Annex (half the district heard you) | Security | -0.75 |

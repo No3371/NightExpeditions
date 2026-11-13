@@ -338,7 +338,6 @@
     ],
     "ledger_log": [
       { "night_log": { "cases": [
-        { "when": "run.outcome_knocked_out", "text": "ne_ledger_log_down" },
         { "when": "run.ledger_mercy >= 1 && run.ledger_greed >= 3", "text": "ne_ledger_log_mixed" },
         { "when": "run.ledger_greed >= 3", "text": "ne_ledger_log_greed" },
         { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_log_mercy" },

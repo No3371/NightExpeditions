@@ -144,6 +144,7 @@
           "do": [
             { "set": { "var": "run.bribe_paid", "value": "val.bribe" } },
             { "add": { "var": "run.ledger_debts", "value": 1 } },
+            { "add": { "var": "run.rep_paid", "value": 1 } },
             { "credits": "-run.bribe_paid" }
           ],
           "check": {
@@ -162,7 +163,7 @@
           "id": "smokes", "label": "ne_action_smokes", "info": [ { "icon": "item" }, { "text": "ne_action_smokes_info", "args": [ "item.name" ] } ], "group": "tactics",
           "when": "all_enemies(target.#human)",
           "uses": { "select": "#smokes", "each": false, "consume": 1 },
-          "do": [ { "add": { "var": "run.ledger_debts", "value": 1 } } ],
+          "do": [ { "add": { "var": "run.ledger_debts", "value": 1 } }, { "add": { "var": "run.rep_paid", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 6,
             "success": [ { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
