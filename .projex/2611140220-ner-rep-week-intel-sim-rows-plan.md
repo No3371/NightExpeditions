@@ -1,6 +1,6 @@
 # NER: Reputation, Week and Intel Sim Rows + README Fixes
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan step)
 > **Parent:** 2611140152-ef-ner-next-steps-proposal.md
 > **Source:** 2611140152-ef-ner-next-steps-proposal.md (Track A "NER follow-up" + Track F, NER part). Order "verify first" confirmed by the human 2026-11-14.
