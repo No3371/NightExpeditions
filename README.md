@@ -4,7 +4,7 @@ Night Expeditions rebuilt as data on the [Expedition Framework](../ExpeditionFra
 it Night Expeditions is in `ExpeditionFramework/*.json` and `Localization/`. `src/ModEntry.cs` is an empty IMod class, there only
 because the game lists a mod only if it ships a DLL with one. `dotnet build -c Release` builds it and installs the mod.
 
-Status: 0.1.0. The content loads and plays in the simulator. It has not been played in the game.
+Status: 0.1.0. The content loads and plays in the simulator and in the game.
 
 The original Night Expeditions mod is separate and unchanged. Both add the same three destinations, so enable only one.
 
@@ -169,33 +169,38 @@ row, and checks that each listed option gets offered, plus the packing and Gunsm
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
-The last six rows of `sim.json` use memory. The first (Sump) carries it from night to night, starting empty, and checks
-that the ledger totals grow. The second (Annex) does not carry: it starts every night with high totals, so the boss's
-"again" lines come up. The third plays Annex nights in a row from no rival, so an enforcer has to walk away and Kade
-has to come back, be beaten and sometimes win or run; its minimums fail if his run-off, defeat or knock-out record
-goes missing, and it requires `memory.rival_soft` to stay 0, since a knife-and-gun kit never puts him down softly. The fourth plays Foundry nights in a row after you let Kade go once, and requires `memory.rival_spared`
-to stay at 1: if he ever gave up, the surrender would be recorded as a second spare and the row would fail.
-The fifth plays Annex nights in a row with a random player and checks the reputation memory: the lower level's weekly
-gain has to land (at least 1) and never pass the budget of 200, security's and the black market's stay within it, the
-upper level gains nothing in the Annex, and the last area is the Annex. The simulator's `game.day` is 0, so the week
-never turns over and the budget is what's under test. The `sim.json` bridge sets one reputation for every row, and every
-committed row plays at 0, so the reads past 50 either way are checked on scratch copies with the bridge set to
-`"rep.security": 80, "rep.black_market": 80` (talk-down and trading get offered), to -80 for both, and to
-`"rep.lower_level": 150` on a carried Sump row (no gain is ever booked above 100).
-The stranger's reads are checked the same way at 80, -80 and 0, with a bot whose first rules act only in the
-stranger's scene (the scratch copy gives that event its own scene name). `ef-sim` rolls no map cards, so the cards
-are checked on a scratch copy whose `intel(word_…) > 0` guards are forced true: the alarm starts at 2 and each
-area's `word_*` pools get scheduled; with the guards left alone nothing is.
-The sixth plays Annex nights in a row with a fictional melee item, `pack_baton`, that is tagged `non_lethal` in the
-kit and has no `stuns`: it stands in for another pack's item, so only the tag can make its hits soft. Kade has to be
-beaten at least once and `memory.rival_soft` has to end at 1.
-The rows before these start every run with an empty save, so the rival never changes the balance table below.
+The rows from seed 2001 on test memory, reputation and the map cards. The first 23 start every run with an empty save,
+reputation 0, day 0 and no map cards, so nothing below changes the balance table.
+The first eight carry or seed memory. Sump, carried from empty: the ledger totals grow. Annex, not carried, starting
+every night with high totals: the boss's "again" lines come up. Annex in a row from no rival: an enforcer walks away,
+Kade comes back, is beaten and sometimes wins or runs, and `memory.rival_soft` stays 0 (a knife-and-gun kit never puts
+him down softly). Foundry in a row after you let Kade go once: `memory.rival_spared` stays 1 (a surrender would count
+as a second spare). Annex in a row with a random player: the lower level's weekly gain lands (at least 1) and never
+passes the budget of 200, security's and the black market's stay within it, the upper level gains nothing, and the
+last area is the Annex; the row plays day 0, so its week never turns over. Then three Annex rows with `pack_baton`, a
+fictional melee item tagged `non_lethal` with no `stuns`, standing in for another pack's item: careful, Kade is beaten
+at least once and `memory.rival_soft` ends at 1; greedy, a soft takedown books security gain (at least 1, at most
+200); the finisher bot, which kills what it downs, keeps security's gain within the budget.
+The last eight use the row keys `game`, `days`, `intel` and `expect` (see the framework's testing docs). Two Annex rows
+set security and the black market to 80 and to -80 and roll the map cards: at 80 the black market's card shows and
+security's never does, at -80 the other way round, and the boss and rooms forecasts show at least once; the in-run
+standing reads past 50 are played but not asserted. A carried Sump row at lower-level 150 shows the lower level's card and never books a
+gain (none above 100); a Sump row at -80 shows neither the lower level's nor the black market's card. An Annex row
+plays nights in a row from day 6: the week counter moves on (`memory.rep_week` at least 1; not which week) and the
+upper level never moves. A Foundry row plays nights in a row: the upper level only gains and the revolution only loses.
+Two Annex rows pin the weekly budget. At day 14 with `memory.rep_week` seeded 0 and `memory.rep_gain_upper` seeded 150,
+the first night starts week 2 and clears every budget: `memory.rep_week` ends at exactly 2 and the upper level's budget
+at exactly 0 (the Annex gives it nothing to gain). That row stays on day 14, so its result doesn't depend on the run
+count. With the day unchanged, security's and the lower level's budgets seeded at 150 never drop and never pass 200,
+and the week stays 0.
+The stranger's reads at 80, -80 and 0 are still checked by hand on a scratch copy with a bot whose first rules act
+only in the stranger's scene (the copy gives that event its own scene name).
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
 
 ## Balance against the original
 
-Percent of runs, from 4000 simulated runs per row. The original's numbers are from its README. Each simulated player
+Percent of runs, from 4000 simulated runs per row (`--runs 4000`; the rows in `sim.json` default to 2000). The original's numbers are from its README. Each simulated player
 brings 8 to 16 rounds: SMG and shotgun 4 ammo items, handmade gun 3, at 4 rounds an item.
 
 | Area and gun | Careful KO | Careful clear | Pushing KO | Pushing clear | Original (same order) |

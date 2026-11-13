@@ -1,8 +1,11 @@
 # NER: Reputation, Week and Intel Sim Rows + README Fixes
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan step)
 > **Parent:** 2611140152-ef-ner-next-steps-proposal.md
+> **Completed:** 2026-11-14
+> **Walkthrough:** 2611140220-ner-rep-week-intel-sim-rows-walkthrough.md
+> **Log:** 2611140220-ner-rep-week-intel-sim-rows-log.md
 > **Source:** 2611140152-ef-ner-next-steps-proposal.md (Track A "NER follow-up" + Track F, NER part). Order "verify first" confirmed by the human 2026-11-14.
 > **Related Projex:** 2611140220-ef-sim-reach-and-item-guard-plan.md (EF `.projex/`, **Requires** — merged into EF `main` first) | 2611140132-ef-ner-capability-boundaries-explore.md | 2611132234-night-reputation-reads-walkthrough.md (scratch-copy checks this turns into rows)
 > **Worktree:** Yes
