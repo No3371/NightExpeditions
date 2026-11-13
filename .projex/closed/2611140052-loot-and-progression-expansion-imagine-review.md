@@ -3,7 +3,7 @@
 > **Status:** Complete
 > **Reviewer:** Claude Opus 5.5
 > **Parent:** 2611120214-loot-and-progression-expansion-imagine.md
-> **Targets:** 1 | **Related Projex:** 2611120214-loot-and-progression-expansion-imagine.md | 2611120240-content-expansion-synthesis-eval.md | 2611120214-new-destinations-imagine.md | 2611122348-night-reputation-proposal.md
+> **Targets:** 1 | **Related Projex:** 2611120214-loot-and-progression-expansion-imagine.md | 2611120240-content-expansion-synthesis-eval.md | 2611120214-new-destinations-imagine.md | 2611122348-night-reputation-proposal.md | 2611140112-loot-and-progression-proposal.md
 
 ---
 
@@ -70,7 +70,7 @@ The loot imagination's directions (key rooms, commissions, rigs, trophies/fence,
 - [x] Fix D1: keycards are already spent by the `door` event; reframe sealed rooms as a second keycard sink (save vs spend), and note map gating reads memory/game, not inventory.
 - [x] Add a short "Hooks into what exists now" section: ledger, reputation (fence/peddler terms), non-lethal `strip` gear, forecast cards, ef-sim limits (no intel, no rep seeding per row).
 - [x] Update Draws From to EF `docs/` pages (`items.md`, `memory.md`, `intel.md`, `expressions.md`).
-- [ ] Then a Proposal for the first slice when the user picks one.
+- [x] Then a Proposal for the first slice: 2611140112-loot-and-progression-proposal.md, rejected by the human 2026-11-14 (no permanent loot boost wanted).
 
 ---
 
