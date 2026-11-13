@@ -895,3 +895,19 @@ ne_action_talk_down,劝他们退下
 ne_action_talk_down_info,说出几个安保部门里的名字。他们也许会听
 ne_talk_down_ok,你报出那几个名字。他们面面相觑，然后原路退了回去。
 ne_talk_down_fail,你报出那几个名字。报错了。
+ne_forecast_word_security_title,安保今晚在清查九号附楼
+ne_forecast_word_security_desc,你的名字在他们的名单上。他们两人一组，打着手电在走廊里巡查。
+ne_forecast_word_security_help,今晚：警戒从 2 开始，路上很可能会碰到一支巡逻队
+ne_forecast_word_security_start,安保的手电光扫过走廊。他们已经在找你了。
+ne_forecast_word_black_title,有小贩在打听你
+ne_forecast_word_black_desc,夜市的贩子们知道你付钱爽快。今晚他们中有人在这里做生意。
+ne_forecast_word_black_help,今晚：路上很可能会遇到小贩
+ne_forecast_word_lower_title,集水坑里有人知道你的名字
+ne_forecast_word_lower_desc,下层区传上来消息：有个朋友会在里面等你，有话要告诉你。
+ne_forecast_word_lower_help,今晚：路上很可能会遇到一个认识你的陌生人
+ne_event_stranger_known_intro,一个身影坐在熄灭的提灯旁，抬头看见你，咧嘴一笑。“我认得你。你在下面照应过我们的人。听我说两句。”
+ne_event_stranger_away_intro,一个身影坐在熄灭的提灯旁，看见你走近，便悄悄溜进了黑暗里。关于你的消息比你先传到了这里。
+ne_event_stranger_hear,听对方说
+ne_event_stranger_hear_info,对方知道前面有什么
+ne_event_stranger_known_room,“隔壁房间有 {0}。觉得你该知道。”
+ne_event_stranger_known_boss,“守在最后一个房间的是 {0}。小心点。”

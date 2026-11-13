@@ -1,11 +1,14 @@
 # Night Reputation Reads: Stranger and Forecast (Stage 3)
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (projex plan subagent, orchestrated)
 > **Parent:** 2611122348-night-reputation-proposal.md
 > **Source:** 2611122348-night-reputation-proposal.md (Complete (Accepted); § Reads, § Recommendation stage 3) + human decisions for stage 3 (2026-11-13, via orchestrator)
 > **Related Projex:** 2611130143-night-reputation-plan.md (closed, stages 1+2) | 2611130143-night-reputation-walkthrough.md | 2611131903-non-lethal-takedowns-walkthrough.md
 > **Worktree:** Yes (base checkout has untracked `.projex/` idea docs; stale `projex/sprint/2611122249-night-ledger` branch exists; previous NER executions used `.projexwt/`)
+> **Completed:** 2026-11-14
+> **Walkthrough:** 2611132234-night-reputation-reads-walkthrough.md
+> **Log:** 2611132234-night-reputation-reads-log.md
 
 ---
 

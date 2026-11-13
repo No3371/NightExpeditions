@@ -353,12 +353,35 @@
       ]
     },
 
+    // The lower level's standing, past 50 either way, changes who you meet. At 50 or more they know you: no begging,
+    // they tell you what is ahead (the way someone you spared does) and robbing them is still your call. At -50 or less
+    // they slip away before you reach them and only moving on is offered; this is the one read that takes choices
+    // away, where the peddler and the patrol only change terms. Between the two the scene is unchanged.
     "stranger": {
-      "text": "ne_event_stranger_intro",
-      "enter": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ],
+      "text": { "cases": [
+        { "when": "game.rep.lower_level >= 50", "text": "ne_event_stranger_known_intro" },
+        { "when": "game.rep.lower_level <= -50", "text": "ne_event_stranger_away_intro" },
+        { "text": "ne_event_stranger_intro" }
+      ] },
+      "enter": [
+        { "if": { "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ] } }
+      ],
       "choices": [
         {
+          "id": "hear_out", "label": "ne_event_stranger_hear", "info": [ { "text": "ne_event_stranger_hear_info" } ], "group": "explore",
+          "when": "game.rep.lower_level >= 50",
+          "do": [ { "cond": [
+            { "when": "run.depth + 1 >= run.rooms", "do": [ { "say": { "text": "ne_event_stranger_known_boss", "args": ["role.boss.name"], "tone": "hint" } } ] },
+            { "do": [
+              { "schedule": { "pool": "events", "at": "run.depth + 1", "then": [
+                { "say": { "text": "ne_event_stranger_known_room", "args": [ { "text": "ne_forecast_{run.$scheduled}_name" } ], "tone": "hint" } }
+              ] } }
+            ] }
+          ] } ]
+        },
+        {
           "id": "give", "label": "ne_event_stranger_give", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_give_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50",
           "uses": { "select": "#medicine", "order": "item.heal_count * item.heal_sides", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
@@ -369,6 +392,7 @@
         },
         {
           "id": "food", "label": "ne_event_stranger_food", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_food_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50",
           "uses": { "select": "#food", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
@@ -379,6 +403,7 @@
         },
         {
           "id": "rob", "label": "ne_event_stranger_rob", "group": "attack",
+          "when": "game.rep.lower_level > -50",
           "do": [ { "add": { "var": "run.ledger_greed", "value": 1 } }, { "add": { "var": "run.rep_robbed", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 9,

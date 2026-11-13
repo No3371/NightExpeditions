@@ -3,7 +3,7 @@
 > **Status:** Complete (Accepted)
 > **Author:** Claude Opus 5.5
 > **Parent:** User
-> **Related Projex:** 2611130143-night-reputation-plan.md | 2611130143-night-reputation-walkthrough.md | 2611122249-night-ledger-sprint.md | 2611120240-content-expansion-synthesis-eval.md | 2611120214-room-events-npcs-narrative-imagine.md
+> **Related Projex:** 2611130143-night-reputation-plan.md | 2611130143-night-reputation-walkthrough.md | 2611132234-night-reputation-reads-plan.md | 2611132234-night-reputation-reads-walkthrough.md | 2611122249-night-ledger-sprint.md | 2611120240-content-expansion-synthesis-eval.md | 2611120214-room-events-npcs-narrative-imagine.md
 
 ---
 

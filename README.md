@@ -128,7 +128,7 @@ budget of 2.0 points per faction (the week is the game's day / 7) and stop at a 
 either, so a bad night that is heard always costs. The amounts sit on the trade scale (a 200-credit sale is +0.5), well under the
 game's own events. Each change logs its own night log line saying who heard.
 
-The city's standing also colors three scenes, each only past 50 either way:
+The city's standing also colors four scenes, each only past 50 either way:
 
 - The peddler, at black market 50 or more, greets you as a regular (and is friendly); at -50 or less keeps the cart
   half shut (and is wary). Neither ever refuses to trade; a robbery that night still wins over both.
@@ -136,6 +136,20 @@ The city's standing also colors three scenes, each only past 50 either way:
   it is 5; otherwise it stays 8.
 - In a standoff against rogue enforcers only, at security 50 or more, you can talk them down: a d20 check against 7
   that sends them off like a bribe, without paying, or starts the fight.
+- A stranger, at lower level 50 or more, knows you and doesn't beg: you can hear them out for what is in the next
+  room (or who holds the last one), and robbing them is still offered. At -50 or less they slip away before you
+  reach them, and only moving on is left.
+
+Three factions also put a card on the map, rolled with the day's other cards at 50% a day, so a change in standing
+shows on the next day's map:
+
+- Security at -50 or less, on Annex Nine: a sweep. The alarm starts at 2 and a patrol waits at a random room on the
+  way (with the hunting patrol's hide check of 12).
+- Black market at 50 or more, on every area: a peddler waits at a random room on the way.
+- Lower level at 50 or more, on the Sump: a stranger who knows you waits at a random room on the way.
+
+A card's room only goes where the street's own room card left space, and like any forecast room it can be picked
+over first. The upper level and the revolution have no card.
 
 At a standing of 0 nothing here changes a night. Your save keeps the weekly budget in `memory.rep_week`,
 `memory.rep_gain_lower`, `memory.rep_gain_black`, `memory.rep_gain_security` and `memory.rep_gain_upper` (gains this
@@ -168,6 +182,10 @@ never turns over and the budget is what's under test. The `sim.json` bridge sets
 committed row plays at 0, so the reads past 50 either way are checked on scratch copies with the bridge set to
 `"rep.security": 80, "rep.black_market": 80` (talk-down and trading get offered), to -80 for both, and to
 `"rep.lower_level": 150` on a carried Sump row (no gain is ever booked above 100).
+The stranger's reads are checked the same way at 80, -80 and 0, with a bot whose first rules act only in the
+stranger's scene (the scratch copy gives that event its own scene name). `ef-sim` rolls no map cards, so the cards
+are checked on a scratch copy whose `intel(word_…) > 0` guards are forced true: the alarm starts at 2 and each
+area's `word_*` pools get scheduled; with the guards left alone nothing is.
 The sixth plays Annex nights in a row with a fictional melee item, `pack_baton`, that is tagged `non_lethal` in the
 kit and has no `stuns`: it stands in for another pack's item, so only the tag can make its hits soft. Kade has to be
 beaten at least once and `memory.rival_soft` has to end at 1.
@@ -224,5 +242,6 @@ so they never punch or use a gun butt, and a lethal knife blow is never soft.
 - The Ledger of the Night is new. It only adds lines; nothing that decides a fight, a search or loot reads it.
 - The rival, Kade, is new. Until a rogue enforcer walks away from you nothing changes; after that he can take the
   place of a room fight in the Annex or the Foundry.
-- NER nights move the player's faction reputation (the original had none), as in "The city hears". Every balance row
-  above plays at a standing of 0, where nothing that decides a night reads it.
+- NER nights move the player's faction reputation (the original had none), as in "The city hears", and a standing
+  past 50 either way changes a few scenes and map cards. Every balance row above plays at a standing of 0, where
+  nothing that decides a night reads it.

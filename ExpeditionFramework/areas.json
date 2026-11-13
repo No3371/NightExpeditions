@@ -77,6 +77,22 @@
           "description": "ne_forecast_{run.$pick}_desc",
           "effect": "ne_forecast_{run.$pick}_help",
           "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger"]
+        },
+        // The city's standing, past 50 either way, adds a card of its own. The event a card schedules sits in the area's
+        // pool of the same name, left empty in areas the card does not belong to: an intel slot must name one of its
+        // area's pools, and an empty pool never picks, so the card never shows there. A slot whose when fails rolls no
+        // dice, and these come after boss and rooms, so neither of those rolls differently.
+        {
+          "id": "word_security", "pool": "word_security", "chance": 50, "tone": "bad", "when": "game.rep.security <= -50",
+          "title": "ne_forecast_word_security_title", "description": "ne_forecast_word_security_desc", "effect": "ne_forecast_word_security_help"
+        },
+        {
+          "id": "word_black", "pool": "word_black", "chance": 50, "tone": "good", "when": "game.rep.black_market >= 50",
+          "title": "ne_forecast_word_black_title", "description": "ne_forecast_word_black_desc", "effect": "ne_forecast_word_black_help"
+        },
+        {
+          "id": "word_lower", "pool": "word_lower", "chance": 50, "tone": "good", "when": "game.rep.lower_level >= 50",
+          "title": "ne_forecast_word_lower_title", "description": "ne_forecast_word_lower_desc", "effect": "ne_forecast_word_lower_help"
         }
       ],
       "hud": {
@@ -140,7 +156,8 @@
       "pools": {
         "fights": ["rats", "scav", "knifer", "rats_scav"],
         "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
-        "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"]
+        "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"],
+        "word_security": [], "word_black": ["peddler"], "word_lower": ["stranger"]
       }
     },
     "ne_annex": {
@@ -151,7 +168,8 @@
       "pools": {
         "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter"],
         "bosses": ["ne_enemy_lockdown", "ne_enemy_riot_captain", "ne_enemy_drone_swarm"],
-        "events": ["stranger", "locker", "patrol", "dark", "door", "barricade", "cooler", "slots", "peddler"]
+        "events": ["stranger", "locker", "patrol", "dark", "door", "barricade", "cooler", "slots", "peddler"],
+        "word_security": ["patrol"], "word_black": ["peddler"], "word_lower": []
       }
     },
     "ne_foundry": {
@@ -162,7 +180,8 @@
       "pools": {
         "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],
-        "events": ["stranger", "locker", "patrol", "dark", "barricade", "cooler", "peddler", "vent"]
+        "events": ["stranger", "locker", "patrol", "dark", "barricade", "cooler", "peddler", "vent"],
+        "word_security": [], "word_black": ["peddler"], "word_lower": []
       }
     }
   }

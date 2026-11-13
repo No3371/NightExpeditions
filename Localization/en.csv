@@ -895,3 +895,19 @@ ne_action_talk_down,Talk them down
 ne_action_talk_down_info,Name names in security. They might listen
 ne_talk_down_ok,You say the names. They look at each other and go back the way they came.
 ne_talk_down_fail,You say the names. The wrong ones.
+ne_forecast_word_security_title,Security is sweeping the Annex tonight
+ne_forecast_word_security_desc,Your name is on their list. They are walking the halls in pairs, lights up.
+ne_forecast_word_security_help,Tonight: the alarm starts at 2, and a patrol is likely on your way
+ne_forecast_word_security_start,Security lights sweep the corridors. They are already looking for you.
+ne_forecast_word_black_title,A peddler is asking after you
+ne_forecast_word_black_desc,The night traders know you pay. One of them is working this place tonight.
+ne_forecast_word_black_help,Tonight: a peddler is likely on your way
+ne_forecast_word_lower_title,Someone in the Sump knows your name
+ne_forecast_word_lower_desc,Word came up from the underlevel: a friend will be waiting with something to tell you.
+ne_forecast_word_lower_help,Tonight: a stranger who knows you is likely on your way
+ne_event_stranger_known_intro,A figure by a dead lantern looks up and grins. "I know you. You look out for people down here. Listen a second."
+ne_event_stranger_away_intro,A figure by a dead lantern sees you coming and slips off into the dark. Word about you got down here first.
+ne_event_stranger_hear,Hear them out
+ne_event_stranger_hear_info,They know what is ahead
+ne_event_stranger_known_room,"Next room over, there's {0}. Thought you should know."
+ne_event_stranger_known_boss,"The last room's held by {0}. Go careful."
