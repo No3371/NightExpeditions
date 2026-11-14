@@ -1,6 +1,6 @@
 # NER Reputation Settle → One `rep_book` Shared Effect
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan step)
 > **Parent:** 2611140500-authoring-language-text-params-hit-context-proposal.md
 > **Source:** 2611140500-authoring-language-text-params-hit-context-proposal.md (EF `.projex/`; accepted 2026-11-14, § C1 NER result, § Balance-Proof Bar, Open Questions "Missing-sign lines")
