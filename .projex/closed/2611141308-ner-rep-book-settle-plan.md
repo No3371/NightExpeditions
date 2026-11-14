@@ -1,11 +1,14 @@
 # NER Reputation Settle → One `rep_book` Shared Effect
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan step)
 > **Parent:** 2611140500-authoring-language-text-params-hit-context-proposal.md
 > **Source:** 2611140500-authoring-language-text-params-hit-context-proposal.md (EF `.projex/`; accepted 2026-11-14, § C1 NER result, § Balance-Proof Bar, Open Questions "Missing-sign lines")
 > **Related Projex:** 2611140627-text-params-and-sim-digest-walkthrough.md (EF; C1 + `--digest` landed, digest baseline `digest2`) | 2611140627-text-params-and-sim-digest-plan.md (EF) | 2611140800-text-params-audit-fixes-patch.md (EF; digest widened) | 2611140152-ef-ner-next-steps-proposal.md (NER; track C origin) | 2611140220-ner-rep-week-intel-sim-rows-walkthrough.md (NER; rep/week rows this proof leans on)
 > **Worktree:** Yes
+> **Log:** 2611141308-ner-rep-book-settle-log.md
+> **Completed:** 2026-11-14
+> **Walkthrough:** 2611141353-ner-rep-book-settle-walkthrough.md
 > **Baseline:** EF `main` @ `2bf64dc` (C1 text params + `ef-sim run --digest`), NER `master` @ `1277ab0`. Proof files in the orchestrator's session scratchpad (`<S>` below; absolute path supplied by the orchestrator, not recorded here): `<S>/c-proof/base/NER-lint.txt`, `<S>/c-proof/base/NER-run.txt`, `<S>/c-proof/digest2/NER-digest-base.txt`.
 
 ---

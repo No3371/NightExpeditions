@@ -387,6 +387,25 @@
       ]
     },
 
+    // One faction's night settle: rep_settle, then the gain, booked into this week's memory.rep_gain_<short>, or the
+    // loss, each with its own night log line, ne_rep_up_<short> or ne_rep_down_<short>. Every faction books both signs,
+    // even one no night gives today (nothing costs the upper level or pleases the revolution): a settle block written
+    // per faction tends to leave the unused sign out, and a later source of it is then dropped without a word.
+    // $faction is the game's faction id; $short names the budget variable and the two text keys.
+    "rep_book": {
+      "params": { "$faction": "", "$short": "", "n": 0, "home": 0 },
+      "do": [
+        { "rep_settle": { "n": "arg.n", "home": "arg.home", "spent": "memory.rep_gain_{arg.$short}", "cur": "game.rep.{arg.$faction}" } },
+        { "if": { "when": "run.rep_out > 0", "then": [
+          { "add": { "var": "memory.rep_gain_{arg.$short}", "value": "run.rep_out" } },
+          { "reputation": { "faction": "{arg.$faction}", "value_x100": "run.rep_out", "night_log": { "text": "ne_rep_up_{arg.$short}", "args": ["run.$rep"] } } }
+        ] } },
+        { "if": { "when": "run.rep_out < 0", "then": [
+          { "reputation": { "faction": "{arg.$faction}", "value_x100": "run.rep_out", "night_log": { "text": "ne_rep_down_{arg.$short}", "args": ["run.$rep"] } } }
+        ] } }
+      ]
+    },
+
     // What someone who gave up hands over to walk away. The surrendered enemy is self.
     "spare": [
       { "say": { "text": "ne_surrender_spared", "args": ["self.name"] } },

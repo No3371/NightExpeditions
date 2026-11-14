@@ -886,6 +886,8 @@ ne_rep_down_black,那个小贩的朋友们听说了你对他们同行干的事�
 ne_rep_up_security,安保部门听说你替他们收拾了附楼的烂摊子。（{0}）
 ne_rep_down_security,安保部门听说附楼闹出了大动静，也知道是谁的靴子踩在里面。（{0}）
 ne_rep_up_upper,铸造厂的老板们听说了是谁清空了他们的车间。（{0}）
+ne_rep_down_upper,铸造厂的老板们听说了你在他们车间里站在哪一边。（{0}）
+ne_rep_up_revolution,占领铸造厂的工人们听说你对他们的人够意思。（{0}）
 ne_rep_down_revolution,占领铸造厂的工人们听说了你对他们的人做了什么。（{0}）
 ne_event_peddler_regular,“我认得你这双靴子，也知道它们付得起钱。”对方朝手推车点了点头，让你过去。
 ne_event_peddler_cold,“我认得你这双靴子。”对方把手推车只敞开了一半，钱袋也藏得严严实实。

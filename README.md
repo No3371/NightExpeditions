@@ -152,8 +152,9 @@ A card's room only goes where the street's own room card left space, and like an
 over first. The upper level and the revolution have no card.
 
 At a standing of 0 nothing here changes a night. Your save keeps the weekly budget in `memory.rep_week`,
-`memory.rep_gain_lower`, `memory.rep_gain_black`, `memory.rep_gain_security` and `memory.rep_gain_upper` (gains this
-week, in hundredths), and the last night's area in `memory.rep_last_area` (1 Sump, 2 Annex, 3 Foundry).
+`memory.rep_gain_lower`, `memory.rep_gain_black`, `memory.rep_gain_security`, `memory.rep_gain_upper` and
+`memory.rep_gain_revolution` (gains this week, in hundredths; the revolution's stays 0, since no night pleases it), and
+the last night's area in `memory.rep_last_area` (1 Sump, 2 Annex, 3 Foundry).
 
 ## Testing
 
