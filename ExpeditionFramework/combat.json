@@ -15,14 +15,12 @@
       ] } ] } }
     ],
 
-    // run.soft is 1 only while this hit's damage lands, so the kit's defeated hook (which fires inside damage) can tell a
-    // non-lethal takedown from a kill. Every other path that could defeat someone sees 0.
+    // The damage carries hit.soft (this hit's soft flag), which only the hooks fired inside that damage can read, so the kit's defeated hook can tell a
+    // non-lethal takedown from a kill. Any defeat that does not come from a land_hit damage sees hit.soft as 0.
     "land_hit": {
       "params": { "soft": 0 },
       "do": [
-        { "set": { "var": "run.soft", "value": "arg.soft" } },
-        { "damage": { "amount": "run.dmg", "armor": "ignore" } },
-        { "set": { "var": "run.soft", "value": 0 } },
+        { "damage": { "amount": "run.dmg", "armor": "ignore", "hit": { "soft": "arg.soft" } } },
         { "after_hit": {} }
       ]
     },
@@ -357,11 +355,11 @@
         ],
 
         "defeated": [
-          // A person put down by a soft hit (run.soft, set by land_hit around its damage) is out cold, not dead: no kill and no
+          // A person put down by a soft hit (hit.soft, carried by land_hit's damage) is out cold, not dead: no kill and no
           // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
           // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.
           { "cond": [
-            { "when": "run.soft && self.#human && !self.#boss && !self.#rival", "do": [
+            { "when": "hit.soft && self.#human && !self.#boss && !self.#rival", "do": [
               { "say": { "text": "ne_down_soft", "variants": 3, "args": ["self.name"], "tone": "good" } },
               { "list_add": { "list": "subdued" } }
             ] },
@@ -369,7 +367,7 @@
               { "add": { "var": "run.kills", "value": 1 } },
               { "add": { "var": "run.kills_human", "value": "self.#human && !self.#rival" } },
               { "say": { "cases": [
-                { "when": "run.soft && self.#human && self.#boss", "text": "ne_down_soft_boss", "args": ["self.name"], "tone": "good" },
+                { "when": "hit.soft && self.#human && self.#boss", "text": "ne_down_soft_boss", "args": ["self.name"], "tone": "good" },
                 { "text": "{self}_down", "variants": 2, "tone": "good" }
               ] } },
               { "drop": {} }
