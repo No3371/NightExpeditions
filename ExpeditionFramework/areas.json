@@ -3,7 +3,71 @@
   "rooms": {
     "entrance": { },
     "floor": { "enter": [ { "enter_floor": {} } ] },
-    "final": { "enter": [ { "enter_final": {} } ] }
+    "final": { "enter": [ { "enter_final": {} } ] },
+
+    // The Sump's set pieces: a fixed scene in place of one floor's roll, on about one night in three (sump_plain is a
+    // plain floor at weight 6 against 1 each). What an earlier room carried over: a forecast at this depth or a
+    // blown door's next_hot takes the room instead, as on a plain floor, and the night has no set piece; a late
+    // arrival (the late role) and a peddler's quiet stretch (next_quiet) wait for the next plain floor, which is the
+    // only room that rolls for them. A free search lands here as anywhere.
+    // memory.ne_sim_set_piece is for ef-sim only and is 0 in play: 1, 2 or 3 makes that set piece the only one in the
+    // pool, every night (the pinned rows at the end of sim.json).
+    "sump_plain": { "weight": 6, "when": "memory.ne_sim_set_piece == 0", "enter": [ { "enter_floor": {} } ] },
+    // A dry ledge: a breather and one search, but the next plain floor rolls +2 (run.next_mod). On the last floor
+    // before the boss it is a plain rest: the boss room never rolls the table, so the +2 and the line about the next
+    // stretch would be untrue.
+    "sump_ledge": { "when": "memory.ne_sim_set_piece == 0 || memory.ne_sim_set_piece == 1", "enter": [
+      { "enter_room": {} },
+      { "cond": [
+        { "when": "scheduled(run.depth)", "do": [ { "forecast_room": {} }, { "uncast": "late" } ] },
+        { "when": "run.next_hot", "do": [ { "hot_room": {} }, { "uncast": "late" } ] },
+        { "do": [
+          { "say": { "text": "ne_sump_ledge", "tone": "good" } },
+          { "set": { "var": "run.alarm", "value": "max(0, run.alarm - 2)" } },
+          { "set": { "var": "run.searches", "value": 1 } },
+          { "if": { "when": "run.depth < run.floors", "then": [
+            { "set": { "var": "run.next_mod", "value": 2 } },
+            { "say": { "text": "ne_sump_ledge_echo", "tone": "bad" } }
+          ] } }
+        ] }
+      ] },
+      { "floor_tail": {} }
+    ] },
+    // Rising water: the area's hazard, 1 harder, with its find on a pass by 5.
+    "sump_flood": { "when": "memory.ne_sim_set_piece == 0 || memory.ne_sim_set_piece == 2", "enter": [
+      { "enter_room": {} },
+      { "cond": [
+        { "when": "scheduled(run.depth)", "do": [ { "forecast_room": {} }, { "uncast": "late" } ] },
+        { "when": "run.next_hot", "do": [ { "hot_room": {} }, { "uncast": "late" } ] },
+        { "do": [
+          { "say": { "text": "ne_sump_flood", "tone": "bad" } },
+          { "hazard": { "harder": 1 } }
+        ] }
+      ] },
+      { "floor_tail": {} }
+    ] },
+    // A rat warren: a fight with no standoff (rats, or rats and a scav from the third room on), then their hoard.
+    // It musters and engages directly instead of calling room_fight and meet_fight, which skip Kade's turf roll and
+    // the comeback fight. That is safe here only because the Sump has no rival_turf; a set piece fight in an area
+    // with a rival (the Annex, the Foundry) must go through them, not copy this. There is no enemy_turn after the engage, so the player acts first.
+    "sump_warren": { "when": "memory.ne_sim_set_piece == 0 || memory.ne_sim_set_piece == 3", "enter": [
+      { "enter_room": {} },
+      { "cond": [
+        { "when": "scheduled(run.depth)", "do": [ { "forecast_room": {} }, { "uncast": "late" } ] },
+        { "when": "run.next_hot", "do": [ { "hot_room": {} }, { "uncast": "late" } ] },
+        { "do": [
+          { "say": { "text": "ne_sump_warren", "tone": "bad" } },
+          { "muster": { "from": ["rats", "rats_scav"] } },
+          { "set": { "var": "run.close", "value": 1 } },
+          { "engage": { "won": [
+            { "say": { "text": "ne_sump_warren_hoard", "tone": "good" } },
+            { "set": { "var": "run.searches", "value": 2 } }
+          ] } },
+          { "describe_foes": {} }
+        ] }
+      ] },
+      { "floor_tail": {} }
+    ] }
   },
 
   "encounters": {
@@ -40,6 +104,11 @@
         { "room": "floor", "count": "run.floors", "unique": false },
         { "room": "final" }
       ],
+      // At most half the rooms in map cards a day, rounded down: floor(rooms / 2), where rooms = floors + the final room.
+      // Sump 4 + 1 = 5 → 2 (set on ne_sump), Annex and Foundry 5 + 1 = 6 → 3. The cards are rolled on the map before a run
+      // lays out its rooms, where run.floors reads 0, so the number is written out: an area that changes its floors
+      // changes its intel_max with it.
+      "intel_max": 3,
       "texts": {
         "ef_found": "ne_found_item",
         "ef_roll_vs": "ne_roll_vs",
@@ -65,23 +134,16 @@
           { "items": ["#melee", "#has_rounds"], "missing": "ne_need_ammo" }
         ]
       },
+      // Slot order is the order cards survive intel_max: the city's cards, then the boss rumour, then room tips. The
+      // city's standing, past 50 either way, adds a card of its own, and kit.json schedules that card's event only while
+      // the card shows; below room tips, a day with a tip or two would lose the sweep, peddler or stranger itself, not
+      // just the warning. At most two city cards apply in any area, never more than its intel_max, so a city card is
+      // never dropped. The event a card schedules sits in the area's pool of the same name, left empty in areas the card
+      // does not belong to: an intel slot must name one of its area's pools, and an empty pool never picks, so the card
+      // never shows there. A slot whose when fails rolls no dice, so on a day no city card applies the boss and rooms
+      // slots roll as if these three were not there; on a day one applies, its roll comes first and the later slots
+      // draw different numbers.
       "intel": [
-        {
-          "id": "boss", "pool": "bosses", "chance": 50, "tone": "bad",
-          "title": { "text": "ne_forecast_boss_title", "args": [ { "text": "{run.$pick}" } ] },
-          "description": "{run.$pick}_rumor"
-        },
-        {
-          "id": "rooms", "pool": "events", "counts": [35, 45, 20],
-          "title": "ne_forecast_{run.$pick}_title",
-          "description": "ne_forecast_{run.$pick}_desc",
-          "effect": "ne_forecast_{run.$pick}_help",
-          "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger"]
-        },
-        // The city's standing, past 50 either way, adds a card of its own. The event a card schedules sits in the area's
-        // pool of the same name, left empty in areas the card does not belong to: an intel slot must name one of its
-        // area's pools, and an empty pool never picks, so the card never shows there. A slot whose when fails rolls no
-        // dice, and these come after boss and rooms, so neither of those rolls differently.
         {
           "id": "word_security", "pool": "word_security", "chance": 50, "tone": "bad", "when": "game.rep.security <= -50",
           "title": "ne_forecast_word_security_title", "description": "ne_forecast_word_security_desc", "effect": "ne_forecast_word_security_help"
@@ -93,6 +155,18 @@
         {
           "id": "word_lower", "pool": "word_lower", "chance": 50, "tone": "good", "when": "game.rep.lower_level >= 50",
           "title": "ne_forecast_word_lower_title", "description": "ne_forecast_word_lower_desc", "effect": "ne_forecast_word_lower_help"
+        },
+        {
+          "id": "boss", "pool": "bosses", "chance": 50, "tone": "bad",
+          "title": { "text": "ne_forecast_boss_title", "args": [ { "text": "{run.$pick}" } ] },
+          "description": "{run.$pick}_rumor"
+        },
+        {
+          "id": "rooms", "pool": "events", "counts": [35, 45, 20],
+          "title": "ne_forecast_{run.$pick}_title",
+          "description": "ne_forecast_{run.$pick}_desc",
+          "effect": "ne_forecast_{run.$pick}_help",
+          "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger"]
         }
       ],
       "hud": {
@@ -152,12 +226,24 @@
     "ne_sump": {
       "extends": "night_area",
       "title": "ne_sump_title",
-      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1 },
+      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "set_at": "1 + dice(1, 3)" },
+      // 4 floors + the final room = 5 rooms, half rounded down (the template's rule beside intel_max).
+      "intel_max": 2,
+      // One pool slot at floor run.set_at (2, 3 or 4; never the first, so a night opens as it always has) picks a set
+      // piece or a plain floor, so a night has at most one and keeps its floors + 1 rooms (the HUD's "of N"). A set
+      // piece in a pool on every floor was the other way: it allows two or more on one night.
+      "layout": [
+        { "room": "floor", "count": "run.set_at - 1", "unique": false },
+        { "pool": "set_pieces" },
+        { "room": "floor", "count": "run.floors - run.set_at", "unique": false },
+        { "room": "final" }
+      ],
       "pools": {
         "fights": ["rats", "scav", "knifer", "rats_scav"],
         "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
         "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"],
-        "word_security": [], "word_black": ["peddler"], "word_lower": ["stranger"]
+        "word_security": [], "word_black": ["peddler"], "word_lower": ["stranger"],
+        "set_pieces": ["sump_plain", "sump_ledge", "sump_flood", "sump_warren"]
       }
     },
     "ne_annex": {

@@ -248,7 +248,10 @@
           { "rep_book": { "$faction": "security", "$short": "security", "n": "run.turf_security ? (run.cleared ? 50 : 0) + (run.subdued > 0 && run.kills_human == 0 ? 25 : 0) - (run.ledger_noise >= 12 ? 75 : 0) : 0", "home": "run.turf_security ? 15 : 0" } },
           { "rep_book": { "$faction": "upper_level", "$short": "upper", "n": "run.turf_upper && run.cleared ? 50 : 0", "home": "run.turf_upper ? 15 : 0" } },
           { "rep_book": { "$faction": "revolution", "$short": "revolution", "n": "run.cleared && run.rep_rev_boss ? -50 : 0", "home": "run.turf_upper ? 15 : 0" } },
-          { "set": { "var": "memory.rep_last_area", "value": "run.area_no" } }
+          { "set": { "var": "memory.rep_last_area", "value": "run.area_no" } },
+          // memory.ne_sim_set_piece pins one Sump set piece for ef-sim (areas.json) and is 0 in play. This is its only
+          // write: it keeps a pin from outliving its night, and without a write lint warns that the name always reads 0.
+          { "set": { "var": "memory.ne_sim_set_piece", "value": 0 } }
         ]
       }
     }

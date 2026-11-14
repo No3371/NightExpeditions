@@ -151,10 +151,28 @@ shows on the next day's map:
 A card's room only goes where the street's own room card left space, and like any forecast room it can be picked
 over first. The upper level and the revolution have no card.
 
+The map shows at most half an area's rooms in cards a day, rounded down: two in the Sump, three in the Annex and the
+Foundry (`intel_max` in `areas.json`). When more come up, the city's cards stay first, then the boss rumour, then room
+tips, so a city card still shows on its 50% days and a crowded day loses a room tip first. At a standing of 0 only the
+Sump ever has more, on about one day in ten (the boss rumour and two room tips); that day it shows one tip.
+
 At a standing of 0 nothing here changes a night. Your save keeps the weekly budget in `memory.rep_week`,
 `memory.rep_gain_lower`, `memory.rep_gain_black`, `memory.rep_gain_security`, `memory.rep_gain_upper` and
 `memory.rep_gain_revolution` (gains this week, in hundredths; the revolution's stays 0, since no night pleases it), and
 the last night's area in `memory.rep_last_area` (1 Sump, 2 Annex, 3 Foundry).
+
+## Set pieces
+
+About one night in three, one floor of the Sump is a set piece in place of the usual roll: the second, third or fourth
+floor, never the first, and at most one a night. A dry ledge takes 2 off the alarm and gives one search, but the next
+floor's roll gets +2, since the water carries sound ahead of you (on the last floor before the boss it is a plain rest,
+as the boss room never rolls). Rising water is the area's hazard, 1 harder, with a
+search if you clear it by 5. A rat warren is a fight that skips the standoff (rats, or rats and a scav from the third
+room on), then two searches of their hoard. The map never hints at them. A forecast room scheduled at that depth still
+takes the room (so does the crowd a blown door brings, which the Sump never has), and that night has no set piece; with
+map cards in play that is a little less than one night in three that gets one. A late
+arrival or the peddler's quiet stretch waits for the next plain floor. Set pieces are in `areas.json` (`ne_sump` layout and `set_pieces` pool);
+the Annex and the Foundry have none yet.
 
 ## Testing
 
@@ -170,7 +188,7 @@ row, and checks that each listed option gets offered, plus the packing and Gunsm
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
-The rows from seed 2001 on test memory, reputation and the map cards. The first 23 start every run with an empty save,
+The rows seeded 2001 to 2016 test memory, reputation and the map cards. The first 23 start every run with an empty save,
 reputation 0, day 0 and no map cards, so nothing below changes the balance table.
 The first eight carry or seed memory. Sump, carried from empty: the ledger totals grow. Annex, not carried, starting
 every night with high totals: the boss's "again" lines come up. Annex in a row from no rival: an enforcer walks away,
@@ -182,7 +200,7 @@ last area is the Annex; the row plays day 0, so its week never turns over. Then 
 fictional melee item tagged `non_lethal` with no `stuns`, standing in for another pack's item: careful, Kade is beaten
 at least once and `memory.rival_soft` ends at 1; greedy, a soft takedown books security gain (at least 1, at most
 200); the finisher bot, which kills what it downs, keeps security's gain within the budget.
-The last eight use the row keys `game`, `days`, `intel` and `expect` (see the framework's testing docs). Two Annex rows
+The next eight use the row keys `game`, `days`, `intel` and `expect` (see the framework's testing docs). Two Annex rows
 set security and the black market to 80 and to -80 and roll the map cards: at 80 the black market's card shows and
 security's never does, at -80 the other way round, and the boss and rooms forecasts show at least once; the in-run
 standing reads past 50 are played but not asserted. A carried Sump row at lower-level 150 shows the lower level's card and never books a
@@ -196,6 +214,35 @@ count. With the day unchanged, security's and the lower level's budgets seeded a
 and the week stays 0.
 The stranger's reads at 80, -80 and 0 are still checked by hand on a scratch copy with a bot whose first rules act
 only in the stranger's scene (the copy gives that event its own scene name).
+`run --tally` adds a table of four counters per row, averaged at the end of each run (sim.json `tally`): `fights`, every
+fight entered, the boss's included (a standoff slipped or talked out of is not one); `kills`; `found_items`, items found;
+`credits_found`. They are run variables, which `--digest` leaves out, so adding a counter changes neither the table nor
+the digest lines.
+The rows seeded 2017 to 2019 pin one Sump set piece each on every night (dry ledge, rising water, rat warren; handmade kit,
+careful player), by starting the save with `memory.ne_sim_set_piece` at 1, 2 or 3. That memory key exists for ef-sim
+only; in the game it is 0 and the set pieces come up at their normal odds. Every night's end (`run_end`) writes the key
+as 0, so a save carries one extra number under this pack's memory.
+The last 15 rows are Foundry twins of the Annex rows the Foundry had no row of its own for: the handmade and knife kits
+with both players, then one twin of each Annex row seeded 2002 to 2016, with the same kit, player, memory start and
+carry, `days`, `intel` and `game`. Only the area, the seed and the `expect` blocks differ (1092 careful and 1091
+pushing for the plain rows, 2020 to 2030 for the rest). Six twins carry their Annex row's `expect` unchanged, because
+it holds in the Foundry too: `runs[46]`, `[47]`, `[49]`, `[51]`, `[52]` and `[56]`. The other five (`runs[48]`, `[50]`,
+`[53]`, `[54]`, `[55]`) check nothing: their Annex `expect` asserts Annex turf (its last area, which level gains, its
+`word_security` patrol), and the Foundry answers differently. With them every Annex row has a Foundry row set up the
+same way, so the two areas compare like for like (see Foundry against the Annex below).
+
+The pairing rule: each Foundry twin is its Annex row with the area, seed and `expect` changed. The 20 pairs, as
+`runs[Annex]` and `runs[Foundry]`: 1/2, 5/42, 6/8, 7/9, 11/43, 15/44, 16/18, 17/19, 21/45, 24/46, 25/47, 27/48,
+28/49, 29/50, 30/51, 31/52, 32/53, 35/54, 37/55, 38/56. `tools/matched.py` compares them from a `run --digest --tally`
+output: it stops with an error if a pair differs beyond area, seed and `expect`, or an Annex row has no pair, then prints
+each pair's gap and the matched means, and exits 1 if the matched knock-out gap is under 3 points. It is a script beside
+the pack rather than a pack file, so the build never installs it; it needs Python 3, and its pair list names rows by
+position, so a row added or moved in `sim.json` needs the list updated. From the `ExpeditionFramework` folder:
+
+```bash
+dotnet run -c Release --project tools/EfSim -- run ../NightExpeditionsReborn --runs 4000 --digest --tally > run.txt
+python ../NightExpeditionsReborn/tools/matched.py ../NightExpeditionsReborn/sim.json run.txt
+```
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
 
@@ -206,18 +253,37 @@ brings 8 to 16 rounds: SMG and shotgun 4 ammo items, handmade gun 3, at 4 rounds
 
 | Area and gun | Careful KO | Careful clear | Pushing KO | Pushing clear | Original (same order) |
 |---|---|---|---|---|---|
-| Sump, SMG | 2 | 92.5 | 2.5 | 97 | 2, 91, 3, 96 |
-| Sump, handmade | 6.5 | 42.5 | 20 | 63.5 | 9, 36, 23, 58 |
+| Sump, SMG | 1.5 | 92.5 | 2 | 97.5 | 2, 91, 3, 96 |
+| Sump, handmade | 7.5 | 42 | 23 | 62 | 9, 36, 23, 58 |
 | Annex, SMG | 14.5 | 39.5 | 30 | 53.5 | 14, 40, 30, 54 |
 | Annex, shotgun | 14.5 | 46.5 | 25.5 | 61 | 13, 44, 25, 62 |
 | Annex, handmade | 19 | 4 | 46.5 | 5.5 | 21, 2, 49, 3 |
 | Foundry, SMG | 19 | 34 | 37 | 45 | 19, 32, 35, 47 |
 | Foundry, shotgun | 17 | 39 | 31 | 54.5 | 17, 39, 30, 56 |
 
-The Sump with a handmade gun is somewhat easier than the original. Other rows are within a few points.
+The Sump with a handmade gun clears more often than the original (42 and 62 against 36 and 58), with about the same
+knock-outs. Other rows are within a few points.
 
 Non-lethal takedowns leave these rows exactly as they were before them: the careful and pushing players carry a knife,
 so they never punch or use a gun butt, and a lethal knife blow is never soft.
+
+### Foundry against the Annex
+
+Compare the two areas row by row, not by averaging each area's rows. The Annex has 20 rows, five of them with the
+random player (about 76% knocked out) and seven with weak kits (handmade, knife, `pack_baton`; 11 to 51%); before the
+Foundry twins the Foundry had 7 rows, one random and no weak kit, so its plain average (36.4% KO) sat below the Annex's
+(39.1%) although it knocks out more players in every set-up both areas had. Over the 20 Annex rows and their 20 Foundry
+twins, at 4000 runs per row:
+
+| Matched rows | Annex KO | Foundry KO | Annex clear | Foundry clear |
+|---|---|---|---|---|
+| All 20 pairs | 39.1 | 43.0 | 23.4 | 20.3 |
+| The 9 plain pairs (no memory, `days`, `intel` or `game`) | 32.0 | 37.0 | 25.5 | 22.1 |
+
+The Foundry knocks out 3.9 points more and clears 3.1 points less. Per pair it knocks out more in all 20, by 0.1 (the
+day-14 random row) to 8.6 (handmade, careful), but the smallest gaps, about 0.1 to 1 point, are within sampling noise
+(about 1.5 points per row at 2000 runs), so "all 20" is not 20 independent wins. The matched mean is the measure: it
+held at +3.9 to +4.1 across the committed seeds at 2000 and 4000 runs and two reseeds of every row.
 
 ## Differences from the original
 

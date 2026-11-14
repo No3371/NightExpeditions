@@ -339,6 +339,11 @@
       ],
       "on": {
         "combat_start": [
+          // run.fights counts every fight the player enters, the boss's included, once as it starts; only ef-sim's tally
+          // (sim.json) reads it. Counting in room_fight instead would miss fights started elsewhere (a search blunder,
+          // getting caught heading home, a failed sneak) and count a standoff the player slips out of; combat_start fires
+          // once per fight.
+          { "add": { "var": "run.fights", "value": 1 } },
           { "set": { "var": "run.aim", "value": 0 } },
           { "set": { "var": "run.boss_read", "value": 0 } },
           { "set": { "var": "run.weak_used", "value": 0 } },

@@ -440,6 +440,11 @@ ne_sump_room_fight_1,一座坍塌的泵房大厅。碎石有刚被挪动过的�
 ne_sump_room_fight_2,一条无路可绕的狭窄溢流渠。你的手电光照到尽头有东西在动。
 ne_sump_room_fight_3,一间水闸室，流水声震耳欲聋，吵得什么东西靠近都听不见。
 ne_sump_room_fight_4,一座蓄水池，四周绕着一圈石台。角落里堆着骨头和包装纸，有些还很新。
+ne_sump_ledge,水位线上方有一道干燥的石台，避开了水流。你坐下歇了一会儿，缓过气来。
+ne_sump_ledge_echo,水面把这里的每一点声响都传了出去。前面等着的东西已经听见你来了。
+ne_sump_flood,身后的水轰然涌入，隧道开始被淹没。趁水还没漫到胸口，赶紧蹚过去。
+ne_sump_warren,每个管道口里都筑着窝。它们一下子全朝你涌了过来。
+ne_sump_warren_hoard,那些窝后面是它们的囤货——这些年积水冲下来的东西全堆在这里。
 # Annex Nine
 ne_annex_title,九号附楼
 ne_annex_intro,你强行撬开旧安保附楼的防爆门。里面的应急灯居然还亮着。

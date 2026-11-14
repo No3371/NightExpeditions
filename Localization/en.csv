@@ -440,6 +440,11 @@ ne_sump_room_fight_1,A collapsed pump hall. The rubble has been disturbed recent
 ne_sump_room_fight_2,A narrow overflow channel with no way around. Your light catches movement at the far end.
 ne_sump_room_fight_3,A sluice chamber, loud with running water. Too loud to hear anything coming.
 ne_sump_room_fight_4,A cistern with a ledge running round it. Bones and wrappers are heaped in one corner, and some are fresh.
+ne_sump_ledge,A dry ledge runs above the waterline, out of the current. You sit a while and get your breath back.
+ne_sump_ledge_echo,The water carries every sound from up here. Whatever waits in the next stretch heard you coming.
+ne_sump_flood,Water roars in behind you and the tunnel starts to fill. Wade through before it reaches your chest.
+ne_sump_warren,Nests in every pipe mouth. They pour out at you all at once.
+ne_sump_warren_hoard,Behind the nests is their hoard, everything the water ever carried down here.
 # Annex Nine
 ne_annex_title,Annex Nine
 ne_annex_intro,You force the blast door of the old security annex. Its emergency lights still work.

@@ -450,12 +450,13 @@
       { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 2 } } ] } }
     ],
 
-    "hazard": [
+    // A stretch to get through. harder raises the DC for a worse one (the Sump's flooding tunnel).
+    "hazard": { "params": { "harder": 0 }, "do": [
       { "hint": { "missing": "#light", "text": "ne_hint_light" } },
       { "check": {
-        "die": 20, "mod": "val.light + val.sick", "dc": "run.hazard_dc", "pass_at": 21,
+        "die": 20, "mod": "val.light + val.sick", "dc": "run.hazard_dc + arg.harder", "pass_at": 21,
         "success": [
-          { "set": { "var": "run.searches", "value": "run.natural >= run.hazard_dc + 5 ? 1 : 0" } },
+          { "set": { "var": "run.searches", "value": "run.natural >= run.hazard_dc + arg.harder + 5 ? 1 : 0" } },
           { "say": { "cases": [
             { "when": "run.searches > 0", "text": "ne_hazard_pass_find", "tone": "good" },
             { "text": "ne_hazard_pass", "tone": "good" }
@@ -468,61 +469,68 @@
           { "if": { "when": "run.natural == 1", "then": [ { "start_bleeding": {} } ] } }
         ]
       } }
-    ],
+    ] },
 
     "quiet_room": [
       { "set": { "var": "run.alarm", "value": "max(0, run.alarm - 1)" } },
       { "set": { "var": "run.searches", "value": 1 } }
     ],
 
-    // The roll that decides what a room on the way in turns out to be.
+    // A blown door brings everyone near to see. It takes the next floor, before its roll or its set piece.
+    "hot_room": [
+      { "set": { "var": "run.next_hot", "value": 0 } },
+      { "say": { "text": "ne_hot_room", "tone": "bad" } },
+      { "muster": { "pool": "fights" } },
+      { "room_fight": {} }
+    ],
+
+    // The roll that decides what a room on the way in turns out to be. run.next_mod adds to one roll and is spent by
+    // it: a set piece that leaves the next stretch on edge sets it (the Sump's dry ledge), and a forecast room in
+    // between leaves it for the next roll.
     "room_table": [
-      { "roll": { "die": 20, "mod": "run.alarm / 2", "do": [ { "cond": [
-        { "when": "run.next_hot", "do": [
-          { "set": { "var": "run.next_hot", "value": 0 } },
-          { "say": { "text": "ne_hot_room", "tone": "bad" } },
-          { "muster": { "pool": "fights" } },
-          { "room_fight": {} }
-        ] },
-        { "when": "role.late.max_hp > 0", "do": [
-          { "say": { "text": "ne_late_help", "args": ["role.late.name"], "tone": "bad" } },
-          { "muster": { "role": "late" } },
-          { "standoff": {} }
-        ] },
-        { "when": "run.next_quiet", "do": [
-          { "set": { "var": "run.next_quiet", "value": 0 } },
-          { "say": { "text": "{area}_room_quiet", "variants": 5 } },
-          { "say": { "text": "ne_quiet_kept", "tone": "good" } },
-          { "quiet_room": {} }
-        ] },
-        { "when": "run.natural == 1", "do": [
-          { "say": { "text": "ne_room_ambush", "tone": "bad" } },
-          { "muster": { "pool": "fights" } },
-          { "fight_now": { "close": 1, "describe": 1, "act": 1 } }
-        ] },
-        { "when": "run.natural == 20", "do": [
-          { "say": { "text": "{area}_room_stash", "tone": "good" } },
-          { "set": { "var": "run.searches", "value": 3 } }
-        ] },
-        { "when": "run.total <= 4", "do": [
-          { "say": { "text": "{area}_room_quiet", "variants": 5 } },
-          { "quiet_room": {} }
-        ] },
-        { "when": "run.total <= 7", "do": [ { "event": { "pool": "events" } } ] },
-        { "when": "run.total <= 10", "do": [
-          { "say": { "text": "{area}_room_cache", "variants": 5, "tone": "good" } },
-          { "set": { "var": "run.searches", "value": 2 } }
-        ] },
-        { "when": "run.total <= 13", "do": [
-          { "say": { "text": "{area}_room_hazard", "variants": 5 } },
-          { "hazard": {} }
-        ] },
-        { "do": [
-          { "say": { "text": "{area}_room_fight", "variants": 5, "tone": "bad" } },
-          { "muster": { "pool": "fights" } },
-          { "room_fight": {} }
-        ] }
-      ] } ] } }
+      { "roll": { "die": 20, "mod": "run.alarm / 2 + run.next_mod", "do": [
+        { "set": { "var": "run.next_mod", "value": 0 } },
+        { "cond": [
+          { "when": "run.next_hot", "do": [ { "hot_room": {} } ] },
+          { "when": "role.late.max_hp > 0", "do": [
+            { "say": { "text": "ne_late_help", "args": ["role.late.name"], "tone": "bad" } },
+            { "muster": { "role": "late" } },
+            { "standoff": {} }
+          ] },
+          { "when": "run.next_quiet", "do": [
+            { "set": { "var": "run.next_quiet", "value": 0 } },
+            { "say": { "text": "{area}_room_quiet", "variants": 5 } },
+            { "say": { "text": "ne_quiet_kept", "tone": "good" } },
+            { "quiet_room": {} }
+          ] },
+          { "when": "run.natural == 1", "do": [
+            { "say": { "text": "ne_room_ambush", "tone": "bad" } },
+            { "muster": { "pool": "fights" } },
+            { "fight_now": { "close": 1, "describe": 1, "act": 1 } }
+          ] },
+          { "when": "run.natural == 20", "do": [
+            { "say": { "text": "{area}_room_stash", "tone": "good" } },
+            { "set": { "var": "run.searches", "value": 3 } }
+          ] },
+          { "when": "run.total <= 4", "do": [
+            { "say": { "text": "{area}_room_quiet", "variants": 5 } },
+            { "quiet_room": {} }
+          ] },
+          { "when": "run.total <= 7", "do": [ { "event": { "pool": "events" } } ] },
+          { "when": "run.total <= 10", "do": [
+            { "say": { "text": "{area}_room_cache", "variants": 5, "tone": "good" } },
+            { "set": { "var": "run.searches", "value": 2 } }
+          ] },
+          { "when": "run.total <= 13", "do": [
+            { "say": { "text": "{area}_room_hazard", "variants": 5 } },
+            { "hazard": {} }
+          ] },
+          { "do": [
+            { "say": { "text": "{area}_room_fight", "variants": 5, "tone": "bad" } },
+            { "muster": { "pool": "fights" } },
+            { "room_fight": {} }
+          ] }
+        ] } ] } }
     ],
 
     "enter_room": [
@@ -533,24 +541,33 @@
       { "say": { "text": "ne_travel", "variants": 6 } }
     ],
 
-    "enter_floor": [
-      { "enter_room": {} },
+    // The room a map card promised, scheduled at this depth. One time in ten someone got there first.
+    "forecast_room": [
+      { "say": { "text": "ne_forecast_found", "tone": "hint" } },
       { "cond": [
-        { "when": "scheduled(run.depth)", "do": [
-          { "say": { "text": "ne_forecast_found", "tone": "hint" } },
-          { "cond": [
-            { "when": "dice(1, 100) <= 10", "do": [ { "unschedule": "run.depth" }, { "say": "ne_forecast_picked_over" } ] },
-            { "do": [ { "event": { "scheduled": "run.depth" } } ] }
-          ] }
-        ] },
-        { "do": [ { "room_table": {} } ] }
-      ] },
-      { "uncast": "late" },
+        { "when": "dice(1, 100) <= 10", "do": [ { "unschedule": "run.depth" }, { "say": "ne_forecast_picked_over" } ] },
+        { "do": [ { "event": { "scheduled": "run.depth" } } ] }
+      ] }
+    ],
+    // A free search an earlier room earned (clean water at the tainted cache) lands once this room is not a fight.
+    "floor_tail": [
       { "if": { "when": [ "run.free_searches > 0", { "not": { "scene": "combat" } } ], "then": [
         { "add": { "var": "run.searches", "value": "run.free_searches" } },
         { "set": { "var": "run.free_searches", "value": 0 } },
         { "say": { "text": "ne_free_search", "tone": "good" } }
       ] } }
+    ],
+    // A plain floor. The set pieces in areas.json call forecast_room, hot_room and floor_tail too rather than copy
+    // them, so a forecast keeps the map card's promise and a free search lands on either kind of floor; a copy
+    // would drift the first time one of them changed.
+    "enter_floor": [
+      { "enter_room": {} },
+      { "cond": [
+        { "when": "scheduled(run.depth)", "do": [ { "forecast_room": {} } ] },
+        { "do": [ { "room_table": {} } ] }
+      ] },
+      { "uncast": "late" },
+      { "floor_tail": {} }
     ],
 
     // The last room reacts to how loud the trip was.
