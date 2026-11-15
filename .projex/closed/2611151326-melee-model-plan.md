@@ -1,6 +1,9 @@
 # Melee Model: melee die and hit bonus from the game's weapon facts
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-11-15
+> **Walkthrough:** 2611151326-melee-model-walkthrough.md
+> **Log:** 2611151326-melee-model-log.md
 > **Author:** Claude Opus 5.5 (plan)
 > **Source:** Direct request — human goal 2026-11-15 ("a unified model combining these, with optional curated overrides or modification": size, shape/reach, price minor, category purity) + human decisions relayed by the orchestrator ("Plan with these" defaults)
 > **Parent:** Orchestrator

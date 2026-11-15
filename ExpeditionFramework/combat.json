@@ -201,13 +201,13 @@
             { "text": "ne_action_melee_info", "args": [ "item.name" ] }
           ],
           "group": "attack", "in": "combat", "targets": "focus",
-          "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-item.sides - item.bonus", "limit": 1 },
+          "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-val.melee_sides - val.melee_bonus", "limit": 1 },
           "sound": "item", "sound_else": "blunt_impact",
           "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
           "check": {
-            "die": 20, "mod": "item.bonus + val.melee_mod", "dc": "val.defense", "fail_at": 1,
+            "die": 20, "mod": "val.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
             // Tag first: any pack opts a weapon in with item_stats tags ["non_lethal"]; stuns covers stun weapons that only carry the stat.
-            "success": [ { "swing_hit": { "sides": "item.sides", "stuns": "item.stuns", "soft": "item.#non_lethal || item.stuns" } } ],
+            "success": [ { "swing_hit": { "sides": "val.melee_sides", "stuns": "item.stuns", "soft": "item.#non_lethal || item.stuns" } } ],
             "failure": [ { "swing_miss": {} } ]
           },
           "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]

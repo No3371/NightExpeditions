@@ -24,10 +24,15 @@
 
   // NER's own stun weapons count as non-lethal through the same tag any pack can give its items
   // (item_stats tags add up across packs). Combat logic only ever reads the tag or the stuns stat, never item ids.
+  // makeshift marks the game's MAKESHIFT/JUNK grade, which the game reports to no tag or fact. ne_sides (with ne_bonus)
+  // replaces the melee model's numbers; ne_sides_adj and ne_bonus_adj add to them. See README "Melee weapons".
   "item_stats": {
     "tazer": { "tags": ["non_lethal"] },
     "stun_baton": { "tags": ["non_lethal"] },
-    "stun_gun": { "tags": ["non_lethal"] }
+    "stun_gun": { "tags": ["non_lethal"], "ne_sides": 3, "ne_bonus": 1 },
+    "glass_shard_shiv": { "tags": ["makeshift"] },
+    "pipe_weapon": { "tags": ["makeshift"] },
+    "hatchet": { "ne_sides_adj": 3 }
   },
 
   "values": {
@@ -50,7 +55,17 @@
     "heavy_gun": "item.firepower > 70 ? 1 : 0",
     "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + val.sick - (val.heavy_gun && !run.close ? 1 : 0)",
     "gun_damage": "item.firepower <= 20 ? 1d6 + 2 : item.firepower <= 35 ? 1d8 + 2 : item.firepower <= 50 ? 1d10 + 2 : item.firepower <= 70 ? 2d6 + 3 : 2d8 + 3",
-    "melee_mod": "val.sick - (!run.close || run.rushing ? 2 : 0)"
+    "melee_mod": "val.sick - (!run.close || run.rushing ? 2 : 0)",
+    // The melee model reads the game's facts, never item.sides or item.bonus: the framework gives every melee weapon
+    // sides, so a curated number has to be NER's own ne_sides. Size and reach set the die, purity and price the bonus.
+    "melee_price": "item.price >= 256 ? 1 : item.price >= 32 ? 0 : -1",
+    // The model already stays in 3..12; the outer max(1, ...) only guards a curated ne_sides pushed down by a negative
+    // ne_sides_adj, so the die can never reach 0 or below (the stun gun keeps its d3, which sits above this floor).
+    "melee_sides": "max(1, (item.ne_sides > 0 ? item.ne_sides : clamp((item.cells + 2 * item.reach + 2) / 3, 3, 12)) + item.ne_sides_adj)",
+    "melee_bonus": "(item.ne_sides > 0 ? item.ne_bonus : clamp(1 - item.purposes - item.#makeshift + val.melee_price, -2, 2)) + item.ne_bonus_adj",
+    // 6 is the long-weapon line (crowbar, stun baton, machete); rushing costs 2 to hit and such a weapon refunds 1 of it,
+    // so a long weapon is half as hurt by closing in, not immune.
+    "melee_reach": "run.rushing && item.reach >= 6 ? 1 : 0"
   },
 
   "effects": {

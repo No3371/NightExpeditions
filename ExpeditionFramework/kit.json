@@ -177,7 +177,7 @@
           { "if": { "when": "carried(#weapon+in_hand) == 0", "then": [
             { "equip": {
               "select": { "all": ["#weapon", { "not": "#in_hand" }] },
-              "order": "item.#firearm ? (item.#has_rounds ? 0 : 1000) - item.firepower : 10000 - item.sides - item.bonus",
+              "order": "item.#firearm ? (item.#has_rounds ? 0 : 1000) - item.firepower : 10000 - val.melee_sides - val.melee_bonus",
               "then": [ { "say": { "text": "ne_equip", "args": ["item.name"] } } ]
             } }
           ] } },

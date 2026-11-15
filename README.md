@@ -13,7 +13,7 @@ The original Night Expeditions mod is separate and unchanged. Both add the same 
 | File | Contents |
 |---|---|
 | `ExpeditionFramework/main.json` | Lists the other files and the debug panel's test kit |
-| `rules.json` | Item groups, shared values and effects, statuses |
+| `rules.json` | Item groups, item stats, shared values (the melee model among them) and effects, statuses |
 | `kit.json` | What you can always do: press on, search, heal, reload, head home |
 | `combat.json` | Fighting: attacks, enemy intents and behaviors |
 | `enemies.json` | The 23 enemies, including each boss's weak point and the rival |
@@ -73,6 +73,54 @@ meeting you got past by bribing, sneaking, throwing smokes or baiting him still 
 ending, so `rival_met` can be more than the endings added up. A new game has no Kade. He adds nothing to the Ledger of the Night beyond what any fight does: letting him go is mercy
 like any other spare, and running from him makes the same noise as running from anyone.
 
+## Melee weapons
+
+A melee weapon's damage die and hit bonus come from what the game reports about the weapon itself (the framework's
+weapon facts: `cells`, `reach`, `price`, `purposes`), not from a list of item ids, so a melee weapon from any other mod
+gets numbers too. The model is four `values` in `rules.json`:
+
+| Value | Formula | Meaning |
+|---|---|---|
+| `melee_sides` | `(cells + 2 * reach + 2) / 3`, kept between 3 and 12 | The damage die. Bigger is better; reach, the long side, counts twice |
+| `melee_bonus` | `1 - purposes - makeshift + melee_price`, kept between -2 and 2 | To hit. A weapon that is only a weapon hits best |
+| `melee_price` | -1 under 32 credits, +1 from 256, else 0 | A small step per factor of eight in price, since price is not all performance |
+| `melee_reach` | +1 when rushing in with a reach of 6 or more | Rushing in costs 2 to hit; a long weapon gets 1 of it back |
+
+`purposes` counts the game's other main uses: a crowbar is also a tool, a kitchen knife also a household good, a box
+cutter both. `makeshift` is a tag NER gives the glass shiv and the lead pipe, the game's makeshift junk weapons; the game
+reports that grade under no tag or fact. Contraband (stun baton) and the stun gun's midline grade cost nothing. Stun
+weapons keep the framework's `stuns` and NER's `non_lethal` tag.
+
+Curated numbers go in any pack's `item_stats`:
+
+- `ne_sides` above 0 replaces the model: the weapon swings `ne_sides` with `ne_bonus` (0 when not given) as they are.
+- `ne_sides_adj` and `ne_bonus_adj` add to whichever numbers the weapon has.
+
+The model never reads `sides` or `bonus`: the framework's `main.json` gives every melee weapon `sides`, so having one
+says nothing about whether anyone chose it. A bonus can't switch itself on either, because a prop nobody set reads 0,
+which is also a real bonus; so `ne_sides` switches both. When two melee weapons are in hand, the one with the higher die
+plus bonus swings, as before.
+
+| Weapon | Cells, reach | Price | Other uses | NER | Framework's table |
+|---|---|---|---|---|---|
+| Glass shiv | 3, 3 | 8 | makeshift | d3 -1 | d3 +0 |
+| Box cutter | 4, 4 | 28 | tool, household | d4 -2 | d3 +0 |
+| Skinning knife | 4, 4 | 100 | | d4 +1 | d4 +1 |
+| Kitchen knife | 5, 5 | 45 | household | d5 +0 | d4 +0 |
+| Combat knife | 5, 5 | 75 | | d5 +1 | d6 +1 |
+| Lead pipe | 6, 5 | 15 | makeshift | d6 -1 | d6 -1 |
+| Crowbar | 6, 6 | 75 | tool | d6 +0, reach | d6 +0 |
+| Hatchet | 6, 4 | 55 | tool | d8 +0 (`ne_sides_adj` 3) | d8 +0 |
+| Tazer | 6, 3 | 100 | | d4 +1, stuns | d3 +0, stuns |
+| Stun baton | 6, 6 | 165 | | d6 +1, stuns, reach | d4 +1, stuns |
+| Meat cleaver | 8, 5 | 65 | household | d6 +0 | d6 +0 |
+| Combat machete | 9, 9 | 185 | | d9 +1, reach | d8 +1 |
+| Stun gun | 10, 4 | 250 | | d3 +1, stuns (`ne_sides` 3, `ne_bonus` 1) | d3 +1, stuns |
+
+The hatchet's head is weight its outline doesn't show, so it gets 3 more sides back to its d8. The stun gun's bulk is
+its battery and grip, not a striking edge, so it keeps its d3. The cells and reach above were measured in the game with
+the debug panel's "Expeditions: log melee weapon facts".
+
 ## Non-lethal takedowns
 
 A hit is soft when it comes from a gun or a round tagged `non_lethal`, a melee weapon tagged `non_lethal` or with the
@@ -97,7 +145,8 @@ nobody killed adds +0.25 to security once at the end of the night. Enforcers rar
 ### Making an item non-lethal from another pack
 
 Combat never names an item. Add `{"item_stats": {"my_taser": {"tags": ["non_lethal"]}}}` in that pack's own data
-(melee items also need `melee` and `sides`), and its hits knock people out: no change to NER or the framework. NER does
+(an item the game doesn't type as a melee weapon also needs `melee`; its die and bonus come from its facts, see Melee
+weapons), and its hits knock people out: no change to NER or the framework. NER does
 the same for `tazer`, `stun_baton` and `stun_gun`; Gunsmith Expansion's `gsx_ll_pistol` and `gsx_riot_gun` already work
 this way.
 
@@ -184,7 +233,9 @@ dotnet run -c Release --project tools/EfSim -- run ../NightExpeditionsReborn --r
 
 `ef-sim` reads this pack's `sim.json`: the kits, the careful and greedy (boss-pushing) players, and which area, kit and
 player combinations to play. It loads the pack through the real loader, fails on any missing text key, plays every
-row, and checks that each listed option gets offered, plus the packing and Gunsmith loot cases. Use at least the
+row, and checks that each listed option gets offered, plus the packing and Gunsmith loot cases. A kit item has no shape
+or price, so each kit's combat knife carries the facts the game reports for it as props (5 cells, reach 5, breadth 1,
+price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at least the
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
@@ -197,7 +248,8 @@ him down softly). Foundry in a row after you let Kade go once: `memory.rival_spa
 as a second spare). Annex in a row with a random player: the lower level's weekly gain lands (at least 1) and never
 passes the budget of 200, security's and the black market's stay within it, the upper level gains nothing, and the
 last area is the Annex; the row plays day 0, so its week never turns over. Then three Annex rows with `pack_baton`, a
-fictional melee item tagged `non_lethal` with no `stuns`, standing in for another pack's item: careful, Kade is beaten
+fictional melee item tagged `non_lethal` with no `stuns`, standing in for another pack's item (its facts, 6 cells,
+reach 5, price 300, read as d6 +2): careful, Kade is beaten
 at least once and `memory.rival_soft` ends at 1; greedy, a soft takedown books security gain (at least 1, at most
 200); the finisher bot, which kills what it downs, keeps security's gain within the budget.
 The next eight use the row keys `game`, `days`, `intel` and `expect` (see the framework's testing docs). Two Annex rows
@@ -254,15 +306,20 @@ brings 8 to 16 rounds: SMG and shotgun 4 ammo items, handmade gun 3, at 4 rounds
 | Area and gun | Careful KO | Careful clear | Pushing KO | Pushing clear | Original (same order) |
 |---|---|---|---|---|---|
 | Sump, SMG | 1.5 | 92.5 | 2 | 97.5 | 2, 91, 3, 96 |
-| Sump, handmade | 7.5 | 42 | 23 | 62 | 9, 36, 23, 58 |
-| Annex, SMG | 14.5 | 39.5 | 30 | 53.5 | 14, 40, 30, 54 |
-| Annex, shotgun | 14.5 | 46.5 | 25.5 | 61 | 13, 44, 25, 62 |
-| Annex, handmade | 19 | 4 | 46.5 | 5.5 | 21, 2, 49, 3 |
-| Foundry, SMG | 19 | 34 | 37 | 45 | 19, 32, 35, 47 |
-| Foundry, shotgun | 17 | 39 | 31 | 54.5 | 17, 39, 30, 56 |
+| Sump, handmade | 7 | 43 | 20.5 | 64 | 9, 36, 23, 58 |
+| Annex, SMG | 14.5 | 39 | 31.5 | 53 | 14, 40, 30, 54 |
+| Annex, shotgun | 14.5 | 46.5 | 25 | 60.5 | 13, 44, 25, 62 |
+| Annex, handmade | 19 | 4 | 46 | 5.5 | 21, 2, 49, 3 |
+| Foundry, SMG | 18.5 | 33.5 | 37.5 | 45 | 19, 32, 35, 47 |
+| Foundry, shotgun | 17.5 | 39 | 31 | 55 | 17, 39, 30, 56 |
 
-The Sump with a handmade gun clears more often than the original (42 and 62 against 36 and 58), with about the same
+The Sump with a handmade gun clears more often than the original (43 and 64 against 36 and 58), with about the same
 knock-outs. Other rows are within a few points.
+
+The melee model moved the rows that fight with the knife. Before it, the simulated combat knife was a d4 +1 (a kit
+prop), weaker than the game's d6 +1; now both are d5 +1. The knife-only player in the Sump gains most: careful clears
+18% (12% before), pushing 38% with 36% knocked out (25% and 43% before). At 4000 runs, rows with a gun move by under 3 points, and
+the rows that never swing the knife (Sump SMG careful, Sump SMG without medicine careful) are unchanged.
 
 Non-lethal takedowns leave these rows exactly as they were before them: the careful and pushing players carry a knife,
 so they never punch or use a gun butt, and a lethal knife blow is never soft.
@@ -270,20 +327,21 @@ so they never punch or use a gun butt, and a lethal knife blow is never soft.
 ### Foundry against the Annex
 
 Compare the two areas row by row, not by averaging each area's rows. The Annex has 20 rows, five of them with the
-random player (about 76% knocked out) and seven with weak kits (handmade, knife, `pack_baton`; 11 to 51%); before the
+random player (about 76% knocked out) and seven with weak kits (handmade, knife, `pack_baton`; 12 to 51%); before the
 Foundry twins the Foundry had 7 rows, one random and no weak kit, so its plain average (36.4% KO) sat below the Annex's
 (39.1%) although it knocks out more players in every set-up both areas had. Over the 20 Annex rows and their 20 Foundry
 twins, at 4000 runs per row:
 
 | Matched rows | Annex KO | Foundry KO | Annex clear | Foundry clear |
 |---|---|---|---|---|
-| All 20 pairs | 39.1 | 43.0 | 23.4 | 20.3 |
-| The 9 plain pairs (no memory, `days`, `intel` or `game`) | 32.0 | 37.0 | 25.5 | 22.1 |
+| All 20 pairs | 39.2 | 42.9 | 23.4 | 20.4 |
+| The 9 plain pairs (no memory, `days`, `intel` or `game`) | 32.3 | 37.0 | 25.8 | 22.2 |
 
-The Foundry knocks out 3.9 points more and clears 3.1 points less. Per pair it knocks out more in all 20, by 0.1 (the
-day-14 random row) to 8.6 (handmade, careful), but the smallest gaps, about 0.1 to 1 point, are within sampling noise
+The Foundry knocks out 3.7 points more and clears 3.0 points less. Per pair it knocks out more in all 20, by 0.3 (the
+carried random row) to 8.2 (handmade, careful), but the smallest gaps, about 0.3 to 1 point, are within sampling noise
 (about 1.5 points per row at 2000 runs), so "all 20" is not 20 independent wins. The matched mean is the measure: it
-held at +3.9 to +4.1 across the committed seeds at 2000 and 4000 runs and two reseeds of every row.
+was +3.65 at 2000 runs and +3.69 at 4000 with the melee model; before it, +3.9 to +4.1 across the committed seeds at
+2000 and 4000 runs and two reseeds of every row.
 
 ## Differences from the original
 
@@ -308,6 +366,8 @@ held at +3.9 to +4.1 across the committed seeds at 2000 and 4000 runs and two re
   scavenger and enforcer drops, its ammo, parts and weapon crates in drops and the arms table, and a rare collector crate
   from the Foundry bosses. Crates open at home with Gunsmith's own odds. Without Gunsmith these entries never roll.
 - A soft round takes armor off first and then halves what is left (the original halved first, then took armor).
+- Melee weapons' damage and to-hit come from their size, reach, price and other uses as the game reports them (see
+  Melee weapons), and rushing in with a long weapon costs 1 to hit instead of 2.
 - A person (not a boss, not Kade) knocked out by a non-lethal hit is down, not dead, and you choose what to do with them
   afterwards; see "Non-lethal takedowns". Fists and a gun butt knock people out. Enforcers rarely carry 10mm non-lethal
   rounds.
