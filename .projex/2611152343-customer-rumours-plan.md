@@ -1,6 +1,6 @@
 # Customer Rumours: told intel slots + `Stories/main.zoh` + rumour lines
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Fable 5.1 (planner)
 > **Parent:** 2611152305-customer-rumours-proposal.md
 > **Source:** 2611152305-customer-rumours-proposal.md (Complete (Accepted))
