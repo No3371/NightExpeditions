@@ -142,27 +142,30 @@
       // does not belong to: an intel slot must name one of its area's pools, and an empty pool never picks, so the card
       // never shows there. A slot whose when fails rolls no dice, so on a day no city card applies the boss and rooms
       // slots roll as if these three were not there; on a day one applies, its roll comes first and the later slots
-      // draw different numbers.
+      // draw different numbers. Every slot is told: with ZoH Framework installed, Stories/main.zoh hands the cards out
+      // through customers' small talk instead of the day's roll (same budget, same intel_max, same counters); without it
+      // they roll as before. The city cards are told too: "security is sweeping the Annex" is exactly what a customer
+      // would pass on.
       "intel": [
         {
-          "id": "word_security", "pool": "word_security", "chance": 50, "tone": "bad", "when": "game.rep.security <= -50",
+          "id": "word_security", "pool": "word_security", "chance": 50, "tone": "bad", "told": true, "when": "game.rep.security <= -50",
           "title": "ne_forecast_word_security_title", "description": "ne_forecast_word_security_desc", "effect": "ne_forecast_word_security_help"
         },
         {
-          "id": "word_black", "pool": "word_black", "chance": 50, "tone": "good", "when": "game.rep.black_market >= 50",
+          "id": "word_black", "pool": "word_black", "chance": 50, "tone": "good", "told": true, "when": "game.rep.black_market >= 50",
           "title": "ne_forecast_word_black_title", "description": "ne_forecast_word_black_desc", "effect": "ne_forecast_word_black_help"
         },
         {
-          "id": "word_lower", "pool": "word_lower", "chance": 50, "tone": "good", "when": "game.rep.lower_level >= 50",
+          "id": "word_lower", "pool": "word_lower", "chance": 50, "tone": "good", "told": true, "when": "game.rep.lower_level >= 50",
           "title": "ne_forecast_word_lower_title", "description": "ne_forecast_word_lower_desc", "effect": "ne_forecast_word_lower_help"
         },
         {
-          "id": "boss", "pool": "bosses", "chance": 50, "tone": "bad",
+          "id": "boss", "pool": "bosses", "chance": 50, "tone": "bad", "told": true,
           "title": { "text": "ne_forecast_boss_title", "args": [ { "text": "{run.$pick}" } ] },
           "description": "{run.$pick}_rumor"
         },
         {
-          "id": "rooms", "pool": "events", "counts": [35, 45, 20],
+          "id": "rooms", "pool": "events", "counts": [35, 45, 20], "told": true,
           "title": "ne_forecast_{run.$pick}_title",
           "description": "ne_forecast_{run.$pick}_desc",
           "effect": "ne_forecast_{run.$pick}_help",

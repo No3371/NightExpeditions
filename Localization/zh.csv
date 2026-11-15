@@ -918,3 +918,47 @@ ne_event_stranger_hear,听对方说
 ne_event_stranger_hear_info,对方知道前面有什么
 ne_event_stranger_known_room,“隔壁房间有 {0}。觉得你该知道。”
 ne_event_stranger_known_boss,“守在最后一个房间的是 {0}。小心点。”
+# Customer rumours: ZoH Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus one lead-in per moment
+rumour_lead_arrive,先不急着谈生意。听说你夜里常往外跑？我这儿有点风声，你也许用得上。
+rumour_lead_done,对了，看你做买卖实在，再跟你说件事。
+rumour_lead_dismiss,行，那我走了。不过有件事是我听来的，顺口告诉你。
+rumour_ne_sump_word_black_peddler,夜市的贩子们都知道你付钱爽快。今晚有一个在集水坑做生意，正到处打听你。
+rumour_ne_sump_word_lower_stranger,下层区传上来话了。集水坑里有人知道你的名字，想跟你说几句。
+rumour_ne_sump_boss_ne_enemy_pump_warden,听说今晚守在集水坑最后一个房间的是泵站看守。据说他最受不了烟。
+rumour_ne_sump_boss_ne_enemy_brood_mother,听说今晚鼠群母体就在集水坑最后一个房间，鼠群正饿得发疯。
+rumour_ne_sump_boss_ne_enemy_sluice_boss,听说今晚守在集水坑最后一个房间的是水闸头目。喝得烂醉，还见不得强光。
+rumour_ne_sump_rooms_stranger,昨晚有人进了集水坑就再也没出来，说不定还活着。
+rumour_ne_sump_rooms_locker,拾荒的都在传，集水坑里有个储物柜，锁还好好地挂着。
+rumour_ne_sump_rooms_patrol,今晚有人花钱在集水坑雇了守卫。小心黑暗里的手电光。
+rumour_ne_sump_rooms_dark,集水坑的断路器烧了，今晚有一侧伸手不见五指。
+rumour_ne_sump_rooms_sunken,有个拾荒的发誓说，集水坑一处淹水深坑的水底有金属。
+rumour_ne_sump_rooms_barricade,有人在集水坑的走廊里搭了路障，就在后面扎了营。
+rumour_ne_sump_rooms_cooler,有个医护把冷藏箱落在集水坑了。药瓶都没标签，信得过就用。
+rumour_ne_sump_rooms_tainted,集水坑的积水又泛绿光了。没想好对策可别蹚水过去。
+rumour_ne_sump_rooms_peddler,今晚有个小贩在集水坑里摆了摊，谁能走到那儿就卖给谁。
+rumour_ne_annex_word_security_patrol,安保今晚在清查九号附楼，你的名字就在他们的名单上。
+rumour_ne_annex_word_black_peddler,夜市的贩子们都知道你付钱爽快。今晚有一个在九号附楼做生意，正到处打听你。
+rumour_ne_annex_boss_ne_enemy_lockdown,听说今晚守在九号附楼最后一个房间的是封锁机甲。它背上有道接缝一直没封死。
+rumour_ne_annex_boss_ne_enemy_riot_captain,听说今晚守在九号附楼最后一个房间的是防暴队长，他已经断烟好几天了。
+rumour_ne_annex_boss_ne_enemy_drone_swarm,听说有群无人机在九号附楼最后一个房间里筑了巢。据说它们走的是公开频道。
+rumour_ne_annex_rooms_stranger,昨晚有人进了九号附楼就再也没出来，说不定还活着。
+rumour_ne_annex_rooms_locker,拾荒的都在传，九号附楼里有个储物柜，锁还好好地挂着。
+rumour_ne_annex_rooms_patrol,今晚有人花钱在九号附楼雇了守卫。小心黑暗里的手电光。
+rumour_ne_annex_rooms_dark,九号附楼的断路器烧了，今晚有一侧伸手不见五指。
+rumour_ne_annex_rooms_door,九号附楼的军械库大门还封着，用的还是旧的门禁卡系统。
+rumour_ne_annex_rooms_barricade,有人在九号附楼的走廊里搭了路障，就在后面扎了营。
+rumour_ne_annex_rooms_cooler,有个医护把冷藏箱落在九号附楼了。药瓶都没标签，信得过就用。
+rumour_ne_annex_rooms_slots,九号附楼休息室的老虎机还能用。真要摇中了，吐出来的是实物奖品。
+rumour_ne_annex_rooms_peddler,今晚有个小贩在九号附楼里摆了摊，谁能走到那儿就卖给谁。
+rumour_ne_foundry_word_black_peddler,夜市的贩子们都知道你付钱爽快。今晚有一个在铸造厂做生意，正到处打听你。
+rumour_ne_foundry_boss_ne_enemy_foreman,听说今晚守在铸造厂最后一个房间的是熔炉工头。他那身隔热服烧得滚烫。
+rumour_ne_foundry_boss_ne_enemy_crane_operator,听说今晚吊车操作员就待在铸造厂的天车驾驶室里。据说那里面根本不透气。
+rumour_ne_foundry_boss_ne_enemy_slag_leader,听说熔渣猎犬的头领守着铸造厂最后一个房间。饿得半死，全靠鼻子闻着味儿走。
+rumour_ne_foundry_rooms_stranger,昨晚有人进了铸造厂就再也没出来，说不定还活着。
+rumour_ne_foundry_rooms_locker,拾荒的都在传，铸造厂里有个储物柜，锁还好好地挂着。
+rumour_ne_foundry_rooms_patrol,今晚有人花钱在铸造厂雇了守卫。小心黑暗里的手电光。
+rumour_ne_foundry_rooms_dark,铸造厂的断路器烧了，今晚有一侧伸手不见五指。
+rumour_ne_foundry_rooms_barricade,有人在铸造厂的走廊里搭了路障，就在后面扎了营。
+rumour_ne_foundry_rooms_cooler,有个医护把冷藏箱落在铸造厂了。药瓶都没标签，信得过就用。
+rumour_ne_foundry_rooms_peddler,今晚有个小贩在铸造厂里摆了摊，谁能走到那儿就卖给谁。
+rumour_ne_foundry_rooms_vent,铸造厂有个老旧的散热口，正往必经之路上喷滚烫的热浪。

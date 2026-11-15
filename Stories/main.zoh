@@ -1,0 +1,48 @@
+Night Expeditions Reborn
+scenes: [];
+uses: ["expedition_framework"];
+smalltalk: { "chance": 60, "at": ["arrive", "done", "dismiss"] };
+required_verbs: ["ps.entry"];
+===
+
+:: Text arguments are keys into Localization/<language>.csv.
+:: This story sends no customers of its own: ordinary customers carry the pack's intel as small talk. The empty
+:: scenes list says so; leaving the key out logs a "has no customers" warning at every day's schedule run.
+:: required_verbs leaves /ef.rumour out. Listed, or with "*", the story fails to load beside an Expedition
+:: Framework that does not offer the verb; left out, that one line is skipped, *rumour stays ? and nobody says
+:: anything.
+/ps.entry; -> *entry;
+/jump ?, *entry;
+
+:: Nothing to queue; the label exists so the daily schedule run finds it.
+@schedule
+/exit;
+
+:: One rumour per talk. /ef.rumour hands out one of this pack's told intel cards (the card shows on the map at
+:: that moment) and returns its text key, or ? when nothing is left to tell today; then the entry ends before its
+:: first line and the customer talks as usual. The key names area, slot and pick rather than the pick alone: a
+:: peddler the street talks about (rooms) and a peddler asking after you (word_black) are different cards, and
+:: the line has to say which destination it is about.
+:: Each entry ends with /exit: a label does not end the script, so without it a talk would run on into the next
+:: entry and tell a second card. The three bodies are the same apart from the lead-in; a jump to a shared tail
+:: would save three lines and make each moment harder to read on its own.
+@smalltalk_arrive
+/ef.rumour key: "rumour_{area}_{slot}_{pick}"; -> *rumour;
+/if *rumour, is: ?, /exit;;
+/converse "rumour_lead_arrive";
+/converse *rumour;
+/exit;
+
+@smalltalk_done
+/ef.rumour key: "rumour_{area}_{slot}_{pick}"; -> *rumour;
+/if *rumour, is: ?, /exit;;
+/converse "rumour_lead_done";
+/converse *rumour;
+/exit;
+
+@smalltalk_dismiss
+/ef.rumour key: "rumour_{area}_{slot}_{pick}"; -> *rumour;
+/if *rumour, is: ?, /exit;;
+/converse "rumour_lead_dismiss";
+/converse *rumour;
+/exit;

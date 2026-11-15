@@ -20,6 +20,7 @@ The original Night Expeditions mod is separate and unchanged. Both add the same 
 | `loot.json` | Loot tables |
 | `events.json` | Room events and the peddler |
 | `areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
+| `Stories/main.zoh` | The ZoH Framework story: ordinary customers pass on the pack's intel as small talk |
 
 ## Ledger of the Night
 
@@ -210,6 +211,23 @@ At a standing of 0 nothing here changes a night. Your save keeps the weekly budg
 `memory.rep_gain_revolution` (gains this week, in hundredths; the revolution's stays 0, since no night pleases it), and
 the last night's area in `memory.rep_last_area` (1 Sump, 2 Annex, 3 Foundry).
 
+## Customer rumours
+
+With [ZoH Framework](../ZohFramework/README.md) enabled, the map cards above come from people instead of appearing
+on their own: a regular customer mentions one rumour during the visit, as the opening line, after a finished deal or
+on the way out, and that card is on the area's map card from that moment. Every intel slot in `areas.json` is `told`,
+so on a day nobody passes anything on, nothing shows. Each customer talks at most once a day, about 60% of the
+eligible ones do (`chance` in `Stories/main.zoh`), and the framework hands out no more cards than the day's roll would
+have: the slot's own odds are its daily budget and `intel_max` still caps the area.
+
+Without ZoH Framework, or with an Expedition Framework that does not offer `/ef.rumour`, nothing changes: the cards
+roll at the start of the day as described above. ZoH Framework is not a prerequisite of this mod; it finds the story by
+the file.
+
+The lines are in `Localization/*.csv` under "Customer rumours", one per card: `rumour_<area>_<slot>_<pick>` (the
+peddler the street talks about and the peddler asking after you are different cards), plus one lead-in per moment.
+A new pool entry needs its line: `python tools/rumour_keys.py` lists what is missing.
+
 ## Set pieces
 
 About one night in three, one floor of the Sump is a set piece in place of the usual roll: the second, third or fourth
@@ -295,6 +313,9 @@ position, so a row added or moved in `sim.json` needs the list updated. From the
 dotnet run -c Release --project tools/EfSim -- run ../NightExpeditionsReborn --runs 4000 --digest --tally > run.txt
 python ../NightExpeditionsReborn/tools/matched.py ../NightExpeditionsReborn/sim.json run.txt
 ```
+
+`python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in both
+languages; lint cannot, since the key is built from a template.
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
 

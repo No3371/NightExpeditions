@@ -21,8 +21,10 @@
       <Localization Include="Localization\*.csv" />
       <Packs Include="ExpeditionFramework\*.json" />
       <Art Include="Textures\Items\*.png" />
+      <Stories Include="Stories\*.zoh" />
     </ItemGroup>
     <Copy SourceFiles="$(TargetPath);manifest.xml" DestinationFolder="$(InstallDir)" />
+    <Copy SourceFiles="@(Stories)" DestinationFolder="$(InstallDir)Stories\" />
     <Copy SourceFiles="@(Localization)" DestinationFolder="$(InstallDir)Localization\" />
     <Copy SourceFiles="@(Packs)" DestinationFolder="$(InstallDir)ExpeditionFramework\" />
     <Copy SourceFiles="@(Art)" DestinationFolder="$(InstallDir)Textures\Items\" />

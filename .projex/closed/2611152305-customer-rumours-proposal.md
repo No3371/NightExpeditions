@@ -3,7 +3,7 @@
 > **Status:** Complete (Accepted)
 > **Author:** Claude Opus 5.5 (Agent)
 > **Parent:** 2611151847-customer-small-talk-intel-proposal.md
-> **Related Projex:** 2611152343-customer-rumours-plan.md (the plan) | 2611152305-told-intel-and-zoh-verbs-proposal.md (EF: told slots, `/ef.rumour`) | 2611152305-customer-small-talk-proposal.md (ZohFramework: small talk, `uses:`) | 2611140132-ef-ner-capability-boundaries-explore.md
+> **Related Projex:** 2611152343-customer-rumours-plan.md (the plan) | 2611152343-customer-rumours-walkthrough.md (its walkthrough) | 2611152305-told-intel-and-zoh-verbs-proposal.md (EF: told slots, `/ef.rumour`) | 2611152305-customer-small-talk-proposal.md (ZohFramework: small talk, `uses:`) | 2611140132-ef-ner-capability-boundaries-explore.md
 
 Accepted by the user 2026-11-15 ("split and plan them"). Split from the parent (in ZohFramework's `.projex/closed/`).
 
