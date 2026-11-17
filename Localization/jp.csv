@@ -1,0 +1,976 @@
+# Night Expeditions Japanese (jp)
+# Map card
+ne_card_missing,{0}（不足：{1}）
+ne_need_weapon,武器
+ne_need_ammo,銃の弾薬
+# Status panel
+ne_status_line,部屋 {0}/{1}     警戒 {2} {3}/{4}
+ne_status_health,体力 {0} {1}/{2}
+ne_status_round,ラウンド {0}
+ne_status_far,距離：遠
+ne_status_close,距離：近
+ne_status_cover,遮蔽物あり
+ne_status_aim,狙い +{0}
+ne_status_bleeding,出血中
+ne_status_sick,中毒 -1
+ne_status_shaky,手の震え 探索-2
+ne_status_steady,冷静 射撃+{0}
+ne_status_gun,{0} [{1}/{2}]
+ne_status_supplies,予備マガジン {0}    医療品 {1}    戦利品：{2} cr + {3} 個
+ne_status_kit,携行ツール：{0}
+ne_status_enemy,{0} {1} {2}/{3}{4}
+ne_status_armor,  装甲 {0}
+ne_status_pending,{0}  (HP {1}) がこちらを窺っている
+ne_status_clear,動くものの気配はない。
+# Intents shown under each enemy
+ne_intent_surprised,不意を突かれている
+ne_intent_staggered,体勢を崩している
+ne_intent_attack,攻撃態勢
+ne_intent_heavy,強撃の構え
+ne_intent_takeaim,照準を合わせている
+ne_intent_aimedshot,狙い撃ち態勢
+ne_intent_charge,間合いを詰めている
+ne_intent_reload,リロード中
+ne_intent_brace,装甲を固めている
+ne_intent_callhelp,仲間を呼ぼうとしている
+ne_intent_flee,逃走の隙を窺っている
+ne_intent_surrender,戦意喪失寸前
+# Action groups
+ne_group_explore,- 探索 -
+ne_group_attack,- 攻撃 -
+ne_group_tactics,- 戦術 -
+ne_group_supplies,- 物資 -
+ne_group_move,- 移動 -
+# Actions ({n}% is the chance shown on the button)
+ne_action_press,さらに奥へ進む
+ne_action_final,最奥の部屋へ踏み込む
+ne_left_behind,{0}個の品物をその場に残した。朝までには誰かが拾っていくだろう。
+ne_actions_title,どう動く？
+ne_action_search,周囲を漁る
+ne_action_search_info,残り {0} 回
+ne_action_home,引き返す
+ne_action_leave,立ち去る
+ne_action_blackout,目の前が真っ暗になる……
+ne_action_ambush,先制攻撃を仕掛ける
+ne_action_ambush_info,相手の不意を突いて撃つ
+ne_action_sneak,こっそりすり抜ける
+ne_action_bribe,金で話をつける
+ne_action_bribe_info,{0} クレジット
+ne_action_bribe_poor,金で話をつける：{0} cr（所持金不足）
+ne_action_shoot,撃つ
+ne_action_shoot_info,{0}  {1}
+ne_action_reload,リロード
+ne_action_feed,餌を投げて気を引く
+ne_action_feed_info,{0}を放り投げる
+ne_action_smokes,タバコを勧める
+ne_action_smokes_info,{0}を差し出す
+ne_action_smoke_slip,煙幕で抜ける
+ne_action_smoke_slip_info,{0}を投げて脇をすり抜ける
+ne_action_flashbang,閃光弾で怯ませる
+ne_action_flashbang_info,{0}を投げる：全員をスタンさせる
+ne_action_smoke_run,煙幕で逃げる
+ne_action_smoke_run_info,{0}を投げて離脱する
+ne_action_melee,殴りかかる
+ne_action_melee_rush,踏み込んで殴る
+ne_gun_butt,銃床
+ne_action_aim,狙いを定める
+ne_action_cover,物陰に隠れる
+ne_action_fall_back,距離を取る
+ne_action_target,{0}を狙う
+ne_action_heal,手当てする
+ne_action_heal_info,{0}（x{1}）
+ne_action_flee,逃げ出す
+# Rolls: {0} natural, {1} modifier, {2} total, {3} target
+ne_roll,[d20 {0}]
+ne_roll_vs,[d20 {0}{1}={2} 対 {3}]
+# Travelling
+ne_room_header,部屋 {0} / {1}
+ne_travel_0,重苦しい闇の中、足元を確かめながら先へ進む。
+ne_travel_1,明かりを落とし、慎重に足場を選んで進む。
+ne_travel_2,狭い隙間を身をよじって抜け、さらに奥へと向かう。
+ne_travel_3,背後で水滴の落ちる音が響くが、構わず足を進めた。
+ne_travel_4,一度足を止めて耳を澄まし、再び奥へと踏み込んだ。
+ne_travel_5,ブーツの音を殺しながら、次の区画へと足を踏み入れる。
+ne_room_ambush,待ち伏せだ！反応する間もなく連中が飛びかかってきた！
+ne_jumped,こちらの姿を見せる前に足音を聞かれた――すでに敵が突っ込んでくる！
+ne_standoff_prompt,相手はまだ動いていない。こちらも息を潜めて出方を窺う。
+# Hazards
+ne_hazard_pass,かすり傷ひとつ負わずに通り抜けた。
+ne_hazard_pass_find,危なげなく通り抜け、その途中でめぼしい物に目を留めた。
+ne_hazard_fail,かわしきれずに巻き込まれ、体力を {0} 失った。
+# Searching
+ne_search_ok_0,手探りしていた指先に、使えそうな物が触れた。
+ne_search_ok_1,ガラクタの下から、値打ちのありそうな品が見つかった。
+ne_search_ok_2,こじ開けてみると、中身はまだ残っていた。
+ne_search_fail_0,出てきたのは錆びた鉄屑ばかりで、物音だけが辺りに響き渡った。
+ne_search_fail_1,うっかり何かを蹴倒してしまい、乾いた音がいつまでも反響した。
+ne_search_fail_2,空っぽだ。おまけに派手な音を立ててしまった。
+ne_search_blunder,棚ごと派手に崩れ落ちた――すぐ背後から足音が迫ってくる！
+ne_found_item,  + {0}
+ne_found_credits,  + {0} クレジット
+# Heading home
+ne_home_clear,来た道を辿り、誰にも見つからずに抜け出した。
+ne_home_caught,暗がりから何者かが飛び出し、退路を塞がれた！
+# Standoff
+ne_ambush_open,相手が気づくより先に、こちらから仕掛けた。
+ne_sneak_ok,息を殺して脇をすり抜けた。連中は最後までこちらに気づかなかった。
+ne_sneak_fail,足元の緩んだ格子がガシャンと鳴り、連中が一斉に振り向いた。
+ne_bribe_ok,{0}クレジットを差し出すと、連中はそれを受け取って顎で先を示した。
+ne_bribe_fail,連中は{0}クレジットを懐に収めたが、構えた武器を下ろす気配はない。
+ne_bribe_poor,手元に{0}クレジットもない。
+# Events
+ne_event_stranger_intro,消えたランタンの傍らで、深い傷口を押さえてうずくまる人影がある。「……何か手当てできる物を持ってないか？」
+ne_event_stranger_give,薬を分ける
+ne_event_stranger_give_info,{0}を渡す
+ne_event_stranger_food,食べ物を分ける
+ne_event_stranger_food_info,{0}を分け与える
+ne_event_stranger_food_tip,相手はむさぼるように{0}を平らげた。「何日ぶりかのまともな飯だ。礼にいいことを教えてやる、この近くに隠し物資がある」――言われた場所を探ると、本当に見つけた。
+ne_event_stranger_food_thanks,相手は黙って{0}をたいらげると、礼代わりにいくらかのクレジットを握らせてきた。
+ne_event_stranger_rob,身ぐるみを剥ぐ
+ne_event_stranger_tip,「助かったよ。奥の壁の裏に隠し場所があるんだが、もうそこまで行く力がなくてな」――言われた通り探してみると、物資が見つかった。
+ne_event_stranger_thanks,相手はくしゃくしゃのクレジットをこちらの手に押し込むと、足を引きずりながら去っていった。
+ne_event_stranger_rob_ok,持っている物を残らず奪い取り、背後から浴びせられる罵声を聞き流してその場を後にした。
+ne_event_stranger_rob_fail,見かけほど弱ってはいなかったらしい――懐からギラリと刃物が抜かれた！
+ne_event_locker_intro,壁際に頑丈そうなロッカーが据えられており、鍵もまだかかったままだ。
+ne_event_locker_pick,ピッキングする
+ne_event_locker_pick_info,残り {0} 回
+ne_event_locker_force,力ずくでこじ開ける
+ne_event_locker_open,カチリと小気味よい音がして鍵が開いた。中身は手つかずのままだ。
+ne_event_locker_slip,ピックが滑り、金属の擦れる嫌な音が響いた。
+ne_event_locker_jammed,鍵穴が完全に噛み込んでしまった。これ以上は無理だ。
+ne_event_locker_forced,耳障りな金属音を響かせて扉を無理やりひっぺがした。今の音は上の階まで響いたはずだ。
+ne_event_locker_hurt,手が滑って自分の拳を強打し、体力を {0} 失った。
+ne_event_patrol_intro,部屋の奥を懐中電灯の光が薙いでいく。巡回兵がこちらへ向かってくる。
+ne_event_patrol_wait,物陰に潜む
+ne_event_patrol_wait_info,通り過ぎるのを待つ
+ne_event_patrol_pass,暗がりで息を殺してやり過ごした。足音が遠ざかり、再び静寂が戻る。
+ne_event_patrol_found,ライトの光がまともにこちらを照らし出した。「おい、誰だそこ！」
+ne_event_locker_pry,道具でこじ開ける
+ne_event_locker_pry_info,{0}を使う
+ne_event_locker_pried,扉の隙間に{0}を噛ませてぐっと体重をかけると、あっさり錠が弾け飛んだ。
+ne_event_locker_pry_slip,{0}が縁から滑り外れ、カンと高い音が響いた。もう一度やるか？
+ne_event_locker_cut,留め金を切る
+ne_event_locker_cut_info,{0}を使う
+ne_event_locker_cut_ok,{0}で留め金を音もなく断ち切った。
+ne_event_patrol_smoke,煙幕でやり過ごす
+ne_event_patrol_smoke_info,{0}を投げてその場を離れる
+ne_event_patrol_smoked,{0}が部屋中を灰色の煙で満たす。咳き込む声を背に、悠々とその場を抜けた。
+ne_event_dark_intro,この区画は照明が完全に死んでいる。鼻をつままれてもわからない暗闇の中、近くで水滴の音だけがしている。
+ne_event_dark_light,足元を照らす
+ne_event_dark_light_info,{0}を使う
+ne_event_dark_lit,{0}の光が闇を切り裂く。安全な足場を選びながら進む途中、誰も気づかなかった隠し物資を見つけた。
+ne_event_dark_feel,手探りで進む
+ne_event_dark_feel_ok,壁伝いに少しずつ足を進め、どうにか明かりのある場所まで辿り着いた。
+ne_event_dark_feel_fail,暗闇の中で鋭利な突起にぶつかり、体力を {0} 失った。
+ne_event_sunken_intro,水没した縦坑の底で、何か金属めいた物が鈍く光っている。
+ne_event_sunken_scan,水中をスキャンする
+ne_event_sunken_scan_info,{0}を使う
+ne_event_sunken_scanned,{0}が二度反応音を鳴らした。位置を特定し、狙い通りに引き揚げた。
+ne_event_sunken_dive,潜って拾う
+ne_event_sunken_dive_ok,肺が焼けるように苦しかったが、お目当ての品を掴んで水面へ浮上した。
+ne_event_sunken_dive_fail,泥底を手探りしているうちに錆びた鉄片で手を切り、体力を {0} 失った。
+ne_event_door_intro,封鎖されたセキュリティドアだ。脇のカードリーダーが赤く点灯している。
+ne_event_door_card,カードを通す
+ne_event_door_card_info,{0}
+ne_event_door_carded,{0}を通すとランプが緑に変わり、重い扉が開いて押収品の保管庫が姿を現した。
+ne_event_door_blow,爆破して開ける
+ne_event_door_blow_info,{0}を使う
+ne_event_door_blown,{0}で蝶番ごと扉を吹き飛ばした。建物中に今の轟音が響き渡ったはずだ。
+ne_event_door_wire,配線を直結する
+ne_event_door_wire_info,{0}を使う
+ne_event_door_wired,{0}をパネルに差し込んで配線をいじると、火花が散ってロックが外れ、扉がスライドして開いた。
+ne_event_door_shock,パネルから激しい電流が逆流し、体力を {0} 失ったうえに警報まで鳴り響き始めた！
+ne_event_move_on,先へ進む
+ne_event_leave_0,手を出さずにそのまま通り過ぎた。
+ne_event_leave_1,深入りする価値はない。先へ急ごう。
+ne_event_barricade_intro,配管や壊れた冷蔵庫、外された扉が通路を塞ぐように積み上げられている。バリケードの向こうで誰かが動く気配がする。
+ne_event_barricade_pry,テコで崩す
+ne_event_barricade_pry_info,{0}を使う
+ne_event_barricade_pried,要所に{0}を差し込んで音もなくガラクタの山を崩した。奥に潜んでいた連中はすでに逃げた後で、隠し物資だけが残されていた。
+ne_event_barricade_pry_slip,{0}がパイプの上で滑った。体勢を整えて別の角度からもう一度試す。
+ne_event_barricade_pry_stuck,{0}が隙間に深く噛み込んでしまい、バリケードはびくともしない。諦めて手を引いた。
+ne_event_barricade_shove,体当たりで突破する
+ne_event_barricade_shove_info,大きな音が出るうえ、怪我の恐れあり
+ne_event_barricade_shoved,ガラクタの山が轟音を立てて崩れ落ちた。その向こうに、誰かが落としていった袋が転がっている。
+ne_event_barricade_hurt,バリケードは崩れず、代わりに落ちてきた鉄パイプが当たって体力を {0} 失った。激しい金属音が通路の奥まで響き渡る。
+ne_event_barricade_smoke,煙でいぶり出す
+ne_event_barricade_smoke_info,隙間に{0}を投げ込む
+ne_event_barricade_smoked,隙間に{0}を放り込むと、咳き込みながら飛び出してきた連中を万全の態勢で迎え撃った。
+ne_event_barricade_flash,閃光弾で突入する
+ne_event_barricade_flash_info,隙間に{0}を投げ込んで突っ込む
+ne_event_barricade_flashed,隙間に投げ込んだ{0}が炸裂し、閃光と悲鳴が上がる。光が収まる前にバリケードを乗り越えて踏み込んだ。
+ne_event_cooler_intro,点滅する蛍光灯の下に医療用クーラーボックスが放置されており、緩衝材の穴にはラベルのない小瓶がずらりと並んでいる。
+ne_event_cooler_stim,一か八か打つ
+ne_event_cooler_stim_info,適当に1本選んで運に任せる
+ne_event_cooler_test,小瓶をスキャンする
+ne_event_cooler_test_info,まず{0}で中身を調べる
+ne_event_cooler_tested,{0}を小瓶の上にかざして危険なものを弾き、まともな1本を選び出した。
+ne_event_cooler_bleed,針の刺さり方が悪く、肉を裂いて出血してしまった。
+ne_event_cooler_loud,肘が当たってボックスが床に落ち、中の小瓶がすべて粉々に砕け散った。
+ne_event_cooler_shakes,薬の副作用か、急に手先が震えだした。しばらくは細かい作業が難しくなりそうだ。
+ne_event_cooler_steady,氷のように冴えわたる感覚が全身を駆け巡る。手の震えはピタリと止まり、暗闇の輪郭までもがくっきり見える。
+ne_event_cooler_heal,注射した箇所からじんわりと温かみが広がり、体力が {0} 回復した。
+ne_event_tainted_intro,先の通路は冠水しており、水面が不気味な緑色の燐光を放っている。向こう岸の乾いた張り出しには木箱が積まれているのが見える。
+ne_event_tainted_wade,水を漕いで渡る
+ne_event_tainted_wade_ok,奥歯を噛み締めて汚染水を渡りきり、向こう岸へよじ登った。幸い何ともない。
+ne_event_tainted_wade_fail,汚染水がブーツを蝕んで皮膚を焼き、体力を {0} 失った。
+ne_event_tainted_sick,向こう岸には辿り着いたものの、激しい吐き気に襲われた。毒に当てられ、あらゆる行動が鈍くなる。
+ne_event_tainted_clean,洗い流して渡る
+ne_event_tainted_clean_info,{0}で手とブーツを洗い流す
+ne_event_tainted_clean_ok,乾いた石の上を拾い歩きし、撥ねた水もすぐに{0}で洗い流して無傷で渡りきった。
+ne_event_tainted_back,引き返す
+ne_event_tainted_turned,木箱のためにあの毒水を渡る気にはなれない。踵を返してその場を離れた。
+ne_event_slots_intro,休憩室の隅でスロットマシンがまだチカチカと点滅しており、大当たりランプを光らせてコインを待っている。
+ne_event_slots_pull,回す：{0} クレジット
+ne_event_slots_ticket,抽選券を入れる
+ne_event_slots_ticket_info,{0}：無料で1回、中配当
+ne_event_slots_ticket_used,{0}のシワを伸ばして挿入口に差し込むと、機械がスッと吸い込んだ。
+ne_event_slots_poor,回すだけのクレジットが足りない。
+ne_event_slots_win,リールがピタリと揃い、受け皿にジャラジャラと物資が吐き出された！
+ne_event_slots_lose,リールはハズレ目で止まり、次のコインを促す電子音が虚しく響いた。
+ne_event_slots_again,誘うようにランプが瞬いている。あと {0} 回は回せそうだ。
+ne_event_slots_done,機械は沈黙し、ランプも消えた。中身はすっかり出尽くしたようだ。
+ne_event_slots_jam,レバーが途中で引っかかり、けたたましい警報メロディが鳴り響いた。近くに何かがいれば確実に気づかれただろう。
+ne_event_peddler_intro,物資を山積みにした手押し車の後ろで、神経質そうな闇商人が身を潜めている。片手は常に取っ手に置き、入り口から目を離さない。
+ne_event_peddler_trade,包帯と交換する
+ne_event_peddler_trade_info,{0}を渡す
+ne_event_peddler_traded,商人は{0}の匂いを嗅いで確かめると、無言で包帯をよこした。
+ne_event_peddler_buy,{0} クレジットで良品を買う
+ne_event_peddler_bought,{0}クレジットを数えて渡すと、商人は荷台からいい品をひとつ選んでよこした。
+ne_event_peddler_poor,手持ちのクレジットが足りない。
+ne_event_peddler_smokes,情報を買う
+ne_event_peddler_smokes_info,{0}を差し出す
+ne_event_peddler_smokes_ok,商人は{0}に火をつけて一服し、少し肩の力を抜いた。「この先の区画は安全だ。さっき俺が通ってきたから間違いない」
+ne_event_peddler_haggle,半値に値切る（{1} cr）  {0}%
+ne_event_peddler_haggle_ok,商人は渋い顔をしたが、やがて頷いて {0} クレジットまでまけてくれた。
+ne_event_peddler_haggle_fail,商人は手押し車を掴んで一目散に闇の中へ逃げ去り、軋む車輪の音だけがいやに長く響き渡った。
+ne_event_peddler_rob,力ずくで奪う
+ne_event_peddler_rob_fight,一歩踏み出した瞬間、商人が悲鳴を上げ、頭上の配管から刃物を構えた見張り役が飛び降りてきた！
+ne_quiet_kept,商人の言葉通り、この区画には誰もいない。
+ne_free_search,手元が狂わなかったおかげで、他人が見落とした隙間に気づいた。ここで1回分、無料で探索できる。
+ne_action_antitoxin,毒を中和する
+ne_action_antitoxin_info,{0}を打つ
+ne_antitoxin_ok,太ももに{0}を突き立てると、全身を巡っていた毒気がすっと引いていった。
+ne_roll_d6,[d6 {0}]
+# Combat
+ne_round,ラウンド {0}
+ne_target_set,{0}に狙いを定めた。
+ne_shot_misfire,{0}がカチリと空しく鳴った――不発で弾が1発無駄になった。
+ne_shot_miss_0,銃弾が{0}のすぐ脇を掠め飛んだ。
+ne_shot_miss_1,銃弾が{0}の横の壁を弾き、火花を散らした。
+ne_shot_miss_2,寸前で{0}に身をかがめられ、弾は空を切った。
+ne_shot_hit_light,{0}をかすめ、{1} ダメージを与えた。
+ne_shot_hit_solid,{0}の胴を正確に撃ち抜き、{1} ダメージを与えた。
+ne_shot_hit_heavy,銃弾が{0}に深く食い込み、{1} ダメージを与えた！
+ne_shot_hit_crit,クリティカル！{0}の急所をど真ん中に撃ち抜き、{1} ダメージを与えた！
+ne_melee_rush,{0}の懐へと一気に踏み込んだ。
+ne_melee_miss_0,{0}に振り下ろした一撃は空を切った。
+ne_melee_miss_1,{0}はひらりと身を翻し、{1}をかわした。
+ne_melee_hit_light,{2}で{0}を浅く捉え、{1} ダメージを与えた。
+ne_melee_hit_solid,{2}を{0}に叩き込み、{1} ダメージを与えた。
+ne_melee_hit_heavy,{2}を力任せに{0}へ振り下ろし、{1} ダメージを与えた！
+ne_melee_hit_crit,クリティカル！{0}の隙を{2}で完璧に突き、{1} ダメージを与えた！
+ne_aim_ok,{0}をしっかり照準に収めた。次の射撃 +{1}。
+ne_aim_fail,手の震えが止まらず、うまく狙いが定まらない。
+ne_cover_ok_0,素早く柱の陰に身を滑り込ませた。
+ne_cover_ok_1,崩れたコンクリートの塊の後ろに身を伏せた。
+ne_cover_fail,咄嗟に隠れられそうな遮蔽物が周りになかった。
+ne_fall_back_ok,素早く後退し、相手との間合いを広げた。
+ne_fall_back_fail,相手にぴったり張り付かれ、距離を取らせてもらえない。
+ne_flee_ok,乱戦を振り切って駆け出した。背後のどこかで警報が鳴り響いている。
+ne_flee_fail,背を向けて逃げようとした瞬間、退路に回り込まれた！
+ne_stunned,{0}はビクッと硬直し、動きが止まった！
+ne_staggered,衝撃で{0}が大きくよろめき、繰り出そうとしていた行動が潰れた！
+ne_fight_won_0,再び静寂が戻ったが、まだ指先の震えが収まらない。
+ne_fight_won_1,片がついた。荒い息を吐いて呼吸を整える。
+ne_fight_won_2,最後のひとりが倒れ伏した。この部屋は制圧した。
+# Enemy actions
+ne_do_surprised,{0}は不意を突かれ、まだ体勢を立て直せないでいる。
+ne_do_staggered,{0}は足元をふらつかせながら、必死に体勢を戻そうとしている。
+ne_do_charge,{0}が一気に間合いを詰めて突っ込んできた！
+ne_do_reload,{0}は焦った手つきで新しいマガジンをねじ込んでいる。
+ne_do_recalibrate,{0}は駆動音を鳴らしながら照準を再調整している。
+ne_do_take_aim,{0}はピタリと動きを止め、こちらに照準を合わせた。
+ne_do_brace,{0}が装甲板をガチリと固定して防御を固めた。
+ne_do_flee,{0}は戦意を失い、一目散に逃げ出した！
+ne_do_help_none,{0}が大声で助けを呼んだが、誰も現れなかった。
+ne_do_help_arrives,{0}の叫び声に呼応し、{1}が駆けつけた！
+ne_tell_heavy,  ! {0}が大きく振りかぶり、強烈な一撃を放とうとしている。
+ne_tell_aim,  ! {0}がこちらに狙いを定めている。
+ne_tell_help,  ! {0}が仲間を呼ぼうとしている。
+ne_enemy_miss_cover,{0}の攻撃は遮蔽物に阻まれた。
+ne_enemy_heavy_hit,{0}の強烈な一撃をまともに食らい、体力を {1} 失った！
+ne_enemy_aimed_hit,{0}の狙い澄ました一撃が命中し、体力を {1} 失った！
+# Magazines
+ne_mag_start,{1}発入りの{2}マガジンを{0}に装填した。
+ne_reload,{1}のマガジンを{0}に叩き込んだ。
+ne_reload_waste,残っていた{2}発を排莢し、新しく{1}を{0}に装填した。
+# Carried items
+ne_feed_ok,暗がりへ{0}を放り投げると、群れはそちらに殺到してこちらのことなど忘れたようだ。
+ne_smokes_ok,{0}を差し出すと、連中はそれを受け取って火をつけ、見て見ぬふりをしてくれた。
+ne_smokes_fail,連中は{0}をひったくるなり、そのまま襲いかかってきた！
+ne_smoke_slip,{0}のピンを抜いて転がした。煙が晴れる頃には、すでにその場から姿を消していた。
+ne_smoke_run,足元に{0}を叩きつけ、立ち込める煙の中を夢中で駆け抜けた。
+ne_flashbang,{0}を投げ込むと、目が眩むような閃光と轟音が部屋を満たした。
+ne_flashbang_resist,{0}はピクリとも動揺していない。
+ne_hint_light,（懐中電灯があれば、この暗闇もずっと楽に進めるはずだ）
+ne_hint_pry,（バールがあれば、こんなもの一発でこじ開けられるのだが）
+ne_hint_smoke,（スモークグレネードさえあれば、煙に紛れて抜けられるのだが）
+ne_hint_scanner,（金属スキャナーがあれば、水に濡れずに場所を特定できるのだが）
+ne_hint_keycard,（セキュリティカードがあれば、この扉も簡単に開くのだが）
+ne_hint_food,（何か食べ物を持っていれば、もっとうまく立ち回れたはずだ）
+ne_hint_cooler,（スキャナーがあれば、どの小瓶が安全か事前にわかるのだが）
+ne_hint_water,（きれいな水があれば、毒を洗い流して安全に渡れるのだが）
+# Health
+ne_heal,{0}を使い、体力が {1} 回復した。
+ne_heal_clumsy,震える手でどうにか{0}を使ったが、体力が {1} しか回復しなかった。
+ne_heal_overdose,{0}が激しい拒絶反応を引き起こし、体力を {1} 失った！
+ne_bleeding_start,出血してしまった。
+ne_bleeding_stop,血が止まった。
+ne_bleeding_tick,腕から血が滴り落ちる。体力 -1。
+ne_knocked_out,膝から力が抜け、冷たい床に倒れ込んだ。じきに誰かに見つけられるだろう――優しい相手とは限らないが。
+# Night log
+ne_night_knocked_out,{0}で大怪我を負って意識を失い、目を覚ましたときには集めた物資がすべて消えていた。
+ne_night_returned,{0}から帰還した：倒した敵 {1} 体、獲得 {2} クレジット。
+ne_night_cleared,{0}を完全制圧した：倒した敵 {1} 体、獲得 {2} クレジット。
+# Enemies
+ne_enemy_stranger,見知らぬ者
+ne_enemy_stranger_look,見知らぬ者は短い刃物を固く握りしめている。
+ne_enemy_stranger_hit_0,{0}に腕を斬りつけられ、体力を {1} 失った。
+ne_enemy_stranger_hit_1,{0}に強烈な膝蹴りを食らい、体力を {1} 失った。
+ne_enemy_stranger_miss_0,{0}がデタラメに刃物を振り回したが、かすりもしなかった。
+ne_enemy_stranger_miss_1,{0}が飛びかかってきたが、足元を滑らせて脇へつんのめった。
+ne_enemy_stranger_down_0,見知らぬ者はその場に崩れ落ち、動かなくなった。
+ne_enemy_stranger_down_1,見知らぬ者は刃物を取り落とし、壁にもたれて意識を失った。
+ne_enemy_lookout,見張り役
+ne_enemy_lookout_look,荷台の真上を走る配管の上に、刃物を手にした細身の見張り役がうずくまっている。
+ne_enemy_lookout_hit_0,{0}が鋭く刃を振るい、体力を {1} 奪われた。
+ne_enemy_lookout_hit_1,{0}が頭上の配管から飛び降りざまにぶつかってきて、体力を {1} 失った。
+ne_enemy_lookout_miss_0,{0}の振るった刃は空を切った。
+ne_enemy_lookout_miss_1,{0}は攻撃を外し、危うく配管から落ちかけた。
+ne_enemy_lookout_down_0,見張り役は配管から滑り落ち、ピクリとも動かなくなった。
+ne_enemy_lookout_down_1,見張り役は配管から激しく床に叩きつけられ、そのまま起き上がらなかった。
+ne_enemy_rats,底層ネズミの群れ
+ne_enemy_rats_look,丸々と太った獰猛な底層ネズミの群れが、水の中から湧き出すように襲いかかってきた。
+ne_enemy_rats_hit_0,ネズミの群れが脚を這い上がって噛みつき、体力を {1} 失った。
+ne_enemy_rats_hit_1,鋭い前歯が足首に食い込み、体力を {1} 失った。
+ne_enemy_rats_miss_0,群れが噛みつく前に、足で蹴散らして追い払った。
+ne_enemy_rats_miss_1,押し寄せたネズミの波は、ブーツにぶつかって左右に割れた。
+ne_enemy_rats_down_0,群れは水の中でひとしきり暴れたあと、静かになった。
+ne_enemy_rats_down_1,最後のネズミも痙攣を止め、動かなくなった。
+ne_enemy_scav,追い詰められた屑拾い
+ne_enemy_scav_look,痩せこけたスカベンジャーがお手製の拳銃を構えている。後がない人間の目だ。
+ne_enemy_scav_hit_0,{0}の放った銃弾がかすり、体力を {1} 失った。
+ne_enemy_scav_hit_1,{0}がヤケクソで撃った弾が当たり、体力を {1} 失った。
+ne_enemy_scav_miss_0,{0}の銃弾が配管に当たって甲高い音を立てて跳弾した。
+ne_enemy_scav_miss_1,{0}の粗悪な拳銃が弾詰まりを起こし、忌々しげに悪態をついている。
+ne_enemy_scav_down_0,スカベンジャーは壁に背を預けたままズルズルと崩れ落ちた。
+ne_enemy_scav_down_1,スカベンジャーは拳銃を取り落とし、動かなくなった。
+ne_enemy_knifer,トンネルのナイフ使い
+ne_enemy_knifer_look,ナイフを低く構えた男が、暗がりの中でこちらを回り込むように間合いを測っている。
+ne_enemy_knifer_hit_0,{0}の刃が脇腹を裂き、体力を {1} 失った。
+ne_enemy_knifer_hit_1,{0}がすっと懐に潜り込んで斬りつけ、体力を {1} 奪った。
+ne_enemy_knifer_miss_0,{0}のナイフが喉元すれすれを風を切って掠めた。
+ne_enemy_knifer_miss_1,{0}が突き出してきたナイフの腕を横から叩き落とした。
+ne_enemy_knifer_down_0,ナイフ使いはくの字に折れ曲がって倒れ、二度と起き上がらなかった。
+ne_enemy_knifer_down_1,ナイフがカランと床を滑り、持ち主はその場に沈んだ。
+ne_enemy_pump_warden,ポンプ室の番人
+ne_enemy_pump_warden_look,継ぎ接ぎだらけのつなぎを着た巨漢が、人の脚ほどもある巨大なパイプレンチを引きずっている。
+ne_enemy_pump_warden_hit_0,巨大なレンチにまともに殴りつけられ、体力を {1} 失った。
+ne_enemy_pump_warden_hit_1,{0}の分厚い肩で壁に叩きつけられ、体力を {1} 失った。
+ne_enemy_pump_warden_miss_0,レンチが轟音とともに振り下ろされ、さっきまで立っていたコンクリート床を砕いた。
+ne_enemy_pump_warden_miss_1,{0}は大振りに空振りし、獣のように咆哮した。
+ne_enemy_pump_warden_down_0,ポンプ室の番人は両膝をつき、そのまま水の中へと沈み込んだ。
+ne_enemy_pump_warden_down_1,番人が倒れても、主を失ったポンプは変わらず唸りを上げ続けている。
+ne_enemy_drone,警備ドローン
+ne_enemy_drone_look,ちょうど頭の高さで警備ドローンが低く唸りを上げ、赤い単眼で周囲を薙いでいる。
+ne_enemy_drone_hit_0,{0}のバースト射撃を浴び、体力を {1} 失った。
+ne_enemy_drone_hit_1,{0}から放たれた高速ダーツが突き刺さり、体力を {1} 失った。
+ne_enemy_drone_miss_0,{0}の連射がすぐ横の壁を縫い上げるように穿った。
+ne_enemy_drone_miss_1,{0}のセンサーが一瞬こちらを見失った。
+ne_enemy_drone_down_0,ドローンは火花を散らしてきりもみ回転し、床に激突して砕け散った。
+ne_enemy_drone_down_1,赤い単眼が数度明滅し、ぷつりと消えた。
+ne_enemy_looter,武装略奪者
+ne_enemy_looter_look,盗品の防弾ベストを着込んだ略奪者が、手慣れた様子でカービン銃を構えている。
+ne_enemy_looter_hit_0,{0}に撃ち抜かれ、体力を {1} 失った。
+ne_enemy_looter_hit_1,{0}のカービン銃が火を噴き、体力を {1} 奪われた。
+ne_enemy_looter_miss_0,{0}の銃弾が顔のすぐ横のドア枠を削り飛ばした。
+ne_enemy_looter_miss_1,{0}の銃口が跳ね上がり、弾は頭上へ外れた。
+ne_enemy_looter_down_0,略奪者は盗品の装備をガチャつかせながらその場に崩れ落ちた。
+ne_enemy_looter_down_1,略奪者は数歩よろめき、仰向けに倒れて動かなくなった。
+ne_enemy_enforcer,はぐれ執行官
+ne_enemy_enforcer_look,古い制服を着たままのはぐれ執行官が、バチバチと火花を散らすスタンバトンを構えている。
+ne_enemy_enforcer_hit_0,{0}のバトンが肋骨を強打し、体力を {1} 失った。
+ne_enemy_enforcer_hit_1,{0}の鍛えられた一撃で床に叩き伏せられ、体力を {1} 失った。
+ne_enemy_enforcer_miss_0,電流の爆ぜるバトンが鼻先をかすめて空を切った。
+ne_enemy_enforcer_miss_1,{0}の掴みかかってきた腕を身をよじって振りほどいた。
+ne_enemy_enforcer_down_0,執行官が倒れ、胸から外れたバッジが床の上を滑っていった。
+ne_enemy_enforcer_down_1,バトンがジジッと音を立てて沈黙し、持ち主もまた動かなくなった。
+ne_enemy_lockdown,封鎖ユニット
+ne_enemy_lockdown_look,重装甲に身を包んだ二連装銃身の封鎖ユニットが立ち塞がり、今も機械音声で逮捕規約を復唱している。
+ne_enemy_lockdown_hit_0,{0}の二連装砲が火を噴き、体力を {1} 奪われた。
+ne_enemy_lockdown_hit_1,「従エ」――機械音声とともに重砲弾が直撃し、体力を {1} 失った。
+ne_enemy_lockdown_miss_0,{0}の斉射がすぐ横の壁を蜂の巣にした。
+ne_enemy_lockdown_miss_1,「目標視認不能」――ユニットは射撃を見送った。
+ne_enemy_lockdown_down_0,封鎖ユニットは踏み出した一歩の途中で完全にロックし、巨体ごとどうと倒れ込んだ。
+ne_enemy_lockdown_down_1,「封鎖……解除」――ユニットの稼働ランプが完全に消えた。
+# The Sump
+ne_sump_title,集水層
+ne_sump_intro,ハシゴを伝って水没した下層区画へと降り立つ。足元の水は妙に生温かく、嫌な予感がする。
+ne_enemy_pump_warden_intro,メインポンプの前に、継ぎ接ぎのつなぎを着た巨体が立ち塞がっている。ずっとここで獲物を待っていたようだ。
+ne_sump_jackpot,ポンプの後ろには、何年もかけて溜め込まれたお宝が山積みになっていた。
+ne_sump_room_stash,固く密閉された保守用ロッカーだ。何年も開けられた形跡がない。
+ne_sump_room_quiet_0,膝まで水に浸かりながら進む。周囲は静まり返り、ライトが照らし出すのは赤錆ばかりだ。
+ne_sump_room_quiet_1,細長い排水路だ。足音に驚いて何かが闇の奥へと逃げていった。
+ne_sump_room_quiet_2,放棄された野営跡だ。焚き火の跡は何週間も前に冷え切っている。
+ne_sump_room_quiet_3,とうに稼働を止めたポンプ室に、結露した水滴が一定のリズムで落ちている。
+ne_sump_room_quiet_4,喫水線より上の乾いた岩棚に、誰かが日数を数えたような刻み目が残っている。
+ne_sump_room_cache_0,崩落した倉庫の、水に浸かっていない高い場所に木箱がいくつか残っている。
+ne_sump_room_cache_1,息絶えたスカベンジャーが、パンパンに膨らんだリュックに覆いかぶさるように倒れている。
+ne_sump_room_cache_2,水没した作業場だが、壁際の工具ロッカーはまだ閉まったままだ。
+ne_sump_room_cache_3,水底に沈みかけた配送カートの荷台に、まだ濡れていない箱が半分ほど残っている。
+ne_sump_room_cache_4,スカベンジャーのねぐらだが、今はもぬけの殻だ。集めた獲物だけがそのまま残されている。
+ne_sump_room_hazard_0,腐りかけたキャットウォークが、こちらの体重で今にも抜けそうに軋んでいる。
+ne_sump_room_hazard_1,行く手の水たまりの中で、切れた送電線がバチバチと火花を散らしている。
+ne_sump_room_hazard_2,劣化したバルブが破裂し、煮えたぎる熱湯が通路いっぱいに噴き出した。
+ne_sump_room_hazard_3,足元の床が突然抜け落ち、底の知れない黒い水が口を開けた。
+ne_sump_room_hazard_4,水面から不気味な緑色のガスがゆらゆらと立ち昇っている。
+ne_sump_room_fight_0,4本の太い配管が交わる水没した分岐点だ。底の泥がついさっき掻き回されて濁っている。
+ne_sump_room_fight_1,崩落したポンプホールだ。瓦礫の山に、最近誰かが動かした形跡がある。
+ne_sump_room_fight_2,回り道のない狭い放水路の奥で、ライトの光に何かが蠢くのが見えた。
+ne_sump_room_fight_3,濁流の音が轟く水門室だ。これだけうるさければ、何かが近づいてきても足音すら聞こえない。
+ne_sump_room_fight_4,周囲に足場が巡らされた貯水槽の隅に、骨や包み紙が山積みになっている――中にはまだ新しいものもある。
+ne_sump_ledge,水流の届かない高みに乾いた足場が続いている。少し腰を下ろし、乱れた息を整えた。
+ne_sump_ledge_echo,水面に反響して、こちらの立てる音がどこまでも伝わっていく。次の区画にいる連中にはもう気づかれただろう。
+ne_sump_flood,背後から濁流が押し寄せ、トンネル内の水位がみるみる上がっていく。胸まで浸かる前に渡りきらなければ！
+ne_sump_warren,あらゆる配管の口に巣が作られており、中から一斉に群れが飛び出してきた！
+ne_sump_warren_hoard,巣の奥には、これまで水流がここまで運んできたあらゆる品が溜め込まれていた。
+# Annex Nine
+ne_annex_title,第9別館
+ne_annex_intro,旧保安局・第9別館の耐爆扉をこじ開けて中へ踏み込む。非常灯はまだ生きているようだ。
+ne_enemy_lockdown_intro,武器庫の扉がひとりでに開き、封鎖ユニットが姿を現した。とうに滅びた司令室の命令を今も忠実に守り続けている。
+ne_annex_jackpot,武器庫の中身は手つかずのまま残っていた。持ち出された記録も返却された記録も、そこで途絶えている。
+ne_annex_room_stash,証拠品保管庫だ。南京錠はすでに誰かに焼き切られている。
+ne_annex_room_quiet_0,空っぽの独房が並んでいる。どの扉も開け放たれたままだ。
+ne_annex_room_quiet_1,ブリーフィングルームのホワイトボードに、最後の作戦指示が書かれたまま残っている。
+ne_annex_room_quiet_2,古いコーヒーとガンオイルの匂いが染みついたロッカールームだ。
+ne_annex_room_quiet_3,記録保管室だ。散乱した書類が足首が埋まるほど積もっている。
+ne_annex_room_quiet_4,機能を停止した監視室で、モニターがひとつだけ砂嵐を映し続けている。
+ne_annex_room_cache_0,資材ケージの南京錠がすっかり錆びついて朽ちている。
+ne_annex_room_cache_1,焼け焦げた警備カートのトランクに、まだ物資がぎっしり詰まっている。
+ne_annex_room_cache_2,士官用のデスクだ。引き出しにはまだ鍵がかかっている。
+ne_annex_room_cache_3,未処理のまま放置された押収品ボックスがある。
+ne_annex_room_cache_4,荒らされた形跡のある医務室だが、まだ隅々まで漁られたわけではなさそうだ。
+ne_annex_room_hazard_0,故障した自動扉が猛スピードで閉まりかかってきた。
+ne_annex_room_hazard_1,足首の高さに張られたピアノ線が鈍く光っている。
+ne_annex_room_hazard_2,天井の自動タレットが不規則に痙攣し、手当たり次第に乱射し始めた。
+ne_annex_room_hazard_3,剥がれかけた床パネルから漏電し、青白いアーク放電が走っている。
+ne_annex_room_hazard_4,ひび割れたキャニスターから催涙ガスがシューシューと噴き出している。
+ne_annex_room_fight_0,2本の通路が交差する詰所だ。ここの非常灯はまだ生きている。
+ne_annex_room_fight_1,長く続く独房区画の突き当たりで、鉄扉がゆっくりと閉まっていくのが見えた。
+ne_annex_room_fight_2,テーブルがひっくり返された食堂の壁に、まだ新しい焦げ跡が生々しく残っている。
+ne_annex_room_fight_3,ひび割れた防弾ガラスの向こうの受付検問所で、何かの影が動いた。
+ne_annex_room_fight_4,二重のロックゲートに挟まれた通用口だ。先へ進むには、中にいる連中を片付けるしかない。
+ne_status_alarm,警戒 {0} {1}/{2}
+ne_panel_title,{0} ({1}/{2})
+ne_panel_title_cleared,{0}（制圧済み）
+ne_log_title,行動記録
+ne_boss_rumor,噂では、今夜最奥の部屋を陣取っているのは{0}（HP {1}、装甲 {2}）らしい。やり合うなら十分な火力を揃えていけ。
+ne_boss_header,最奥の部屋：{0}  HP {1}、装甲 {2}
+ne_boss_shots,{0}を仕留めるには約 {1} 発要る。手持ちの弾は {2} 発だ。{3}
+ne_boss_ready,これだけあれば足りるはずだ。
+ne_boss_tight,ギリギリだ。できればもう少し弾を確保しておきたい。
+ne_boss_short,弾が足りない。引き返すか、道中でもっと弾薬を拾うしかない。
+ne_boss_tip,徹甲弾なら装甲を無視できる。閃光弾を使えば1ターン行動を潰せるし、大口径の銃なら少ない弾数で仕留められる。
+ne_boss_beaten,最奥の部屋を制圧した。
+ne_boss_no_gun,手元に戦える銃がない。
+ne_drop_body,{0}のポケットを漁った。
+ne_drop_carcass,{0}の死骸から使えそうな物を探した。
+ne_drop_wreck,{0}の残骸をこじ開けて部品を漁った。
+ne_drop_nothing,  めぼしい物は何もなかった。
+ne_status_haul,戦利品 +{0}%
+ne_equip,{0}を手に構えた。
+ne_hands_hint,戦闘で使えるのはバックパック横の2つの手持ち枠に入れた武器だけだ。銃や刃物をそこへドラッグして持ち替えよう。
+ne_fists,素手
+ne_status_no_gun,手に銃を持っていない。バックパック横の手持ち枠に銃をドラッグして装備しよう。
+ne_night_kit_lost,気を失っている間に奪われた：{0}。
+ne_enemy_brood_mother,群れの母ネズミ
+ne_enemy_brood_mother_intro,最奥の部屋の壁が波打つように蠢いている。何百匹ものネズミの群れ、その中心に1匹だけ常識外れの巨体が鎮座していた。
+ne_enemy_brood_mother_look,傷だらけで丸々と膨れ上がった犬ほどの巨体――母ネズミの足元では、無数の子ネズミが沸騰するようにうごめいている。
+ne_enemy_brood_mother_hit_0,押し寄せる群れに紛れて{0}に深く噛みつかれ、体力を {1} 失った。
+ne_enemy_brood_mother_hit_1,群れの中から牙を剥いて飛び出してきた{0}に食らいつかれ、体力を {1} 失った。
+ne_enemy_brood_mother_miss_0,{0}が届く前に、押し寄せる子ネズミの群れを蹴散らして距離を取った。
+ne_enemy_brood_mother_miss_1,{0}のアゴが空を噛み、威嚇の鳴き声を上げた。
+ne_enemy_brood_mother_down_0,母ネズミが断末魔の悲鳴を上げて絶命すると、群れは蜘蛛の子を散らすように闇へと逃げ去った。
+ne_enemy_brood_mother_down_1,母ネズミがどうと倒れ伏し、配管の奥へと鳴き声が遠ざかっていった。
+ne_enemy_sluice_boss,水門の元締め
+ne_enemy_sluice_boss_intro,水門の上で投光器がバチッと点灯し、頭上から怒鳴り声が降ってきた――ここは俺たちの縄張りだ、入り口で通行料を払うのが筋だろう、と。
+ne_enemy_sluice_boss_look,胴長を着込んだギャングの元締めが土嚢のバリケードの後ろに陣取り、膝の上にライフルを乗せている。
+ne_enemy_sluice_boss_hit_0,土嚢の陰から放たれた銃弾に撃ち抜かれ、体力を {1} 失った。
+ne_enemy_sluice_boss_hit_1,{0}が立て続けに2発撃ち、その2発目が命中して体力を {1} 失った。
+ne_enemy_sluice_boss_miss_0,{0}の銃弾が足元の汚水を跳ね上げた。
+ne_enemy_sluice_boss_miss_1,「ちょろちょろ動くんじゃねえ！」{0}の弾は外れた。
+ne_enemy_sluice_boss_down_0,水門の元締めは土嚢の上にぐったりと突っ伏し、投光器の唸り声だけが後に残った。
+ne_enemy_sluice_boss_down_1,ライフルが水門の下へと滑り落ちていく。この水路はもう誰の縄張りでもない。
+ne_enemy_riot_captain,機動隊長
+ne_enemy_riot_captain_intro,武器庫のシャッターが上がり、完全武装の機動隊員がひとり姿を現した。ずっと単独でこの持ち場を死守し続けてきたようだ。
+ne_enemy_riot_captain_look,機動隊長は大型シールドを構えてバイザーを下ろし、片手にノコギリ刃のバトンを握っている。
+ne_enemy_riot_captain_hit_0,{0}にシールドで顔面を強打され、体力を {1} 失った。
+ne_enemy_riot_captain_hit_1,ノコギリ刃のバトンで腕を裂かれ、体力を {1} 失った。
+ne_enemy_riot_captain_miss_0,シールドの角をすれすれでかわして脇へ抜けた。
+ne_enemy_riot_captain_miss_1,{0}のバトンが壁を叩き、高い金属音を響かせた。
+ne_enemy_riot_captain_down_0,機動隊長は片膝をつき、重いシールドが床にバタンと倒れた。
+ne_enemy_riot_captain_down_1,バイザーに大きくひびが入り、隊長はそのまま立ち上がらなかった。
+ne_enemy_drone_swarm,ドローン群
+ne_enemy_drone_swarm_intro,武器庫の天井ハッチが開き、十数機の警備ドローンが一斉にラックから降下して赤い単眼をこちらへ向けた。
+ne_enemy_drone_swarm_look,十数機の警備ドローンが一糸乱れぬ動きで連動し、赤いセンサーが順番に周囲を薙いでいる。
+ne_enemy_drone_swarm_hit_0,ドローン群の波状射撃を浴び、体力を {1} 失った。
+ne_enemy_drone_swarm_hit_1,{0}から雨あられとダーツが降り注ぎ、体力を {1} 失った。
+ne_enemy_drone_swarm_miss_0,棚の陰に飛び込み、{0}の射線から逃れた。
+ne_enemy_drone_swarm_miss_1,一斉射撃がすぐ横の金属ラックをズタズタに引き裂いた。
+ne_enemy_drone_swarm_down_0,最後の数機が制御を失って墜落し、天井のラックが完全に沈黙した。
+ne_enemy_drone_swarm_down_1,群れはバラバラに崩れ、鉄屑の雨となって床に降り注いだ。
+ne_action_bait,1体おびき出す
+ne_action_bait_info,{0}を放り投げる
+ne_bait_ok,床に{0}を転がすと、{1}がそれに目を奪われてふらふらと闇の奥へ消えていった。残りの連中はまだその場にいる。
+ne_bait_rest,数は減らせたが、残りの連中はまだこちらを見張っている。
+ne_bait_fail,{0}を投げたが、相手のつま先に当たって止まった。誰も釣られず、そのまま一斉に襲いかかってくる！
+ne_action_read,ボスの癖を読む
+ne_action_read_info,ターン消費なし
+ne_weak_read_ok,{0}の呼吸の乱れや染みついた癖を見抜き、明確な隙を掴んだ。
+ne_weak_read_fail,{0}を観察したが、これといった隙は見つからなかった。まあ、時間は食わずに済んだ。
+ne_weak_exposed,攻めどころは見切った。{0}は隙だらけで、攻撃を当てやすくなっている。
+ne_weak_scan_kept,{0}で部屋全体をスキャンした。バッテリーはまだ十分残っている。
+ne_weak_pump_warden_tell,番人はしきりに古い通気口から顔を背けている。煙を吸い込むとむせ返るらしい――スモークグレネードが効きそうだ。
+ne_weak_pump_warden_action,番人の足元に{0}を投げる
+ne_weak_pump_warden_hit,ポンプ室の床に灰色の煙が立ち込め、激しくむせ返った番人は影に向かってやみくもにレンチを振り回している。
+ne_weak_pump_warden_lost,番人は激しく咳き込みながら、何もない空間を殴りつけている。
+ne_weak_brood_mother_tell,母ネズミはしきりにこちらのバッグの匂いを嗅いでいる。群れごと飢えきっているようだ――食べ物を投げれば気を引けるはずだ。
+ne_weak_brood_mother_action,母ネズミに{0}を投げる
+ne_weak_brood_mother_hit,遠くへ食べ物を放り投げると、母ネズミが我先にと飛びつき、子ネズミの群れも殺気を失って静まり返った。
+ne_weak_brood_mother_lost,母ネズミは夢中で食べ残しを漁っている。
+ne_weak_sluice_boss_tell,元締めは目が真っ赤に充血しており、水門の照明がちらつくたびに顔をしかめている。閃光弾を食らわせればひとたまりもないだろう。
+ne_weak_sluice_boss_hit,目の前で閃光弾が炸裂した。目を背ける暇も隠れる場所もなく、水門の元締めは目が眩んで大きくよろめいた。
+ne_weak_sluice_boss_lost,水門の元締めは両目を押さえてもがいている。
+ne_weak_lockdown_tell,ユニットの背面の継ぎ目から火花が散り、オイルが漏れている。爆発物をねじ込めば装甲を吹き飛ばせそうだ。
+ne_weak_lockdown_action,ユニットの背面の継ぎ目に{0}を仕掛ける
+ne_weak_lockdown_hit,継ぎ目で爆薬が炸裂し、封鎖ユニットが激しく痙攣して分厚い装甲板が剥がれ落ちた！
+ne_weak_lockdown_lost,封鎖ユニットはバランスを崩してよろめいている。
+ne_weak_riot_captain_tell,隊長の胸ポケットから赤箱のタバコが覗いており、さっきから無意識に手が行っている。1本勧めてやれば盾を下ろすかもしれない。
+ne_weak_riot_captain_action,隊長に{0}を差し出す
+ne_weak_riot_captain_hit,タバコを差し出すと、機動隊長は動きを止め、盾を下ろして深く息を吐いた。ほんの一瞬だけ、ただの人間に戻ったようだった。
+ne_weak_riot_captain_lost,機動隊長はその場に立ち尽くし、黙って紫煙をくゆらせている。
+ne_weak_drone_swarm_tell,こちらのスキャナーが鳴るたびに、ドローン群がわずかに揺れる。連中は暗号化されていないオープン回線で繋がっている――電波をぶつけてジャミングしろ。
+ne_weak_drone_swarm_action,{0}で通信をジャミングする
+ne_weak_drone_swarm_hit,スキャナーが甲高い干渉音を響かせると、連携を失ったドローン群がその場で回転してぶつかり合い、赤い単眼が光を失った。
+ne_weak_drone_swarm_lost,ドローン群は混乱してふらふらと漂っている。
+# The Foundry
+ne_foundry_title,旧鋳造所
+ne_foundry_intro,放棄された精錬所のフェンスの隙間から中へ滑り込むと、熱気の壁が押し寄せてきた。施設の奥深くで、冷えゆく金属がひとりでに軋む音が響いている。
+ne_foundry_jackpot,職長の金庫室は手つかずのまま残されていた。未払いの給料や予備部品、とうに止まった機械のパーツが眠っている。
+ne_foundry_room_stash,スラグで真っ黒に煤けた格子の奥に工具室が残っている。誰も取りに戻らなかったようだ。
+ne_foundry_room_quiet_0,冷え切った鋳造フロアに、空っぽの口を開けたような鋳型が並んでいる。
+ne_foundry_room_quiet_1,止まったままのコンベア通路だ。ベルトの上には灰色の鉱石がこびりついている。
+ne_foundry_room_quiet_2,焦げたやかんと、何年も前のシフト表が残されたままの休憩室だ。
+ne_foundry_room_quiet_3,冷えつつある配管トンネルがカチカチと音を立てている。どこを触ってもまだ生温かい。
+ne_foundry_room_quiet_4,火の消えた高炉を見下ろすキャットウォークだ。ひび割れからオレンジ色の光が一瞬漏れ、すぐに消えた。
+ne_foundry_room_cache_0,職長用のロッカーが並んでおり、半分ほどはすでにこじ開けられている。
+ne_foundry_room_cache_1,防水シートの下にインゴットのパレットがあり、その下に工具箱が挟まっている。
+ne_foundry_room_cache_2,溶接作業スペースだ。ラックにはまだ持ち帰る価値のある品がいくつか残っている。
+ne_foundry_room_cache_3,柱の高い位置に救急箱がボルト止めされている。周囲の激しい焦げ跡のおかげで、盗人も手を出せなかったらしい。
+ne_foundry_room_cache_4,押し潰されたフォークリフトの周りに積み荷が散乱しているが、誰も見向きもしなかったようだ。
+ne_foundry_room_hazard_0,ひび割れたバーナーから突然、炎が噴き上がった。
+ne_foundry_room_hazard_1,行く手の床格子が赤黒く熱を帯び、ぐにゃりと歪んでいる。
+ne_foundry_room_hazard_2,頭上で緩んだ取鍋が揺れ、溶けたスラグがポタポタと滴り落ちている。
+ne_foundry_room_hazard_3,裂けた配管から、火傷しそうな高温の蒸気が激しく噴き出している。
+ne_foundry_room_hazard_4,積み上げられたインゴットの山が崩れ、行く手を塞ぐように雪崩れ落ちてきた。
+ne_foundry_room_fight_0,圧延機のローラーが今もゆっくりと回り続けており、その轟音があらゆる物音をかき消している。
+ne_foundry_room_fight_1,割れた天窓の下に広がるスラグ置き場に、生々しい足跡が無数に残っている。
+ne_foundry_room_fight_2,高炉区画のひとつに再び火が入れられており、凄まじい熱気で空気が陽炎のように揺らめいている。
+ne_foundry_room_fight_3,鋳造ピットを見下ろすクレーン架台だ。炉の火が揺らぐたび、周囲の影がいっせいに蠢く。
+ne_foundry_room_fight_4,インゴットが高く積まれた保管庫の奥で、何かが身を動かす気配がした。
+ne_hint_vent,（ワイヤーカッターがあればバルブを回せるし、水があれば火傷も抑えられるはずだ）
+ne_event_vent_intro,行く手の排熱ダクトが破裂し、白熱した蒸気が脈打つように噴き出している。そのすぐ向こうに錆びついたバルブハンドルが見える。
+ne_event_vent_dash,タイミングを見て駆け抜ける
+ne_event_vent_dash_info,噴出の合間を突く
+ne_event_vent_dash_ok,噴出の間隔を数え、勢いが弱まった瞬間に袖で顔を覆って一気に駆け抜けた。無傷だ。
+ne_event_vent_dash_fail,通り抜ける瞬間にダクトが蒸気を噴き出し、体力を {0} 失った。
+ne_event_vent_dash_wet,駆け抜ける瞬間に蒸気を浴びたが、あらかじめ{0}を被っていたおかげで体力の損失を {1} に抑えた。
+ne_event_vent_valve,バルブを閉める
+ne_event_vent_valve_info,{0}を使う
+ne_event_vent_valve_ok,固着した軸に{0}を噛ませて力いっぱい回すと、轟音がシューという小音に変わった。通り抜けた先の隅に、焦げたバックパックが落ちている。
+ne_event_vent_valve_fail,熱された軸から{0}が滑り外れ、ダクトが耳をつんざく悲鳴を上げてフロア中に響き渡った。
+ne_event_vent_wait,収まるまで待つ
+ne_event_vent_waited,十分に距離を取って腰を下ろし、耳をつんざく轟音の中でひたすら蒸気が収まるのを待った。
+ne_enemy_welder,鋳造所の溶接工
+ne_enemy_welder_look,焦げたエプロン姿の溶接工がマスクを下ろし、青い炎が噴き出すトーチを片手に構えている。
+ne_enemy_welder_hit_0,{0}のトーチに腕を焼かれ、体力を {1} 失った。
+ne_enemy_welder_hit_1,{0}がトーチを短く薙ぎ払い、体力を {1} 奪われた。
+ne_enemy_welder_miss_0,トーチの炎が顔面すれすれを掠めた。
+ne_enemy_welder_miss_1,{0}が低く振ったトーチが床に黒い焦げ跡を刻んだ。
+ne_enemy_welder_down_0,溶接工が手から離したトーチは、床格子の上でぷすりと消えた。
+ne_enemy_welder_down_1,溶接工は自らのエプロンの上に突っ伏し、動かなくなった。
+ne_enemy_slag_bot,スラグ処理ロボ
+ne_enemy_slag_bot_look,キャタピラ走行のスラグ処理ロボが迫る。ノズルから赤熱したスラグが滴り落ちている。
+ne_enemy_slag_bot_hit_0,{0}が吐き出したスラグの塊を浴び、体力を {1} 失った。
+ne_enemy_slag_bot_hit_1,{0}から噴射された高温スラグが肩を直撃して焼け爛れ、体力を {1} 失った。
+ne_enemy_slag_bot_miss_0,{0}の放ったスラグがすぐ横の床に飛び散り、そのまま冷えて固まった。
+ne_enemy_slag_bot_miss_1,{0}はノズルを振ったが、狙いがずれていた。
+ne_enemy_slag_bot_down_0,スラグ処理ロボのノズルがだらりと垂れ下がり、ランプが消えた。
+ne_enemy_slag_bot_down_1,スラグ処理ロボはギリギリと音を立てて停止し、キャタピラだけが空回りしている。
+ne_enemy_scrap_hound,スクラップハウンド
+ne_enemy_scrap_hound_look,まだらに焼け爛れた痩せっぽちの猟犬だ。あばら骨が鉄格子のように浮き出ている。
+ne_enemy_scrap_hound_hit_0,{0}に脚へガッチリ噛みつかれ、体力を {1} 失った。
+ne_enemy_scrap_hound_hit_1,{0}が飛びかかって爪を立て、体力を {1} 奪われた。
+ne_enemy_scrap_hound_miss_0,{0}が足首に噛みつこうとしたが、空を噛んだ。
+ne_enemy_scrap_hound_miss_1,横に身をかわすと、{0}は床格子の上を滑っていった。
+ne_enemy_scrap_hound_down_0,猟犬は短く悲鳴を上げ、そのまま動かなくなった。
+ne_enemy_scrap_hound_down_1,猟犬はボイラーの脇に崩れ落ち、二度と立ち上がらなかった。
+ne_enemy_scarred_hound,傷だらけの猟犬
+ne_enemy_scarred_hound_look,片耳が半分ちぎれた傷だらけの猟犬が、退路を断つように大きく回り込んでいる。
+ne_enemy_scarred_hound_hit_0,{0}にふくらはぎを食いちぎられそうになり、体力を {1} 失った。
+ne_enemy_scarred_hound_hit_1,{0}が低い姿勢から飛びかかって噛みつき、体力を {1} 失った。
+ne_enemy_scarred_hound_miss_0,{0}の牙が手のひらからわずか数センチのところでカチリと鳴った。
+ne_enemy_scarred_hound_miss_1,{0}はスラグの上で足を滑らせ、体勢を崩した。
+ne_enemy_scarred_hound_down_0,傷だらけの猟犬はその場にどうと倒れた。
+ne_enemy_scarred_hound_down_1,傷だらけの猟犬は最後に小さくクゥンと鳴き、動かなくなった。
+ne_enemy_foreman,高炉の職長
+ne_enemy_foreman_intro,大高炉の扉が重苦しい音を立てて開き、耐熱服を着込んだ巨漢が大槌を携えて炎の照り返しの中から現れた。工場が止まったあの日から、一度も持ち場を離れていない。
+ne_enemy_foreman_look,煤だらけの耐熱服に身を包んだ巨漢が肩に大槌を担いでいる。装甲板からは絶えず蒸気が立ち昇っている。
+ne_enemy_foreman_hit_0,振り下ろされた大槌をまともに食らい、体力を {1} 失った。
+ne_enemy_foreman_hit_1,{0}の鉄のガントレットが胸板にめり込み、体力を {1} 失った。
+ne_enemy_foreman_miss_0,大槌が轟音を立てて床を砕いた。コンマ1秒遅ければ潰されていた。
+ne_enemy_foreman_miss_1,{0}は大振りに空振りし、大槌の重みに引っ張られて体が一回転した。
+ne_enemy_foreman_down_0,高炉の職長は片膝をつき、やがてどうと倒れ込んだ。冷えゆく耐熱服からシューシューと蒸気が漏れている。
+ne_enemy_foreman_down_1,職長が倒れて大槌が転がり落ちると、背後の高炉の扉がひとりでに閉まった。
+ne_weak_foreman_tell,装甲板が赤熱し、継ぎ目が熱で歪んでいる。冷水を浴びせれば、急激な温度差で耐熱服が割れて隙ができるはずだ。
+ne_weak_foreman_action,職長に{0}を浴びせる
+ne_weak_foreman_hit,赤熱した装甲板に水をぶちまけると、爆発的な蒸気とともに耐熱服が歪んで砕け散った！装甲が剥がれ落ち、職長が大きくよろめく。
+ne_weak_foreman_lost,高炉の職長は砕けた耐熱服を必死に引っ掻き回している。
+ne_enemy_crane_operator,クレーン操縦士
+ne_enemy_crane_operator_intro,地上12メートルの天井クレーンのガラス張り操縦室に人影がある。巨大なフックが揺れ、フロア全体が奴の射界に収められている。
+ne_enemy_crane_operator_look,頭上の操縦室で、男が操作盤の上にライフルを置き、真下で巨大なフックを揺らしている。
+ne_enemy_crane_operator_hit_0,頭上の操縦室から狙撃され、体力を {1} 失った。
+ne_enemy_crane_operator_hit_1,{0}が巨大なフックを振り回し、遮蔽物ごとぶつかって体力を {1} 失った。
+ne_enemy_crane_operator_miss_0,{0}の銃弾が鉄骨に当たって甲高い音を立てた。
+ne_enemy_crane_operator_miss_1,鎖を軋ませながら、巨大なフックがすぐ鼻先を掠め飛んだ。
+ne_enemy_crane_operator_down_0,クレーン操縦士がガラス窓にぐったりと寄りかかり、クレーンが完全に停止した。
+ne_enemy_crane_operator_down_1,操縦士が操縦室から転落し、主を失ったフックだけが虚しく揺れ続けている。
+ne_weak_crane_operator_tell,操縦室は古い排気煤で汚れており、通気口もすべてテープで塞がれている。あそこに煙を送り込めば完全に目を奪えるはずだ。
+ne_weak_crane_operator_action,頭上の操縦室へ{0}を投げ込む
+ne_weak_crane_operator_hit,グレネードがガラスにぶつかって操縦室の中が灰色の煙で満たされた。操縦士は激しく咳き込み、完全に視界を失っている。
+ne_weak_crane_operator_lost,クレーン操縦士は煙の中でめくらめっぽうに発砲している。
+ne_enemy_slag_leader,スラグハウンドの群長
+ne_enemy_slag_leader_intro,湯気を立てるスラグ溝から、ポニーほどもある巨大な猟犬が立ち上がった。冷えて黒く固まった金属を全身に纏い、後ろには群れを従えている。
+ne_enemy_slag_leader_look,スラグの殻に覆われた巨大な猟犬が、黒いマズルから白い牙を剥き出しにし、背中から黒煙を立ち昇らせている。
+ne_enemy_slag_leader_hit_0,{0}が全体重を乗せて飛びかかり、牙を突き立てて体力を {1} 奪った。
+ne_enemy_slag_leader_hit_1,強靭なアゴが腕に食い込み、体力を {1} 失った。
+ne_enemy_slag_leader_miss_0,{0}が飛びかかってきたが、牙は袖を裂いただけで済んだ。
+ne_enemy_slag_leader_miss_1,{0}が床格子の上で足を滑らせ、周囲の群れが低く唸り声を上げた。
+ne_enemy_slag_leader_down_0,群長が倒れ伏すと、残りの猟犬たちは一斉に闇の中へと逃げ散った。
+ne_enemy_slag_leader_down_1,群長は長い息を吐いて絶命し、傍らのスラグ溝だけが静かに流れ続けている。
+ne_weak_slag_leader_tell,飢えきってスラグの殻の下にあばら骨が浮き出ており、鼻先がずっとこちらのバッグを追っている。食べ物を投げれば引き離せるはずだ。
+ne_weak_slag_leader_action,群長に{0}を投げる
+ne_weak_slag_leader_hit,溝へ食べ物を放り投げると、群長が水しぶきを上げて飛びつき、残りの群れも分け前を巡って勝手に噛みつき合い始めた。
+ne_weak_slag_leader_lost,群長は食べ物に夢中で、こちらには目もくれない。
+ne_forecast_boss_title,最奥の部屋を陣取る敵：{0}
+ne_forecast_recall,街の噂では、道中で出くわすらしい：{0}。
+ne_forecast_found,ここが噂に聞いていた部屋だ。
+ne_forecast_stranger_name,怪我をした見知らぬ者
+ne_forecast_stranger_title,怪我人が中に潜んでいる
+ne_forecast_stranger_desc,昨夜中に入ったまま戻らない奴がいる。まだ息があるかもしれない。
+ne_forecast_stranger_help,有効な品：手当て用の医療品、または分け与える食料
+ne_forecast_locker_name,施錠されたロッカー
+ne_forecast_locker_title,誰も開けられていないロッカーがある
+ne_forecast_locker_desc,まだ鍵がかかったままのロッカーがあるとスカベンジャーの間で噂になっている。
+ne_forecast_locker_help,有効な品：バール、またはワイヤーカッター
+ne_forecast_patrol_name,巡回部隊
+ne_forecast_patrol_title,巡回部隊が見回っている
+ne_forecast_patrol_desc,今夜は誰かが金を払って警備を雇っているらしい。暗闇の中のライトに気をつけろ。
+ne_forecast_patrol_help,有効な品：すり抜けるためのスモークグレネード
+ne_forecast_dark_name,真っ暗な区画
+ne_forecast_dark_title,一画の照明が完全に落ちている
+ne_forecast_dark_desc,ブレーカーが飛び、一帯が鼻をつままれてもわからない暗闇になっている。
+ne_forecast_dark_help,有効な品：懐中電灯
+ne_forecast_sunken_name,水没した縦坑
+ne_forecast_sunken_title,水没した縦坑の底で何かが光っている
+ne_forecast_sunken_desc,水の底に金属が光るのを見たと誓うスカベンジャーがいる。
+ne_forecast_sunken_help,有効な品：金属スキャナー、または潜水用の懐中電灯
+ne_forecast_door_name,封鎖されたセキュリティドア
+ne_forecast_door_title,武器庫の扉が封鎖されている
+ne_forecast_door_desc,あのセキュリティドアは今も旧式のカードシステムで動いている。
+ne_forecast_door_help,有効な品：キーカード、ワイヤーカッター、またはC4爆薬
+ne_forecast_barricade_name,バリケード
+ne_forecast_barricade_title,通路にバリケードが築かれている
+ne_forecast_barricade_desc,ガラクタで通路が塞がれており、その奥に誰かが陣取っている。
+ne_forecast_barricade_help,有効な品：バール、または奇襲用のスモークグレネードや閃光弾
+ne_forecast_cooler_name,医療用クーラーボックス
+ne_forecast_cooler_title,医療用クーラーボックスが放置されている
+ne_forecast_cooler_desc,ラベルのない小瓶が詰まった保冷箱だ。効くものもあれば、毒になるものもある。
+ne_forecast_cooler_help,有効な品：事前に中身を調べるための金属スキャナー
+ne_forecast_tainted_name,汚染された水たまり
+ne_forecast_tainted_title,また水が不気味に光りだした
+ne_forecast_tainted_desc,水没した通路が緑色に染まっている。そのまま渡れば毒に当てられるかもしれない。
+ne_forecast_tainted_help,有効な品：きれいな水、懐中電灯、または解毒用の緑のインジェクター
+ne_forecast_slots_name,スロットマシン
+ne_forecast_slots_title,休憩室のスロットマシンがまだ動いている
+ne_forecast_slots_desc,当たりさえ出れば、景品として現物が払い出されるらしい。
+ne_forecast_slots_help,有効な品：プレイ用のクレジット、または無料で回せる抽選券
+ne_forecast_peddler_name,闇商人
+ne_forecast_peddler_title,闇商人が中で店を広げている
+ne_forecast_peddler_desc,神経質そうな商人が手押し車を持ち込み、そこまで辿り着いた客相手に商売をしている。
+ne_forecast_peddler_help,有効な品：クレジット、包帯と交換できる食料、情報と交換できるタバコ
+ne_forecast_vent_name,破裂した排熱ダクト
+ne_forecast_vent_title,排熱ダクトから高温の蒸気が噴き出している
+ne_forecast_vent_desc,古いダクトのひとつが壊れ、通り道に灼熱の蒸気を撒き散らしている。
+ne_forecast_vent_help,有効な品：火傷を防ぐ水、またはバルブを閉めるワイヤーカッター
+ne_enemy_pump_warden_rumor,噂では、番人は古い通気口に決して近づかず、少し煙を吸っただけでも激しく咳き込むらしい。
+ne_enemy_brood_mother_rumor,噂では、今週は群れ全体が飢えきっており、食べ物の匂いがすれば母ネズミが群れごと飛びつくらしい。
+ne_enemy_sluice_boss_rumor,噂では、水門の元締めは一日中酒浸りで、強い光を極端に嫌うらしい。
+ne_enemy_lockdown_rumor,噂では、あのユニットの背面の継ぎ目は最初から密閉されておらず、爆発物があればこじ開けられるらしい。
+ne_enemy_riot_captain_rumor,噂では、隊長は何日もタバコが切れていて、1本吸いたさにイライラしているらしい。
+ne_enemy_drone_swarm_rumor,噂では、ドローン群はオープン回線で通信しており、発信機のようなものがあればジャミングできるらしい。
+ne_enemy_foreman_rumor,噂では、職長の耐熱服は真っ赤に焼けており、冷水をかければひび割れるらしい。
+ne_enemy_crane_operator_rumor,噂では、クレーンの操縦室はまったく換気が効かず、煙を投げ込めば数秒で充満するらしい。
+ne_enemy_slag_leader_rumor,噂では、あの群長は餓死寸前で、匂いのする方へ真っ先に突っ込んでいくらしい。
+ne_peddler_name,闇商人
+ne_event_peddler_counter,荷台の品を見る
+ne_event_peddler_counter_open,商人はシートをめくって品物を並べた。「見るだけならタダだ。触ったら買ってもらうぞ」
+ne_trade_deal,取引を始める
+ne_trade_finish,取引を終える
+ne_trade_paid,差し引き {0} クレジットを支払った。
+ne_trade_earned,差し引き {0} クレジットの儲けになった。
+ne_trade_done,商人は荷台に防水シートをかけ直した。
+ne_trade_nothing,取引は成立せず、商人は荷台に防水シートをかけ直した。
+ne_enemy_peddler,闇商人
+ne_enemy_peddler_look,闇商人は防水シートの下から短い刃物を引き抜いた。
+ne_enemy_peddler_hit_0,{0}がパニックになって斬りかかり、体力を {1} 失った。
+ne_enemy_peddler_hit_1,{0}が手押し車を脚にぶつけてきて、体力を {1} 失った。
+ne_enemy_peddler_miss_0,{0}が大振りに振った刃は空を切った。
+ne_enemy_peddler_miss_1,{0}は手押し車の後ろに身を縮めた。
+ne_enemy_peddler_down_0,闇商人は荷台の上に突っ伏し、動かなくなった。
+ne_enemy_peddler_down_1,闇商人は刃物を取り落とし、車輪の脇にへたり込んだ。
+ne_drop_cart,手押し車の荷台を漁った。
+ne_drop_cart_empty,荷台はすっからかんだ。めぼしい品はすべて買い取った後だった。
+ne_drop_cart_abandoned,商人は手押し車を置き去りにして逃げた。
+ne_confirm_press,まだ床に {0} 個の品物が残っている。先へ進めば二度と回収できないが、それでも奥へ進むか？
+ne_confirm_press_yes,奥へ進む
+ne_confirm_press_no,ここに留まる
+ne_event_peddler_rob_alone,一歩踏み出すと、商人は悲鳴を上げて助けを呼んだが、誰も応える者はいない。今夜は完全にひとりきりのようだ。
+ne_event_peddler_leaves,商人は入り口に目をやると、手押し車にシートを被せた。「今夜の商いはここまでだ」――車輪を軋ませながら、闇の奥へと消えていった。
+# --- 0.10: people remember you, rooms react to what you did ---
+ne_comeback,さっき逃げ出した{0}が戻ってきた。今度は最初からこちらを狙っている！
+ne_comeback_friend,さっき逃げ出した{0}が仲間を連れて戻ってきた。完全にこちらを潰す気だ！
+ne_stranger_helps,横合いから声が飛んだ。「そいつは俺を手当てしてくれた恩人だ！先に行け、こいつらは俺が引きつける！」――{0}はこちらではなく声の主を追っていった。
+ne_stranger_helps_clear,通路を見張る者はいなくなり、その隙に先へとすり抜けた。
+ne_stranger_points,以前身ぐるみを剥いだ怪我人が飛び出してきて、こちらを真っ直ぐ指差した。「こいつだ！」――問答無用で連中が襲いかかってくる！
+ne_late_help,背後から足音が迫る――さっきの救援要請を聞きつけて、今頃になって{0}が駆けつけたらしい。
+ne_morale_break,{0}が倒れるのを見て、{1}は一目散に逃げ出した。
+ne_do_surrender,{0}が武器を放り投げた。「降参だ！持っている物は全部やるから、命だけは助けてくれ！」
+ne_surrender_prompt,{0}が両手を挙げてこちらの出方を待っている。
+ne_surrender_spare,見逃してやる
+ne_surrender_spare_info,差し出した品を受け取って逃がす
+ne_surrender_finish,トドメを刺す
+ne_surrender_finish_info,物音が立つ
+ne_surrender_spared,{0}はポケットの中身をすべて差し出すと、後ずさりしながら闇の中へと消えた。
+ne_surrender_finished,生きて帰すわけにはいかない。始末をつける音が周囲に響いた。
+ne_surrender_tip_room,去り際、相手が振り返って言い残した。「次の部屋には{0}がある。気をつけろよ」
+ne_surrender_tip_boss,去り際、相手が振り返って言い残した。「一番奥の部屋は{0}が陣取ってる。せいぜい気をつけな」
+ne_down_soft_0,{0}はその場に崩れ落ちて動かなくなったが、まだ息はある。
+ne_down_soft_1,{0}は床に倒れ伏して起き上がらない。気を失っているだけで、死んではいないようだ。
+ne_down_soft_2,{0}は白目を剥いて壁際にへたり込んだ。まだ浅く息をしている。
+ne_down_soft_boss,{0}は倒れ伏し、二度と立ち上がらなかった。ここで何を仕切っていたにせよ、今夜はもう終わりだ。
+ne_subdued_prompt,足元で{0}が意識を失って倒れている。
+ne_subdued_strip,装備を剥ぎ取る
+ne_subdued_strip_info,無防備な相手から奪えば、目を覚ました後に報復される恐れがある
+ne_subdued_leave,そのままにしておく
+ne_subdued_leave_info,何も取らずに立ち去る
+ne_subdued_stripped,相手が伸びているうちに、金になりそうな物を残らず剥ぎ取った。
+ne_subdued_left,息のある相手を跨ぎ越し、何も手をつけずにその場を後にした。
+ne_subdued_finished,二度と目を覚まさないよう息の根を止めた。静かには済まなかった。
+ne_rumor_wrong,ここは{0}の部屋ではなかったらしい。街の噂はハズレだったようだ。
+ne_boss_heard,ずいぶん遠くからこちらの物音が筒抜けだったらしい。{0}は万全の構えで待ち構えている。
+ne_boss_heard_guard,こちらの接近はとうに察知されていたらしい。待ち構える{0}の傍らには、{1}まで控えている。
+ne_boss_unaware,{0}はまだこちらに気づいていない。先手を取れるぞ。
+ne_boss_away,最奥の部屋はもぬけの殻だった。ここを陣取っていた主は留守にしているらしく、荷物だけが無造作に置かれている。
+ne_boss_away_search,漁ってずらかかる
+ne_boss_away_search_info,主が戻ってくる前に引き上げる
+ne_boss_away_wait,暗がりで待ち伏せる
+ne_boss_away_wait_alarm,警戒 +2
+ne_boss_away_wait_info,闇に潜んで主の帰りを待つ
+ne_boss_away_searched,手早く部屋中を漁った。本人が身につけている物までは手に入らないが、残りはすべていただいた。
+ne_boss_away_waited,暗い隅に身を潜めて待ち続けると、やがて足音が近づき、無防備な主が目の前を通り過ぎていった。
+ne_forecast_picked_over,同じ噂を聞きつけた誰かに先を越されたらしい。部屋の中はすでに根こそぎ漁られた後だった。
+ne_hot_room,大勢のブーツの音が近づいてくる――さっきの爆発音を聞きつけて集まってきたようだ。
+ne_event_patrol_straggler,巡回部隊が通り過ぎたが、{0}だけが火の消えたタバコに火をつけ直そうと、こちらに背を向けて立ち止まった。
+ne_event_straggler_take,背後から仕留める
+ne_event_straggler_take_info,{0}を背後から音もなく片付ける
+ne_event_straggler_jump,{0}が物音ひとつ気づく前に、背後へと一気に間合いを詰めた。
+ne_event_locker_owner,「そいつは俺の物だ」――入り口に立ち塞がった{0}が、獲物を手にしたこちらを睨みつけている。
+ne_action_hand_back,大人しく返す
+ne_action_hand_back_info,今取ったばかりの品を渡す
+ne_hand_back_ok,{0}を差し出すと、相手はそれを受け取って無言で道を開けた。
+ne_hand_back_none,渡せるような品は何も落ちていない。
+ne_event_slots_seen,壁際から{0}が歩み寄ってきた。「ツイてるじゃねえか。少し山分けしてもらおうか」
+ne_search_body,ここから生きて出られなかった誰かの死体だ。ポケットはまだ膨らんでいる。
+ne_event_dark_body_lit,ライトの光が、配管にもたれて事切れた死体を照らし出した。ポケットが膨らんでいる。
+ne_event_dark_body_felt,暗闇の中で手探りしていた指先に、冷たい袖口が触れた。配管の脇に誰かが倒れている。
+ne_event_dark_body_search,死体を漁る
+ne_event_dark_body_search_info,ポケットの中身を調べる
+ne_event_dark_body_alive,いきなり手首を掴まれた――死んでいたはずの{0}がまだ生きていた！
+ne_event_door_revoked,{0}を通すと赤いランプが光り、廊下の奥でブザーが鳴り響いた。このカードはすでに紛失届が出されていたらしい。
+ne_home_standoff,出口の前に誰かが立っているが、まだこちらには気づいていない。
+ne_home_heavy,一歩歩くたびにバッグの中身がガチャガチャと鳴る。これだけの戦利品を抱えていては、音を立てずに歩くのは至難の業だ。
+ne_event_peddler_refuses,「噂は早いんでね、あんたの足音には聞き覚えがある」――商人は荷台に手を置いたまま、取引に応じようとしない。
+ne_event_peddler_wary,「仲間がひどい目に遭わされたと聞いてね」――商人は渋々取引には応じたが、財布の紐を固く締めて警戒を解かない。
+ne_event_peddler_friend,「ダチとまっとうな取引をしてくれたのはあんただろ」――商人は身を乗り出し、次の部屋には誰もいないと耳打ちしてくれた。
+ne_event_cooler_another,緩衝材の穴に、さっきと同じ色をした2本目の小瓶が残っている。
+ne_event_cooler_stim2,2本目も打つ
+ne_event_cooler_stim2_info,ハズレだった場合の反動がさらに重くなる
+ne_event_cooler_bleed_loud,もがいた拍子にボックスを蹴倒してしまい、ガラスの割れる激しい音が周囲に響き渡った。
+ne_event_cooler_loud_worse,膝から崩れ落ちてボックスの上に倒れ込み、何階も先まで聞こえるほどの轟音を立てて小瓶を割り散らかした。
+ne_event_cooler_shakes_worse,もはや物も握れないほど激しく手が震えている。しばらくは収まりそうにない。
+# Action info (beside the buttons)
+ne_info_quiet,静か
+ne_info_loud,音が立つ
+ne_info_very_loud,大音響
+ne_event_slots_pull_info,残り {0} 回
+ne_action_reload_info,{0} [{1}/{2}]
+ne_action_reload_with,{0}を使用（x{1}）
+ne_action_reload_waste_info,装填中の {0} 発を破棄
+ne_action_press_leave_info,床の {0} 個を置き去りにする
+ne_action_melee_info,{0}を使用
+ne_action_weak_point,弱点を突く
+# Ledger of the night: boss intro ({0} is the boss), final room mood, closing night-log line
+ne_ledger_boss_mixed,今夜は人を見逃してやりもしたし、分不相応に欲も張った。だがそのどちらも、{0}にとっては知ったことではない。
+ne_ledger_boss_greed,今夜は必要以上に欲を張りすぎた。その強欲さは{0}の目にもありありと映っている。
+ne_ledger_boss_mercy,今夜は誰かの命を見逃してやったが、{0}が同じ情けを返してくれるはずもない。
+ne_ledger_boss_debts,今夜はさんざん取引を重ねてきたが、{0}を相手に交渉の余地などない。
+ne_ledger_boss_noise,ここに来るまでに派手な音を立てすぎた。今は静まり返っているが、{0}はすでに入り口を向いて待ち構えている。
+ne_ledger_final_mixed,静寂の中で今夜の収支を思い返す――見逃してやった命と、道中で掻っ攫ってきたすべての品々を。
+ne_ledger_final_greed,持てる限りの物を詰め込んでなお、まだ他に何かないかと目が探している。
+ne_ledger_final_mercy,辺りは静まり返っている。どこかで今夜、自分と出くわしたおかげで命拾いした奴がいる。
+ne_ledger_final_debts,今は静かだが、これで終わりではない。今夜交わした取引のツケは、いずれ必ず取り立てられる。
+ne_ledger_final_noise,まだ耳鳴りが止まない。今夜誰かがここを荒らし回ったことは、1ブロック先にまで知れ渡っているだろう。
+ne_ledger_final_quiet,一晩中ほとんど物音ひとつ立てなかった。この部屋の外では、自分がここに来たことすら誰も知らない。
+ne_ledger_final_even,部屋は完全に制圧した。少なくとも今は、やるべきことは何もない。
+ne_ledger_log_mixed,あの夜は命を見逃してやりもしたし、必要以上に欲も張った。
+ne_ledger_log_greed,あの夜は必要以上に欲を張りすぎた。
+ne_ledger_log_mercy,あの夜、自分と出会ったおかげで救われた命があった。
+ne_ledger_log_debts,あの夜、誰かの帳面に自分の名前が書き込まれた。
+ne_ledger_log_noise,あの夜立てた物音は、地区の半分にまで響き渡った。
+ne_ledger_log_quiet,あの夜は音もなく忍び込み、音もなく去った。
+ne_ledger_log_even,いつも通りの一夜だった。後に残る貸し借りもない。
+# Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
+ne_ledger_boss_greed_again,これまでも散々欲を張ってきたし、今夜とて同じことだ。あとはこの{0}から奪うものしか残っていない。
+ne_ledger_boss_mercy_again,人を見逃してやったのは一度や二度ではない。だがそんな情けなど、{0}の前では何の足しにもならない。
+ne_ledger_boss_debts_again,これまでにも取引を重ね、まだ清算していない借りもある。だがそのどれも、{0}の前では役に立たない。
+ne_ledger_boss_noise_again,これまでと同じように、今夜も派手に音を立ててきた。この場所もすっかりこちらの足音を覚えたらしく、{0}はすでに入り口を向いて待っている。
+# The rival: Kade, the rogue enforcer who walked away from you once. Name, combat lines, and the line when he comes back
+ne_enemy_rival,ケイド
+ne_enemy_rival_look,はぐれ執行官のケイドだ。バトンはすでに火花を散らし、部屋ではなくこちらだけを真っ直ぐに見据えている。
+ne_enemy_rival_hit_0,{0}のバトンがこの前と同じ肋骨に食い込み、体力を {1} 失った。
+ne_enemy_rival_hit_1,こちらの動きの癖を読み切っていた{0}に先回りされ、体力を {1} 失った。
+ne_enemy_rival_miss_0,{0}のバトンが、コンマ1秒前まで自分のいた壁を強打した。
+ne_enemy_rival_miss_1,{0}の掴みかかりをすり抜けたが、奴は少しも驚いた様子を見せない。
+ne_enemy_rival_down_0,ケイドは激しく床に倒れ伏して動かなくなったが、まだ息はある。
+ne_enemy_rival_down_1,ケイドは呻き声を上げて床に沈んだ。今夜はもう立てないだろうが、いずれ必ずまた立ち上がる。
+ne_rival_back_fled,以前逃げ出したあのはぐれ執行官が立ち塞がっている。今夜は逃げる気などないらしい。制服のテープには「KADE」と記されている。
+ne_rival_back_spared,以前見逃してやったあのはぐれ執行官が待ち構えていた。制服のテープには「KADE」の文字。感謝している顔ではない。
+ne_rival_back_won,以前こちらを打ち負かしたあのはぐれ執行官が、もう一度決着をつけに現れた。制服のテープには「KADE」と記されている。
+ne_rival_again_beaten,またケイドだ。この前叩きのめした傷口にテープを巻いている。あの日こちらが去った後に立ち上がり、借りを返しに来たらしい。
+ne_rival_again_won,またケイドだ。この前こちらを負かしたせいか、今度も勝つと決めつけた足取りで歩み寄ってくる。
+ne_rival_again_spared,またケイドだ。一度見逃してやった相手をどう扱うべきか、奴自身まだ答えを出しかねているらしい。
+ne_rival_again_fled,またケイドだ。この前は背を向けて逃げたが、今夜は一歩も引く気がない。
+ne_rival_again_subdued,またケイドだ。この前殺さずに倒してやった礼を言うべきかどうか、まだ決めかねているらしい。
+# Reputation: the night reaches the city ({0} is the amount), and the city's standing reaches the night
+ne_rep_up_lower,下層区画に噂が広まった。あそこの誰かが恩義を感じているらしい。（{0}）
+ne_rep_down_lower,下層区画に噂が広まった。誰から何を奪ったか、連中には筒抜けだ。（{0}）
+ne_rep_up_black,闇商人たちの間で、あんたは筋を通す客だと評判になっている。（{0}）
+ne_rep_down_black,仲間の商人に何をしたか、闇商人たちの間に知れ渡った。（{0}）
+ne_rep_up_security,別館の厄介事を片付けてやったと保安局の耳に入った。（{0}）
+ne_rep_down_security,別館で派手に暴れ回ったのが誰の仕業か、保安局に嗅ぎつけられた。（{0}）
+ne_rep_up_upper,工場のオーナー連中が、誰がフロアを掃除してくれたか聞きつけたらしい。（{0}）
+ne_rep_down_upper,工場のオーナー連中が、あんたがどちら側についたか聞きつけたらしい。（{0}）
+ne_rep_up_revolution,工場を占拠した労働者たちが、仲間に良くしてくれたと感謝している。（{0}）
+ne_rep_down_revolution,工場を占拠した労働者たちに、仲間への仕打ちが知れ渡った。（{0}）
+ne_event_peddler_regular,「あんたの足音は覚えているよ、金払いがいいこともな」――商人は顎をしゃくって荷台へ招き入れた。
+ne_event_peddler_cold,「あんたの足音には聞き覚えがある」――商人は荷台を半分閉じたまま、金袋を決して見せようとしない。
+ne_event_patrol_hunting,巡回部隊が通路の先で誰かの名前を連呼している――自分の名前だ。
+ne_event_patrol_lax,巡回部隊の捜索はどこかおざなりだ。誰かが上から手を回してくれたらしい。
+ne_action_talk_down,顔役の名前を出して退かせる
+ne_action_talk_down_info,保安局の有力者の名前を出せば、引き下がるかもしれない
+ne_talk_down_ok,いくつかの名前を口にすると、隊員たちは顔を見合わせ、来た道を引き返していった。
+ne_talk_down_fail,名前を出してみたが、連中には通じない相手だったらしい。
+ne_forecast_word_security_title,今夜、保安局が第9別館を一斉捜索している
+ne_forecast_word_security_desc,手配書にこちらの名前が載っているらしい。2人1組でライトを照らしながら廊下を巡回している。
+ne_forecast_word_security_help,今夜の影響：初期警戒度が2になり、道中で巡回部隊と遭遇しやすい
+ne_forecast_word_security_start,保安局のライトが廊下を薙いでいる――最初からこちらを探しているようだ。
+ne_forecast_word_black_title,闇商人があんたを探している
+ne_forecast_word_black_desc,金払いの良さを聞きつけた闇商人のひとりが、今夜この場所で店を開いているらしい。
+ne_forecast_word_black_help,今夜の影響：道中で闇商人と遭遇しやすい
+ne_forecast_word_lower_title,集水層にこちらの名前を知る者がいる
+ne_forecast_word_lower_desc,下層区画から伝言が届いた。恩義のある知人が中で待っており、伝えておきたいことがあるらしい。
+ne_forecast_word_lower_help,今夜の影響：道中で顔見知りの人物と遭遇しやすい
+ne_event_stranger_known_intro,消えたランタンの脇に座り込んでいた人影が顔を上げ、ニヤリと笑った。「あんたか。この下で俺たちの仲間を助けてくれたそうだな。ちょっと耳を貸しな」
+ne_event_stranger_away_intro,消えたランタンの脇にいた人影が、こちらの姿を見るなり闇の中へと姿を消した。悪評の方が先にここまで届いていたらしい。
+ne_event_stranger_hear,話を聞く
+ne_event_stranger_hear_info,この先の状況を知っているようだ
+ne_event_stranger_known_room,「隣の部屋に{0}がある。耳に入れておこうと思ってな」
+ne_event_stranger_known_boss,「一番奥の部屋は{0}が陣取ってる。気をつけて行きな」
+# Customer rumours: ZoH Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
+rumour_lead_arrive_1,悪いね、まだ半分寝ぼけてるんだ。昨夜は踊り場の連中が消灯までずっと噂話で盛り上がっててさ。
+rumour_lead_arrive_2,今日は給水所の列で1時間も並んだよ。あの列に並んでると、街中のいろんな話が耳に入ってくるんだ。
+rumour_lead_arrive_3,気にしないでくれ、一日中立ちっぱなしだとつい口が勝手に動いちまうんだ。
+rumour_lead_arrive_4,また階段のところで隣人に捕まっちまってね。解放されるまでに20分もかかったよ。
+rumour_lead_arrive_5,ここは静かでいいな。外じゃみんなあの話で持ちきりだぜ。
+rumour_lead_done_1,これで肩の荷が下りたよ、ありがとさん。そうだ、あんたにいい土産話があるんだ。
+rumour_lead_done_2,よし、これで今週の心配事は片付いた。心置きなく世間話ができるってもんさ。
+rumour_lead_done_3,さて、こっちの用事は済んだな。そういや来る途中に面白い話を聞いてね。
+rumour_lead_done_4,助かったよ。ゆっくり話していきたいとこだが、家で子供が留守番してるんでね。手短にひとつだけ。
+rumour_lead_done_5,よし、完了っと。ところで、今朝食堂でみんなが何の話をしていたか知ってるかい？
+rumour_lead_dismiss_1,わかった、わかった、帰るよ。おっと、せっかく仕入れてきたネタを言い忘れるところだった。
+rumour_lead_dismiss_2,まあ忙しいなら仕方ないな。だが、外で回ってるあの噂はもう聞いたかい？
+rumour_lead_dismiss_3,構わないさ、どうせ寒さしのぎに入っただけだからね。ついでに誰かにこの話をしたかったんだ。
+rumour_lead_dismiss_4,じゃあ帰るとするよ。最後にひとつ、うちの通りで今一番ホットな噂を教えてやろう。
+rumour_lead_dismiss_5,そうかい。うちの姉ちゃんなら喜んで聞いたんだけどな、ああいう話が大好物だからさ。
+rumour_ne_sump_word_black_peddler,茶屋で闇商人のひとりが、あんたは絶対に踏み倒さない上客だって自慢してたよ。今夜は集水層に荷台を引いていくから、顔を出してほしいとさ。
+rumour_ne_sump_word_lower_stranger,下層区画から上がってきた男が、うちの階段のところで名指しであんたを探してたよ。理由は言わなかったが、集水層で待ってるとだけ言ってたな。
+rumour_ne_sump_boss_ne_enemy_pump_warden,うちの従兄弟が集水層から鉄屑を引き揚げてるんだが、ポンプ室の番人がまた一番奥の部屋に居座ってるらしい。あいつ、少し煙を吸っただけで肺が飛び出るほど咳き込むんだとさ。
+rumour_ne_sump_boss_ne_enemy_brood_mother,うちの階のネズミ捕りが、今週は集水層に絶対近づこうとしないんだ。一番奥の部屋に母ネズミが陣取ってて、群れごと腹を空かせて気が立ってるらしい。
+rumour_ne_sump_boss_ne_enemy_sluice_boss,水門の元締めが兄貴に借金しててね、居場所は常に把握してるんだ。奴は集水層の一番奥に立てこもって相変わらず泥酔してるが、酔ってる時は強い光にめっぽう弱いんだ。
+rumour_ne_sump_rooms_stranger,うちの棟の若い衆が昨夜集水層に降りたっきり帰ってこなくてね。母親は、あの子はまだ中で生きてるって言い張ってるよ。
+rumour_ne_sump_rooms_locker,給水所の列でスカベンジャーどもが言い争ってたよ。集水層にまだ鍵のかかったロッカーがあって、誰も開けられなかったんだとさ。
+rumour_ne_sump_rooms_patrol,義理の妹が警備兵の洗濯を請け負ってるんだが、今夜は誰かが金を払って集水層を見回りさせてるらしい。みんなランタンを下げて歩いてるってさ。
+rumour_ne_sump_rooms_dark,昨夜はうちの明かりが晩中チカチカしててね。聞けば集水層のブレーカーが飛んだらしくて、下の一画がまるごと真っ暗闇になってるそうだ。
+rumour_ne_sump_rooms_sunken,飲み仲間の老いぼれスカベンジャーが、集水層の水没した縦坑の底で金属が光るのを見たと誓ってたよ。もっとも、あいつは昔士官だったとも言い張ってるがな。
+rumour_ne_sump_rooms_barricade,誰かが集水層の通路に家具を積み上げて、その奥に居座ってるらしい。隣の部屋の奴なんか、前を通りかかっただけで怒鳴りつけられたそうだ。
+rumour_ne_sump_rooms_cooler,診療所で保冷箱がひとつ足りなくなってね。衛生兵のひとりが集水層に置き忘れたらしいんだが、ラベルなしの小瓶が詰まってて、本人も怖くて取りに戻らないそうだ。
+rumour_ne_sump_rooms_tainted,うちの伜が帰ってきて、集水層の水がまた緑色に光ってるなんて言うんだ。あんな水に入ったら生皮を剥いでやるって叱りつけてやったよ。
+rumour_ne_sump_rooms_peddler,今夜は集水層の中で手押し車を広げてるイカれた闇商人がいるらしい。あそこまで辿り着く客は、決して値切らないんだとさ。
+rumour_ne_annex_word_security_patrol,うちの甥っ子が保安局に勤めてるんだが、あいつは口が軽くてね。今夜第9別館を一斉捜索するらしくて、手配リストにあんたの名前があったと言ってたぞ。
+rumour_ne_annex_word_black_peddler,闇商人がうちの旦那にあんたの店の場所を聞いてたよ。人目のない場所で商売したいなら、今夜は第9別館にいるから顔を出してくれとさ。
+rumour_ne_annex_boss_ne_enemy_lockdown,昔封鎖ユニットの整備をしてた男がうちの常連でね。あの鉄塊は今、第9別館の一番奥に止まってるが、背中の継ぎ目だけは昔からどうしても塞がらなかったそうだ。
+rumour_ne_annex_boss_ne_enemy_riot_captain,機動隊長が何日も第9別館の一番奥に閉じこもってるらしい。部下たちが市場を回って隊長のためにタバコを恵んでもらってたよ、最後の一本まで切らしちまったんだと。
+rumour_ne_annex_boss_ne_enemy_drone_swarm,今週はうちのラジオにずっと雑音が入っててね。どうやら第9別館の一番奥にドローンの群れが巣を作ってるらしく、誰も聞いてないとでも思ってるのかオープン回線で通信しっぱなしなんだ。
+rumour_ne_annex_rooms_stranger,うちの踊り場の奥さんが半狂乱になっててね。旦那が昨夜第9別館に入ったまま出てこないんだが、まだ絶対に息があるはずだって信じてるんだ。
+rumour_ne_annex_rooms_locker,第9別館なんて何年も前に漁り尽くされたはずなのに、まだロッカーがひとつ残ってるらしい。鍵がかかったままで、元々誰のロッカーだったかでスカベンジャーどもが揉めてるよ。
+rumour_ne_annex_rooms_patrol,どこかの金持ちが今夜、第9別館を見張らせてるらしい。うちの兄貴にもランタンと警棒付きで夜勤の話が来たんだが、薄気味悪いからって断ったよ。
+rumour_ne_annex_rooms_dark,第9別館のブレーカーが飛んだまま、誰も直しに行かないんだとさ。一画が真っ暗闇になってて、うちの隣人はまともに壁に激突して帰ってきたよ。
+rumour_ne_annex_rooms_door,うちの親父が昔第9別館で働いててね。あそこの武器庫の扉は今も閉まったままで、何年も前に発行が終わった旧式のカードじゃないと開かないそうだ。
+rumour_ne_annex_rooms_barricade,第9別館の通路を机で塞いで、その奥に陣取ってる奴がいるらしい。誰が声をかけても口をきかず、隙間からじっとこちらを見つめてくるだけなんだと。
+rumour_ne_annex_rooms_cooler,知り合いの衛生兵が逃げ出すときに第9別館へ保冷箱を置いてきちゃってね。中身はラベルのない小瓶ばかりで、欲しけりゃ勝手にしてくれ、自分は二度と戻らないと言ってたよ。
+rumour_ne_annex_rooms_slots,笑っちまうよな、第9別館の休憩室にあるスロットマシンがまだ動くんだとさ。ダチがコインを1枚入れたら、本当に景品がジャラジャラ出てきたそうだ。
+rumour_ne_annex_rooms_peddler,今夜は第9別館の中に手押し車ごと陣取ってる闇商人がいるらしい。うちの嫁さんは、誰かから身を隠してるに違いないと睨んでるよ。
+rumour_ne_foundry_word_black_peddler,闇商人のひとりが、あんたは約束を守るいい客だって市場中に言いふらしてたよ。今夜は旧鋳造所で店を開いてるから、あんたが来るのを待ってるそうだ。
+rumour_ne_foundry_boss_ne_enemy_foreman,うちの叔父貴が昔、高炉の職長の下で働いててね。あの男、今も旧鋳造所の一番奥にあの耐熱服を着て座り込んでるが、スーツが焼けつくように熱くてそばに寄ることすらできないそうだ。
+rumour_ne_foundry_boss_ne_enemy_crane_operator,クレーン操縦士がまた旧鋳造所の操縦室に閉じこもってるらしい。叔父貴が言うには、あの上はほとんど空気も通わない蒸し風呂状態で、よく生きてられるもんだと呆れてたよ。
+rumour_ne_foundry_boss_ne_enemy_slag_leader,最近スラグハウンドどもがうちのゴミ箱を荒らし回っててね。群れのボスは旧鋳造所の一番奥をねぐらにしてるんだが、餓死寸前で匂いのするものなら何にでも食いつくらしい。
+rumour_ne_foundry_rooms_stranger,灰拾いのひとりが昨夜旧鋳造所に入ったきり、表に手押し車を置いたまま戻ってこないんだ。死んじゃいない、どこかで動けなくなってるだけだろうってみんな言ってるよ。
+rumour_ne_foundry_rooms_locker,旧鋳造所に、まだ誰も開けられていないロッカーがあるらしい。スカベンジャーどもときたら、まるで聖人の墓か何かみたいに目の色を変えて話してるよ。
+rumour_ne_foundry_rooms_patrol,今夜は誰かが旧鋳造所に警備を雇ったらしい。昼間、連中が市場でランプの油を買ってるのをこの目で見たよ。
+rumour_ne_foundry_rooms_dark,旧鋳造所のブレーカーが落ちて、一画がブーツの底みたいに真っ暗になってるそうだ。うちの従兄弟も、あそこだけには足を踏み入れたくないと言ってたよ。
+rumour_ne_foundry_rooms_barricade,旧鋳造所の通路にバリケードを築いて住み着いてる変人がいるらしい。ノックしようものなら、奥から手当たり次第に物を投げつけてくるんだとさ。
+rumour_ne_foundry_rooms_cooler,衛生兵が旧鋳造所に保冷箱を落としたまま取りに戻らなかったそうだ。中はラベルなしの小瓶だらけで、俺なら絶対にごめんだが、あんたなら試してみるかい？
+rumour_ne_foundry_rooms_peddler,今夜は旧鋳造所の奥まで手押し車を押していった闇商人がいるらしい。本人が言うには、あの暑さのおかげでコソ泥が寄ってこないんだとさ。
+rumour_ne_foundry_rooms_vent,従兄弟が腕に大火傷を負って帰ってきてね。旧鋳造所の古い排熱ダクトのひとつが壊れて、唯一の通り道に熱風を噴き出してるんだとさ。
