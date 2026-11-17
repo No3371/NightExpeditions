@@ -1,8 +1,8 @@
 # Night Expeditions Reborn
 
 Night Expeditions rebuilt as data on the [Expedition Framework](../ExpeditionFramework/README.md). Everything that makes
-it Night Expeditions is in `ExpeditionFramework/*.json` and `Localization/`. `src/ModEntry.cs` is an empty IMod class, there only
-because the game lists a mod only if it ships a DLL with one. `dotnet build -c Release` builds it and installs the mod.
+it Night Expeditions is in `ExpeditionFramework/*.json` and `Localization/`. `src/` holds an IMod class, there because the game
+lists a mod only if it ships a DLL with one, and the debug panel's self-tests (see Testing). `dotnet build -c Release` builds it and installs the mod.
 
 Status: 0.1.0. The content loads and plays in the simulator and in the game.
 
@@ -214,19 +214,46 @@ the last night's area in `memory.rep_last_area` (1 Sump, 2 Annex, 3 Foundry).
 ## Customer rumours
 
 With [ZoH Framework](../ZohFramework/README.md) enabled, the map cards above come from people instead of appearing
-on their own: a regular customer mentions one rumour during the visit, as the opening line, after a finished deal or
-on the way out, and that card is on the area's map card from that moment. Every intel slot in `areas.json` is `told`,
-so on a day nobody passes anything on, nothing shows. Each customer talks at most once a day, about 60% of the
-eligible ones do (`chance` in `Stories/main.zoh`), and the framework hands out no more cards than the day's roll would
-have: the slot's own odds are its daily budget and `intel_max` still caps the area.
+on their own: a regular customer you have traded with mentions one rumour, after the finished deal or, when you send
+them away with business still open, on the way out, and that card is on the area's map card from that moment. A
+customer you make no deal with says nothing. Every intel slot in `areas.json` is `told`,
+so on a day nobody passes anything on, nothing shows. Each customer talks at most once a day, about 60 in 100 of the
+eligible ones you trade with do, and the framework hands out no more cards than the day's roll would have: the slot's
+own odds are its daily budget and `intel_max` still caps the area. A day with little trade shows fewer cards.
+
+When customers talk, and how often, is the `at` map in the header of `Stories/main.zoh`:
+
+```zoh
+smalltalk: { "at": { "done_after_deal": 60, "dismiss_after_deal": 60 } };
+```
+
+Each name is a moment of the visit and its number is the percent chance that a customer who reaches that moment passes
+a rumour on there. `done_after_deal` runs `@smalltalk_done` at the customer's goodbye and `dismiss_after_deal` runs
+`@smalltalk_dismiss` when you send the customer away, each only if a deal was made with that customer during the
+visit. A visit with a deal ends through one or the other, so with both at 60 about 60 in 100 such customers talk.
+
+- To make rumours rarer or more common at one moment, change its number (1 to 100). 0, or leaving the name out, turns
+  that moment off.
+- To let rumours come at any time, name the plain moments instead, for example
+  `{ "arrive": 20, "done": 60, "dismiss": 60 }`. Customers then also open the visit with a rumour, before any
+  business, and pass one on when sent away without a deal, so more of the day's rumours get told. The five names are
+  `arrive`, `done`, `dismiss`, `done_after_deal` and `dismiss_after_deal`; `done` beside `done_after_deal` makes the
+  second pointless and ZoH Framework warns about it.
+
+Editing the map is all it takes: `@smalltalk_arrive` and its five lead-ins stay in place, unused while `arrive` is not
+in the map, and `tools/rumour_keys.py` and the in-game self-test read the map. The map needs a ZoH Framework that reads
+this shape; an older one does not, and this story's small talk is then off.
 
 Without ZoH Framework, or with an Expedition Framework that does not offer `/ef.rumour`, nothing changes: the cards
 roll at the start of the day as described above. ZoH Framework is not a prerequisite of this mod; it finds the story by
 the file.
 
 The lines are in `Localization/*.csv` under "Customer rumours", one per card: `rumour_<area>_<slot>_<pick>` (the
-peddler the street talks about and the peddler asking after you are different cards), plus one lead-in per moment.
-A new pool entry needs its line: `python tools/rumour_keys.py` lists what is missing.
+peddler the street talks about and the peddler asking after you are different cards). Before the rumour the customer
+says a lead-in, one of five per moment picked at random: `rumour_lead_<moment>_1` to `_5`, with `arrive`, `done` or
+`dismiss` for the moment. A new pool entry needs its line: `python tools/rumour_keys.py` lists what is missing. Another
+lead-in needs its line in both languages, the `/rand 1, 6;` of all three entries in `Stories/main.zoh` raised, and the
+count in `tools/rumour_keys.py` and `src/SelfTest.cs`; the script fails when they disagree.
 
 ## Set pieces
 
@@ -315,9 +342,49 @@ python ../NightExpeditionsReborn/tools/matched.py ../NightExpeditionsReborn/sim.
 ```
 
 `python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in both
-languages; lint cannot, since the key is built from a template.
+languages, that each moment has its five lead-ins, and that the story and the in-game self-test count the same five;
+lint cannot, since the keys are built when the story runs. Its second line prints the small-talk setting it read from
+the story header, such as `done_after_deal 60%, dismiss_after_deal 60%`.
 
 In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
+
+### Self-tests in the game
+
+> The self-test buttons are left out of ordinary builds. Build with `dotnet build NightExpeditionsReborn.csproj -c Release -p:SelfTests=true` to get them in the debug panel.
+
+The debug panel (F9 > Modding) has two buttons of this mod's own. Both need a loaded save and the store, not a night
+out. Results go to the F8 console and `Player.log`, one line per check: `[Self-test] PASS`, `FAIL` or `SKIP`, the
+check's number from the table below, and what was checked; the last line counts them. A `SKIP` says why.
+
+**Night Expeditions Reborn: run self-tests** checks the customer rumours without waiting for customers. It plays 250
+simulated days in one go (the game stops for a few seconds): each day it marks the areas as not rolled, runs the
+entries of the moments the story header names (`@smalltalk_done` and `@smalltalk_dismiss` for `done_after_deal` and
+`dismiss_after_deal`, `@smalltalk_arrive` as well when `arrive` is in the map; the percents play no part, every talk is run) through ZoH Framework the way a visit does, until each in a row has nothing
+to say, and reads the map cards that came up. It runs the entries directly, so it does not show that a customer
+without a deal stays silent; that rule is ZoH Framework's and its own self-test covers it. To cover every case on any save it
+sets the security, black market and lower level standings (0, 49, 50 either side), unlocks all three areas, then locks
+the Annex and the Foundry, and at the end puts back the standings, the unlocks, the day's cards and the intel counters.
+Its last check confirms the save reads as before; if that one fails, reload without saving. Use a test save all the
+same: the test has never been run on a save that mattered, the cards it tells fire the game's event-started hook for
+other mods, and a customer already at the counter keeps the talk they were given. Nothing the buttons do runs unless
+they are pressed; the mod otherwise only keeps the log lines that name it (at most 200) for check 28.
+
+**Night Expeditions Reborn: check today's roll** looks at the real day and changes nothing. Press it after a new day
+starts and before the first customer talks: it logs each area's cards and passes if none of this pack's are up.
+
+| Check | What the buttons do | Still by hand |
+|---|---|---|
+| 28 Story loads: 0 scenes, uses `expedition_framework`, verbs `ef.rumour` and `ef.tell`, small talk `done_after_deal 60%, dismiss_after_deal 60%` (or whatever the header's `at` map says), no warnings | Reads ZoH Framework's registry for the small talk, `uses` and verbs, checks that every moment in it has an entry and that moments and percents are the ones in the header of the installed `Stories/main.zoh`, and says whether rumours need a deal; checks the load line and that no warning has named this mod since it was enabled. The load line is a `SKIP` when ZoH Framework registered the story before this mod was enabled | |
+| 29 A new day: no cards at the roll, a talking customer gives a lead-in and one rumour, the card is on the map, later customers say nothing | Simulated days: the roll puts up nothing, each talk is one of the moment's five lead-ins and one line with text, the card that comes up is the area, slot and pick the line names, and nobody talks once the rumours are spent. Every line and lead-in has text in the current language. The second button checks the real day's roll | Watching one real customer say it, and the other language |
+| 30 Every moment the header offers occurs, each with one lead-in and one rumour, and the lead-ins vary | Each offered moment's entry tells rumours over the simulated days, and every one of its five lead-ins is said at least once | That real visits reach each moment (after a deal, and on the way out after a deal with business left open), and that a customer you made no deal with says nothing; the visit side is ZoH Framework's |
+| 31 Standing cards: Annex sweep at security -50 or less, peddler at black market 50 or more, Sump stranger at lower level 50 or more | Simulated days at 0, at 49 short of each, and at 50 for each faction alone: only that faction's card comes up, in its areas | |
+| 32 With ZoH Framework disabled the cards roll as before | Only in a game started with ZoH Framework disabled: simulated days roll cards, with checks 31 and 34 on the rolled cards. With it enabled this is a `SKIP` | Disabling ZoH Framework, restarting, pressing the button again |
+| 33 With only the Sump unlocked, rumours never name Annex Nine or the Foundry | Simulated days with the Annex and Foundry locked and every standing past 50 | |
+| 34 Cards a day near the old count (Sump 2 at most, Annex and Foundry 3) | Never over the limit on any simulated day; at a standing of 0 the mean is within 0.35 of 1.25 (Sump) and 1.35 (Annex, Foundry) | |
+| 35 The lines read well and this README is right | Nothing | All of it |
+
+The simulated days stand in for customers, so the tests do not show how many eligible customers talk (the percents), that each
+talks once a day, that none talks before a deal, or how a line looks in the dialogue box.
 
 ## Balance against the original
 

@@ -1,10 +1,23 @@
-"""Checks that every told intel card has its rumour line.
+"""Checks that every told intel card has its rumour line, and that the lead-ins are all there.
 
 Reads ExpeditionFramework/areas.json (comments stripped), takes every intel slot with "told": true from the
 template each area extends (or the area's own intel), and for every pick in that slot's pool of that area builds
-rumour_<area>_<slot>_<pick>, the key template Stories/main.zoh passes to /ef.rumour. Those keys and the three
-lead-ins must exist in Localization/en.csv and zh.csv. Lint cannot do this: the key is built from a template at
-run time, like the ne_forecast_{run.$pick}_* keys. Exit 1 and list what is missing.
+rumour_<area>_<slot>_<pick>, the key template Stories/main.zoh passes to /ef.rumour. Those keys and the lead-ins,
+rumour_lead_<moment>_1 to _N, must exist in Localization/en.csv and zh.csv. Lint cannot do this: the keys are built
+at run time, like the ne_forecast_{run.$pick}_* keys.
+
+The number of lead-ins per moment is written in three places that nothing else ties together: here, the /rand roll
+of each small-talk entry in Stories/main.zoh, and LeadIns in src/SelfTest.cs. A roll wider than the CSV shows a bare
+key in the game; a narrower one leaves a line nobody says. So the story and the self-test are read as text and must
+name the same number, and a CSV line numbered past it is reported.
+
+The moments come from the "at" map of the story header's smalltalk line, read here as text: each name with its own
+percent. A name ending in _after_deal (done_after_deal, dismiss_after_deal) runs the plain moment's entry, only after
+a deal with the customer, so it is checked as that moment. Every moment has to keep its entry and its lead-ins whether
+the header names it or not, so that letting rumours come at any time is an edit of the map and nothing else; the
+second result line says what the header has, in the order ZoH Framework's log uses.
+
+Exit 1 and list what is wrong.
 
     python tools/rumour_keys.py            (from the pack folder)
 """
@@ -13,7 +26,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = "rumour_{area}_{slot}_{pick}"
-LEAD_INS = ["rumour_lead_arrive", "rumour_lead_done", "rumour_lead_dismiss"]
+MOMENTS = ["arrive", "done", "dismiss"]
+AFTER_DEAL = "_after_deal"
+# What the "at" map may name, in the order ZoH Framework lists them: arrive has no conditional name, no deal can have happened then.
+NAMES = MOMENTS + [moment + AFTER_DEAL for moment in MOMENTS if moment != "arrive"]
+LEAD_INS_PER_MOMENT = 5
+LEAD_INS = [f"rumour_lead_{moment}_{n}" for moment in MOMENTS for n in range(1, LEAD_INS_PER_MOMENT + 1)]
 
 
 def load_json(path):
@@ -38,20 +56,83 @@ def expected(areas):
     return keys
 
 
+def small_talk(story):
+    """The header's "at" map, name to percent, or None when it cannot be read."""
+    header = story.split("===", 1)[0]
+    line = re.search(r"^smalltalk:\s*(\{.*\});\s*$", header, flags=re.M)
+    if not line:
+        return None
+    try:
+        setting = json.loads(line.group(1))
+    except ValueError:
+        return None
+    at = setting.get("at")
+    return at if isinstance(at, dict) else None
+
+
+def story_mismatches(story):
+    """Where the story or the self-test names another number of lead-ins than this script."""
+    wrong = []
+    for moment in MOMENTS:
+        # /rand leaves its max out, so the entry rolls 1 to N with "/rand 1, N + 1".
+        entry = re.search(rf"^@smalltalk_{moment}\b(.*?)(?=^@|\Z)", story, flags=re.M | re.S)
+        roll = entry and re.search(r"^/rand 1, (\d+); -> \*lead;", entry.group(1), flags=re.M)
+        says = entry and f'/converse "rumour_lead_{moment}_${{*lead}}";' in entry.group(1)
+        if not roll or not says:
+            wrong.append(f"Stories/main.zoh: @smalltalk_{moment} does not roll and say rumour_lead_{moment}_<n>")
+        elif int(roll.group(1)) - 1 != LEAD_INS_PER_MOMENT:
+            wrong.append(f"Stories/main.zoh: @smalltalk_{moment} rolls 1 to {int(roll.group(1)) - 1}, "
+                         f"expected 1 to {LEAD_INS_PER_MOMENT}")
+    self_test = ROOT / "src" / "SelfTest.cs"
+    found = re.search(r"const int LeadIns = (\d+);", self_test.read_text(encoding="utf-8"))
+    if not found or int(found.group(1)) != LEAD_INS_PER_MOMENT:
+        wrong.append(f"src/SelfTest.cs: LeadIns is {found.group(1) if found else 'missing'}, "
+                     f"expected {LEAD_INS_PER_MOMENT}")
+    return wrong
+
+
 def main():
     want = expected(load_json(ROOT / "ExpeditionFramework" / "areas.json"))
     missing = {}
+    unsaid = {}
     for lang in ("en", "zh"):
         have = csv_keys(ROOT / "Localization" / f"{lang}.csv")
         gone = sorted(want - have)
         if gone:
             missing[lang] = gone
-    print(f"rumour keys: {len(want) - len(LEAD_INS)} cards + {len(LEAD_INS)} lead-ins, "
-          f"missing: {sum(len(v) for v in missing.values())}")
+        extra = sorted(key for key in have if key.startswith("rumour_lead_") and key not in want)
+        if extra:
+            unsaid[lang] = extra
+    story = (ROOT / "Stories" / "main.zoh").read_text(encoding="utf-8")
+    wrong = story_mismatches(story)
+    talk = small_talk(story)
+    if talk is None:
+        wrong.append('Stories/main.zoh: the header has no readable smalltalk line with an "at" map')
+        described = "unreadable"
+    else:
+        for name, percent in talk.items():
+            if name not in NAMES:
+                wrong.append(f"Stories/main.zoh: smalltalk at names {name!r}, which is none of {', '.join(NAMES)}")
+            elif type(percent) is not int or not 0 <= percent <= 100:
+                wrong.append(f"Stories/main.zoh: smalltalk at gives {name} {percent!r}, not a whole number from 0 to 100")
+        # 0 is the same as leaving the moment out.
+        on = [name for name in NAMES if type(talk.get(name)) is int and 0 < talk[name] <= 100]
+        if not on:
+            wrong.append("Stories/main.zoh: smalltalk at turns no moment on")
+        described = ", ".join(f"{name} {talk[name]}%" for name in on) or "off"
+    print(f"rumour keys: {len(want) - len(LEAD_INS)} cards + {len(LEAD_INS)} lead-ins "
+          f"({LEAD_INS_PER_MOMENT} per moment), missing: {sum(len(v) for v in missing.values())}, "
+          f"never said: {sum(len(v) for v in unsaid.values())}, story mismatches: {len(wrong)}")
+    print(f"small talk in the story header: {described}")
     for lang, gone in missing.items():
         for key in gone:
-            print(f"  {lang}: {key}")
-    return 1 if missing else 0
+            print(f"  {lang}: missing {key}")
+    for lang, extra in unsaid.items():
+        for key in extra:
+            print(f"  {lang}: {key} is a lead-in the story never says")
+    for line in wrong:
+        print(f"  {line}")
+    return 1 if missing or unsaid or wrong else 0
 
 
 if __name__ == "__main__":
