@@ -8,8 +8,9 @@ gets the chance. Until Kade exists, a night plays exactly as it would without hi
 On later nights in the Annex and the Foundry, each room fight from the third room on has a 25% chance to be Kade in
 place of whoever was there, at most once a night: about one night in four there. His first line says how your last
 meeting ended (he ran, you let him go, you put him down, or he got the better of you), and the first time he comes back
-he gives his name. He fights like any rogue enforcer, with two differences: he is never caught off guard, so an ambush
-gets no free turn on him, and he never gives up. Hurt, he runs or shouts for help instead. When you put him down he
+he gives his name. He fights the way a rogue enforcer does, but he is the harder man: 22 health to an enforcer's 16,
+defense 12 to 11, and a d8 +5 swing to a d6 +4. He is never caught off guard, so an ambush gets no free turn on him,
+and he never gives up. Hurt, he runs or shouts for help instead. When you put him down he
 lives, and he comes back another night. If the hit that put him down was non-lethal, his next line notes you
 didn't kill him.
 

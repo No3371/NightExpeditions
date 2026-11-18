@@ -349,11 +349,11 @@
         "rival"
       ],
       "stats": {
-        "hp": 16,
-        "defense": 11,
-        "attack": 4,
+        "hp": 22,
+        "defense": 12,
+        "attack": 5,
         "dice_count": 1,
-        "dice_sides": 6,
+        "dice_sides": 8,
         "armor": 1,
         "bleeds": 1,
         "bribe": 150,
