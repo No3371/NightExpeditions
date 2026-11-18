@@ -324,7 +324,6 @@ ne_hint_water,（要是有瓶干净水冲掉毒液，就能安全过去。）
 # Health
 ne_heal,你用 {0} 处理了伤势，恢复 {1} 点生命。
 ne_heal_clumsy,你手抖得厉害，{0} 浪费了一大半，只恢复了 {1} 点生命。
-ne_heal_overdose,{0} 毒性发作，反倒扣去了你 {1} 点生命！
 ne_bleeding_start,你的伤口开始流血不止。
 ne_bleeding_stop,伤口的血止住了。
 ne_bleeding_tick,鲜血顺着手臂往下淌，生命 -1。

@@ -324,7 +324,6 @@ ne_hint_water,（きれいな水があれば、毒を洗い流して安全に渡
 # Health
 ne_heal,{0}を使い、体力が {1} 回復した。
 ne_heal_clumsy,震える手でどうにか{0}を使ったが、体力が {1} しか回復しなかった。
-ne_heal_overdose,{0}が激しい拒絶反応を引き起こし、体力を {1} 失った！
 ne_bleeding_start,出血してしまった。
 ne_bleeding_stop,血が止まった。
 ne_bleeding_tick,腕から血が滴り落ちる。体力 -1。

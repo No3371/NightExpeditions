@@ -324,7 +324,6 @@ ne_hint_water,(A canteen of clean water would wash the rot off before it burns.)
 # Health
 ne_heal,You use {0}, recovering {1} health.
 ne_heal_clumsy,Shaking fingers waste half the {0}—you only scrape back {1} health.
-ne_heal_overdose,Bad batch—{0} twists your gut and costs you {1} health!
 ne_bleeding_start,A fresh cut wells red—you're bleeding.
 ne_bleeding_stop,The clotting holds. The bleeding stops.
 ne_bleeding_tick,Dark blood tracks down your wrist. -1 health.

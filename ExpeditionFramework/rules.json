@@ -641,11 +641,6 @@
 
     "use_medicine": [
       { "roll": { "die": 20, "do": [ { "cond": [
-        { "when": "item.can_overdose && run.natural == 1", "do": [
-          { "set": { "var": "run.harm", "value": "dice(1, 6)" } },
-          { "say": { "text": "ne_heal_overdose", "args": ["item.name", "run.harm"], "tone": "bad" } },
-          { "hurt": "run.harm" }
-        ] },
         { "do": [
           { "set": { "var": "run.amount", "value": "dice(item.heal_count, item.heal_sides) + item.heal_flat" } },
           { "cond": [
