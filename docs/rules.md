@@ -1,0 +1,38 @@
+# Other rules
+
+Rules of a night that no other page covers.
+
+## Setting out and coming home
+
+- Only a weapon is needed to set out: a blade, or a gun with ammo that fits it. Medicine is optional, like any other
+  tool.
+- Heading home is checked against 4 (plus half the alarm while the boss stands, plus 1 with six or more finds in the
+  bag), so a quiet exit is cut off or meets someone 15% of the time.
+- Coming home at half health or less risks a minor wound. The health bar turns red at the same point.
+- Getting knocked out loses each carried piece with 10% per grid cell it takes up, up to 90%.
+- No line at the start of a night names the boss. The boss is known beforehand only from a rumour: the area's map card,
+  or the customer who passes it on.
+- The boss jackpot is 200 in the Sump, 600 in the Annex and 1000 in the Foundry, rolled between 50% and 100% of that.
+
+## Fighting
+
+- Enemies in a room can spot you first and attack before you act: 15%, plus 2% per point of alarm.
+- Running from a fight is harder when you are hurt: the check is 1 higher at half health or less (where the health bar
+  turns red) and 2 higher at a quarter or less, 5% a step. The odds on the button include it.
+- Rushing in costs 2 to hit, or 1 with a long weapon (see [Melee weapons](melee.md)).
+- A soft round takes armor off first and then halves what is left (see [Non-lethal takedowns](non-lethal.md)).
+- A gun tagged `non_lethal` fires soft rounds whatever it is loaded with. With Gunsmith Expansion installed, that is its
+  less-lethal pistol and riot gun, even after the conversion kit, which data can't see.
+
+## Ammo
+
+- Each ammo item is worth 4 rounds in any gun, and a reload takes as many rounds as fit. A partly used item stays in
+  the bag and is drawn from first. Topping up keeps the rounds already loaded; only changing ammo type dumps them.
+- The status line's "spare mags" counts all ammo carried.
+- A shot from a gun with no playable sound always falls back to the pistol sound.
+
+## Gunsmith Expansion
+
+With Gunsmith Expansion installed, its loot joins the tables in `loot.json`: reload and steel ammo in supplies and
+scavenger and enforcer drops, its ammo, parts and weapon crates in drops and the arms table, and a rare collector crate
+from the Foundry bosses. Crates open at home with Gunsmith's own odds. Without Gunsmith these entries never roll.

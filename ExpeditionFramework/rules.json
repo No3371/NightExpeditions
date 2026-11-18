@@ -25,7 +25,7 @@
   // NER's own stun weapons count as non-lethal through the same tag any pack can give its items
   // (item_stats tags add up across packs). Combat logic only ever reads the tag or the stuns stat, never item ids.
   // makeshift marks the game's MAKESHIFT/JUNK grade, which the game reports to no tag or fact. ne_sides (with ne_bonus)
-  // replaces the melee model's numbers; ne_sides_adj and ne_bonus_adj add to them. See README "Melee weapons".
+  // replaces the melee model's numbers; ne_sides_adj and ne_bonus_adj add to them. See docs/melee.md.
   "item_stats": {
     "tazer": { "tags": ["non_lethal"] },
     "stun_baton": { "tags": ["non_lethal"] },
