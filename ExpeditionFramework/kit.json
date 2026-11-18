@@ -190,7 +190,9 @@
         ],
 
         "damaged": [
-          { "if": { "when": "self.#player && self.hp > 0", "then": [ { "sound": "debris_impact2" } ] } }
+          { "if": { "when": "self.#player && self.hp > 0", "then": [ { "sound": "debris_impact2" } ] } },
+          // hurt passes what it took as hit.n: a third or more of your health in one blow gets a sting.
+          { "if": { "when": "self.#player && self.hp > 0 && hit.n * 3 >= self.max_hp", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:shock" } ], "channel": "shock", "volume": 0.45 } } ] } }
         ],
 
         "knocked_out": [

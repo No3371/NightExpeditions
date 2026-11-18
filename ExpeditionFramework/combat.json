@@ -69,7 +69,8 @@
     },
 
     "swing_miss": [
-      { "say": { "text": "ne_melee_miss", "variants": 2, "args": ["target.name", "run.$weapon"] } }
+      { "say": { "text": "ne_melee_miss", "variants": 2, "args": ["target.name", "run.$weapon"] } },
+      { "sound": "night_expeditions_reborn:whoosh" }
     ],
 
     // The enemy in self attacks. kind: 0 normal, 1 heavy, 2 aimed.
@@ -97,7 +98,8 @@
             { "say": { "cases": [
               { "when": "player.in_cover", "text": "ne_enemy_miss_cover", "args": ["self.name"], "tone": "enemy" },
               { "text": "{self}_miss", "variants": 2, "args": ["self.name"], "tone": "enemy" }
-            ] } }
+            ] } },
+            { "if": { "when": "player.in_cover", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:block_1" }, { "audio": "night_expeditions_reborn:block_2" } ], "volume": 0.8 } } ] } }
           ]
         } } ] }
       ] } ]
@@ -293,6 +295,7 @@
           "uses": { "select": "#flashbang", "each": false, "consume": 1 },
           "do": [
             { "say": { "text": "ne_flashbang", "args": ["item.name"], "tone": "good" } },
+            { "sound": "night_expeditions_reborn:flashbang" },
             { "for_each": { "do": [ { "cond": [
               { "when": "run.boss_read && !run.weak_used && target.weak_flash", "do": [ { "weak_hit": { "lost": 2 } } ] },
               { "when": "target.#boss", "do": [ { "check": {

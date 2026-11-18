@@ -80,7 +80,7 @@
       { "set": { "var": "run.alarm", "value": "clamp(run.alarm + arg.n, 0, 10)" } },
       { "add": { "var": "run.ledger_noise", "value": "max(0, arg.n)" } }
     ] },
-    "hurt": { "params": { "n": 1 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore" } } ] },
+    "hurt": { "params": { "n": 1 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore", "hit": { "n": "arg.n" } } } ] },
     "no_bleed_tick": [ { "if": { "when": "player.bleeding", "then": [ { "set": { "var": "run.skip_bleed", "value": 1 } } ] } } ],
     "start_bleeding": [
       { "if": { "when": "!player.bleeding", "then": [
