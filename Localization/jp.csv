@@ -475,7 +475,6 @@ ne_status_alarm,警戒 {0} {1}/{2}
 ne_panel_title,{0} ({1}/{2})
 ne_panel_title_cleared,{0}（制圧済み）
 ne_log_title,行動記録
-ne_boss_rumor,噂では、今夜最奥の部屋を陣取っているのは{0}（HP {1}、装甲 {2}）らしい。やり合うなら十分な火力を揃えていけ。
 ne_boss_header,最奥の部屋：{0}  HP {1}、装甲 {2}
 ne_boss_shots,{0}を仕留めるには約 {1} 発要る。手持ちの弾は {2} 発だ。{3}
 ne_boss_ready,これだけあれば足りるはずだ。

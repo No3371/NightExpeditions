@@ -149,15 +149,10 @@
               { "if": { "when": "dice(1, 100) <= 15", "then": [
                 { "cast": { "as": "boss", "pool": "bosses", "except": "rumored" } },
                 { "set": { "var": "run.rumor_wrong", "value": 1 } }
-              ] } },
-              { "cast": { "as": "heard", "role": "rumored" } }
+              ] } }
             ] },
-            { "do": [
-              { "cast": { "as": "boss", "pool": "bosses" } },
-              { "cast": { "as": "heard", "role": "boss" } }
-            ] }
+            { "do": [ { "cast": { "as": "boss", "pool": "bosses" } } ] }
           ] },
-          { "say": { "text": "ne_boss_rumor", "args": ["role.heard.name", "role.heard.max_hp", "role.heard.armor"], "tone": "hint" } },
           { "schedule": { "intel": "rooms", "depths": "run.rooms - 1" } },
           // The city's own cards (areas.json word_* slots) show only past a standing of 50 either way, and ef-sim rolls no
           // intel, so no balance row reaches these. Each card's event goes at a random depth only when nothing is due

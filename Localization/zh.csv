@@ -475,7 +475,6 @@ ne_status_alarm,警戒 {0} {1}/{2}
 ne_panel_title,{0} ({1}/{2})
 ne_panel_title_cleared,{0}（已肃清）
 ne_log_title,行动记录
-ne_boss_rumor,有风声说今晚是{0}守在最里头（{1} 生命，{2} 护甲），火力充沛再去硬碰硬。
 ne_boss_header,最终房间：{0}  {1} 生命，护甲 {2}
 ne_boss_shots,放倒{0}大约得打 {1} 枪，你手头共有 {2} 发子弹。{3}
 ne_boss_ready,弹药应该够用。
