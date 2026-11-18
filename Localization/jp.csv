@@ -331,8 +331,6 @@ ne_bleeding_tick,腕から血が滴り落ちる。体力 -1。
 ne_knocked_out,膝から力が抜け、冷たい床に倒れ込んだ。じきに誰かに見つけられるだろう――優しい相手とは限らないが。
 # Night log
 ne_night_knocked_out,{0}で大怪我を負って意識を失い、目を覚ましたときには集めた物資がすべて消えていた。
-ne_night_returned,{0}から帰還した：倒した敵 {1} 体、獲得 {2} クレジット。
-ne_night_cleared,{0}を完全制圧した：倒した敵 {1} 体、獲得 {2} クレジット。
 # Enemies
 ne_enemy_stranger,見知らぬ者
 ne_enemy_stranger_look,見知らぬ者は短い刃物を固く握りしめている。

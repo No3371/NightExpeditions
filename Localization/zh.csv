@@ -331,8 +331,6 @@ ne_bleeding_tick,鲜血顺着手臂往下淌，生命 -1。
 ne_knocked_out,你双腿一软栽倒在冰冷的地上。迟早会有人找过来——但多半不是什么善茬。
 # Night log
 ne_night_knocked_out,你在{0}重伤昏迷，醒来时搜刮到的财物早已被人洗劫一空。
-ne_night_returned,你从{0}全身而退：放倒 {1} 名敌人，入账 {2} 信用点。
-ne_night_cleared,你彻底荡平了{0}：放倒 {1} 名敌人，入账 {2} 信用点。
 # Enemies
 ne_enemy_stranger,陌生人
 ne_enemy_stranger_look,那名陌生人手里死死攥着一把短刀。

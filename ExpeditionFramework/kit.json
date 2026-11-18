@@ -64,7 +64,7 @@
           "label": "ne_action_search", "info": [ { "text": "ne_action_search_info", "args": [ "run.searches" ] } ],
           "group": "explore",
           "when": "run.searches > 0",
-          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:search_drawer" }, { "audio": "night_expeditions_reborn:search_metal" } ] } },
+          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:search_drawer" }, { "audio": "night_expeditions_reborn:search_metal" } ], "window": 3 } },
             { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
           "check": {
             "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21,
@@ -210,11 +210,7 @@
               { "lose_items": { "per_cell": 10, "max": 90, "night_log": { "text": "ne_night_kit_lost", "args": ["run.$lost"] }, "color": "9c3738" } }
             ] },
             { "do": [
-              { "if": { "when": "(player.bleeding || player.hp * 2 <= player.max_hp) && !game.roll_luck", "then": [ { "wound": "minor" } ] } },
-              { "cond": [
-                { "when": "run.cleared", "do": [ { "night_log": { "text": "ne_night_cleared", "args": [ { "text": "{area}_title" }, "run.kills", "run.credits_found" ], "color": "5c6f46" } } ] },
-                { "do": [ { "night_log": { "text": "ne_night_returned", "args": [ { "text": "{area}_title" }, "run.kills", "run.credits_found" ], "color": "cc7755" } } ] }
-              ] }
+              { "if": { "when": "(player.bleeding || player.hp * 2 <= player.max_hp) && !game.roll_luck", "then": [ { "wound": "minor" } ] } }
             ] }
           ] },
           { "ledger_log": {} },

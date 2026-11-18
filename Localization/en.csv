@@ -331,8 +331,6 @@ ne_bleeding_tick,Dark blood tracks down your wrist. -1 health.
 ne_knocked_out,Your knees turn to water and the cold floor takes you. Someone will turn your pockets out before morning—and you'd better pray that's all they do.
 # Night log
 ne_night_knocked_out,You came to in a ditch outside {0}, bruised raw and stripped of everything you found inside.
-ne_night_returned,You made it back from {0}: {1} hostiles dropped, {2} credits in pocket.
-ne_night_cleared,You swept {0} clean: {1} hostiles dropped, {2} credits in pocket.
 # Enemies
 ne_enemy_stranger,The stranger
 ne_enemy_stranger_look,The stranger's knuckles are white around the grip of a shiv.
