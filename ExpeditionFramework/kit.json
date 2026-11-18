@@ -19,7 +19,7 @@
       "do": [
         { "set": { "var": "run.wasted", "value": "with.kind != item.round_kind ? item.loaded : 0" } },
         { "load_gun": {} },
-        { "cond": [ { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] }, { "do": [ { "sound": "pistol_reload" } ] } ] },
+        { "cond": [ { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] }, { "do": [ { "sound": "pistol_reload" }, { "sound": "night_expeditions_reborn:pistol_cock" } ] } ] },
         { "say": { "cases": [
           { "when": "run.wasted > 0", "text": "ne_reload_waste", "args": ["item.name", "with.name", "run.wasted"] },
           { "text": "ne_reload", "args": ["item.name", "with.name"] }

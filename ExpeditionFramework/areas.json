@@ -229,6 +229,13 @@
     "ne_sump": {
       "extends": "night_area",
       "title": "ne_sump_title",
+      // Each rail is its own channel: the two loops run together under the squeaks. They stand in for the game's ambience.
+      "ambience": "",
+      "audio": [
+        { "volume": 0.6, "sounds": [ { "audio": "night_expeditions_reborn:sump_water" } ] },
+        { "volume": 0.5, "sounds": [ { "audio": "night_expeditions_reborn:sump_drips" } ] },
+        { "every": [15, 60], "volume": 0.5, "sounds": [ { "audio": "night_expeditions_reborn:sump_mouse" } ] }
+      ],
       "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "set_at": "1 + dice(1, 3)" },
       // 4 floors + the final room = 5 rooms, half rounded down (the template's rule beside intel_max).
       "intel_max": 2,
@@ -252,6 +259,11 @@
     "ne_annex": {
       "extends": "night_area",
       "title": "ne_annex_title",
+      "ambience": "",
+      "audio": [
+        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions_reborn:annex_cave" } ] },
+        { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions_reborn:annex_alarm" }, { "audio": "night_expeditions_reborn:annex_radar" }, { "audio": "night_expeditions_reborn:annex_chains_drag" }, { "audio": "night_expeditions_reborn:annex_chains" } ] }
+      ],
       "unlocked_by": "ne_sump",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1 },
       "pools": {
@@ -264,6 +276,12 @@
     "ne_foundry": {
       "extends": "night_area",
       "title": "ne_foundry_title",
+      "ambience": "",
+      "audio": [
+        { "volume": 0.6, "sounds": [ { "audio": "night_expeditions_reborn:foundry_lava" } ] },
+        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions_reborn:foundry_factory" } ] },
+        { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions_reborn:foundry_impact_1" }, { "audio": "night_expeditions_reborn:foundry_impact_2" }, { "audio": "night_expeditions_reborn:foundry_door" }, { "audio": "night_expeditions_reborn:foundry_steam" } ] }
+      ],
       "unlocked_by": "ne_annex",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1 },
       "pools": {

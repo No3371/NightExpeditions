@@ -202,7 +202,7 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-val.melee_sides - val.melee_bonus", "limit": 1 },
-          "sound": "item", "sound_else": "blunt_impact",
+          "sound": "item", "sound_else": "night_expeditions_reborn:punch",
           "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
           "check": {
             "die": 20, "mod": "val.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
@@ -220,7 +220,7 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "when": "carried(#melee+in_hand) == 0",
-          "sound": "blunt_impact",
+          "sound": "night_expeditions_reborn:punch",
           "do": [
             { "set_text": { "var": "run.$weapon", "line": { "cases": [
               { "when": "carried(#firearm+in_hand) > 0", "text": "ne_gun_butt" },
@@ -363,6 +363,8 @@
           // A person put down by a soft hit (hit.soft, carried by land_hit's damage) is out cold, not dead: no kill and no
           // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
           // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.
+          // The fall lands a moment after the blow: the framework holds back a second sound asked for in the same press.
+          { "if": { "when": "self.#human", "then": [ { "sound": "night_expeditions_reborn:body_fall" } ] } },
           { "cond": [
             { "when": "hit.soft && self.#human && !self.#boss && !self.#rival", "do": [
               { "say": { "text": "ne_down_soft", "variants": 3, "args": ["self.name"], "tone": "good" } },
