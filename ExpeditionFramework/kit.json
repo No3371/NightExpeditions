@@ -64,8 +64,8 @@
           "label": "ne_action_search", "info": [ { "text": "ne_action_search_info", "args": [ "run.searches" ] } ],
           "group": "explore",
           "when": "run.searches > 0",
-          "sound": "debris",
-          "do": [ { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
+          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:search_drawer" }, { "audio": "night_expeditions_reborn:search_metal" } ] } },
+            { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
           "check": {
             "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21,
             "success": [

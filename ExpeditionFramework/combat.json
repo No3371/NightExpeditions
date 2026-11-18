@@ -181,7 +181,13 @@
           "sound": "item", "sound_else": "pistol_fire",
           "do": [
             { "add": { "var": "item.loaded", "value": -1 } },
-            { "alarm": "item.suppressed ? 0 : 1" }
+            { "alarm": "item.suppressed ? 0 : 1" },
+            // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
+            // the same line the reload sound draws.
+            { "cond": [
+              { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
+              { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
+            ] }
           ],
           "check": {
             "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam",
