@@ -414,7 +414,9 @@
                 { "set": { "var": "run.searches", "value": 0 } },
                 { "say": { "text": "{area}_jackpot", "tone": "good" } },
                 { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
-                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 101)) / 100", "deeper": 0 } },
+                // The jackpot rolls 50% to 100% of the area's figure (49 + 1..51), never more than areas.json states. A roll up
+                // to 150% put the mean at the stated figure and let one boss room pay half again over it.
+                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 51)) / 100", "deeper": 0 } },
                 { "ledger_final": {} }
               ] } },
               // One event replaces another, so the subdued choice waits for the surrender choice (see events.json).

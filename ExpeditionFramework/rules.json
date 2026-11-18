@@ -42,11 +42,17 @@
     "search_mod": "val.light + val.sick + player.search_mod",
     "ergo": "best_item(#firearm+in_hand, (item.ergonomics - 40) / 10, 0) + val.sick",
     "heavy_bag": "run.found_items >= 6 ? 1 : 0",
-    "home_dc": "(run.cleared ? 3 : 3 + run.alarm / 2) + val.heavy_bag",
+    // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night, three rolls in twenty. At 3 an early
+    // exit failed one time in ten, so turning back with a full bag after a few rooms was close to free.
+    "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag",
     "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0)",
     "bait_dc": "10 + run.alarm / 2",
     "bribe": "all_enemies(target.bribe > 0) ? sum_enemies(target.bribe) : 0",
-    "flee_dc": "8 + count_enemies() + (run.boss_fight ? 3 : 0) + (run.close ? 2 : 0)",
+    // Running is harder hurt: 1 at half health or less, where the health bar turns red, and 2 at a quarter or less.
+    // Two steps of 5% each rather than a slope on every point lost, so a scratch costs nothing and the odds on the
+    // button drop only once the bar already reads as trouble.
+    "flee_hurt": "player.hp * 4 <= player.max_hp ? 2 : player.hp * 2 <= player.max_hp ? 1 : 0",
+    "flee_dc": "8 + count_enemies() + (run.boss_fight ? 3 : 0) + (run.close ? 2 : 0) + val.flee_hurt",
     "fall_back_dc": "9 + count_enemies(target.#melee_style)",
     "read_mod": "(carried(#scanner) > 0 || carried(#light) > 0 ? 2 : 0) + val.sick",
     "defense": "target.defense - (target.weakened ? 2 : 0)",
@@ -221,10 +227,12 @@
     },
 
     // Enemies in a room you walk into: usually a standoff, but the more noise you've made, the likelier they spot you first.
+    // 15% on a silent night, not 10: a player who keeps the alarm at 0 and leaves early has few fights, and at 10 nearly
+    // all of them opened on the player's terms.
     "meet_fight": {
       "params": { "comeback": 0 },
       "do": [ { "cond": [
-        { "when": "dice(1, 100) <= 10 + run.alarm * 2", "do": [
+        { "when": "dice(1, 100) <= 15 + run.alarm * 2", "do": [
           { "say": { "text": "ne_jumped", "tone": "bad" } },
           { "fight_now": { "close": 1, "describe": 1, "act": 1 } }
         ] },
