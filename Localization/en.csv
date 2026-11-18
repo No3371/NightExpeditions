@@ -843,20 +843,18 @@ ne_ledger_boss_greed,Your coat hangs heavy with everything you pried loose tonig
 ne_ledger_boss_mercy,You let a beaten foe walk out into the dark tonight. Don't expect {0} to return the courtesy.
 ne_ledger_boss_debts,You've been cutting deals and trading favors all night, but {0} isn't in the market for talk.
 ne_ledger_boss_noise,You left a trail of broken glass and echoes all the way down the hall. It's quiet now—because {0} is already aiming at the door.
-ne_ledger_final_mixed,In the sudden hush, you tally up the night's ledger: one soul spared, and every loose scrap stuffed into your pack.
+ne_ledger_final_mixed,In the sudden hush, it sinks in: one soul spared, and every loose scrap stuffed into your pack.
 ne_ledger_final_greed,Your pack is bursting at the seams, yet your eyes are still sweeping the corners for one more piece.
 ne_ledger_final_mercy,Silence settles over the room. Somewhere out in the dark, somebody is breathing tonight because they ran into you instead of worse.
-ne_ledger_final_debts,The fighting's done, but the ledger isn't closed. You made promises tonight—and in this city, markers always get called in.
+ne_ledger_final_debts,The fighting's done, but the deals aren't. You made promises tonight—and in this city, markers always get called in.
 ne_ledger_final_noise,Gunfire still rings in your ears. Half the precinct knows somebody kicked the hornet's nest tonight.
 ne_ledger_final_quiet,Not a shell casing out of place, not an alarm tripped. Beyond this door, nobody even knows you passed through.
-ne_ledger_final_even,The dust settles, and the room is yours. For once, the ledger balances clean.
 ne_ledger_log_mixed,That night you spared a life—and stuffed your pockets past the brim.
 ne_ledger_log_greed,That night your eyes were bigger than your pack, and you took every scrap that wasn't bolted down.
 ne_ledger_log_mercy,Someone walked home breathing that night because you stayed your hand.
-ne_ledger_log_debts,That night, your name was inked into somebody's ledger.
+ne_ledger_log_debts,That night you made promises somebody will come to collect on.
 ne_ledger_log_noise,You woke half the district with the racket you made that night.
 ne_ledger_log_quiet,You moved like a draft through a keyhole—in and out without a sound.
-ne_ledger_log_even,Just another night's work, clean and square.
 # Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
 ne_ledger_boss_greed_again,Night after night you strip these places to the bone, and tonight is no different. Only {0} stands between you and the rest of it.
 ne_ledger_boss_mercy_again,You've made a habit of letting beaten folks walk away. None of that goodwill means a damn thing to {0}.

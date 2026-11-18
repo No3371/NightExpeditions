@@ -849,14 +849,12 @@ ne_ledger_final_mercy,四下重归寂静。外头某个角落里，有人因为�
 ne_ledger_final_debts,眼下虽然消停了，事情却远没结束——今晚欠下的人情与买卖，早晚有人上门讨还。
 ne_ledger_final_noise,耳畔的轰鸣仍未散去，方圆一个街区都知道今晚有人硬闯了进来。
 ne_ledger_final_quiet,这一夜你几乎没弄出半点声响；出了这扇门，没人知道你曾来过。
-ne_ledger_final_even,这里彻底归你了。至少在这一刻，万事皆休。
 ne_ledger_log_mixed,那一夜你既放过人一马，也贪心拿了太多不该拿的东西。
 ne_ledger_log_greed,那一夜你贪心太重，搜刮了远超所需的财物。
 ne_ledger_log_mercy,那一夜，有人因你的手下留情而逃过一劫。
-ne_ledger_log_debts,那一夜，你的名字上了别人的账本。
+ne_ledger_log_debts,那一夜你许下的承诺，迟早有人上门讨还。
 ne_ledger_log_noise,那一夜你闹出的动静惊动了半个城区。
 ne_ledger_log_quiet,那一夜你来去无踪，未留半点声响。
-ne_ledger_log_even,平平无奇的一夜，两不相欠。
 # Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
 ne_ledger_boss_greed_again,你向来贪得无厌，今晚也照旧如此；如今整座建筑里，就只剩 {0} 还没被你搜刮了。
 ne_ledger_boss_mercy_again,你已经不止一两次放人活路了，可在 {0} 面前，这份善心换不来半点情面。

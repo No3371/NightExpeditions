@@ -366,8 +366,7 @@
         { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_final_mercy" },
         { "when": "run.ledger_debts >= 1", "text": "ne_ledger_final_debts" },
         { "when": "run.ledger_noise >= 12", "text": "ne_ledger_final_noise" },
-        { "when": "run.ledger_noise <= 3", "text": "ne_ledger_final_quiet" },
-        { "text": "ne_ledger_final_even" }
+        { "when": "run.ledger_noise <= 3", "text": "ne_ledger_final_quiet" }
       ], "tone": "dim" } }
     ],
     "ledger_log": [
@@ -377,8 +376,7 @@
         { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_log_mercy" },
         { "when": "run.ledger_debts >= 1", "text": "ne_ledger_log_debts" },
         { "when": "run.ledger_noise >= 12", "text": "ne_ledger_log_noise" },
-        { "when": "run.ledger_noise <= 3 && !run.outcome_knocked_out", "text": "ne_ledger_log_quiet" },
-        { "text": "ne_ledger_log_even" }
+        { "when": "run.ledger_noise <= 3 && !run.outcome_knocked_out", "text": "ne_ledger_log_quiet" }
       ], "color": "8c8577" } }
     ],
 

@@ -849,14 +849,12 @@ ne_ledger_final_mercy,辺りは静まり返っている。どこかで今夜、�
 ne_ledger_final_debts,今は静かだが、これで終わりではない。今夜交わした取引のツケは、いずれ必ず取り立てられる。
 ne_ledger_final_noise,まだ耳鳴りが止まない。今夜誰かがここを荒らし回ったことは、1ブロック先にまで知れ渡っているだろう。
 ne_ledger_final_quiet,一晩中ほとんど物音ひとつ立てなかった。この部屋の外では、自分がここに来たことすら誰も知らない。
-ne_ledger_final_even,部屋は完全に制圧した。少なくとも今は、やるべきことは何もない。
 ne_ledger_log_mixed,あの夜は命を見逃してやりもしたし、必要以上に欲も張った。
 ne_ledger_log_greed,あの夜は必要以上に欲を張りすぎた。
 ne_ledger_log_mercy,あの夜、自分と出会ったおかげで救われた命があった。
-ne_ledger_log_debts,あの夜、誰かの帳面に自分の名前が書き込まれた。
+ne_ledger_log_debts,あの夜、いつか誰かが取り立てに来る約束をした。
 ne_ledger_log_noise,あの夜立てた物音は、地区の半分にまで響き渡った。
 ne_ledger_log_quiet,あの夜は音もなく忍び込み、音もなく去った。
-ne_ledger_log_even,いつも通りの一夜だった。後に残る貸し借りもない。
 # Ledger totals across nights: boss intro ({0} is the boss) when earlier nights add up
 ne_ledger_boss_greed_again,これまでも散々欲を張ってきたし、今夜とて同じことだ。あとはこの{0}から奪うものしか残っていない。
 ne_ledger_boss_mercy_again,人を見逃してやったのは一度や二度ではない。だがそんな情けなど、{0}の前では何の足しにもならない。
