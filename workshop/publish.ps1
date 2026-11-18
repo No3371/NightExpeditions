@@ -74,6 +74,10 @@ if ($LASTEXITCODE) { throw 'Build failed.' }
 foreach ($required in 'NightExpeditionsReborn.dll', 'manifest.xml', 'ExpeditionFramework/main.json', 'Stories/main.zoh', 'Localization/en.csv') {
     if (-not (Test-Path (Join-Path $contentDir $required))) { throw "Staged content is missing $required" }
 }
+# Sounds/ is not in the repository, so a fresh clone builds without it and would upload a silent mod.
+if (-not (Get-ChildItem (Join-Path $contentDir 'Sounds') -Filter *.ogg -ErrorAction SilentlyContinue)) {
+    throw 'Staged content has no Sounds/*.ogg. Put the sound files in Sounds/ before publishing.'
+}
 Write-Host '    Staged files:'
 Get-ChildItem $contentDir -Recurse -File | ForEach-Object {
     '      ' + [IO.Path]::GetRelativePath($contentDir, $_.FullName)

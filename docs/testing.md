@@ -74,9 +74,10 @@ python ../NightExpeditionsReborn/tools/matched.py ../NightExpeditionsReborn/sim.
 `python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in both
 languages, that each moment has its five lead-ins, and that the story and the in-game self-test count the same five;
 lint cannot, since the keys are built when the story runs. Its second line prints the small-talk setting it read from
-the story header, such as `done_after_deal 60%, dismiss_after_deal 60%`.
+the story header, such as `done_after_deal 30%, dismiss_after_deal 30%`.
 
-In the game, the debug panel's Modding category has a test kit and an unlock for each locked area.
+In the game, the debug panel's Modding category has a test kit and an unlock for each locked area, when the Expedition
+Framework was built with `-p:DevTools=true`.
 
 ## Self-tests in the game
 
