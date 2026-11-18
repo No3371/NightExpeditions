@@ -311,10 +311,10 @@
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },
       { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm", "has_rounds"] } ], "missing": [] },
-      { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm"] } ], "missing": ["ammo for the gun"] },
+      { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm"] } ], "missing": ["matching ammo"] },
       { "area": "ne_sump", "bag": [ { "id": "handmade_pistol", "tags": ["weapon", "firearm"] }, { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },
-      { "area": "ne_sump", "bag": [ { "id": "bandage_item", "tags": ["medicine"] } ], "missing": ["weapon", "ammo for the gun"] },
-      { "area": "ne_sump", "missing": ["weapon"] }
+      { "area": "ne_sump", "bag": [ { "id": "bandage_item", "tags": ["medicine"] } ], "missing": ["a weapon", "matching ammo"] },
+      { "area": "ne_sump", "missing": ["a weapon"] }
     ],
     "loot": [
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "never_prefix": "gsx_" },
