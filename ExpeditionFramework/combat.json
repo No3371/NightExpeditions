@@ -369,11 +369,11 @@
         ],
 
         "defeated": [
+          // The fall lands a moment after the blow: the framework holds back a second sound asked for in the same press.
+          { "if": { "when": "self.#human", "then": [ { "sound": "night_expeditions_reborn:body_fall" } ] } },
           // A person put down by a soft hit (hit.soft, carried by land_hit's damage) is out cold, not dead: no kill and no
           // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
           // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.
-          // The fall lands a moment after the blow: the framework holds back a second sound asked for in the same press.
-          { "if": { "when": "self.#human", "then": [ { "sound": "night_expeditions_reborn:body_fall" } ] } },
           { "cond": [
             { "when": "hit.soft && self.#human && !self.#boss && !self.#rival", "do": [
               { "say": { "text": "ne_down_soft", "variants": 3, "args": ["self.name"], "tone": "good" } },
@@ -426,7 +426,7 @@
                 { "say": { "text": "{area}_jackpot", "tone": "good" } },
                 { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
                 // The jackpot rolls 50% to 100% of the area's figure (49 + 1..51), never more than areas.json states. A roll up
-                // to 150% put the mean at the stated figure and let one boss room pay half again over it.
+                // to 150% would put the mean at the stated figure and let one boss room pay half again over it.
                 { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 51)) / 100", "deeper": 0 } },
                 { "ledger_final": {} }
               ] } },

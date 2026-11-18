@@ -5,7 +5,7 @@ using UnityEngine;
 namespace NightExpeditionsReborn
 {
     // Keeps the log lines that name this mod's id, from the moment the mod is enabled, so the self-test can read what the
-    // frameworks said while loading it. Reading Player.log back was the other way; it needs the files capability, which
+    // frameworks said while loading it. Reading Player.log back instead would need the files capability, which
     // a data mod has no other use for. The list is capped, and nothing reads it until the self-test button is pressed.
     internal static class LoadLog
     {

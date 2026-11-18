@@ -901,9 +901,9 @@
         { "set": { "var": "run.peddler_smokes", "value": 0 } },
         // The black market's standing colors the peddler before tonight's events do; a robbery tonight still wins
         // below, since that cond comes after. Neither branch refuses trade: standing changes terms and words, never
-        // whether the cart opens. A regular does not set run.peddler_friendly: that flag arms the 30% tip-off branch below,
-        // and arming it here would stack a second greeting on the same visit. At a standing of 0 (every balance row) nothing here runs. These sit after the resets
-        // above, which would otherwise clear run.peddler_wary again.
+        // whether the cart opens. A regular does not set run.peddler_friendly: that flag arms the 30% tip-off branch
+        // below, and arming it here would stack a second greeting on the same visit. At a standing of 0 (every balance
+        // row) nothing here runs. These sit after the resets above, which would otherwise clear run.peddler_wary again.
         { "if": { "when": "game.rep.black_market >= 50 && !run.peddler_robbed", "then": [
           { "say": { "text": "ne_event_peddler_regular", "tone": "good" } }
         ] } },

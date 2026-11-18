@@ -43,7 +43,7 @@
     "ergo": "best_item(#firearm+in_hand, (item.ergonomics - 40) / 10, 0) + val.sick",
     "heavy_bag": "run.found_items >= 6 ? 1 : 0",
     // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night, three rolls in twenty. At 3 an early
-    // exit failed one time in ten, so turning back with a full bag after a few rooms was close to free.
+    // exit fails one time in ten, which makes turning back with a full bag after a few rooms close to free.
     "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag",
     "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0)",
     "bait_dc": "10 + run.alarm / 2",
@@ -245,8 +245,9 @@
     // rival_fled, rival_spared, rival_beaten and rival_won count how those meetings ended; rival_last is the latest
     // ending (1 he ran, 2 you let him go, 3 you put him down, 4 he beat you). An enforcer you kill before then never
     // becomes him, and Kade himself never gives up, so beaten only comes from a later night and spared only from the
-    // first. memory.rival_soft is 1 when the latest time you put him down was a non-lethal hit (enemies.json). Whatever changes play needs rival_met > 0 on a night that started that way (run.rival_seen covers the night
-    // he first walks away), so until he exists a night plays exactly as it did before the rival.
+    // first. memory.rival_soft is 1 when the latest time you put him down was a non-lethal hit (enemies.json).
+    // Whatever changes play needs rival_met > 0 on a night that started that way (run.rival_seen covers the night he
+    // first walks away), so until he exists a night plays as if the pack had no rival.
     "rival_outcome": {
       "params": { "outcome": 0 },
       "do": [
@@ -337,8 +338,9 @@
 
     // The night's ledger. run.ledger_mercy, run.ledger_greed, run.ledger_noise and run.ledger_debts are raised by choices
     // across the pack (sparing or helping, robbing or overfilling the bag, every point of alarm raised, deals struck and
-    // claims against you) and read back by the three lines below (and by run_end, which adds them into the carried totals). They never feed a roll, a DC or a loot count: a ledger
-    // that steered play would shift the balance table. The first case that holds wins.
+    // claims against you) and read back by the three lines below (and by run_end, which adds them into the carried
+    // totals). They never feed a roll, a DC or a loot count: a ledger that steered play would shift the balance table.
+    // The first case that holds wins.
     // run_end (kit.json) adds each night's counters into memory.ledger_mercy, _greed, _noise and _debts, so during a
     // night those totals hold the earlier nights only. ledger_boss reads them: an "again" case sits just above the
     // tonight case it upgrades and needs that case plus earlier nights worth two of its threshold (mercy and debts 2,
@@ -381,15 +383,17 @@
     ],
 
     // Night reputation. rep_settle turns one faction's pending change (n, in hundredths) into run.rep_out, the amount
-    // that reaches the game, or 0. The faction hears with a rolled chance: 40, plus 5 per point of noise up to 30, plus
-    // home (its own turf), minus fading interest for a gain only (spent / 5, up to 30, spent being this week's gain x100),
-    // halved for a gain when last night's settle was the same area, clamped 10..90. Heard, the amount is n x 0.75..1.25, capped at
-    // +-150 (1.5 points, under any client event); a gain is cut to the week's remaining budget of 200 and to 0 at a
-    // standing of 100 or more; a loss is never cut by fading, the weekly budget or the ceiling, or consequences stop being real (it still has to be
-    // heard). Everything draws from the run's
-    // random at run_end, after play is over, so the night itself is unchanged; the next night in an ef-sim row starts
-    // from a shifted stream, which is why the balance table is compared against a reseeded control rather than byte for byte.
-    // A per-kill settle (every enforcer -1 security) was rejected: farmable and it spams the night log.
+    // that reaches the game, or 0.
+    // The faction hears with a rolled chance: 40, plus 5 per point of noise up to 30, plus home (its own turf), minus
+    // fading interest for a gain only (spent / 5, up to 30, spent being this week's gain x100), halved for a gain when
+    // last night's settle was the same area, clamped 10..90.
+    // Heard, the amount is n x 0.75..1.25, capped at +-150 (1.5 points, under any client event). A gain is cut to the
+    // week's remaining budget of 200 and to 0 at a standing of 100 or more. A loss is never cut by fading, the weekly
+    // budget or the ceiling, or consequences stop being real (it still has to be heard).
+    // Everything draws from the run's random at run_end, after play is over, so the night itself is unchanged. The next
+    // night in an ef-sim row starts from a shifted stream, which is why the balance table is compared against a reseeded
+    // control rather than byte for byte.
+    // The settle is once a night, not per kill (every enforcer -1 security): per kill is farmable and spams the night log.
     "rep_settle": {
       "params": { "n": 0, "home": 0, "spent": 0, "cur": 0 },
       "do": [

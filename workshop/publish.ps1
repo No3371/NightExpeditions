@@ -49,7 +49,6 @@ if (-not $DryRun -and -not $SteamUser) {
     throw 'No Steam login. Pass -SteamUser <login> or set $env:STEAM_USER.'
 }
 
-# --- Test & build ---------------------------------------------------------
 if (-not $SkipTests) {
     $efSim = Join-Path (Split-Path $root -Parent) 'ExpeditionFramework/tools/EfSim'
     if (-not (Test-Path $efSim)) { throw "ef-sim not found at $efSim. Check out Expedition Framework beside this folder, or pass -SkipTests." }
@@ -83,7 +82,6 @@ Get-ChildItem $contentDir -Recurse -File | ForEach-Object {
     '      ' + [IO.Path]::GetRelativePath($contentDir, $_.FullName)
 }
 
-# --- VDF ------------------------------------------------------------------
 function Format-Vdf([string]$s) { '"' + ($s -replace '\\', '\\' -replace '"', '\"') + '"' }
 
 $fields = [ordered]@{
@@ -120,7 +118,6 @@ if ($DryRun) {
     return
 }
 
-# --- Upload ---------------------------------------------------------------
 # Interactive: steamcmd asks for the password and Steam Guard code on the
 # first login, then reuses its cached session.
 & $SteamCmd +login $SteamUser +workshop_build_item $vdfPath +quit
