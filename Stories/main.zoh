@@ -25,7 +25,7 @@ required_verbs: ["ps.entry"];
 /ps.entry; -> *entry;
 /jump ?, *entry;
 
-:: Nothing to queue; the label exists so the daily schedule run finds it.
+:: Nothing to queue; the checkpoint exists so the daily schedule run finds it.
 @schedule
 /exit;
 
@@ -38,7 +38,7 @@ required_verbs: ["ps.entry"];
 :: row seldom open the same way. /rand leaves its max out, so 1, 6 rolls 1 to 5. The roll comes after the
 :: rumour is known: a customer with nothing to tell rolls nothing. A sixth line needs the 6 raised in all three
 :: entries and the count in tools/rumour_keys.py and src/SelfTest.cs; the script checks the three agree.
-:: Each entry ends with /exit: a label does not end the script, so without it a talk would run on into the next
+:: Each entry ends with /exit: a checkpoint does not end the script, so without it a talk would run on into the next
 :: entry and tell a second card. The three bodies are the same apart from the lead-in; a jump to a shared tail
 :: would save a few lines and make each moment harder to read on its own.
 @smalltalk_arrive
