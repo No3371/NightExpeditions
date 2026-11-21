@@ -73,7 +73,26 @@
       { "sound": "night_expeditions:whoosh" }
     ],
 
-    // The enemy in self attacks. kind: 0 normal, 1 heavy, 2 aimed.
+    // The sound of the attack in progress: its own hit_sound, miss_sound or sound when it has one, else by its tags,
+    // first match first. Delivery comes before damage form, so a bayonet charge that is a projectile is heard as a shot;
+    // an attack with neither blunt nor cut never gets a melee sound, and a miss with nothing that fits is silent rather
+    // than a whoosh for a bite.
+    "enemy_hit_sound": [ { "attack_sound": { "on": "hit", "else": [ { "cond": [
+      { "when": "attack.#full_auto", "do": [ { "sound": "night_expeditions:machine_gun" } ] },
+      { "when": "attack.#projectile || attack.#beam || attack.#spray", "do": [ { "sound": "pistol_fire" } ] },
+      { "when": "attack.#cut", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:slash_1" }, { "audio": "night_expeditions:slash_2" } ] } } ] },
+      { "when": "attack.#blunt", "do": [ { "sound": "night_expeditions:punch" } ] },
+      { "do": [ { "sound": "night_expeditions:combat_impact" } ] }
+    ] } ] } } ],
+    "enemy_miss_sound": [ { "attack_sound": { "on": "miss", "else": [ { "cond": [
+      { "when": "attack.#full_auto", "do": [ { "sound": "night_expeditions:machine_gun" } ] },
+      { "when": "attack.#projectile || attack.#beam || attack.#spray", "do": [ { "sound": "pistol_fire" } ] },
+      { "when": "attack.#heavy && attack.#blunt", "do": [ { "sound": "night_expeditions:hammer_smash" } ] },
+      { "when": "attack.#blunt || attack.#cut", "do": [ { "sound": "night_expeditions:whoosh" } ] }
+    ] } ] } } ],
+
+    // The enemy in self attacks with the attack its intent picked. kind: 0 normal, 1 heavy, 2 aimed. An enemy without attacks
+    // (another pack's) uses its {self}_hit / {self}_miss lines.
     "enemy_attack": {
       "params": { "kind": 0 },
       "do": [ { "cond": [
@@ -89,16 +108,21 @@
             { "say": { "cases": [
               { "when": "arg.kind == 1", "text": "ne_enemy_heavy_hit", "args": ["self.name", "run.harm"], "tone": "bad" },
               { "when": "arg.kind == 2", "text": "ne_enemy_aimed_hit", "args": ["self.name", "run.harm"], "tone": "bad" },
+              { "when": "attack.has_hit", "text": "{attack.$hit}", "args": ["self.name", "run.harm"], "tone": "bad" },
               { "text": "{self}_hit", "variants": 2, "args": ["self.name", "run.harm"], "tone": "bad" }
             ] } },
-            { "hurt": "run.harm" },
+            // Before the hurt: the damaged hook stays quiet at 0 health, so a sound played there would drop on a knockout blow.
+            { "enemy_hit_sound": {} },
+            { "hurt": { "n": "run.harm", "sounded": 1 } },
             { "if": { "when": "run.crit || (self.bleeds && !self.no_bleed && dice(1, arg.kind == 1 ? 2 : 4) == 1)", "then": [ { "start_bleeding": {} } ] } }
           ],
           "failure": [
             { "say": { "cases": [
               { "when": "player.in_cover", "text": "ne_enemy_miss_cover", "args": ["self.name"], "tone": "enemy" },
+              { "when": "attack.has_miss", "text": "{attack.$miss}", "args": ["self.name"], "tone": "enemy" },
               { "text": "{self}_miss", "variants": 2, "args": ["self.name"], "tone": "enemy" }
             ] } },
+            { "enemy_miss_sound": {} },
             { "if": { "when": "player.in_cover", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions:block_1" }, { "audio": "night_expeditions:block_2" } ], "volume": 0.8 } } ] } }
           ]
         } } ] }
@@ -457,19 +481,19 @@
         { "text": "ne_do_staggered", "args": ["self.name"], "tone": "enemy" }
       ] } } ]
     },
-    "attack": { "label": "ne_intent_attack", "tone": "enemy", "do": [ { "enemy_attack": {} } ] },
+    "attack": { "label": "ne_intent_attack", "tone": "enemy", "attack": true, "do": [ { "enemy_attack": {} } ] },
     "heavy": {
-      "label": "ne_intent_heavy", "tone": "bad", "interruptible": true,
+      "label": "ne_intent_heavy", "tone": "bad", "interruptible": true, "attack": "#heavy",
       "tell": { "text": "ne_tell_heavy", "args": ["self.name"], "tone": "bad" },
       "do": [ { "enemy_attack": { "kind": 1 } } ]
     },
     "take_aim": {
-      "label": "ne_intent_takeaim", "tone": "bad", "interruptible": true, "next": "aimed_shot",
+      "label": "ne_intent_takeaim", "tone": "bad", "interruptible": true, "attack": "#single_shot", "next": "aimed_shot",
       "tell": { "text": "ne_tell_aim", "args": ["self.name"], "tone": "bad" },
       "do": [ { "say": { "text": "ne_do_take_aim", "args": ["self.name"], "tone": "enemy" } } ]
     },
     "aimed_shot": {
-      "label": "ne_intent_aimedshot", "tone": "bad", "interruptible": true,
+      "label": "ne_intent_aimedshot", "tone": "bad", "interruptible": true, "attack": true,
       "do": [ { "enemy_attack": { "kind": 2 } } ]
     },
     "charge": {

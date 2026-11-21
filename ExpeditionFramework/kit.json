@@ -19,7 +19,11 @@
       "do": [
         { "set": { "var": "run.wasted", "value": "with.kind != item.round_kind ? item.loaded : 0" } },
         { "load_gun": {} },
-        { "cond": [ { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] }, { "do": [ { "sound": "pistol_reload" }, { "sound": "night_expeditions:pistol_cock" } ] } ] },
+        { "cond": [
+          { "when": "item.#revolver", "do": [ { "sound": "night_expeditions:revolver_reload" } ] },
+          { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] },
+          { "do": [ { "sound": "pistol_reload" }, { "sound": "night_expeditions:pistol_cock" } ] }
+        ] },
         { "say": { "cases": [
           { "when": "run.wasted > 0", "text": "ne_reload_waste", "args": ["item.name", "with.name", "run.wasted"] },
           { "text": "ne_reload", "args": ["item.name", "with.name"] }
@@ -190,7 +194,11 @@
         ],
 
         "damaged": [
-          { "if": { "when": "self.#player && self.hp > 0", "then": [ { "sound": "debris_impact2" } ] } },
+          // An enemy's blow plays its own sound before its hurt (enemy_attack, combat.json) and marks it hit.sounded, so this
+          // thud is for every other hurt: bleeding, a trap, a fall. Playing it for blows too would stack a thud on every
+          // gunshot and slash. Testing !attack.has_hit instead would miss an enemy without attacks (another pack's), whose
+          // blow already plays the fallback thud: it would sound twice.
+          { "if": { "when": "self.#player && self.hp > 0 && !hit.sounded", "then": [ { "sound": "night_expeditions:combat_impact" } ] } },
           // hurt passes what it took as hit.n: a third or more of your health in one blow gets a sting.
           { "if": { "when": "self.#player && self.hp > 0 && hit.n * 3 >= self.max_hp", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shock" } ], "channel": "shock", "volume": 0.45 } } ] } }
         ],

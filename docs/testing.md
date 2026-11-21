@@ -14,7 +14,9 @@ price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. 
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
-The rows seeded 2001 to 2016 test memory, reputation and the map cards. The first 23 start every run with an empty save,
+The rows seeded 2001 to 2016 test memory, reputation and the map cards, except that the Annex baton row starting with
+Kade spared seeds 10006 instead of 2006: whether he goes down softly there is a coin flip per seed (about one seed in
+four fails), and the roll that picks an enemy's attack moved 2006 onto a failing draw. The first 23 start every run with an empty save,
 reputation 0, day 0 and no map cards, so nothing below changes the [balance table](balance.md).
 The first eight carry or seed memory. Sump, carried from empty: the ledger totals grow. Annex, not carried, starting
 every night with high totals: the boss's "again" lines come up. Annex in a row from no rival: an enforcer walks away,

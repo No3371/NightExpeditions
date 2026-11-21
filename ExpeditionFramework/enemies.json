@@ -19,6 +19,10 @@
         "drop_credits": 6
       },
       "behavior": "person_melee",
+      "attacks": {
+        "shiv": { "tags": ["cut"], "hit": "ne_enemy_stranger_hit_0", "miss": "ne_enemy_stranger_miss_0" },
+        "knee": { "tags": ["blunt"], "hit": "ne_enemy_stranger_hit_1", "miss": "ne_enemy_stranger_miss_1" }
+      },
       "drops": "ne_drop_stranger",
       "opening": "surprised"
     },
@@ -42,6 +46,10 @@
         "drop_credits": 8
       },
       "behavior": "person_melee",
+      "attacks": {
+        "blade": { "tags": ["cut"], "hit": "ne_enemy_peddler_hit_0", "miss": "ne_enemy_peddler_miss_0" },
+        "cart": { "tags": ["blunt"], "hit": "ne_enemy_peddler_hit_1", "miss": "ne_enemy_peddler_miss_1" }
+      },
       "opening": "surprised"
     },
     "ne_enemy_lookout": {
@@ -63,6 +71,10 @@
         "drop_credits": 4
       },
       "behavior": "person_melee",
+      "attacks": {
+        "blade": { "tags": ["cut"], "hit": "ne_enemy_lookout_hit_0", "miss": "ne_enemy_lookout_miss_0" },
+        "drop": { "tags": ["blunt"], "hit": "ne_enemy_lookout_hit_1", "miss": "ne_enemy_lookout_miss_1" }
+      },
       "drops": "ne_drop_stranger",
       "opening": "surprised"
     },
@@ -86,6 +98,10 @@
         "drop_credits": 0
       },
       "behavior": "melee",
+      "attacks": {
+        "swarm": { "tags": ["natural", "pierce"], "hit": "ne_enemy_rats_hit_0", "miss": "ne_enemy_rats_miss_0" },
+        "bite": { "tags": ["natural", "pierce"], "hit": "ne_enemy_rats_hit_1", "miss": "ne_enemy_rats_miss_1" }
+      },
       "drops": "ne_drop_rats",
       "opening": "surprised"
     },
@@ -108,6 +124,10 @@
         "drop_credits": 10
       },
       "behavior": "person_ranged",
+      "attacks": {
+        "zip_gun": { "tags": ["projectile", "kinetic", "single_shot"], "hit": "ne_enemy_scav_hit_0", "miss": "ne_enemy_scav_miss_0" },
+        "panic_shot": { "tags": ["projectile", "kinetic"], "hit": "ne_enemy_scav_hit_1", "miss": "ne_enemy_scav_miss_1" }
+      },
       "drops": "ne_drop_scav",
       "opening": "surprised"
     },
@@ -130,6 +150,10 @@
         "drop_credits": 15
       },
       "behavior": "person_melee",
+      "attacks": {
+        "slash": { "tags": ["cut"], "hit": "ne_enemy_knifer_hit_0", "miss": "ne_enemy_knifer_miss_0" },
+        "stab": { "tags": ["cut"], "hit": "ne_enemy_knifer_hit_1", "miss": "ne_enemy_knifer_miss_1" }
+      },
       "drops": "ne_drop_knifer",
       "opening": "surprised"
     },
@@ -154,6 +178,10 @@
         "weak_flash": 0
       },
       "behavior": "melee_boss",
+      "attacks": {
+        "wrench": { "tags": ["blunt", "heavy"], "hit": "ne_enemy_pump_warden_hit_0", "miss": "ne_enemy_pump_warden_miss_0" },
+        "rush": { "tags": ["blunt"], "hit": "ne_enemy_pump_warden_hit_1", "miss": "ne_enemy_pump_warden_miss_1" }
+      },
       "drops": "ne_drop_warden",
       "texts": {
         "weak": "ne_weak_pump_warden"
@@ -205,6 +233,10 @@
         "weak_flash": 0
       },
       "behavior": "melee_boss",
+      "attacks": {
+        "teeth": { "tags": ["natural", "pierce"], "hit": "ne_enemy_brood_mother_hit_0", "miss": "ne_enemy_brood_mother_miss_0" },
+        "jaws": { "tags": ["natural", "pierce"], "hit": "ne_enemy_brood_mother_hit_1", "miss": "ne_enemy_brood_mother_miss_1" }
+      },
       "drops": "ne_drop_brood",
       "texts": {
         "weak": "ne_weak_brood_mother"
@@ -257,6 +289,10 @@
         "weak_flash": 1
       },
       "behavior": "ranged_boss",
+      "attacks": {
+        "rifle": { "tags": ["projectile", "kinetic", "single_shot"], "hit": "ne_enemy_sluice_boss_hit_0", "miss": "ne_enemy_sluice_boss_miss_0" },
+        "double_tap": { "tags": ["projectile", "kinetic", "semi_auto"], "hit": "ne_enemy_sluice_boss_hit_1", "miss": "ne_enemy_sluice_boss_miss_1" }
+      },
       "drops": "ne_drop_sluice",
       "texts": {
         "weak": "ne_weak_sluice_boss"
@@ -288,6 +324,11 @@
         "drop_credits": 0
       },
       "behavior": "ranged",
+      "attacks": {
+        "burst": { "tags": ["projectile", "kinetic", "full_auto"], "hit": "ne_enemy_drone_hit_0", "miss": "ne_enemy_drone_miss_0" },
+        // Its miss line has the gimbal lose lock and fire nothing, so it whirs instead of taking the gunshot the tag rule gives a projectile.
+        "flechette": { "tags": ["projectile", "pierce", "single_shot"], "hit": "ne_enemy_drone_hit_1", "miss": "ne_enemy_drone_miss_1", "miss_sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "volume": 0.5 } }
+      },
       "drops": "ne_drop_drone",
       "opening": "surprised"
     },
@@ -310,6 +351,10 @@
         "drop_credits": 30
       },
       "behavior": "person_ranged",
+      "attacks": {
+        "round": { "tags": ["projectile", "kinetic", "semi_auto"], "hit": "ne_enemy_looter_hit_0", "miss": "ne_enemy_looter_miss_0" },
+        "carbine": { "tags": ["projectile", "kinetic", "semi_auto", "loud"], "hit": "ne_enemy_looter_hit_1", "miss": "ne_enemy_looter_miss_1" }
+      },
       "drops": "ne_drop_looter",
       "opening": "surprised"
     },
@@ -333,6 +378,10 @@
         "drop_credits": 40
       },
       "behavior": "person_melee",
+      "attacks": {
+        "arc_baton": { "tags": ["blunt", "energy", "stun"], "hit": "ne_enemy_enforcer_hit_0", "miss": "ne_enemy_enforcer_miss_0" },
+        "takedown": { "tags": ["blunt"], "hit": "ne_enemy_enforcer_hit_1", "miss": "ne_enemy_enforcer_miss_1" }
+      },
       "drops": "ne_drop_enforcer",
       "opening": "surprised"
     },
@@ -361,6 +410,10 @@
         "drop_credits": 40
       },
       "behavior": "rival",
+      "attacks": {
+        "baton": { "tags": ["blunt"], "hit": "ne_enemy_rival_hit_0", "miss": "ne_enemy_rival_miss_0" },
+        "read": { "tags": ["blunt"], "hit": "ne_enemy_rival_hit_1", "miss": "ne_enemy_rival_miss_1" }
+      },
       "drops": "ne_drop_enforcer",
       "on": {
         // Runs inside the same damage as the kit's defeated hook, so hit.soft is still this hit's.
@@ -390,6 +443,11 @@
         "weak_flash": 0
       },
       "behavior": "ranged_boss",
+      "attacks": {
+        "rotary": { "tags": ["projectile", "kinetic", "full_auto", "loud"], "hit": "ne_enemy_lockdown_hit_0", "miss": "ne_enemy_lockdown_miss_0" },
+        // Its miss line has the barrels spin down without firing, so it whirs instead of taking the gunshot the tag rule gives a projectile.
+        "slug": { "tags": ["projectile", "kinetic", "single_shot", "heavy", "loud"], "hit": "ne_enemy_lockdown_hit_1", "miss": "ne_enemy_lockdown_miss_1", "miss_sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "volume": 0.5 } }
+      },
       "drops": "ne_drop_lockdown",
       "texts": {
         "weak": "ne_weak_lockdown"
@@ -441,6 +499,10 @@
         "weak_flash": 0
       },
       "behavior": "melee_boss",
+      "attacks": {
+        "shield": { "tags": ["blunt"], "hit": "ne_enemy_riot_captain_hit_0", "miss": "ne_enemy_riot_captain_miss_0" },
+        "maul": { "tags": ["blunt", "cut", "heavy"], "hit": "ne_enemy_riot_captain_hit_1", "miss": "ne_enemy_riot_captain_miss_1" }
+      },
       "drops": "ne_drop_riot",
       "texts": {
         "weak": "ne_weak_riot_captain"
@@ -493,6 +555,10 @@
         "weak_flash": 0
       },
       "behavior": "ranged_boss",
+      "attacks": {
+        "crossfire": { "tags": ["projectile", "kinetic", "full_auto"], "hit": "ne_enemy_drone_swarm_hit_0", "miss": "ne_enemy_drone_swarm_miss_0" },
+        "flechettes": { "tags": ["projectile", "pierce", "full_auto"], "hit": "ne_enemy_drone_swarm_hit_1", "miss": "ne_enemy_drone_swarm_miss_1" }
+      },
       "drops": "ne_drop_swarm",
       "texts": {
         "weak": "ne_weak_drone_swarm"
@@ -550,6 +616,11 @@
         "drop_credits": 50
       },
       "behavior": "person_melee",
+      "attacks": {
+        // By the tag rule burn alone gets the thud; a torch hisses.
+        "torch": { "tags": ["burn"], "hit": "ne_enemy_welder_hit_0", "miss": "ne_enemy_welder_miss_0", "sound": "night_expeditions:steam_hiss" },
+        "sweep": { "tags": ["burn"], "hit": "ne_enemy_welder_hit_1", "miss": "ne_enemy_welder_miss_1", "sound": "night_expeditions:steam_hiss" }
+      },
       "drops": "ne_drop_welder",
       "opening": "surprised"
     },
@@ -571,6 +642,11 @@
         "drop_credits": 0
       },
       "behavior": "ranged",
+      "attacks": {
+        // By the tag rule spray gets the gunshot and thrown burn the thud; molten slag hisses.
+        "dross": { "tags": ["thrown", "burn"], "hit": "ne_enemy_slag_bot_hit_0", "miss": "ne_enemy_slag_bot_miss_0", "sound": "night_expeditions:steam_hiss" },
+        "jet": { "tags": ["spray", "burn"], "hit": "ne_enemy_slag_bot_hit_1", "miss": "ne_enemy_slag_bot_miss_1", "sound": "night_expeditions:steam_hiss" }
+      },
       "drops": "ne_drop_slag",
       "opening": "surprised"
     },
@@ -593,6 +669,10 @@
         "drop_credits": 0
       },
       "behavior": "melee",
+      "attacks": {
+        "jaws": { "tags": ["natural", "pierce"], "hit": "ne_enemy_scrap_hound_hit_0", "miss": "ne_enemy_scrap_hound_miss_0" },
+        "claws": { "tags": ["natural", "cut"], "hit": "ne_enemy_scrap_hound_hit_1", "miss": "ne_enemy_scrap_hound_miss_1" }
+      },
       "drops": "ne_drop_hound",
       "opening": "surprised"
     },
@@ -615,6 +695,10 @@
         "drop_credits": 0
       },
       "behavior": "melee",
+      "attacks": {
+        "fangs": { "tags": ["natural", "pierce"], "hit": "ne_enemy_scarred_hound_hit_0", "miss": "ne_enemy_scarred_hound_miss_0" },
+        "rake": { "tags": ["natural", "cut"], "hit": "ne_enemy_scarred_hound_hit_1", "miss": "ne_enemy_scarred_hound_miss_1" }
+      },
       "drops": "ne_drop_hound",
       "opening": "surprised"
     },
@@ -639,6 +723,10 @@
         "weak_flash": 0
       },
       "behavior": "melee_boss",
+      "attacks": {
+        "sledge": { "tags": ["blunt", "heavy"], "hit": "ne_enemy_foreman_hit_0", "miss": "ne_enemy_foreman_miss_0" },
+        "gauntlet": { "tags": ["blunt"], "hit": "ne_enemy_foreman_hit_1", "miss": "ne_enemy_foreman_miss_1" }
+      },
       "drops": "ne_drop_foreman",
       "texts": {
         "weak": "ne_weak_foreman"
@@ -691,6 +779,11 @@
         "weak_flash": 0
       },
       "behavior": "ranged_boss",
+      "attacks": {
+        "rifle": { "tags": ["projectile", "kinetic", "single_shot"], "hit": "ne_enemy_crane_operator_hit_0", "miss": "ne_enemy_crane_operator_miss_0" },
+        // A heavy blunt miss is the hammer smash in the tag rule; the hook swings past and hits nothing, so it whooshes.
+        "hook": { "tags": ["blunt", "heavy"], "hit": "ne_enemy_crane_operator_hit_1", "miss": "ne_enemy_crane_operator_miss_1", "miss_sound": "night_expeditions:whoosh" }
+      },
       "drops": "ne_drop_crane",
       "texts": {
         "weak": "ne_weak_crane_operator"
@@ -744,6 +837,10 @@
         "weak_flash": 0
       },
       "behavior": "melee_boss",
+      "attacks": {
+        "slam": { "tags": ["natural", "pierce", "heavy"], "hit": "ne_enemy_slag_leader_hit_0", "miss": "ne_enemy_slag_leader_miss_0" },
+        "jaws": { "tags": ["natural", "pierce"], "hit": "ne_enemy_slag_leader_hit_1", "miss": "ne_enemy_slag_leader_miss_1" }
+      },
       "drops": "ne_drop_slag_leader",
       "texts": {
         "weak": "ne_weak_slag_leader"

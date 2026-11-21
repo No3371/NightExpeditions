@@ -24,6 +24,7 @@
 
   // NER's own stun weapons count as non-lethal through the same tag any pack can give its items
   // (item_stats tags add up across packs). Combat logic only ever reads the tag or the stuns stat, never item ids.
+  // revolver picks the cylinder reload sound (kit.json reload).
   // makeshift marks the game's MAKESHIFT/JUNK grade, which the game reports to no tag or fact. ne_sides (with ne_bonus)
   // replaces the melee model's numbers; ne_sides_adj and ne_bonus_adj add to them. See docs/melee.md.
   "item_stats": {
@@ -32,7 +33,9 @@
     "stun_gun": { "tags": ["non_lethal"], "ne_sides": 3, "ne_bonus": 1 },
     "glass_shard_shiv": { "tags": ["makeshift"] },
     "pipe_weapon": { "tags": ["makeshift"] },
-    "hatchet": { "ne_sides_adj": 3 }
+    "hatchet": { "ne_sides_adj": 3 },
+    "revolver": { "tags": ["revolver"] },
+    "gsx_snub_revolver": { "tags": ["revolver"] }
   },
 
   "values": {
@@ -80,7 +83,8 @@
       { "set": { "var": "run.alarm", "value": "clamp(run.alarm + arg.n, 0, 10)" } },
       { "add": { "var": "run.ledger_noise", "value": "max(0, arg.n)" } }
     ] },
-    "hurt": { "params": { "n": 1 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore", "hit": { "n": "arg.n" } } } ] },
+    // sounded: 1 when the caller already played the blow's sound (enemy_attack), so the damaged hook's thud stays quiet.
+    "hurt": { "params": { "n": 1, "sounded": 0 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore", "hit": { "n": "arg.n", "sounded": "arg.sounded" } } } ] },
     "no_bleed_tick": [ { "if": { "when": "player.bleeding", "then": [ { "set": { "var": "run.skip_bleed", "value": 1 } } ] } } ],
     "start_bleeding": [
       { "if": { "when": "!player.bleeding", "then": [

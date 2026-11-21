@@ -23,6 +23,8 @@ Rules of a night that no other page covers.
 - A soft round takes armor off first and then halves what is left (see [Non-lethal takedowns](non-lethal.md)).
 - A gun tagged `non_lethal` fires soft rounds whatever it is loaded with. With Gunsmith Expansion installed, that is its
   less-lethal pistol and riot gun, even after the conversion kit, which data can't see.
+- Each enemy fights with its own weapons. A heavy blow uses its heaviest one when it has one, an aimed shot its
+  single-shot gun, and the sound says which. So does the line, except for a heavy blow or aimed shot that lands.
 
 ## Ammo
 

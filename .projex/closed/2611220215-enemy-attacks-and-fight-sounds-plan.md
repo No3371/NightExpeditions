@@ -1,11 +1,14 @@
 # Enemy Attacks and Fight Sounds
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan-projex subagent of orchestrator)
 > **Parent:** 2611220040-enemy-attacks-and-tag-vocabulary-walkthrough.md
 > **Source:** Direct request (NE follow-up of EF plan 2611212322-enemy-attacks-and-tag-vocabulary-plan.md § NE Follow-ups) + human-confirmed decisions relayed by orchestrator
 > **Related Projex:** 2611212322-enemy-attacks-and-tag-vocabulary-plan.md (EF) | 2611220040-enemy-attacks-and-tag-vocabulary-walkthrough.md (EF) | 2611182125-index-content-sounds-patch.md | 2611212147-shock-and-knockout-sounds-patch.md
 > **Worktree:** Yes
+> **Log:** 2611220215-enemy-attacks-and-fight-sounds-log.md
+> **Completed:** 2026-11-22
+> **Walkthrough:** 2611220215-enemy-attacks-and-fight-sounds-walkthrough.md
 
 ---
 

@@ -102,6 +102,9 @@ compiled as part of NER, so a plain id in it means NER's. Write your own with yo
       "stats": { "hp": 14, "defense": 11, "attack": 4, "dice_count": 1, "dice_sides": 6, "armor": 0, "bleeds": 0,
                  "bribe": 100, "drop_chance": 85, "drop_credits": 40 },
       "behavior": "night_expeditions:person_ranged",
+      "attacks": {
+        "pistol": { "tags": ["projectile", "kinetic", "semi_auto"], "hit": "my_mod:my_smuggler_hit", "miss": "my_mod:my_smuggler_miss" }
+      },
       "drops": "night_expeditions:ne_drop_looter",
       "opening": "night_expeditions:surprised"
     }
@@ -122,6 +125,16 @@ That enemy is NER's looter with other numbers: the fields are the ones `ne_enemy
 the NER enemy nearest to yours and change it. NER's behaviors (`melee`, `ranged`, `person_melee`, `person_ranged`,
 their `_boss` and `hurt_` forms) and intents are in `combat.json`. The name key (`my_enemy_smuggler`) and any other
 text key go in your own `Localization/*.csv`.
+
+NER's intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot one tagged
+`single_shot`, and when none has the tag any of them will do. The line shown is the attack's `hit` or `miss` key (a heavy blow or aimed shot that lands, and a
+miss into cover, get NER's own line instead). NER's
+line looks the key up in NER's pack unless it names one, so write `"my_mod:my_smuggler_hit"`. The sound follows the
+tags: `full_auto` a burst; `projectile`, `beam` or `spray` a shot; then on a hit `cut` a slash and `blunt` a punch, on a
+miss a whoosh (a hammer smash for a `heavy` blunt blow); anything else a thud on a hit and nothing on a miss. The
+attack's own `sound`, `hit_sound` or `miss_sound` comes before all of that. An enemy without `attacks` uses the lines
+`{id}_hit_0`, `{id}_hit_1`, `{id}_miss_0` and `{id}_miss_1`. See
+[Attacks](../../ExpeditionFramework/docs/combat.md#attacks).
 
 Each area's pools, in `areas.json`:
 

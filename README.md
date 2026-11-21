@@ -92,7 +92,7 @@ builds it and installs the mod to the game's `Mods/NightExpeditions` folder.
 | `areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
 | `Stories/main.zoh` | The ZoH Framework story: ordinary customers pass on the pack's intel as small talk |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |
-| `Sounds/*.ogg` | Each area's loops and far-off noises, and a few hits. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
+| `Sounds/*.ogg` | Each area's loops and far-off noises, and the sounds of a fight. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
 | `sim.json` | The simulator's kits, players and rows (see [Testing](docs/testing.md)) |
 | `tools/` | `matched.py` and `rumour_keys.py`, the checks beside the pack (see [Testing](docs/testing.md)) |
 

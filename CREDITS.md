@@ -35,4 +35,10 @@ repository; the built mod has them.
 | `glass_smash.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-bottle-smash-107832/ |
 | `grenade.ogg` | daviddumaisaudio | https://pixabay.com/sound-effects/film-special-effects-grenade-explosion-14-190266/ |
 | `flashbang.ogg` | dragon-studio | https://pixabay.com/sound-effects/horror-bang-487680/ |
+| `combat_impact.ogg` | universfield | https://pixabay.com/sound-effects/film-special-effects-combat-impact-352458/ |
+| `hammer_smash.ogg` | dragon-studio | https://pixabay.com/sound-effects/film-special-effects-hammer-smash-effect-382731/ |
+| `slash_1.ogg`, `slash_2.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-samurai-slash-6845/<br>https://pixabay.com/sound-effects/film-special-effects-slashkut-108175/ |
+| `machine_gun.ogg` | dragon-studio | https://pixabay.com/sound-effects/film-special-effects-machine-gun-sfx-631486/ |
+| `revolver_reload.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-clean-revolver-reload-6889/ |
+| `steam_hiss.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-steam-sfx-26907/ |
 | `enter_area.ogg` | freesound_community | https://pixabay.com/sound-effects/city-entering-from-street-to-restricted-area-86667/ |
