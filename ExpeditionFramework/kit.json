@@ -198,6 +198,7 @@
         "knocked_out": [
           { "say": { "text": "ne_knocked_out", "tone": "bad" } },
           { "sound": "debris_impact" },
+          { "sound": { "sounds": [ { "audio": "night_expeditions:knocked_out" } ], "channel": "knocked_out", "volume": 0.45 } },
           { "rival_beat_you": {} }
         ],
 

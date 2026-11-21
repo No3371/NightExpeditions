@@ -28,7 +28,8 @@ repository; the built mod has them.
 | `open_backpack.ogg` | firefly_7 | https://pixabay.com/sound-effects/film-special-effects-open-backpack-600901/ |
 | `shell_drop.ogg` | soundsforstory | https://pixabay.com/sound-effects/film-special-effects-ring-drop-263966/ |
 | `whoosh.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-whoosh-6316/ |
-| `shock.ogg` | kalsstockmedia | https://pixabay.com/sound-effects/horror-horror-shock-effect-635911/ |
+| `shock.ogg` | universfield | https://pixabay.com/sound-effects/horror-horror-shock-effect-635911/ |
+| `knocked_out.ogg` | kalsstockmedia | https://pixabay.com/sound-effects/film-special-effects-sudden-shock-reveal-bass-283846/ |
 | `danger.ogg` | oskarsiljins | https://pixabay.com/sound-effects/film-special-effects-danger-situation-sound-effect-15635/ |
 | `drone_wake.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-wake-up-the-robot-84894/ |
 | `glass_smash.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-bottle-smash-107832/ |
