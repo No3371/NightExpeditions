@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace NightExpeditionsReborn
+namespace NightExpeditions
 {
     // What the self-test needs from ZoH Framework, reached by reflection: this mod has no reference to it, because the
     // story works by its file alone and ZoH Framework may not be installed. Every type is named by a literal and looked up

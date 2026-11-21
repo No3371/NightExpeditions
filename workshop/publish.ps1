@@ -1,11 +1,11 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-  Build Night Expeditions Reborn and upload it to the Steam Workshop with steamcmd.
+  Build Night Expeditions and upload it to the Steam Workshop with steamcmd.
 
 .DESCRIPTION
   1. Runs the checks (unless -SkipTests): ef-sim over the pack and tools/rumour_keys.py.
-  2. Builds Release into workshop/build/content (same layout as Mods/NightExpeditionsReborn).
+  2. Builds Release into workshop/build/content (same layout as Mods/NightExpeditions).
   3. Writes workshop/build/item.vdf from workshop/workshop.json.
   4. Runs steamcmd +workshop_build_item and saves the new publishedfileid
      back into workshop.json on the first upload.
@@ -61,16 +61,16 @@ if (-not $SkipTests) {
     finally { Pop-Location }
 }
 
-Write-Host "==> Building Night Expeditions Reborn v$version" -ForegroundColor Cyan
+Write-Host "==> Building Night Expeditions v$version" -ForegroundColor Cyan
 if (Test-Path $buildDir) { Remove-Item $buildDir -Recurse -Force }
 New-Item -ItemType Directory -Force $contentDir | Out-Null
 # The csproj's InstallMod target copies the mod's files into InstallDir. SelfTests stays off: the debug panel's
 # self-test buttons are not for players.
 $installDir = ($contentDir -replace '\\', '/') + '/'
-dotnet build (Join-Path $root 'NightExpeditionsReborn.csproj') -c Release --nologo "-p:InstallDir=$installDir" -p:SelfTests=false
+dotnet build (Join-Path $root 'NightExpeditions.csproj') -c Release --nologo "-p:InstallDir=$installDir" -p:SelfTests=false
 if ($LASTEXITCODE) { throw 'Build failed.' }
 
-foreach ($required in 'NightExpeditionsReborn.dll', 'manifest.xml', 'ExpeditionFramework/main.json', 'Stories/main.zoh', 'Localization/en.csv') {
+foreach ($required in 'NightExpeditions.dll', 'manifest.xml', 'ExpeditionFramework/main.json', 'Stories/main.zoh', 'Localization/en.csv') {
     if (-not (Test-Path (Join-Path $contentDir $required))) { throw "Staged content is missing $required" }
 }
 # Sounds/ is not in the repository, so a fresh clone builds without it and would upload a silent mod.

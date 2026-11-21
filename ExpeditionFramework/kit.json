@@ -19,7 +19,7 @@
       "do": [
         { "set": { "var": "run.wasted", "value": "with.kind != item.round_kind ? item.loaded : 0" } },
         { "load_gun": {} },
-        { "cond": [ { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] }, { "do": [ { "sound": "pistol_reload" }, { "sound": "night_expeditions_reborn:pistol_cock" } ] } ] },
+        { "cond": [ { "when": "item.capacity >= 8", "do": [ { "sound": "smg_reload" } ] }, { "do": [ { "sound": "pistol_reload" }, { "sound": "night_expeditions:pistol_cock" } ] } ] },
         { "say": { "cases": [
           { "when": "run.wasted > 0", "text": "ne_reload_waste", "args": ["item.name", "with.name", "run.wasted"] },
           { "text": "ne_reload", "args": ["item.name", "with.name"] }
@@ -64,7 +64,7 @@
           "label": "ne_action_search", "info": [ { "text": "ne_action_search_info", "args": [ "run.searches" ] } ],
           "group": "explore",
           "when": "run.searches > 0",
-          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:search_drawer" }, { "audio": "night_expeditions_reborn:search_metal" } ], "window": 3 } },
+          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:search_drawer" }, { "audio": "night_expeditions:search_metal" } ], "window": 3 } },
             { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
           "check": {
             "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21,
@@ -192,7 +192,7 @@
         "damaged": [
           { "if": { "when": "self.#player && self.hp > 0", "then": [ { "sound": "debris_impact2" } ] } },
           // hurt passes what it took as hit.n: a third or more of your health in one blow gets a sting.
-          { "if": { "when": "self.#player && self.hp > 0 && hit.n * 3 >= self.max_hp", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:shock" } ], "channel": "shock", "volume": 0.45 } } ] } }
+          { "if": { "when": "self.#player && self.hp > 0 && hit.n * 3 >= self.max_hp", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shock" } ], "channel": "shock", "volume": 0.45 } } ] } }
         ],
 
         "knocked_out": [

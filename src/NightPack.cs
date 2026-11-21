@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 
-namespace NightExpeditionsReborn
+namespace NightExpeditions
 {
     // The pack's areas and intel as the self-test reads them: slots and pools from areas.json, and each area's map cards
     // from the game's afterhour events. Card ids and counter names are the ones the Expedition Framework's map cards use:

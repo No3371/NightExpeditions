@@ -68,7 +68,7 @@
     },
     "ne_enemy_rats": {
       "name": "ne_enemy_rats",
-      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:rat_squeak" } ], "channel": "rats", "volume": 0.7 } } ] },
+      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions:rat_squeak" } ], "channel": "rats", "volume": 0.7 } } ] },
       "tags": [
         "melee_style",
         "animal"
@@ -271,7 +271,7 @@
     "ne_enemy_drone": {
       "name": "ne_enemy_drone",
       // One channel, so two drones powering up together are heard as one.
-      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:drone_wake" } ], "channel": "drone_wake", "volume": 0.6 } } ] },
+      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "channel": "drone_wake", "volume": 0.6 } } ] },
       "tags": [
         "ranged_style"
       ],
@@ -474,7 +474,7 @@
     },
     "ne_enemy_drone_swarm": {
       "name": "ne_enemy_drone_swarm",
-      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:drone_wake" } ], "channel": "drone_wake", "volume": 0.6 } } ] },
+      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "channel": "drone_wake", "volume": 0.6 } } ] },
       "tags": [
         "ranged_style",
         "boss"

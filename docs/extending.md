@@ -5,8 +5,8 @@ Another mod can add to these nights or change them without editing this one. It 
 shows the ways in, with NER's own ids. The framework's [Packs](../../ExpeditionFramework/docs/packs.md) page is the
 reference for everything used here.
 
-NER's pack id is `night_expeditions_reborn`. From another pack, every NER definition is written with it:
-`night_expeditions_reborn:ne_enemy_looter`.
+NER's pack id is `night_expeditions`. From another pack, every NER definition is written with it:
+`night_expeditions:ne_enemy_looter`.
 
 ## Which way in
 
@@ -39,7 +39,7 @@ them in their own file:
 ```json
 {
   "include": [
-    { "file": "with_ner.json", "requires": ["night_expeditions_reborn"] }
+    { "file": "with_ner.json", "requires": ["night_expeditions"] }
   ]
 }
 ```
@@ -70,7 +70,7 @@ when two mods patch the same thing: the later one wins.
 
 ```json
 "patch": [
-  { "target": "night_expeditions_reborn:loot.ne_arms",
+  { "target": "night_expeditions:loot.ne_arms",
     "add": { "items": [ { "item": "my_gun", "weight": 2 } ] } }
 ]
 ```
@@ -101,18 +101,18 @@ compiled as part of NER, so a plain id in it means NER's. Write your own with yo
       "tags": ["ranged_style", "human"],
       "stats": { "hp": 14, "defense": 11, "attack": 4, "dice_count": 1, "dice_sides": 6, "armor": 0, "bleeds": 0,
                  "bribe": 100, "drop_chance": 85, "drop_credits": 40 },
-      "behavior": "night_expeditions_reborn:person_ranged",
-      "drops": "night_expeditions_reborn:ne_drop_looter",
-      "opening": "night_expeditions_reborn:surprised"
+      "behavior": "night_expeditions:person_ranged",
+      "drops": "night_expeditions:ne_drop_looter",
+      "opening": "night_expeditions:surprised"
     }
   },
   "encounters": {
     "smuggler":        { "enemies": ["my_enemy_smuggler"] },
-    "smuggler_looter": { "enemies": ["my_enemy_smuggler", "night_expeditions_reborn:ne_enemy_looter"],
+    "smuggler_looter": { "enemies": ["my_enemy_smuggler", "night_expeditions:ne_enemy_looter"],
                          "when": "run.depth >= 3" }
   },
   "patch": [
-    { "target": "night_expeditions_reborn:areas.ne_annex",
+    { "target": "night_expeditions:areas.ne_annex",
       "add": { "pools.fights": ["my_mod:smuggler", "my_mod:smuggler_looter"] } }
   ]
 }
@@ -141,7 +141,7 @@ describe the format, and NER's `events.json` has nineteen to copy from (`locker`
 
 ```json
 "patch": [
-  { "target": "night_expeditions_reborn:areas.ne_foundry", "add": { "pools.events": ["my_mod:furnace"] } }
+  { "target": "night_expeditions:areas.ne_foundry", "add": { "pools.events": ["my_mod:furnace"] } }
 ]
 ```
 
@@ -160,11 +160,11 @@ it. An encounter in `fights` has no card and needs none of this.
 
 ```json
 "patch": [
-  { "target": "night_expeditions_reborn:enemies.ne_enemy_looter", "set": { "stats.hp": 14 } },
-  { "target": "night_expeditions_reborn:values.sneak_dc", "replace": "12 + run.alarm / 2" },
-  { "target": "night_expeditions_reborn:loot.ne_supplies", "remove": { "items": ["cup_noodle"] } },
-  { "target": "night_expeditions_reborn:areas.ne_sump", "set": { "vars.jackpot": 300 } },
-  { "target": "night_expeditions_reborn:areas.*", "add": { "kits": ["my_mod:my_kit"] } }
+  { "target": "night_expeditions:enemies.ne_enemy_looter", "set": { "stats.hp": 14 } },
+  { "target": "night_expeditions:values.sneak_dc", "replace": "12 + run.alarm / 2" },
+  { "target": "night_expeditions:loot.ne_supplies", "remove": { "items": ["cup_noodle"] } },
+  { "target": "night_expeditions:areas.ne_sump", "set": { "vars.jackpot": 300 } },
+  { "target": "night_expeditions:areas.*", "add": { "kits": ["my_mod:my_kit"] } }
 ]
 ```
 
@@ -199,15 +199,15 @@ An area in your own pack can build on the template the three share:
 ```json
 "areas": {
   "my_docks": {
-    "extends": "night_expeditions_reborn:night_area",
+    "extends": "night_expeditions:night_area",
     "title": "my_docks_title",
-    "unlocked_by": "night_expeditions_reborn:ne_foundry",
+    "unlocked_by": "night_expeditions:ne_foundry",
     "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 9, "loot_tier": 2, "tip": 80,
               "jackpot": 1200, "area_no": 4 },
     "pools": {
       "fights": ["dock_guard"],
       "bosses": ["my_enemy_harbourmaster"],
-      "events": ["night_expeditions_reborn:locker", "night_expeditions_reborn:peddler"],
+      "events": ["night_expeditions:locker", "night_expeditions:peddler"],
       "word_security": [], "word_black": [], "word_lower": []
     }
   }
@@ -225,28 +225,28 @@ they resolve inside NER rather than in your pack. Expect to work through lint's 
 ## Text
 
 Your pack's text keys are looked up in your mod's `Localization/*.csv`; NER's are written
-`night_expeditions_reborn:ne_key`. Text is not a patchable kind, so a mod cannot reword NER's lines through `patch`.
+`night_expeditions:ne_key`. Text is not a patchable kind, so a mod cannot reword NER's lines through `patch`.
 It can point a definition at its own key instead:
 
 ```json
-{ "target": "night_expeditions_reborn:events.locker", "set": { "text": "my_mod:my_locker_intro" } }
+{ "target": "night_expeditions:events.locker", "set": { "text": "my_mod:my_locker_intro" } }
 ```
 
 ## Memory
 
 NER keeps its save memory under its own pack: the ledger totals (`memory.ledger_*`), Kade (`memory.rival_*`) and the
 weekly reputation budget (`memory.rep_*`), each listed on its page. Another pack reads them as
-`memory.night_expeditions_reborn.NAME`. They can be read but not written from another pack, and they read 0 when NER is not installed.
+`memory.night_expeditions.NAME`. They can be read but not written from another pack, and they read 0 when NER is not installed.
 
 ## Checking it
 
 From the framework's source folder:
 
 ```bash
-dotnet run -c Release --project tools/EfSim -- lint ../MyMod --strict --mod night_expeditions_reborn
+dotnet run -c Release --project tools/EfSim -- lint ../MyMod --strict --mod night_expeditions
 ```
 
-Lint loads only the framework and your pack. `--mod night_expeditions_reborn` makes it read the files that require
+Lint loads only the framework and your pack. `--mod night_expeditions` makes it read the files that require
 NER, but it checks them against nothing from NER, so it finds mistakes in your own definitions and none in your
 patches. The patches are checked when the game loads them, and the rule there is strict: if any patch of yours would
 leave a problem anywhere, all your patches are dropped and your pack adds no areas, while NER loads as written. After

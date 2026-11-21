@@ -8,7 +8,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     <GameManaged>..\..\Probably Stolen_Data\Managed\</GameManaged>
-    <InstallDir>..\..\Mods\NightExpeditionsReborn\</InstallDir>
+    <InstallDir>..\..\Mods\NightExpeditions\</InstallDir>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 

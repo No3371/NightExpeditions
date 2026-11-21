@@ -1,4 +1,4 @@
-# Night Expeditions Reborn
+# Night Expeditions
 
 The shop closes, the shutters come down, and the city you sell to all day is still out there. This mod for Probably
 Stolen lets you go and take a look.
@@ -54,7 +54,7 @@ which until you are standing in front of them, unless someone tells you first.
 ## Install
 
 1. Install and enable the [Expedition Framework](../ExpeditionFramework/README.md). This mod needs it.
-2. Copy the built `NightExpeditionsReborn` folder into the game's `Mods` folder and enable it.
+2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
 Optional:
 
@@ -62,7 +62,7 @@ Optional:
   show on the map.
 - Gunsmith Expansion's guns, ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
 
-The text is in English, Japanese and Chinese. Status: 0.1.0, for game version 0.46.
+The text is in English, Japanese and Chinese. Status: 1.0.0, for game version 0.46.
 
 If you would rather know the odds than find them out, every rule and number is in the docs below.
 
@@ -76,7 +76,7 @@ IMod class, there because the game lists a mod only if it ships a DLL with one, 
 dotnet build -c Release
 ```
 
-builds it and installs the mod to the game's `Mods/NightExpeditionsReborn` folder.
+builds it and installs the mod to the game's `Mods/NightExpeditions` folder.
 
 ### Files
 
@@ -92,7 +92,7 @@ builds it and installs the mod to the game's `Mods/NightExpeditionsReborn` folde
 | `areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
 | `Stories/main.zoh` | The ZoH Framework story: ordinary customers pass on the pack's intel as small talk |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |
-| `Sounds/*.ogg` | Each area's loops and far-off noises, and a few hits. The game loads them as `night_expeditions_reborn:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
+| `Sounds/*.ogg` | Each area's loops and far-off noises, and a few hits. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
 | `sim.json` | The simulator's kits, players and rows (see [Testing](docs/testing.md)) |
 | `tools/` | `matched.py` and `rumour_keys.py`, the checks beside the pack (see [Testing](docs/testing.md)) |
 

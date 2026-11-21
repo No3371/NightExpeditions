@@ -70,7 +70,7 @@
 
     "swing_miss": [
       { "say": { "text": "ne_melee_miss", "variants": 2, "args": ["target.name", "run.$weapon"] } },
-      { "sound": "night_expeditions_reborn:whoosh" }
+      { "sound": "night_expeditions:whoosh" }
     ],
 
     // The enemy in self attacks. kind: 0 normal, 1 heavy, 2 aimed.
@@ -99,7 +99,7 @@
               { "when": "player.in_cover", "text": "ne_enemy_miss_cover", "args": ["self.name"], "tone": "enemy" },
               { "text": "{self}_miss", "variants": 2, "args": ["self.name"], "tone": "enemy" }
             ] } },
-            { "if": { "when": "player.in_cover", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:block_1" }, { "audio": "night_expeditions_reborn:block_2" } ], "volume": 0.8 } } ] } }
+            { "if": { "when": "player.in_cover", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions:block_1" }, { "audio": "night_expeditions:block_2" } ], "volume": 0.8 } } ] } }
           ]
         } } ] }
       ] } ]
@@ -187,8 +187,8 @@
             // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
             // the same line the reload sound draws.
             { "cond": [
-              { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
-              { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
+              { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
+              { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
             ] }
           ],
           "check": {
@@ -210,7 +210,7 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-val.melee_sides - val.melee_bonus", "limit": 1 },
-          "sound": "item", "sound_else": "night_expeditions_reborn:punch",
+          "sound": "item", "sound_else": "night_expeditions:punch",
           "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
           "check": {
             "die": 20, "mod": "val.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
@@ -228,7 +228,7 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "when": "carried(#melee+in_hand) == 0",
-          "sound": "night_expeditions_reborn:punch",
+          "sound": "night_expeditions:punch",
           "do": [
             { "set_text": { "var": "run.$weapon", "line": { "cases": [
               { "when": "carried(#firearm+in_hand) > 0", "text": "ne_gun_butt" },
@@ -295,7 +295,7 @@
           "uses": { "select": "#flashbang", "each": false, "consume": 1 },
           "do": [
             { "say": { "text": "ne_flashbang", "args": ["item.name"], "tone": "good" } },
-            { "sound": "night_expeditions_reborn:flashbang" },
+            { "sound": "night_expeditions:flashbang" },
             { "for_each": { "do": [ { "cond": [
               { "when": "run.boss_read && !run.weak_used && target.weak_flash", "do": [ { "weak_hit": { "lost": 2 } } ] },
               { "when": "target.#boss", "do": [ { "check": {
@@ -370,7 +370,7 @@
 
         "defeated": [
           // The fall lands a moment after the blow: the framework holds back a second sound asked for in the same press.
-          { "if": { "when": "self.#human", "then": [ { "sound": "night_expeditions_reborn:body_fall" } ] } },
+          { "if": { "when": "self.#human", "then": [ { "sound": "night_expeditions:body_fall" } ] } },
           // A person put down by a soft hit (hit.soft, carried by land_hit's damage) is out cold, not dead: no kill and no
           // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
           // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.

@@ -27,11 +27,11 @@
           { "when": "run.stim == 1", "do": [
             { "say": { "text": "ne_event_cooler_bleed", "tone": "bad" } },
             { "start_bleeding": {} },
-            { "if": { "when": "arg.second", "then": [ { "say": { "text": "ne_event_cooler_bleed_loud", "tone": "bad" } }, { "sound": "night_expeditions_reborn:glass_smash" }, { "alarm": 2 } ] } }
+            { "if": { "when": "arg.second", "then": [ { "say": { "text": "ne_event_cooler_bleed_loud", "tone": "bad" } }, { "sound": "night_expeditions:glass_smash" }, { "alarm": 2 } ] } }
           ] },
           { "when": "run.stim == 2", "do": [
             { "say": { "cases": [ { "when": "arg.second", "text": "ne_event_cooler_loud_worse" }, { "text": "ne_event_cooler_loud" } ], "tone": "bad" } },
-            { "sound": "night_expeditions_reborn:glass_smash" },
+            { "sound": "night_expeditions:glass_smash" },
             { "alarm": "arg.second ? 4 : 2" }
           ] },
           { "when": "run.stim == 3", "do": [
@@ -267,7 +267,7 @@
             { "add": { "var": "run.ledger_greed", "value": 1 } },
             { "add": { "var": "run.rep_robbed", "value": 1 } },
             { "say": "ne_subdued_stripped" },
-            { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:open_backpack", "chance_to_skip": 50 } ] } },
+            { "sound": { "sounds": [ { "audio": "night_expeditions:open_backpack", "chance_to_skip": 50 } ] } },
             { "for_each": { "in": "subdued", "do": [ { "bind": { "self": "target", "do": [ { "subdued_strip": {} } ] } } ] } },
             { "list_clear": "subdued" }
           ]
@@ -317,7 +317,7 @@
       "choices": [
         {
           "id": "search", "label": "ne_event_dark_body_search", "info": [ { "text": "ne_event_dark_body_search_info" } ], "group": "explore",
-          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:open_backpack", "chance_to_skip": 50 } ] } }, { "cond": [
+          "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:open_backpack", "chance_to_skip": 50 } ] } }, { "cond": [
             { "when": "dice(1, 100) <= 25", "do": [ { "roll": { "die": 20, "do": [
               { "say": { "text": "ne_event_dark_body_alive", "args": ["role.local.name"], "tone": "bad" } },
               { "muster": { "role": "local", "do": [ { "set": { "var": "target.hp", "value": "max(1, target.max_hp / 2)" } } ] } },
@@ -366,7 +366,7 @@
         { "text": "ne_event_stranger_intro" }
       ] },
       "enter": [
-        { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:cough" } ], "delay": 0.6 } },
+        { "sound": { "sounds": [ { "audio": "night_expeditions:cough" } ], "delay": 0.6 } },
         { "if": { "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ] } }
       ],
       "choices": [
@@ -511,7 +511,7 @@
       "text": "ne_event_patrol_intro",
       "enter": [
         // Boots in the corridor until the player commits to something.
-        { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:footsteps" } ], "until": "action", "fade": 0.4, "volume": 0.7 } },
+        { "sound": { "sounds": [ { "audio": "night_expeditions:footsteps" } ], "until": "action", "fade": 0.4, "volume": 0.7 } },
         { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } },
         { "if": { "when": "game.rep.security <= -50", "then": [ { "say": { "text": "ne_event_patrol_hunting", "tone": "bad" } } ] } },
         { "if": { "when": "game.rep.security >= 50", "then": [ { "say": { "text": "ne_event_patrol_lax", "tone": "hint" } } ] } }
@@ -648,7 +648,7 @@
           "uses": { "select": "#explosive", "each": false, "consume": 1 },
           "do": [
             { "say": { "text": "ne_event_door_blown", "args": ["item.name"], "tone": "good" } },
-            { "sound": "night_expeditions_reborn:grenade" },
+            { "sound": "night_expeditions:grenade" },
             { "alarm": 4 },
             { "find_loot": { "count": 3, "tier": "run.loot_tier + 1" } },
             { "set": { "var": "run.next_hot", "value": 1 } }
@@ -736,7 +736,7 @@
           "uses": { "select": "#flashbang", "each": false, "consume": 1 },
           "do": [
             { "say": { "text": "ne_event_barricade_flashed", "args": ["item.name"], "tone": "good" } },
-            { "sound": "night_expeditions_reborn:flashbang" },
+            { "sound": "night_expeditions:flashbang" },
             { "muster": { "pool": "fights" } },
             { "fight_now": { "close": 1, "surprised": 1, "describe": 1 } },
             { "for_each": { "do": [

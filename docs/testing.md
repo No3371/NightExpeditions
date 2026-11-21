@@ -3,7 +3,7 @@
 From the `ExpeditionFramework` folder:
 
 ```bash
-dotnet run -c Release --project tools/EfSim -- run ../NightExpeditionsReborn --runs 4000
+dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 4000
 ```
 
 `ef-sim` reads this pack's `sim.json`: the kits, the careful and greedy (boss-pushing) players, and which area, kit and
@@ -67,8 +67,8 @@ the pack rather than a pack file, so the build never installs it; it needs Pytho
 position, so a row added or moved in `sim.json` needs the list updated. From the `ExpeditionFramework` folder:
 
 ```bash
-dotnet run -c Release --project tools/EfSim -- run ../NightExpeditionsReborn --runs 4000 --digest --tally > run.txt
-python ../NightExpeditionsReborn/tools/matched.py ../NightExpeditionsReborn/sim.json run.txt
+dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 4000 --digest --tally > run.txt
+python ../NightExpeditions/tools/matched.py ../NightExpeditions/sim.json run.txt
 ```
 
 `python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in both
@@ -81,13 +81,13 @@ Framework was built with `-p:DevTools=true`.
 
 ## Self-tests in the game
 
-> The self-test buttons are left out of ordinary builds. Build with `dotnet build NightExpeditionsReborn.csproj -c Release -p:SelfTests=true` to get them in the debug panel.
+> The self-test buttons are left out of ordinary builds. Build with `dotnet build NightExpeditions.csproj -c Release -p:SelfTests=true` to get them in the debug panel.
 
 The debug panel (F9 > Modding) has two buttons of this mod's own. Both need a loaded save and the store, not a night
 out. Results go to the F8 console and `Player.log`, one line per check: `[Self-test] PASS`, `FAIL` or `SKIP`, the
 check's number from the table below, and what was checked; the last line counts them. A `SKIP` says why.
 
-**Night Expeditions Reborn: run self-tests** checks the customer rumours without waiting for customers. It plays 250
+**Night Expeditions: run self-tests** checks the customer rumours without waiting for customers. It plays 250
 simulated days in one go (the game stops for a few seconds): each day it marks the areas as not rolled, runs the
 entries of the moments the story header names (`@smalltalk_done` and `@smalltalk_dismiss` for `done_after_deal` and
 `dismiss_after_deal`, `@smalltalk_arrive` as well when `arrive` is in the map; the percents play no part, every talk is run) through ZoH Framework the way a visit does, until each in a row has nothing
@@ -100,7 +100,7 @@ same: the test has never been run on a save that mattered, the cards it tells fi
 other mods, and a customer already at the counter keeps the talk they were given. Nothing the buttons do runs unless
 they are pressed; the mod otherwise only keeps the log lines that name it (at most 200) for check 28.
 
-**Night Expeditions Reborn: check today's roll** looks at the real day and changes nothing. Press it after a new day
+**Night Expeditions: check today's roll** looks at the real day and changes nothing. Press it after a new day
 starts and before the first customer talks: it logs each area's cards and passes if none of this pack's are up.
 
 | Check | What the buttons do | Still by hand |

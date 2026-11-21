@@ -5,10 +5,10 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
-namespace NightExpeditionsReborn
+namespace NightExpeditions
 {
-    // F9 > Modding > "Night Expeditions Reborn: run self-tests" checks the customer rumours in a loaded save, and
-    // "Night Expeditions Reborn: check today's roll" looks at the real day's map cards. Results go to the F8 console and
+    // F9 > Modding > "Night Expeditions: run self-tests" checks the customer rumours in a loaded save, and
+    // "Night Expeditions: check today's roll" looks at the real day's map cards. Results go to the F8 console and
     // Player.log, one line per check, led by the number the check has in docs/testing.md.
     //
     // The first button plays days that never happen: it marks the areas as not rolled, runs the story's small-talk entries
@@ -19,8 +19,8 @@ namespace NightExpeditionsReborn
     {
         public const string Prefix = "[Self-test] ";
 
-        private const string RunButton = "Night Expeditions Reborn: run self-tests";
-        private const string RollButton = "Night Expeditions Reborn: check today's roll";
+        private const string RunButton = "Night Expeditions: run self-tests";
+        private const string RollButton = "Night Expeditions: check today's roll";
 
         private const string Provider = "expedition_framework";
         private const string StoryFile = "Stories/main.zoh";
@@ -127,7 +127,7 @@ namespace NightExpeditionsReborn
             {
                 ModEntry.Log.Log($"{Prefix}Finished{timing}: {summary}.");
             }
-            StoreUIManager.Instance?.Notify("Night Expeditions Reborn self-tests: " + summary + ". Details are in the game log.");
+            StoreUIManager.Instance?.Notify("Night Expeditions self-tests: " + summary + ". Details are in the game log.");
         }
 
         private static NightPack ReadPack()

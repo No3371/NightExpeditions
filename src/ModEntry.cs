@@ -1,10 +1,10 @@
-namespace NightExpeditionsReborn
+namespace NightExpeditions
 {
     // The game loads only mods that ship a DLL with an IMod class. Everything that makes this mod what it is, is data for
     // the Expedition Framework; the code here only adds the debug panel's self-tests.
     public class ModEntry : IMod
     {
-        public const string ModId = "night_expeditions_reborn";
+        public const string ModId = "night_expeditions";
 
         internal static ModLog Log;
 

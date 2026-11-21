@@ -41,7 +41,7 @@
         { "when": "run.next_hot", "do": [ { "hot_room": {} }, { "uncast": "late" } ] },
         { "do": [
           { "say": { "text": "ne_sump_flood", "tone": "bad" } },
-          { "sound": { "sounds": [ { "audio": "night_expeditions_reborn:splash_1" }, { "audio": "night_expeditions_reborn:splash_2" } ] } },
+          { "sound": { "sounds": [ { "audio": "night_expeditions:splash_1" }, { "audio": "night_expeditions:splash_2" } ] } },
           { "hazard": { "harder": 1 } }
         ] }
       ] },
@@ -238,12 +238,12 @@
       // Each rail is its own channel: the two loops run together under the squeaks. They stand in for the game's ambience.
       "ambience": "",
       "audio": [
-        { "volume": 0.6, "sounds": [ { "audio": "night_expeditions_reborn:sump_water" } ] },
-        { "volume": 0.5, "sounds": [ { "audio": "night_expeditions_reborn:sump_drips" } ] },
-        { "every": [15, 60], "volume": 0.5, "sounds": [ { "audio": "night_expeditions_reborn:sump_mouse" } ] },
+        { "volume": 0.6, "sounds": [ { "audio": "night_expeditions:sump_water" } ] },
+        { "volume": 0.5, "sounds": [ { "audio": "night_expeditions:sump_drips" } ] },
+        { "every": [15, 60], "volume": 0.5, "sounds": [ { "audio": "night_expeditions:sump_mouse" } ] },
         // Under a third of your health a low drone creeps in, and fades when you patch up. Checked after each action.
-        { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions_reborn:danger" } ] },
-        { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions_reborn:enter_area" } ] }
+        { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions:danger" } ] },
+        { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "set_at": "1 + dice(1, 3)" },
       // 4 floors + the final room = 5 rooms, half rounded down (the template's rule beside intel_max).
@@ -270,11 +270,11 @@
       "title": "ne_annex_title",
       "ambience": "",
       "audio": [
-        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions_reborn:annex_cave" } ] },
-        { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions_reborn:annex_alarm" }, { "audio": "night_expeditions_reborn:annex_radar" }, { "audio": "night_expeditions_reborn:annex_chains_drag" }, { "audio": "night_expeditions_reborn:annex_chains" } ] },
+        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions:annex_cave" } ] },
+        { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions:annex_alarm" }, { "audio": "night_expeditions:annex_radar" }, { "audio": "night_expeditions:annex_chains_drag" }, { "audio": "night_expeditions:annex_chains" } ] },
         // Under a third of your health a low drone creeps in, and fades when you patch up. Checked after each action.
-        { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions_reborn:danger" } ] },
-        { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions_reborn:enter_area" } ] }
+        { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions:danger" } ] },
+        { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_sump",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1 },
@@ -290,12 +290,12 @@
       "title": "ne_foundry_title",
       "ambience": "",
       "audio": [
-        { "volume": 0.6, "sounds": [ { "audio": "night_expeditions_reborn:foundry_lava" } ] },
-        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions_reborn:foundry_factory" } ] },
-        { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions_reborn:foundry_impact_1" }, { "audio": "night_expeditions_reborn:foundry_impact_2" }, { "audio": "night_expeditions_reborn:foundry_door" }, { "audio": "night_expeditions_reborn:foundry_steam" } ] },
+        { "volume": 0.6, "sounds": [ { "audio": "night_expeditions:foundry_lava" } ] },
+        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions:foundry_factory" } ] },
+        { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions:foundry_impact_1" }, { "audio": "night_expeditions:foundry_impact_2" }, { "audio": "night_expeditions:foundry_door" }, { "audio": "night_expeditions:foundry_steam" } ] },
         // Under a third of your health a low drone creeps in, and fades when you patch up. Checked after each action.
-        { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions_reborn:danger" } ] },
-        { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions_reborn:enter_area" } ] }
+        { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions:danger" } ] },
+        { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_annex",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1 },

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace NightExpeditionsReborn
+namespace NightExpeditions
 {
     // Keeps the log lines that name this mod's id, from the moment the mod is enabled, so the self-test can read what the
     // frameworks said while loading it. Reading Player.log back instead would need the files capability, which

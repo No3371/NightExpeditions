@@ -1,4 +1,4 @@
-Night Expeditions Reborn
+Night Expeditions
 scenes: [];
 uses: ["expedition_framework"];
 smalltalk: { "at": { "done_after_deal": 30, "dismiss_after_deal": 30 } };
