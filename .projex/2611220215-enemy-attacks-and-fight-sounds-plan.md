@@ -1,6 +1,6 @@
 # Enemy Attacks and Fight Sounds
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent of orchestrator)
 > **Parent:** 2611220040-enemy-attacks-and-tag-vocabulary-walkthrough.md
 > **Source:** Direct request (NE follow-up of EF plan 2611212322-enemy-attacks-and-tag-vocabulary-plan.md § NE Follow-ups) + human-confirmed decisions relayed by orchestrator
