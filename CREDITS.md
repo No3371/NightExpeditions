@@ -18,6 +18,8 @@ repository; the built mod has them.
 | `foundry_impact_1.ogg`, `foundry_impact_2.ogg`, `foundry_door.ogg`, `foundry_steam.ogg` | nastynewfie, soundeffectsparty, freesound_community | https://pixabay.com/sound-effects/film-special-effects-metal-impact-sound-effect-625061/<br>https://pixabay.com/sound-effects/film-special-effects-metal-impact-2-sound-effect-625062/<br>https://pixabay.com/sound-effects/film-special-effects-sci-fi-heavy-hydraulic-door-metallic-slide-and-pneumatic-seal-504954/<br>https://pixabay.com/sound-effects/film-special-effects-steam-sfx-26907/ |
 | `footsteps.ogg` | freesound_community | https://pixabay.com/sound-effects/household-footsteps-in-a-hallway-47842/ |
 | `pistol_cock.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-pistol-cock-6014/ |
+| `pistol_9mm.ogg`, `pistol_shot.ogg`, `pistol_1911.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-9mm-pistol-shoot-short-reverb-7152/<br>https://pixabay.com/sound-effects/film-special-effects-single-pistol-gunshot-33-37187/<br>https://pixabay.com/sound-effects/film-special-effects-perdition-1911-pistol-82365/ |
+| `smg_burst.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-fnp90-burst-100583/ |
 | `punch.ogg` | khoamthanh | https://pixabay.com/sound-effects/film-special-effects-punch-knuckle-blunt-medium-503895/ |
 | `body_fall.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-human-impact-on-ground-6982/ |
 | `splash_1.ogg`, `splash_2.ogg` | freesound_community | https://pixabay.com/sound-effects/nature-jump-into-water-splash-sound-6999/ |

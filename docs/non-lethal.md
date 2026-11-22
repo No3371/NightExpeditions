@@ -1,7 +1,7 @@
 # Non-lethal takedowns
 
-A hit is soft when it comes from a gun or a round tagged `non_lethal`, a melee weapon tagged `non_lethal` or with the
-`stuns` stat (tazer, stun baton, stun gun), or bare fists and a gun butt. A soft round takes armor off first and then
+A hit is soft when it comes from a gun or a round tagged `non_lethal`, a melee weapon tagged `non_lethal`
+or `stun` (tazer, stun baton, stun gun), or bare fists and a gun butt. A soft round takes armor off first and then
 halves what is left, and may stun. A person who is not a boss and not Kade, brought to 0 health by a soft hit, is out
 cold, not dead: they give no kill and drop nothing yet. Animals and machines are still only stunned, and a boss put down
 softly gets its own line but otherwise goes down as before (it counts as a kill and drops its loot).

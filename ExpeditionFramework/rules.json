@@ -1,6 +1,6 @@
 // The numbers and shared steps every room, event and fight is built from.
 {
-  "item_groups": {
+  "item_tags": {
     "light": ["flashlight"],
     "pry": ["crowbar"],
     "cutter": ["wire_cutter", "screwdriver"],
@@ -23,7 +23,7 @@
   },
 
   // NER's own stun weapons count as non-lethal through the same tag any pack can give its items
-  // (item_stats tags add up across packs). Combat logic only ever reads the tag or the stuns stat, never item ids.
+  // (item_stats tags add up across packs). Combat logic only ever reads tags, never item ids.
   // revolver picks the cylinder reload sound (kit.json reload).
   // makeshift marks the game's MAKESHIFT/JUNK grade, which the game reports to no tag or fact. ne_sides (with ne_bonus)
   // replaces the melee model's numbers; ne_sides_adj and ne_bonus_adj add to them. See docs/melee.md.
@@ -35,7 +35,15 @@
     "pipe_weapon": { "tags": ["makeshift"] },
     "hatchet": { "ne_sides_adj": 3 },
     "revolver": { "tags": ["revolver"] },
-    "gsx_snub_revolver": { "tags": ["revolver"] }
+    "gsx_snub_revolver": { "tags": ["revolver"] },
+    // sound is what the shoot action plays for the gun ("sound": "item"). Each of the game's pistols keeps one shot and
+    // the SMGs fire a burst; other guns keep the game's. Melee sounds follow the blow's outcome (swing_hit, combat.json).
+    "printed_gun": { "sound": "night_expeditions:pistol_9mm" },
+    "glock_receiver": { "sound": "night_expeditions:pistol_9mm" },
+    "handmade_pistol": { "sound": "night_expeditions:pistol_shot" },
+    "heavy_handmade_pistol": { "sound": "night_expeditions:pistol_1911" },
+    "smg": { "sound": "night_expeditions:smg_burst" },
+    "gsx_compact_smg": { "sound": "night_expeditions:smg_burst" }
   },
 
   "values": {

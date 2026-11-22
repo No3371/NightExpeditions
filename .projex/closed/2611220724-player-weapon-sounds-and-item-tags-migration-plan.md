@@ -1,11 +1,15 @@
 # Player Weapon Sounds and Item Tags Migration
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (planner)
 > **Source:** Direct request (orchestrated): "Player weapon sounds. Per-gun shot sounds (the three pistols and the SMG burst) need a new Expedition Framework feature. Melee sounds by tag wait on the item_tags plan, which also needs the ApplyStats patch."
 > **Parent:** 2611220519-item-sound-walkthrough.md
 > **Related Projex:** EF `.projex/closed/` 2611220519-item-tags-and-weapon-tags-walkthrough.md (§ Consumer Breakage), 2611220519-item-sound-walkthrough.md, 2611220519-item-sound-plan.md (§ NE Consumer Notes); NE closed/2611220215-enemy-attacks-and-fight-sounds-walkthrough.md (Recommendations)
 > **Worktree:** Yes
+> **Log:** 2611220724-player-weapon-sounds-and-item-tags-migration-log.md
+> **Completed:** 2026-11-22
+> **Walkthrough:** 2611220724-player-weapon-sounds-and-item-tags-migration-walkthrough.md
+> **Partial Execution:** post-audit level fix for `pistol_shot` (re-rendered at −5.5 dB from source, so it sits under `pistol_1911` by loudness) and the `defeated` fall-delay comment completed via [closed/2611220908-pistol-shot-level-and-fall-delay-comment-patch.md](closed/2611220908-pistol-shot-level-and-fall-delay-comment-patch.md)
 
 ---
 
@@ -69,7 +73,7 @@ EF main (0022c86) renamed `item_groups` to `item_tags`, replaced the `stuns` sta
 | Item | Resolved sound | Why |
 |---|---|---|
 | `printed_gun`, `glock_receiver` | `pistol_9mm` (9mm-pistol-shoot-short-reverb, −3 dB) | 9mm, Glock-pattern |
-| `handmade_pistol` | `pistol_shot` (single-pistol-gunshot-33, −3 dB) | a lighter, generic crack |
+| `handmade_pistol` | `pistol_shot` (single-pistol-gunshot-33, −3 dB; [PATCHED] −5.5 dB, see 2611220908-pistol-shot-level-and-fall-delay-comment-patch.md) | a lighter, generic crack |
 | `heavy_handmade_pistol` | `pistol_1911` (perdition-1911) | heavy .45 report for the heavy pistol |
 | `smg`, `gsx_compact_smg` | `smg_burst` (fnp90-burst) | "For SMGs." |
 | `box_cutter`, `skinning_knife`, `combat_machete`, `kitchen_cleaver`, `hatchet`, `glass_shard_shiv`, `kitchen_knife`, `combat_knife` | on a hit: `slash_1` or `slash_2`, picked each hit | `#cut` ("Randomly pick for slash attacks that hit.") |
@@ -224,7 +228,7 @@ CREDITS.md: insert after the `pistol_cock.ogg` row:
 
 sfx/index.txt: edit with a local python script that reads the file from disk. Do not read-modify-write through the hook. Insert each line after the matching intent line, matched by the source's URL line plus the intent text:
 - after the 9mm-7152 entry's `Tune this down a bit. Stably map this to some of the pistols.`: `[DONE] Sounds/pistol_9mm.ogg (3 dB down), the shot of the printed gun and the Glock receiver`
-- after the gunshot-33-37187 entry's same intent line: `[DONE] Sounds/pistol_shot.ogg (3 dB down, cut to 1s), the shot of the handmade pistol`
+- after the gunshot-33-37187 entry's same intent line: `[DONE] Sounds/pistol_shot.ogg (3 dB down, cut to 1s), the shot of the handmade pistol` ([PATCHED] now "5.5 dB down", see 2611220908-pistol-shot-level-and-fall-delay-comment-patch.md)
 - after `Stably map this to some of the pistols.` (1911 entry): `[DONE] Sounds/pistol_1911.ogg (lead-in cut), the shot of the heavy handmade pistol`
 - after `For SMGs.`: `[DONE] Sounds/smg_burst.ogg (lead-in cut, burst whole), the shot of the SMG and Gunsmith's compact SMG`
 - replace `[DONE] Sounds/punch.ogg, for fists/gun butt and melee weapons without their own sound` with `[DONE] Sounds/punch.ogg, on every melee hit that isn't a slash: blunt weapons (lead pipe, crowbar, stun baton), the tazer and stun gun, fists and a gun butt`

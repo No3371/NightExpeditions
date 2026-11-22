@@ -65,6 +65,8 @@ when two mods patch the same thing: the later one wins.
 - The `non_lethal` tag makes a gun, a round or a melee weapon knock people out. See
   [Non-lethal takedowns](non-lethal.md).
 - The `makeshift` tag takes 1 off a melee weapon's hit bonus.
+- The framework's `cut` tag makes a melee weapon's hits slash in NER; every other melee hit is a punch. See
+  [Melee weapons](melee.md).
 
 ## Adding to loot
 

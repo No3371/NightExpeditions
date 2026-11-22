@@ -31,6 +31,9 @@ Rules of a night that no other page covers.
 - Each ammo item is worth 4 rounds in any gun, and a reload takes as many rounds as fit. A partly used item stays in
   the bag and is drawn from first. Topping up keeps the rounds already loaded; only changing ammo type dumps them.
 - The status line's "spare mags" counts all ammo carried.
+- Each of the game's pistols has its own shot: the printed gun and the Glock receiver a 9mm, the handmade pistol a
+  lighter crack, the heavy handmade pistol a .45. The SMG and Gunsmith's compact SMG fire a burst. Other guns,
+  Gunsmith's pistols among them, keep the game's sound.
 - A shot from a gun with no playable sound always falls back to the pistol sound.
 
 ## Gunsmith Expansion

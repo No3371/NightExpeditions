@@ -25,7 +25,7 @@ him down softly). Foundry in a row after you let Kade go once: `memory.rival_spa
 as a second spare). Annex in a row with a random player: the lower level's weekly gain lands (at least 1) and never
 passes the budget of 200, security's and the black market's stay within it, the upper level gains nothing, and the
 last area is the Annex; the row plays day 0, so its week never turns over. Then three Annex rows with `pack_baton`, a
-fictional melee item tagged `non_lethal` with no `stuns`, standing in for another pack's item (its facts, 6 cells,
+fictional melee item tagged `non_lethal` but not `stun`, standing in for another pack's item (its facts, 6 cells,
 reach 5, price 300, read as d6 +2): careful, Kade is beaten
 at least once and `memory.rival_soft` ends at 1; greedy, a soft takedown books security gain (at least 1, at most
 200); the finisher bot, which kills what it downs, keeps security's gain within the budget.

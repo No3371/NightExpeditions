@@ -54,8 +54,15 @@
     ],
 
     "swing_hit": {
-      "params": { "sides": 3, "stuns": 0, "soft": 0 },
+      "params": { "sides": 3, "stuns": 0, "soft": 0, "cut": 0 },
       "do": [
+        // The blow's sound, before the damage: a cutting weapon slashes, one of two picked each hit as an enemy's cut is
+        // (enemy_hit_sound); every other hit, fists and a gun butt too, is a punch. The press has no sound of its own, so
+        // a miss is only swing_miss's whoosh.
+        { "cond": [
+          { "when": "arg.cut", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:slash_1" }, { "audio": "night_expeditions:slash_2" } ] } } ] },
+          { "do": [ { "sound": "night_expeditions:punch" } ] }
+        ] },
         { "set": { "var": "run.dmg", "value": "max(1, dice(1, arg.sides) * (run.natural == 20 ? 2 : 1) - val.armor)" } },
         { "set": { "var": "run.stun", "value": "arg.stuns && dice(1, 2) == 2" } },
         { "say": { "cases": [
@@ -234,12 +241,12 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-val.melee_sides - val.melee_bonus", "limit": 1 },
-          "sound": "item", "sound_else": "night_expeditions:punch",
           "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
           "check": {
             "die": 20, "mod": "val.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
-            // Tag first: any pack opts a weapon in with item_stats tags ["non_lethal"]; stuns covers stun weapons that only carry the stat.
-            "success": [ { "swing_hit": { "sides": "val.melee_sides", "stuns": "item.stuns", "soft": "item.#non_lethal || item.stuns" } } ],
+            // Any pack opts a weapon in with item_stats tags ["non_lethal"]; the framework's stun tag (tazer, stun baton, stun gun)
+            // also stuns.
+            "success": [ { "swing_hit": { "sides": "val.melee_sides", "stuns": "item.#stun", "soft": "item.#non_lethal || item.#stun", "cut": "item.#cut" } } ],
             "failure": [ { "swing_miss": {} } ]
           },
           "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]
@@ -252,7 +259,6 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "when": "carried(#melee+in_hand) == 0",
-          "sound": "night_expeditions:punch",
           "do": [
             { "set_text": { "var": "run.$weapon", "line": { "cases": [
               { "when": "carried(#firearm+in_hand) > 0", "text": "ne_gun_butt" },
@@ -393,8 +399,11 @@
         ],
 
         "defeated": [
-          // The fall lands a moment after the blow: the framework holds back a second sound asked for in the same press.
-          { "if": { "when": "self.#human", "then": [ { "sound": "night_expeditions:body_fall" } ] } },
+          // The fall lands a moment after the blow, on a delay of its own: a picked slash is not held back like a press's
+          // second sound, so without it the fall would land with the slash. One channel, so a grenade that drops several
+          // people plays one fall. The 0.45 s is the framework's wait for a press's held-back second sound (GameSounds'
+          // private LaterSoundDelay, not exposed to packs), so the fall lands where that sound would: change the two together.
+          { "if": { "when": "self.#human", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions:body_fall" } ], "delay": 0.45, "channel": "body_fall" } } ] } },
           // A person put down by a soft hit (hit.soft, carried by land_hit's damage) is out cold, not dead: no kill and no
           // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
           // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.

@@ -14,7 +14,12 @@ gets numbers too. The model is four `values` in `rules.json`:
 `purposes` counts the game's other main uses: a crowbar is also a tool, a kitchen knife also a household good, a box
 cutter both. `makeshift` is a tag NER gives the glass shiv and the lead pipe, the game's makeshift junk weapons; the game
 reports that grade under no tag or fact. Contraband (stun baton) and the stun gun's midline grade cost nothing. Stun
-weapons keep the framework's `stuns` and NER's `non_lethal` tag.
+weapons carry the framework's `stun` tag and NER's `non_lethal` tag.
+
+A blow that lands sounds like the weapon. A cutting one (the framework's `cut` tag: knives, machete, cleaver, hatchet,
+box cutter, glass shiv) slashes, with one of two slashes picked each hit, as an enemy's cut does. Every other hit, fists
+and a gun butt included, is a punch. A miss is a whoosh, and the swing itself makes no sound, so the game's own weapon
+sounds don't play. Another mod's weapon with the `cut` tag slashes too.
 
 Curated numbers go in any pack's `item_stats`:
 
@@ -36,11 +41,11 @@ plus bonus swings, as before.
 | Lead pipe | 6, 5 | 15 | makeshift | d6 -1 | d6 -1 |
 | Crowbar | 6, 6 | 75 | tool | d6 +0, reach | d6 +0 |
 | Hatchet | 6, 4 | 55 | tool | d8 +0 (`ne_sides_adj` 3) | d8 +0 |
-| Tazer | 6, 3 | 100 | | d4 +1, stuns | d3 +0, stuns |
-| Stun baton | 6, 6 | 165 | | d6 +1, stuns, reach | d4 +1, stuns |
+| Tazer | 6, 3 | 100 | | d4 +1, stun | d3 +0, stun |
+| Stun baton | 6, 6 | 165 | | d6 +1, stun, reach | d4 +1, stun |
 | Meat cleaver | 8, 5 | 65 | household | d6 +0 | d6 +0 |
 | Combat machete | 9, 9 | 185 | | d9 +1, reach | d8 +1 |
-| Stun gun | 10, 4 | 250 | | d3 +1, stuns (`ne_sides` 3, `ne_bonus` 1) | d3 +1, stuns |
+| Stun gun | 10, 4 | 250 | | d3 +1, stun (`ne_sides` 3, `ne_bonus` 1) | d3 +1, stun |
 
 The hatchet's head is weight its outline doesn't show, so it gets 3 more sides back to its d8. The stun gun's bulk is
 its battery and grip, not a striking edge, so it keeps its d3. The cells and reach above were measured in the game with
