@@ -1,6 +1,6 @@
 # Player Weapon Sounds and Item Tags Migration
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (planner)
 > **Source:** Direct request (orchestrated): "Player weapon sounds. Per-gun shot sounds (the three pistols and the SMG burst) need a new Expedition Framework feature. Melee sounds by tag wait on the item_tags plan, which also needs the ApplyStats patch."
 > **Parent:** 2611220519-item-sound-walkthrough.md
