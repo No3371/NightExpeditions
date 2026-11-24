@@ -167,9 +167,8 @@ picked:
   Zoh Framework a [rumour line](rumours.md) for customers to say;
 - a boss in `bosses` needs `<id>_rumor` and a name the boss card's title can show.
 
-Those keys are built while the game runs, so lint does not check them, and how they resolve for an id from another
-pack has not been tried. Add an event or a boss, then look at that area's map cards over several days before trusting
-it. An encounter in `fights` has no card and needs none of this.
+Those keys are built while the game runs, so lint does not check them. After adding an event or a boss, look at that
+area's map cards over several days to see its lines show. An encounter in `fights` has no card and needs none of this.
 
 ## Changing what is there
 
