@@ -28,12 +28,10 @@ visit. A visit with a deal ends through one or the other, so with both at 30 abo
   second pointless and Zoh Framework warns about it.
 
 Editing the map is all it takes: `@smalltalk_arrive` and its five lead-ins stay in place, unused while `arrive` is not
-in the map, and `tools/rumour_keys.py` and the in-game self-test read the map. The map needs a Zoh Framework that reads
-this shape; an older one does not, and this story's small talk is then off.
+in the map, and `tools/rumour_keys.py` and the in-game self-test read the map.
 
-Without Zoh Framework, or with an Expedition Framework that does not offer `/ef.rumour`, nothing changes: the cards
-roll at the start of the day as described in [The city hears](reputation.md). Zoh Framework is not a prerequisite of this mod; it finds the story by
-the file.
+Without Zoh Framework nothing changes: the cards roll at the start of the day as described in
+[The city hears](reputation.md). Zoh Framework is not a prerequisite of this mod; it finds the story by the file.
 
 The lines are in `Localization/*.csv` under "Customer rumours", one per card: `rumour_<area>_<slot>_<pick>` (the
 peddler the street talks about and the peddler asking after you are different cards). Before the rumour the customer

@@ -2,7 +2,7 @@ Night Expeditions
 scenes: [];
 uses: ["expedition_framework"];
 smalltalk: { "at": { "done_after_deal": 30, "dismiss_after_deal": 30 } };
-required_verbs: ["ps.entry"];
+required_verbs: ["ps.entry", "ef.rumour"];
 ===
 
 :: Text arguments are keys into Localization/<language>.csv.
@@ -19,9 +19,6 @@ required_verbs: ["ps.entry"];
 :: rumours get told. @smalltalk_arrive and its five lead-ins stay below for it, unused while arrive is not in
 :: the map: without them, adding arrive would mean writing the entry and ten lines of text again.
 :: tools/rumour_keys.py and the in-game self-test read the map, so neither needs changing with it.
-:: required_verbs leaves /ef.rumour out. Listed, or with "*", the story fails to load beside an Expedition
-:: Framework that does not offer the verb; left out, that one line is skipped, *rumour stays ? and nobody says
-:: anything.
 /ps.entry; -> *entry;
 /jump ?, *entry;
 
