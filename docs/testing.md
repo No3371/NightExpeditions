@@ -113,7 +113,7 @@ starts and before the first customer talks: it logs each area's cards and passes
 | 31 Standing cards: Annex sweep at security -50 or less, peddler at black market 50 or more, Sump stranger at lower level 50 or more | Simulated days at 0, at 49 short of each, and at 50 for each faction alone: only that faction's card comes up, in its areas | |
 | 32 With Zoh Framework disabled the cards roll as before | Only in a game started with Zoh Framework disabled: simulated days roll cards, with checks 31 and 34 on the rolled cards. With it enabled this is a `SKIP` | Disabling Zoh Framework, restarting, pressing the button again |
 | 33 With only the Sump unlocked, rumours never name Annex Nine or the Foundry | Simulated days with the Annex and Foundry locked and every standing past 50 | |
-| 34 Cards a day near the old count (Sump 2 at most, Annex and Foundry 3) | Never over the limit on any simulated day; at a standing of 0 the mean is within 0.35 of 1.25 (Sump) and 1.35 (Annex, Foundry) | |
+| 34 Cards a day stay low (Sump 2 at most, Annex and Foundry 3) | Never over the limit on any simulated day; at a standing of 0 the mean is within 0.35 of 1.25 (Sump) and 1.35 (Annex, Foundry) | |
 | 35 The lines read well and the README and these docs are right | Nothing | All of it |
 
 The simulated days stand in for customers, so the tests do not show how many eligible customers talk (the percents), that each
