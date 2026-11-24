@@ -23,6 +23,6 @@ nobody killed adds +0.25 to security once at the end of the night. Enforcers rar
 
 Combat never names an item. Add `{"item_stats": {"my_taser": {"tags": ["non_lethal"]}}}` in that pack's own data
 (an item the game doesn't type as a melee weapon also needs `melee`; its die and bonus come from its facts, see
-[Melee weapons](melee.md)), and its hits knock people out: no change to NER or the framework. NER does
+[Melee weapons](melee.md)), and its hits knock people out: no change to Night Expeditions or the framework. Night Expeditions does
 the same for `tazer`, `stun_baton` and `stun_gun`; Gunsmith Expansion's `gsx_ll_pistol` and `gsx_riot_gun` already work
 this way.

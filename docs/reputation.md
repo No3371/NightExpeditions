@@ -1,7 +1,7 @@
 # The city hears
 
 At the end of every night, knocked out or not, what you did there can reach the city's factions and move your
-reputation with them, the same reputation the game's own events, trades and perks use. NER moves these:
+reputation with them, the same reputation the game's own events, trades and perks use. Night Expeditions moves these:
 
 | What you did that night | Faction | Amount |
 |---|---|---|

@@ -29,7 +29,7 @@ fictional melee item tagged `non_lethal` but not `stun`, standing in for another
 reach 5, price 300, read as d6 +2): careful, Kade is beaten
 at least once and `memory.rival_soft` ends at 1; greedy, a soft takedown books security gain (at least 1, at most
 200); the finisher bot, which kills what it downs, keeps security's gain within the budget.
-The next eight use the row keys `game`, `days`, `intel` and `expect` (see the framework's [testing docs](../../ExpeditionFramework/docs/testing.md)). Two Annex rows
+The next eight use the row keys `game`, `days`, `intel` and `expect`, or `memory.expect` (see the framework's [testing docs](../../ExpeditionFramework/docs/testing.md)). Two Annex rows
 set security and the black market to 80 and to -80 and roll the map cards: at 80 the black market's card shows and
 security's never does, at -80 the other way round, and the boss and rooms forecasts show at least once; the in-run
 standing reads past 50 are played but not asserted. A carried Sump row at lower-level 150 shows the lower level's card and never books a
@@ -73,7 +73,7 @@ dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 40
 python ../NightExpeditions/tools/matched.py ../NightExpeditions/sim.json run.txt
 ```
 
-`python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in both
+`python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in all three
 languages, that each moment has its five lead-ins, and that the story and the in-game self-test count the same five;
 lint cannot, since the keys are built when the story runs. Its second line prints the small-talk setting it read from
 the story header, such as `done_after_deal 30%, dismiss_after_deal 30%`.
@@ -107,7 +107,7 @@ starts and before the first customer talks: it logs each area's cards and passes
 
 | Check | What the buttons do | Still by hand |
 |---|---|---|
-| 28 Story loads: 0 scenes, uses `expedition_framework`, verbs `ef.rumour` and `ef.tell`, small talk `done_after_deal 60%, dismiss_after_deal 60%` (or whatever the header's `at` map says), no warnings | Reads Zoh Framework's registry for the small talk, `uses` and verbs, checks that every moment in it has an entry and that moments and percents are the ones in the header of the installed `ZohFramework/main.zoh`, and says whether rumours need a deal; checks the load line and that no warning has named this mod since it was enabled. The load line is a `SKIP` when Zoh Framework registered the story before this mod was enabled | |
+| 28 Story loads: 0 scenes, uses `expedition_framework`, verbs `ef.rumour` and `ef.tell`, small talk `done_after_deal 30%, dismiss_after_deal 30%` (or whatever the header's `at` map says), no warnings | Reads Zoh Framework's registry for the small talk, `uses` and verbs, checks that every moment in it has an entry and that moments and percents are the ones in the header of the installed `ZohFramework/main.zoh`, and says whether rumours need a deal; checks the load line and that no warning has named this mod since it was enabled. The load line is a `SKIP` when Zoh Framework registered the story before this mod was enabled | |
 | 29 A new day: no cards at the roll, a talking customer gives a lead-in and one rumour, the card is on the map, later customers say nothing | Simulated days: the roll puts up nothing, each talk is one of the moment's five lead-ins and one line with text, the card that comes up is the area, slot and pick the line names, and nobody talks once the rumours are spent. Every line and lead-in has text in the current language. The second button checks the real day's roll | Watching one real customer say it, and the other language |
 | 30 Every moment the header offers occurs, each with one lead-in and one rumour, and the lead-ins vary | Each offered moment's entry tells rumours over the simulated days, and every one of its five lead-ins is said at least once | That real visits reach each moment (after a deal, and on the way out after a deal with business left open), and that a customer you made no deal with says nothing; the visit side is Zoh Framework's |
 | 31 Standing cards: Annex sweep at security -50 or less, peddler at black market 50 or more, Sump stranger at lower level 50 or more | Simulated days at 0, at 49 short of each, and at 50 for each faction alone: only that faction's card comes up, in its areas | |

@@ -1,11 +1,11 @@
-# Extending and patching NER
+# Extending and patching Night Expeditions
 
 Another mod can add to these nights or change them without editing this one. It ships its own
-`ExpeditionFramework/main.json`, which makes it a pack, and reaches into NER through the Expedition Framework. This page
-shows the ways in, with NER's own ids. The framework's [Packs](../../ExpeditionFramework/docs/packs.md) page is the
+`ExpeditionFramework/main.json`, which makes it a pack, and reaches into Night Expeditions through the Expedition Framework. This page
+shows the ways in, with Night Expeditions' own ids. The framework's [Packs](../../ExpeditionFramework/docs/packs.md) page is the
 reference for everything used here.
 
-NER's pack id is `night_expeditions`. From another pack, every NER definition is written with it:
+Night Expeditions' pack id is `night_expeditions`. From another pack, every Night Expeditions definition is written with it:
 `night_expeditions:ne_enemy_looter`.
 
 ## Which way in
@@ -13,13 +13,13 @@ NER's pack id is `night_expeditions`. From another pack, every NER definition is
 | You want to | Use |
 |---|---|
 | Give an item from your mod its melee numbers or make it non-lethal | `item_stats` in your own pack |
-| Add your items to NER's loot | A `patch` that adds to a loot table |
+| Add your items to Night Expeditions' loot | A `patch` that adds to a loot table |
 | Add an enemy, a fight or a room event to the Sump, Annex or Foundry | Define it in your pack, then `patch` the area's pools |
 | Retune a number, an enemy or a check | A `patch` with `set` or `replace` |
 | Take something out | A `patch` with `remove` |
-| Add a fourth destination that plays like these | An area that extends NER's `night_area` template |
+| Add a fourth destination that plays like these | An area that extends Night Expeditions' `night_area` template |
 
-## A pack beside NER
+## A pack beside Night Expeditions
 
 ```
 MyMod/
@@ -31,9 +31,9 @@ MyMod/
     en.csv
 ```
 
-The game lists a mod only if it ships a DLL with an IMod class, so a data-only pack still needs one; NER's own
-`src/ModEntry.cs` is that and little else. Your mod does not have to name NER or the framework as a prerequisite: a
-patch for a pack that isn't installed is skipped. To keep NER-only definitions out of the way when NER is absent, put
+The game lists a mod only if it ships a DLL with an IMod class, so a data-only pack still needs one; Night Expeditions' own
+`src/ModEntry.cs` is that and little else. Your mod does not have to name Night Expeditions or the framework as a prerequisite: a
+patch for a pack that isn't installed is skipped. To keep Night Expeditions-only definitions out of the way when Night Expeditions is absent, put
 them in their own file:
 
 ```json
@@ -44,7 +44,7 @@ them in their own file:
 }
 ```
 
-Mod-list order does not matter for reaching NER, because every pack is read before any is compiled. It matters only
+Mod-list order does not matter for reaching Night Expeditions, because every pack is read before any is compiled. It matters only
 when two mods patch the same thing: the later one wins.
 
 ## Items: no patch needed
@@ -65,7 +65,7 @@ when two mods patch the same thing: the later one wins.
 - The `non_lethal` tag makes a gun, a round or a melee weapon knock people out. See
   [Non-lethal takedowns](non-lethal.md).
 - The `makeshift` tag takes 1 off a melee weapon's hit bonus.
-- The framework's `cut` tag makes a melee weapon's hits slash in NER; every other melee hit is a punch. See
+- The framework's `cut` tag makes a melee weapon's hits slash in Night Expeditions; every other melee hit is a punch. See
   [Melee weapons](melee.md).
 
 ## Adding to loot
@@ -93,7 +93,7 @@ id loads, and in the game gives nothing and logs `Unknown item id` once.
 ## Adding an enemy or a fight
 
 Define the enemy and an encounter in your pack, then add the encounter to an area's `fights` pool. What a patch adds is
-compiled as part of NER, so a plain id in it means NER's. Write your own with your pack id.
+compiled as part of Night Expeditions, so a plain id in it means Night Expeditions'. Write your own with your pack id.
 
 ```json
 {
@@ -123,15 +123,15 @@ compiled as part of NER, so a plain id in it means NER's. Write your own with yo
 }
 ```
 
-That enemy is NER's looter with other numbers: the fields are the ones `ne_enemy_looter` has in `enemies.json`. Copy
-the NER enemy nearest to yours and change it. NER's behaviors (`melee`, `ranged`, `person_melee`, `person_ranged`,
+That enemy is Night Expeditions' looter with other numbers: the fields are the ones `ne_enemy_looter` has in `enemies.json`. Copy
+the Night Expeditions enemy nearest to yours and change it. Night Expeditions' behaviors (`melee`, `ranged`, `person_melee`, `person_ranged`,
 their `_boss` and `hurt_` forms) and intents are in `combat.json`. The name key (`my_enemy_smuggler`) and any other
 text key go in your own `Localization/*.csv`.
 
-NER's intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot one tagged
+Night Expeditions' intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot one tagged
 `single_shot`, and when none has the tag any of them will do. The line shown is the attack's `hit` or `miss` key (a heavy blow or aimed shot that lands, and a
-miss into cover, get NER's own line instead). NER's
-line looks the key up in NER's pack unless it names one, so write `"my_mod:my_smuggler_hit"`. The sound follows the
+miss into cover, get Night Expeditions' own line instead). Night Expeditions'
+line looks the key up in Night Expeditions' pack unless it names one, so write `"my_mod:my_smuggler_hit"`. The sound follows the
 tags: `full_auto` a burst; `projectile`, `beam` or `spray` a shot; then on a hit `cut` a slash and `blunt` a punch, on a
 miss a whoosh (a hammer smash for a `heavy` blunt blow); anything else a thud on a hit and nothing on a miss. The
 attack's own `sound`, `hit_sound` or `miss_sound` comes before all of that. An enemy without `attacks` uses the lines
@@ -152,7 +152,7 @@ Each area's pools, in `areas.json`:
 
 An event goes in the same way: define it in your pack and add it to an area's `events` pool.
 [Rooms and events](../../ExpeditionFramework/docs/rooms-events.md) and [Actions](../../ExpeditionFramework/docs/actions.md)
-describe the format, and NER's `events.json` has nineteen to copy from (`locker` is a short one).
+describe the format, and Night Expeditions' `events.json` has nineteen to copy from (`locker` is a short one).
 
 ```json
 "patch": [
@@ -205,7 +205,7 @@ An area that changes its `floors` should set its `intel_max` with it: half the r
 the floors plus the final room.
 
 To add a kit to every area, as in the last line above, define the kit in your pack: its actions then show beside
-NER's own in all three places.
+Night Expeditions' own in all three places.
 
 ## A new destination
 
@@ -230,8 +230,8 @@ An area in your own pack can build on the template the three share:
 ```
 
 This is the largest step and the least certain one. `ne_foundry` in `areas.json` is the model: an area needs every
-var and every pool the template's rooms and intel read, and the template's rooms, kits and text keys are NER's, so
-they resolve inside NER rather than in your pack. Expect to work through lint's reports. `area_no` is what
+var and every pool the template's rooms and intel read, and the template's rooms, kits and text keys are Night Expeditions', so
+they resolve inside Night Expeditions rather than in your pack. Expect to work through lint's reports. `area_no` is what
 `memory.rep_last_area` stores (1 Sump, 2 Annex, 3 Foundry), and the turf vars (`turf_lower`, `turf_security`,
 `turf_upper`) and `rival_turf` decide whether [the city hears](reputation.md) more easily here and whether
 [Kade](rival.md) can turn up. Extending a template replaces whole keys with no deep merge: giving your area its own
@@ -239,8 +239,8 @@ they resolve inside NER rather than in your pack. Expect to work through lint's 
 
 ## Text
 
-Your pack's text keys are looked up in your mod's `Localization/*.csv`; NER's are written
-`night_expeditions:ne_key`. Text is not a patchable kind, so a mod cannot reword NER's lines through `patch`.
+Your pack's text keys are looked up in your mod's `Localization/*.csv`; Night Expeditions' are written
+`night_expeditions:ne_key`. Text is not a patchable kind, so a mod cannot reword Night Expeditions' lines through `patch`.
 It can point a definition at its own key instead:
 
 ```json
@@ -249,9 +249,9 @@ It can point a definition at its own key instead:
 
 ## Memory
 
-NER keeps its save memory under its own pack: the ledger totals (`memory.ledger_*`), Kade (`memory.rival_*`) and the
+Night Expeditions keeps its save memory under its own pack: the ledger totals (`memory.ledger_*`), Kade (`memory.rival_*`) and the
 weekly reputation budget (`memory.rep_*`), each listed on its page. Another pack reads them as
-`memory.night_expeditions.NAME`. They can be read but not written from another pack, and they read 0 when NER is not installed.
+`memory.night_expeditions.NAME`. They can be read but not written from another pack, and they read 0 when Night Expeditions is not installed.
 
 ## Checking it
 
@@ -262,10 +262,10 @@ dotnet run -c Release --project tools/EfSim -- lint ../MyMod --strict --mod nigh
 ```
 
 Lint loads only the framework and your pack. `--mod night_expeditions` makes it read the files that require
-NER, but it checks them against nothing from NER, so it finds mistakes in your own definitions and none in your
+Night Expeditions, but it checks them against nothing from Night Expeditions, so it finds mistakes in your own definitions and none in your
 patches. The patches are checked when the game loads them, and the rule there is strict: if any patch of yours would
-leave a problem anywhere, all your patches are dropped and your pack adds no areas, while NER loads as written. After
+leave a problem anywhere, all your patches are dropped and your pack adds no areas, while Night Expeditions loads as written. After
 enabling your mod, read `Player.log` for the framework's report before judging anything by play.
 
-To see what a change does to the odds, apply it to a copy of NER and run the copy through `ef-sim` as in
+To see what a change does to the odds, apply it to a copy of Night Expeditions and run the copy through `ef-sim` as in
 [Testing](testing.md); [Balance](balance.md) has the numbers to compare against.

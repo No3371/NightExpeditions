@@ -12,9 +12,9 @@ gets numbers too. The model is four `values` in `rules.json`:
 | `melee_reach` | +1 when rushing in with a reach of 6 or more | Rushing in costs 2 to hit; a long weapon gets 1 of it back |
 
 `purposes` counts the game's other main uses: a crowbar is also a tool, a kitchen knife also a household good, a box
-cutter both. `makeshift` is a tag NER gives the glass shiv and the lead pipe, the game's makeshift junk weapons; the game
+cutter both. `makeshift` is a tag Night Expeditions gives the glass shiv and the lead pipe, the game's makeshift junk weapons; the game
 reports that grade under no tag or fact. Contraband (stun baton) and the stun gun's midline grade cost nothing. Stun
-weapons carry the framework's `stun` tag and NER's `non_lethal` tag.
+weapons carry the framework's `stun` tag and Night Expeditions' `non_lethal` tag.
 
 A blow that lands sounds like the weapon. A cutting one (the framework's `cut` tag: knives, machete, cleaver, hatchet,
 box cutter, glass shiv) slashes, with one of two slashes picked each hit, as an enemy's cut does. Every other hit, fists
@@ -31,7 +31,7 @@ says nothing about whether anyone chose it. A bonus can't switch itself on eithe
 which is also a real bonus; so `ne_sides` switches both. When two melee weapons are in hand, the one with the higher die
 plus bonus swings, as before.
 
-| Weapon | Cells, reach | Price | Other uses | NER | Framework's table |
+| Weapon | Cells, reach | Price | Other uses | This mod | Framework's table |
 |---|---|---|---|---|---|
 | Glass shiv | 3, 3 | 8 | makeshift | d3 -1 | d3 +0 |
 | Box cutter | 4, 4 | 28 | tool, household | d4 -2 | d3 +0 |

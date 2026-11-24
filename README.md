@@ -62,7 +62,7 @@ Optional:
   show on the map.
 - Gunsmith Expansion's guns, ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
 
-The text is in English, Japanese and Chinese. Status: 1.0.0, for game version 0.46.
+The text is in English, Japanese and Chinese. Status: 1.0.1, for game version 0.46.
 
 If you would rather know the odds than find them out, every rule and number is in the docs below.
 
@@ -122,6 +122,6 @@ Building on it from another mod:
 
 | Doc | Covers |
 |---|---|
-| [Extending and patching NER](docs/extending.md) | Adding items, loot, enemies, events and areas from another pack, and patching NER's numbers |
+| [Extending and patching Night Expeditions](docs/extending.md) | Adding items, loot, enemies, events and areas from another pack, and patching Night Expeditions' numbers |
 
 For the pack format itself, see the Expedition Framework's [documentation](../ExpeditionFramework/docs/README.md).

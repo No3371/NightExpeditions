@@ -3,7 +3,7 @@
 Reads ExpeditionFramework/areas.json (comments stripped), takes every intel slot with "told": true from the
 template each area extends (or the area's own intel), and for every pick in that slot's pool of that area builds
 rumour_<area>_<slot>_<pick>, the key template ZohFramework/main.zoh passes to /ef.rumour. Those keys and the lead-ins,
-rumour_lead_<moment>_1 to _N, must exist in Localization/en.csv and zh.csv. Lint cannot do this: the keys are built
+rumour_lead_<moment>_1 to _N, must exist in Localization/en.csv, zh.csv and jp.csv. Lint cannot do this: the keys are built
 at run time, like the ne_forecast_{run.$pick}_* keys.
 
 The number of lead-ins per moment is written in three places that nothing else ties together: here, the /rand roll
@@ -95,7 +95,7 @@ def main():
     want = expected(load_json(ROOT / "ExpeditionFramework" / "areas.json"))
     missing = {}
     unsaid = {}
-    for lang in ("en", "zh"):
+    for lang in ("en", "zh", "jp"):
         have = csv_keys(ROOT / "Localization" / f"{lang}.csv")
         gone = sorted(want - have)
         if gone:

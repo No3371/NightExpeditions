@@ -39,5 +39,5 @@ The lines are in `Localization/*.csv` under "Customer rumours", one per card: `r
 peddler the street talks about and the peddler asking after you are different cards). Before the rumour the customer
 says a lead-in, one of five per moment picked at random: `rumour_lead_<moment>_1` to `_5`, with `arrive`, `done` or
 `dismiss` for the moment. A new pool entry needs its line: `python tools/rumour_keys.py` lists what is missing. Another
-lead-in needs its line in both languages, the `/rand 1, 6;` of all three entries in `ZohFramework/main.zoh` raised, and the
+lead-in needs its line in all three languages, the `/rand 1, 6;` of all three entries in `ZohFramework/main.zoh` raised, and the
 count in `tools/rumour_keys.py` and `src/SelfTest.cs`; the script fails when they disagree.
