@@ -25,4 +25,5 @@ Combat never names an item. Add `{"item_stats": {"my_taser": {"tags": ["non_leth
 (an item the game doesn't type as a melee weapon also needs `melee`; its die and bonus come from its facts, see
 [Melee weapons](melee.md)), and its hits knock people out: no change to Night Expeditions or the framework. Night Expeditions does
 the same for `tazer`, `stun_baton` and `stun_gun`; Gunsmith Expansion's `gsx_ll_pistol` and `gsx_riot_gun` already work
-this way.
+this way. A gun tagged `non_lethal` loads only rounds tagged `non_lethal`; add `soft_shells` as well for a gun that
+should load any round of its caliber and fire it soft, as the riot gun does.

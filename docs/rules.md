@@ -21,8 +21,10 @@ Rules of a night that no other page covers.
   turns red) and 2 higher at a quarter or less, 5% a step. The odds on the button include it.
 - Rushing in costs 2 to hit, or 1 with a long weapon (see [Melee weapons](melee.md)).
 - A soft round takes armor off first and then halves what is left (see [Non-lethal takedowns](non-lethal.md)).
-- A gun tagged `non_lethal` fires soft rounds whatever it is loaded with. With Gunsmith Expansion installed, that is its
-  less-lethal pistol and riot gun, even after the conversion kit, which data can't see.
+- A gun tagged `non_lethal` loads only non-lethal rounds. With Gunsmith Expansion installed, that is its less-lethal
+  pistol, which takes the game's non-lethal 10mm. Its riot gun is the exception: no rubber 12 gauge exists, so it
+  loads any 12 gauge and fires it soft (tag `soft_shells`). After the conversion kit both are live guns and take any
+  rounds.
 - Each shot has a 5% chance to wear the gun one condition step (good to fair, say), never below poor. Its stats and
   value drop with it, as in the game.
 - Each enemy fights with its own weapons. A heavy blow uses its heaviest one when it has one, an aimed shot its

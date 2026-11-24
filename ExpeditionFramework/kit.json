@@ -13,7 +13,7 @@
       "group": "supplies",
       "uses": {
         "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2,
-        "with": { "select": "#ammo", "where": { "fits": true } }
+        "with": { "select": "#ammo", "where": [ { "fits": true }, "!item.#non_lethal || item.#soft_shells || with.#non_lethal" ] }
       },
       "when": "item.loaded < item.capacity || with.kind != item.round_kind",
       "do": [
@@ -185,7 +185,7 @@
           { "for_items": {
             "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2,
             "do": [ { "pick_item": {
-              "as": "with", "select": "#ammo", "where": { "fits": true }, "order": "with.kind != 0",
+              "as": "with", "select": "#ammo", "where": [ { "fits": true }, "!item.#non_lethal || item.#soft_shells || with.#non_lethal" ], "order": "with.kind != 0",
               "do": [
                 { "load_gun": {} },
                 { "say": { "text": "ne_mag_start", "args": ["item.name", "item.loaded", "with.name"] } }

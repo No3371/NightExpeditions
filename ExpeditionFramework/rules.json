@@ -25,6 +25,9 @@
   // NER's own stun weapons count as non-lethal through the same tag any pack can give its items
   // (item_stats tags add up across packs). Combat logic only ever reads tags, never item ids.
   // revolver picks the cylinder reload sound (kit.json reload).
+  // A gun tagged non_lethal loads only non_lethal rounds (kit.json reload and the night's first load); soft_shells lets one
+  // load any round of its caliber and fire it soft instead. No rubber 12 gauge exists, so the Riotbreaker needs it or it
+  // never fires. A converted Gunsmith gun reads without non_lethal (the framework drops it), so it loads and fires live.
   // makeshift marks the game's MAKESHIFT/JUNK grade, which the game reports to no tag or fact. ne_sides (with ne_bonus)
   // replaces the melee model's numbers; ne_sides_adj and ne_bonus_adj add to them. See docs/melee.md.
   "item_stats": {
@@ -36,6 +39,7 @@
     "hatchet": { "ne_sides_adj": 3 },
     "revolver": { "tags": ["revolver"] },
     "gsx_snub_revolver": { "tags": ["revolver"] },
+    "gsx_riot_gun": { "tags": ["soft_shells"] },
     // sound is what the shoot action plays for the gun ("sound": "item"). Each of the game's pistols keeps one shot and
     // the SMGs fire a burst; other guns keep the game's. Melee sounds follow the blow's outcome (swing_hit, combat.json).
     "printed_gun": { "sound": "night_expeditions:pistol_9mm" },
