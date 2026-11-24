@@ -149,7 +149,7 @@
       // these three were not there; on a day one applies, its roll comes first and the later slots draw different
       // numbers.
       //
-      // Every slot is told: with ZoH Framework installed, Stories/main.zoh hands the cards out through customers' small
+      // Every slot is told: with Zoh Framework installed, ZohFramework/main.zoh hands the cards out through customers' small
       // talk instead of the day's roll (same budget, same intel_max, same counters); without it the day's roll puts
       // them up. The city cards are told too: "security is sweeping the Annex" is exactly what a customer would pass on.
       "intel": [

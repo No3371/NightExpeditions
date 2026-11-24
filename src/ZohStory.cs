@@ -5,9 +5,9 @@ using System.Reflection;
 
 namespace NightExpeditions
 {
-    // What the self-test needs from ZoH Framework, reached by reflection: this mod has no reference to it, because the
-    // story works by its file alone and ZoH Framework may not be installed. Every type is named by a literal and looked up
-    // in a straight line, which is the form the game's mod scanner can follow. Each call throws when ZoH Framework is
+    // What the self-test needs from Zoh Framework, reached by reflection: this mod has no reference to it, because the
+    // story works by its file alone and Zoh Framework may not be installed. Every type is named by a literal and looked up
+    // in a straight line, which is the form the game's mod scanner can follow. Each call throws when Zoh Framework is
     // missing or has changed shape; the self-test reports that as a failed check.
     internal static class ZohStory
     {
@@ -26,7 +26,7 @@ namespace NightExpeditions
 
         public sealed class Offer
         {
-            /// <summary>The names of the header's "at" map that are on, in ZoH Framework's order.</summary>
+            /// <summary>The names of the header's "at" map that are on, in Zoh Framework's order.</summary>
             public List<string> At = new List<string>();
             /// <summary>The percent of each name in At.</summary>
             public Dictionary<string, int> Percent = new Dictionary<string, int>();
@@ -119,7 +119,7 @@ namespace NightExpeditions
             FieldInfo text = Type.GetType("ZohFramework.SceneStep, ZohFramework", true).GetField("Text", Any);
             if (talkPump == null || next == null || stepKind == null || text == null)
             {
-                throw new InvalidOperationException("ZoH Framework has no StoryRegistry.TalkPump, ScenePump.Next or SceneStep.Kind/Text");
+                throw new InvalidOperationException("Zoh Framework has no StoryRegistry.TalkPump, ScenePump.Next or SceneStep.Kind/Text");
             }
             stepText = text;
         }

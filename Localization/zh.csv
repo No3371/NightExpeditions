@@ -912,7 +912,7 @@ ne_event_stranger_hear,听听对方怎么说
 ne_event_stranger_hear_info,对方清楚前头的虚实
 ne_event_stranger_known_room,“前头那间屋里有{0}，给你提个醒。”
 ne_event_stranger_known_boss,“今晚最里头是{0}坐镇，你多加小心。”
-# Customer rumours: ZoH Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
+# Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,一宿没怎么睡。整栋楼吵吵嚷嚷的。
 rumour_lead_arrive_2,今儿在水站足足排了一个钟头。那帮人嘴是真闲不住啊。
 rumour_lead_arrive_3,哎哟我这腿。不好意思啊，刚连轴转了十个钟头，脑子都是木的。

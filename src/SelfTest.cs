@@ -23,9 +23,9 @@ namespace NightExpeditions
         private const string RollButton = "Night Expeditions: check today's roll";
 
         private const string Provider = "expedition_framework";
-        private const string StoryFile = "Stories/main.zoh";
+        private const string StoryFile = "ZohFramework/main.zoh";
         private static readonly string[] Moments = { "arrive", "done", "dismiss" };
-        // A moment named with this ending in the header's "at" map runs the plain moment's entry, and ZoH Framework
+        // A moment named with this ending in the header's "at" map runs the plain moment's entry, and Zoh Framework
         // lets it talk only after a deal with the customer.
         private const string AfterDealSuffix = "_after_deal";
         private static readonly string[] Verbs = { "ef.rumour", "ef.tell" };
@@ -54,7 +54,7 @@ namespace NightExpeditions
         private const double Past = 50;
         private const double Short = 49;
 
-        // The moments whose entries the story header's "at" map uses, as ZoH Framework registered it, with done_after_deal
+        // The moments whose entries the story header's "at" map uses, as Zoh Framework registered it, with done_after_deal
         // and dismiss_after_deal counted as done and dismiss. The simulated days talk at these and no others, so the test
         // follows the header instead of failing when the map is edited. The percents play no part in those days: every
         // talk is run, which is how each entry gets heard often enough to check.
@@ -143,13 +143,13 @@ namespace NightExpeditions
             }
         }
 
-        // ---- 28: what ZoH Framework made of the story.
+        // ---- 28: what Zoh Framework made of the story.
 
         private static void CheckStory()
         {
             if (!ZohStory.Running)
             {
-                Skip("28", "the story is registered with its small talk and verbs", "ZoH Framework is not running");
+                Skip("28", "the story is registered with its small talk and verbs", "Zoh Framework is not running");
                 return;
             }
             ZohStory.Offer offer = null;
@@ -179,7 +179,7 @@ namespace NightExpeditions
                 List<string> uses = ZohStory.Uses(ModEntry.ModId);
                 if (uses == null)
                 {
-                    return "the story is not registered with ZoH Framework";
+                    return "the story is not registered with Zoh Framework";
                 }
                 List<string> verbs = ZohStory.Verbs(ModEntry.ModId) ?? new List<string>();
                 return uses.SequenceEqual(new[] { Provider }) && Verbs.All(verbs.Contains) ? null
@@ -190,7 +190,7 @@ namespace NightExpeditions
             string loaded = lines.Select(l => l.Text).LastOrDefault(t => t.Contains("Story mod " + ModEntry.ModId + ": ") && t.Contains(" scenes"));
             if (loaded == null)
             {
-                Skip("28", "the load log line", "ZoH Framework registered the story before this mod was enabled, so the line was not seen; the two checks above read the same facts");
+                Skip("28", "the load log line", "Zoh Framework registered the story before this mod was enabled, so the line was not seen; the two checks above read the same facts");
             }
             else
             {
@@ -252,7 +252,7 @@ namespace NightExpeditions
             return conditional == 0 ? "rumours at any time" : conditional == at.Count ? "rumours only after a deal" : "some rumours only after a deal";
         }
 
-        // ZoH Framework's wording for a small-talk setting, repeated because the load line is compared as text.
+        // Zoh Framework's wording for a small-talk setting, repeated because the load line is compared as text.
         private static string Describe(ZohStory.Offer offer)
         {
             return string.Join(", ", offer.At.Select(name => name + " " + offer.Percent[name] + "%"));
@@ -315,16 +315,16 @@ namespace NightExpeditions
                     List<string> unheard = offered.SelectMany(LeadKeys).Where(key => !all.Leads.Contains(key)).ToList();
                     Report("30", $"each of those moments opens with every one of its {LeadIns} lead-ins over the simulated days", unheard.Count == 0,
                         "never said: " + string.Join(", ", unheard));
-                    Skip("32", "without ZoH Framework the cards roll with the day", "ZoH Framework is running; disable it in the Mods menu, restart the game and press this button again");
+                    Skip("32", "without Zoh Framework the cards roll with the day", "Zoh Framework is running; disable it in the Mods menu, restart the game and press this button again");
                 }
                 else
                 {
-                    Skip("29", "customers tell the rumours", "ZoH Framework is not running");
-                    Skip("30", "each moment's entry tells rumours", "ZoH Framework is not running");
+                    Skip("29", "customers tell the rumours", "Zoh Framework is not running");
+                    Skip("30", "each moment's entry tells rumours", "Zoh Framework is not running");
                     int rolled = plain.Total.Values.Sum();
-                    Report("32", $"without ZoH Framework the cards roll with the day ({rolled} cards in {BaselineDays} simulated days)", rolled > 0,
+                    Report("32", $"without Zoh Framework the cards roll with the day ({rolled} cards in {BaselineDays} simulated days)", rolled > 0,
                         "no card came up (was \"Expeditions: claim intel\" pressed this session?)");
-                    Skip("33", "with only the first area unlocked no rumour names the others", "ZoH Framework is not running");
+                    Skip("33", "with only the first area unlocked no rumour names the others", "Zoh Framework is not running");
                 }
                 CheckCounts(pack, standing != null && open, plain, all);
             }
@@ -564,7 +564,7 @@ namespace NightExpeditions
 
         // ---- The second button: the real day.
 
-        // Pressed after a new day starts and before the first customer talks: with ZoH Framework telling the rumours, the
+        // Pressed after a new day starts and before the first customer talks: with Zoh Framework telling the rumours, the
         // day's roll must have put none of this pack's cards on the map. Changes nothing.
         private static void CheckTodaysRoll()
         {
@@ -591,7 +591,7 @@ namespace NightExpeditions
             }
             if (!ZohStory.Running)
             {
-                Skip("29", name, "ZoH Framework is not running, so the cards roll with the day");
+                Skip("29", name, "Zoh Framework is not running, so the cards roll with the day");
             }
             else if (rolled.Count == 0)
             {

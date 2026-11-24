@@ -27,11 +27,11 @@
       <Localization Include="Localization\*.csv" />
       <Packs Include="ExpeditionFramework\*.json" />
       <Art Include="Textures\Items\*.png" />
-      <Stories Include="Stories\*.zoh" />
+      <Stories Include="ZohFramework\*.zoh" />
       <Sounds Include="Sounds\*.ogg" />
     </ItemGroup>
     <Copy SourceFiles="$(TargetPath);manifest.xml" DestinationFolder="$(InstallDir)" />
-    <Copy SourceFiles="@(Stories)" DestinationFolder="$(InstallDir)Stories\" />
+    <Copy SourceFiles="@(Stories)" DestinationFolder="$(InstallDir)ZohFramework\" />
     <Copy SourceFiles="@(Localization)" DestinationFolder="$(InstallDir)Localization\" />
     <Copy SourceFiles="@(Packs)" DestinationFolder="$(InstallDir)ExpeditionFramework\" />
     <Copy SourceFiles="@(Art)" DestinationFolder="$(InstallDir)Textures\Items\" />

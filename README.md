@@ -38,7 +38,7 @@ which until you are standing in front of them, unless someone tells you first.
   score, and he will find you again.
 - **The city hears.** Word of what you did down there gets around, to the people it helped and the people it cost.
   Your standing with them changes how you are met next time, and who is waiting for you.
-- **Your customers talk.** With ZoH Framework installed, the people you trade with pass on what they have heard:
+- **Your customers talk.** With Zoh Framework installed, the people you trade with pass on what they have heard:
   who is holding the bottom of the Annex tonight, what was left behind in the Sump. Listen before you pack.
 
 ## Before you go
@@ -58,7 +58,7 @@ which until you are standing in front of them, unless someone tells you first.
 
 Optional:
 
-- [ZoH Framework](../ZohFramework/README.md) lets customers tell you the night's rumours. Without it, they simply
+- [Zoh Framework](../ZohFramework/README.md) lets customers tell you the night's rumours. Without it, they simply
   show on the map.
 - Gunsmith Expansion's guns, ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
 
@@ -90,7 +90,7 @@ builds it and installs the mod to the game's `Mods/NightExpeditions` folder.
 | `loot.json` | Loot tables |
 | `events.json` | Room events and the peddler |
 | `areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
-| `Stories/main.zoh` | The ZoH Framework story: ordinary customers pass on the pack's intel as small talk |
+| `ZohFramework/main.zoh` | The Zoh Framework story: ordinary customers pass on the pack's intel as small talk |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |
 | `Sounds/*.ogg` | Each area's loops and far-off noises, and the sounds of a fight. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
 | `sim.json` | The simulator's kits, players and rows (see [Testing](docs/testing.md)) |
@@ -107,7 +107,7 @@ How each system works, with its data keys and save memory:
 | [Melee weapons](docs/melee.md) | The melee model's four values, curated overrides, the weapon table |
 | [Non-lethal takedowns](docs/non-lethal.md) | Soft hits, the choice after a fight, making another pack's item non-lethal |
 | [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
-| [Customer rumours](docs/rumours.md) | Telling intel through ZoH small talk, the `at` map, rumour and lead-in lines |
+| [Customer rumours](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumour and lead-in lines |
 | [Set pieces](docs/set-pieces.md) | The Sump's dry ledge, rising water and rat warren |
 | [Other rules](docs/rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, Gunsmith loot |
 

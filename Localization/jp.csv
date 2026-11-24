@@ -912,7 +912,7 @@ ne_event_stranger_hear,話を聞く
 ne_event_stranger_hear_info,この先の状況を知っているようだ
 ne_event_stranger_known_room,「隣の部屋に{0}がある。耳に入れておこうと思ってな」
 ne_event_stranger_known_boss,「一番奥の部屋は{0}が陣取ってる。気をつけて行きな」
-# Customer rumours: ZoH Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
+# Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,ほとんど寝てなくてさ。アパートの連中が夜通し喋ってて。
 rumour_lead_arrive_2,給水所の列で1時間だぜ。みんなよくあんなに喋ることがあるよな。
 rumour_lead_arrive_3,ああ、足が棒だ。悪いね、10時間シフト明けで頭が回ってないんだ。

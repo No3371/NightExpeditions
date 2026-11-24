@@ -912,7 +912,7 @@ ne_event_stranger_hear,Hear what they've got
 ne_event_stranger_hear_info,They've scouted the rooms ahead
 ne_event_stranger_known_room,"""Keep your eyes peeled one door down—there's {0} waiting."""
 ne_event_stranger_known_boss,"""{0} is holding the back room tonight. Watch your step."""
-# Customer rumours: ZoH Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
+# Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,Barely slept. Whole building was up talking.
 rumour_lead_arrive_2,"Hour in the water line today. People just don't shut up, you know?"
 rumour_lead_arrive_3,"God, my feet. Sorry, just came off a ten-hour shift—brain's fried."

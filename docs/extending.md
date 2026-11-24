@@ -164,7 +164,7 @@ The `events` and `bosses` pools also feed the map's cards, and those cards build
 picked:
 
 - an event in `events` needs `ne_forecast_<id>_title`, `ne_forecast_<id>_desc` and `ne_forecast_<id>_help`, and with
-  ZoH Framework a [rumour line](rumours.md) for customers to say;
+  Zoh Framework a [rumour line](rumours.md) for customers to say;
 - a boss in `bosses` needs `<id>_rumor` and a name the boss card's title can show.
 
 Those keys are built while the game runs, so lint does not check them, and how they resolve for an id from another
