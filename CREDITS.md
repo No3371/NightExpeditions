@@ -20,6 +20,7 @@ repository; the built mod has them.
 | `pistol_cock.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-pistol-cock-6014/ |
 | `pistol_9mm.ogg`, `pistol_shot.ogg`, `pistol_1911.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-9mm-pistol-shoot-short-reverb-7152/<br>https://pixabay.com/sound-effects/film-special-effects-single-pistol-gunshot-33-37187/<br>https://pixabay.com/sound-effects/film-special-effects-perdition-1911-pistol-82365/ |
 | `smg_burst.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-fnp90-burst-100583/ |
+| `silenced_shot.ogg`, `silenced_burst.ogg`, `silenced_auto.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-silenced-gunshot-81063/<br>https://pixabay.com/sound-effects/film-special-effects-silenced-sniper-rifle-105895/<br>https://pixabay.com/sound-effects/film-special-effects-silenced-submachine-gun-85329/ |
 | `punch.ogg` | khoamthanh | https://pixabay.com/sound-effects/film-special-effects-punch-knuckle-blunt-medium-503895/ |
 | `body_fall.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-human-impact-on-ground-6982/ |
 | `splash_1.ogg`, `splash_2.ogg` | freesound_community | https://pixabay.com/sound-effects/nature-jump-into-water-splash-sound-6999/ |

@@ -194,49 +194,58 @@
         ],
         "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_weak_read_fail", "args": ["target.name"] } } ]
       }
+    },
+    // The shot. The kit gives it two buttons, split on item.suppressed, because an action's own sound can't depend on
+    // the item: an unsuppressed gun plays its own sound ("sound": "item", whole, before the do); a suppressed one plays
+    // its silenced shot or burst from the do.
+    "shoot": {
+      "id": "shoot",
+      "label": "ne_action_shoot",
+      "info": [
+        { "icon": "item" },
+        { "text": "ne_action_shoot_info", "args": [ "item.name", "item.$round" ] },
+        { "bar": "item.loaded", "max": "item.capacity" }
+      ],
+      "group": "attack", "in": "combat", "targets": "focus",
+      "uses": { "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2 },
+      "do": [
+        { "add": { "var": "item.loaded", "value": -1 } },
+        { "alarm": "item.suppressed ? 0 : 1" },
+        // A suppressed gun's shot, as its button has no sound of its own: a gun that fires a burst (item_stats tag
+        // burst_fire) gets the silenced burst, any other one silenced shot.
+        { "if": { "when": "item.suppressed == 1", "then": [ { "cond": [
+          { "when": "item.#burst_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_burst" } ] } } ] },
+          { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_shot" } ] } } ] }
+        ] } ] } },
+        // 5% a shot the gun drops one condition step (new, excellent, good, fair, poor); never below poor.
+        { "if": { "when": "item.condition > 1 && dice(1, 20) == 1", "then": [
+          { "wear": 1 },
+          { "say": { "text": "ne_gun_worn", "args": ["item.name"], "tone": "bad" } }
+        ] } },
+        // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
+        // the same line the reload sound draws.
+        { "cond": [
+          { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
+          { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
+        ] }
+      ],
+      "check": {
+        "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam",
+        "success": [ { "shot_hit": {} } ],
+        "failure": [ { "cond": [
+          { "when": "run.natural <= val.jam", "do": [ { "say": { "text": "ne_shot_misfire", "args": ["item.name"], "tone": "bad" } } ] },
+          { "do": [ { "say": { "text": "ne_shot_miss", "variants": 3, "args": ["target.name"] } } ] }
+        ] } ]
+      },
+      "after": [ { "set": { "var": "run.aim", "value": 0 } } ]
     }
   },
 
   "kits": {
     "fighting": {
       "interactions": [
-        {
-          "id": "shoot",
-          "label": "ne_action_shoot",
-          "info": [
-            { "icon": "item" },
-            { "text": "ne_action_shoot_info", "args": [ "item.name", "item.$round" ] },
-            { "bar": "item.loaded", "max": "item.capacity" }
-          ],
-          "group": "attack", "in": "combat", "targets": "focus",
-          "uses": { "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2 },
-          "when": "item.loaded > 0",
-          "sound": "item", "sound_else": "pistol_fire",
-          "do": [
-            { "add": { "var": "item.loaded", "value": -1 } },
-            { "alarm": "item.suppressed ? 0 : 1" },
-            // 5% a shot the gun drops one condition step (new, excellent, good, fair, poor); never below poor.
-            { "if": { "when": "item.condition > 1 && dice(1, 20) == 1", "then": [
-              { "wear": 1 },
-              { "say": { "text": "ne_gun_worn", "args": ["item.name"], "tone": "bad" } }
-            ] } },
-            // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
-            // the same line the reload sound draws.
-            { "cond": [
-              { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
-              { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
-            ] }
-          ],
-          "check": {
-            "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam",
-            "success": [ { "shot_hit": {} } ],
-            "failure": [ { "cond": [
-              { "when": "run.natural <= val.jam", "do": [ { "say": { "text": "ne_shot_misfire", "args": ["item.name"], "tone": "bad" } } ] },
-              { "do": [ { "say": { "text": "ne_shot_miss", "variants": 3, "args": ["target.name"] } } ] }
-            ] } ]
-          },
-          "after": [ { "set": { "var": "run.aim", "value": 0 } } ]
-        },
+        { "use": "shoot", "when": "item.loaded > 0 && item.suppressed == 0", "sound": "item", "sound_else": "pistol_fire" },
+        { "use": "shoot", "when": "item.loaded > 0 && item.suppressed == 1" },
         {
           "id": "melee",
           "label": { "cases": [ { "when": "run.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },

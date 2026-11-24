@@ -327,7 +327,8 @@
       "attacks": {
         "burst": { "tags": ["projectile", "kinetic", "full_auto"], "hit": "ne_enemy_drone_hit_0", "miss": "ne_enemy_drone_miss_0" },
         // Its miss line has the gimbal lose lock and fire nothing, so it whirs instead of taking the gunshot the tag rule gives a projectile.
-        "flechette": { "tags": ["projectile", "pierce", "single_shot"], "hit": "ne_enemy_drone_hit_1", "miss": "ne_enemy_drone_miss_1", "miss_sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "volume": 0.5 } }
+        // A pneumatic flechette is no gunshot: its hit takes the silenced shot.
+        "flechette": { "tags": ["projectile", "pierce", "single_shot"], "hit": "ne_enemy_drone_hit_1", "miss": "ne_enemy_drone_miss_1", "hit_sound": "night_expeditions:silenced_shot", "miss_sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "volume": 0.5 } }
       },
       "drops": "ne_drop_drone",
       "opening": "surprised"
@@ -557,7 +558,8 @@
       "behavior": "ranged_boss",
       "attacks": {
         "crossfire": { "tags": ["projectile", "kinetic", "full_auto"], "hit": "ne_enemy_drone_swarm_hit_0", "miss": "ne_enemy_drone_swarm_miss_0" },
-        "flechettes": { "tags": ["projectile", "pierce", "full_auto"], "hit": "ne_enemy_drone_swarm_hit_1", "miss": "ne_enemy_drone_swarm_miss_1" }
+        // The drones' pneumatic flechettes, a hail of them: the silenced full-auto, not the machine gun the full_auto tag gives.
+        "flechettes": { "tags": ["projectile", "pierce", "full_auto"], "hit": "ne_enemy_drone_swarm_hit_1", "miss": "ne_enemy_drone_swarm_miss_1", "sound": "night_expeditions:silenced_auto" }
       },
       "drops": "ne_drop_swarm",
       "texts": {

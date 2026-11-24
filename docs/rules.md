@@ -38,6 +38,8 @@ Rules of a night that no other page covers.
 - Each of the game's pistols has its own shot: the printed gun and the Glock receiver a 9mm, the handmade pistol a
   lighter crack, the heavy handmade pistol a .45. The SMG and Gunsmith's compact SMG fire a burst. Other guns,
   Gunsmith's pistols among them, keep the game's sound.
+- A suppressed gun is heard as a quiet, silenced shot instead, or a silenced burst from either SMG. The drones'
+  pneumatic flechettes sound the same way: a single silenced shot, or the swarm's silenced full-auto.
 - A shot from a gun with no playable sound always falls back to the pistol sound.
 
 ## Failed and successful tries

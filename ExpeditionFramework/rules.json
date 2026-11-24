@@ -42,12 +42,13 @@
     "gsx_riot_gun": { "tags": ["soft_shells"] },
     // sound is what the shoot action plays for the gun ("sound": "item"). Each of the game's pistols keeps one shot and
     // the SMGs fire a burst; other guns keep the game's. Melee sounds follow the blow's outcome (swing_hit, combat.json).
+    // A suppressed gun plays a silenced shot instead, or a silenced burst if tagged burst_fire (shoot, combat.json).
     "printed_gun": { "sound": "night_expeditions:pistol_9mm" },
     "glock_receiver": { "sound": "night_expeditions:pistol_9mm" },
     "handmade_pistol": { "sound": "night_expeditions:pistol_shot" },
     "heavy_handmade_pistol": { "sound": "night_expeditions:pistol_1911" },
-    "smg": { "sound": "night_expeditions:smg_burst" },
-    "gsx_compact_smg": { "sound": "night_expeditions:smg_burst" }
+    "smg": { "tags": ["burst_fire"], "sound": "night_expeditions:smg_burst" },
+    "gsx_compact_smg": { "tags": ["burst_fire"], "sound": "night_expeditions:smg_burst" }
   },
 
   "values": {
