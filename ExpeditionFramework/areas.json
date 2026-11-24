@@ -270,7 +270,7 @@
       "title": "ne_annex_title",
       "ambience": "",
       "audio": [
-        { "volume": 0.25, "sounds": [ { "audio": "night_expeditions:annex_cave" } ] },
+        { "volume": 0.15, "sounds": [ { "audio": "night_expeditions:annex_cave" } ] },
         { "every": [15, 60], "volume": 0.35, "sounds": [ { "audio": "night_expeditions:annex_alarm" }, { "audio": "night_expeditions:annex_radar" }, { "audio": "night_expeditions:annex_chains_drag" }, { "audio": "night_expeditions:annex_chains" } ] },
         // Under a third of your health a low drone creeps in, and fades when you patch up. Checked after each action.
         { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions:danger" } ] },
