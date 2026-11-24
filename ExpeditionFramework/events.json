@@ -68,7 +68,7 @@
     ],
     "slots_win": {
       "params": { "index": 0 },
-      "do": [
+      "do": [ { "win_cue": {} },
         { "say": { "text": "ne_event_slots_win", "tone": "good" } },
         { "find_loot": { "tier": "min(run.loot_tier + arg.index, 2)", "deeper": 0 } },
         { "cond": [
@@ -136,7 +136,7 @@
           "id": "sneak", "label": "ne_action_sneak", "group": "tactics",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
-            "success": [ { "say": { "text": "ne_sneak_ok", "tone": "good" } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_sneak_ok", "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_sneak_fail", "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
           }
         },
@@ -151,7 +151,7 @@
           ],
           "check": {
             "die": 20, "dc": 6,
-            "success": [ { "say": { "text": "ne_bribe_ok", "args": ["run.bribe_paid"], "tone": "good" } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_bribe_ok", "args": ["run.bribe_paid"], "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_bribe_fail", "args": ["run.bribe_paid"], "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
@@ -168,7 +168,7 @@
           "do": [ { "add": { "var": "run.ledger_debts", "value": 1 } }, { "add": { "var": "run.rep_paid", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 6,
-            "success": [ { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_smokes_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
@@ -181,7 +181,7 @@
           "when": "game.rep.security >= 50 && all_enemies(target.#enforcer)",
           "check": {
             "die": 20, "dc": 7,
-            "success": [ { "say": { "text": "ne_talk_down_ok", "tone": "good" } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_talk_down_ok", "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_talk_down_fail", "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
@@ -191,7 +191,7 @@
           "uses": { "select": "#food", "each": false, "consume": 1 },
           "check": {
             "die": 20, "mod": "val.sick", "dc": "val.bait_dc", "fail_at": 1,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "pick_enemy": { "where": "target.#human", "order": "-target.hp", "do": [
                 { "say": { "text": "ne_bait_ok", "args": ["item.name", "target.name"], "tone": "good" } },
                 { "remove": { "who": "target" } }
@@ -390,7 +390,7 @@
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 8,
-            "success": [ { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
             "failure": [ { "say": "ne_event_stranger_thanks" }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
@@ -401,7 +401,7 @@
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 10,
-            "success": [ { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_food_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
@@ -411,7 +411,7 @@
           "do": [ { "add": { "var": "run.ledger_greed", "value": 1 } }, { "add": { "var": "run.rep_robbed", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 9,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_stranger_rob_ok", "tone": "good" } },
               { "alarm": 2 },
               { "set": { "var": "run.stranger_fate", "value": 2 } },
@@ -461,7 +461,7 @@
           "uses": { "select": "#cutter", "each": false },
           "check": {
             "die": 20, "dc": 6,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_locker_cut_ok", "args": ["item.name"], "tone": "good" } },
               { "find_loot": { "count": 2 } },
               { "locker_owner": 10 }
@@ -473,7 +473,7 @@
           "id": "pick", "label": "ne_event_locker_pick", "info": [ { "text": "ne_event_locker_pick_info", "args": [ "run.lock_tries" ] } ], "group": "explore",
           "check": {
             "die": 20, "dc": 12,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_locker_open", "tone": "good" } },
               { "find_loot": { "count": 2 } },
               { "locker_owner": 15 }
@@ -491,7 +491,7 @@
           "id": "force", "label": "ne_event_locker_force", "info": [ { "text": "ne_info_loud", "tone": "bad" } ], "group": "explore",
           "check": {
             "die": 20, "dc": 7,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_locker_forced", "tone": "good" } },
               { "alarm": 3 },
               { "find_loot": { "count": 2 } },
@@ -531,7 +531,7 @@
           // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise.
           "check": {
             "die": 20, "dc": "game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8",
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
               { "alarm": -4 },
               { "if": { "when": "dice(1, 100) <= 20", "then": [
@@ -568,7 +568,7 @@
           "id": "feel", "label": "ne_event_dark_feel", "group": "explore",
           "check": {
             "die": 20, "dc": 10,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": "ne_event_dark_feel_ok" },
               { "dark_body": { "percent": 20 } }
             ],
@@ -599,7 +599,7 @@
           "id": "dive", "label": "ne_event_sunken_dive", "group": "explore",
           "check": {
             "die": 20, "mod": "val.light + val.sick + 1", "dc": 12,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_sunken_dive_ok", "tone": "good" } },
               { "find_loot": { "count": 2 } }
             ],
@@ -660,7 +660,7 @@
           "uses": { "select": "#cutter", "each": false },
           "check": {
             "die": 20, "dc": 10,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_door_wired", "args": ["item.name"], "tone": "good" } },
               { "find_loot": { "count": 2, "tier": "run.loot_tier + 1" } }
             ],
@@ -710,7 +710,7 @@
           "id": "shove", "label": "ne_event_barricade_shove", "info": [ { "text": "ne_event_barricade_shove_info", "tone": "bad" } ], "group": "explore",
           "check": {
             "die": 20, "mod": "val.sick", "dc": 11,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_barricade_shoved", "tone": "good" } },
               { "alarm": 2 },
               { "find_loot": { "count": 2 } }
@@ -758,7 +758,7 @@
           "id": "dash", "label": "ne_event_vent_dash", "info": [ { "text": "ne_event_vent_dash_info" } ], "group": "explore",
           "check": {
             "die": 20, "mod": "val.sick", "dc": 12,
-            "success": [ { "say": { "text": "ne_event_vent_dash_ok", "tone": "good" } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_vent_dash_ok", "tone": "good" } } ],
             "failure": [
               { "set": { "var": "run.harm", "value": "dice(1, 6)" } },
               { "pick_item": {
@@ -779,7 +779,7 @@
           "uses": { "select": "#cutter", "each": false },
           "check": {
             "die": 20, "dc": 6,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_vent_valve_ok", "args": ["item.name"], "tone": "good" } },
               { "find_loot": {} }
             ],
@@ -825,7 +825,7 @@
           "id": "wade", "label": "ne_event_tainted_wade", "group": "explore",
           "check": {
             "die": 20, "mod": "val.light + val.sick", "dc": 10,
-            "success": [ { "say": { "text": "ne_event_tainted_wade_ok", "tone": "good" } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_tainted_wade_ok", "tone": "good" } } ],
             "failure": [
               { "set": { "var": "run.harm", "value": "dice(1, 8)" } },
               { "say": { "text": "ne_event_tainted_wade_fail", "args": ["run.harm"], "tone": "bad" } },

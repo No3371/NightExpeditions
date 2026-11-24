@@ -185,7 +185,7 @@
       "turn": false,
       "check": {
         "die": 20, "mod": "val.read_mod", "dc": 11,
-        "success": [
+        "success": [ { "win_cue": {} },
           { "say": { "text": "ne_weak_read_ok", "args": ["target.name"], "tone": "good" } },
           { "say": { "text": "{target.$weak}_tell", "tone": "hint" } },
           { "set": { "var": "target.weakened", "value": 1 } },
@@ -299,7 +299,7 @@
           "group": "tactics", "in": "combat",
           "check": {
             "die": 20, "dc": 6,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "status": { "to": "player", "id": "cover" } },
               { "say": { "text": "ne_cover_ok", "variants": 2, "tone": "good" } }
             ],
@@ -316,7 +316,7 @@
           "when": "run.close",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.fall_back_dc", "fail_at": 1, "pass_at": 21,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "set": { "var": "run.close", "value": 0 } },
               { "say": { "text": "ne_fall_back_ok", "tone": "good" } }
             ],
@@ -371,7 +371,7 @@
           "group": "move", "in": "combat",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21,
-            "success": [
+            "success": [ { "win_cue": {} },
               { "alarm": 2 },
               { "say": { "text": "ne_flee_ok", "tone": "good" } },
               { "rival_beat_you": {} },
@@ -461,7 +461,7 @@
                 { "set": { "var": "run.cleared", "value": 1 } },
                 { "set": { "var": "run.rep_rev_boss", "value": "role.boss.rep_rev" } },
                 { "set": { "var": "run.searches", "value": 0 } },
-                { "say": { "text": "{area}_jackpot", "tone": "good" } },
+                { "say": { "text": "{area}_jackpot", "tone": "good" } }, { "win_cue": {} },
                 { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
                 // The jackpot rolls 50% to 100% of the area's figure (49 + 1..51), never more than areas.json states. A roll up
                 // to 150% would put the mean at the stated figure and let one boss room pay half again over it.

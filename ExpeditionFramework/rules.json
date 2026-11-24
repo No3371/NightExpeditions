@@ -682,6 +682,13 @@
     // second failure replaces the first instead of stacking.
     "fail_cue": [
       { "sound": { "sounds": [ { "audio": "night_expeditions:fail" } ], "channel": "fail" } }
+    ],
+
+    // Its mirror for a try that pays off: a standoff talked or sneaked past, a lock opened, an event choice won, a slot
+    // win, a double find, a boss jackpot. Not for attack hits, nor for tries that succeed nearly always (aiming, heading
+    // home, a pry bar on a locker or barricade), which would make it noise.
+    "win_cue": [
+      { "sound": { "sounds": [ { "audio": "night_expeditions:success" } ], "channel": "win" } }
     ]
   },
 

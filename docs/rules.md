@@ -38,11 +38,13 @@ Rules of a night that no other page covers.
   Gunsmith's pistols among them, keep the game's sound.
 - A shot from a gun with no playable sound always falls back to the pistol sound.
 
-## Failed tries
+## Failed and successful tries
 
 - A failed try plays a short buzz: a lock, a search, a bribe or talking someone down, sneaking past, running, a tactic
   in a fight, an event choice, a slot pull. A missed attack keeps its own miss sound, and a failure that hurts you
   keeps just the impact thud.
+- A try that pays off plays a chime: the same tries and event choices, a slot win, a double find on a search, a boss
+  jackpot. Not for a hit, and not for tries that almost never fail: aiming, heading home, prying a locker or barricade.
 
 ## Gunsmith Expansion
 

@@ -45,3 +45,4 @@ repository; the built mod has them.
 | `steam_hiss.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-steam-sfx-26907/ |
 | `enter_area.ogg` | freesound_community | https://pixabay.com/sound-effects/city-entering-from-street-to-restricted-area-86667/ |
 | `fail.ogg` | freesound_community | https://pixabay.com/sound-effects/film-special-effects-error-sound-39539/ |
+| `success.ogg` | universfield | https://pixabay.com/sound-effects/film-special-effects-level-up-191997/ |
