@@ -91,7 +91,8 @@
       { "set": { "var": "run.alarm", "value": "clamp(run.alarm + arg.n, 0, 10)" } },
       { "add": { "var": "run.ledger_noise", "value": "max(0, arg.n)" } }
     ] },
-    // sounded: 1 when the caller already played the blow's sound (enemy_attack), so the damaged hook's thud stays quiet.
+    // sounded: 1 when the hurt needs no thud from the damaged hook: the caller already played the blow's sound
+    // (enemy_attack), or it is no blow at all (a bleeding tick).
     "hurt": { "params": { "n": 1, "sounded": 0 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore", "hit": { "n": "arg.n", "sounded": "arg.sounded" } } } ] },
     "no_bleed_tick": [ { "if": { "when": "player.bleeding", "then": [ { "set": { "var": "run.skip_bleed", "value": 1 } } ] } } ],
     "start_bleeding": [
@@ -687,7 +688,7 @@
             { "when": "run.skip_bleed", "do": [ { "set": { "var": "run.skip_bleed", "value": 0 } } ] },
             { "do": [
               { "say": { "text": "ne_bleeding_tick", "tone": "bad" } },
-              { "hurt": 1 }
+              { "hurt": { "n": 1, "sounded": 1 } }
             ] }
           ] }
         ]

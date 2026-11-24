@@ -195,8 +195,8 @@
 
         "damaged": [
           // An enemy's blow plays its own sound before its hurt (enemy_attack, combat.json) and marks it hit.sounded, so this
-          // thud is for every other hurt: bleeding, a trap, a fall. Playing it for blows too would stack a thud on every
-          // gunshot and slash. Testing !attack.has_hit instead would miss an enemy without attacks (another pack's), whose
+          // thud is for every other hurt: a trap, a fall. A bleeding tick passes sounded too, so bleeding never sounds like a
+          // blow. Playing it for blows too would stack a thud on every gunshot and slash. Testing !attack.has_hit instead would miss an enemy without attacks (another pack's), whose
           // blow already plays the fallback thud: it would sound twice.
           { "if": { "when": "self.#player && self.hp > 0 && !hit.sounded", "then": [ { "sound": "night_expeditions:combat_impact" } ] } },
           // hurt passes what it took as hit.n: a third or more of your health in one blow gets a sting.
