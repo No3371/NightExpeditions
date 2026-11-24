@@ -256,6 +256,7 @@ ne_roll_d6,[d6 {0}]
 ne_round,ROUND {0}
 ne_target_set,You lock your sights on {0}.
 ne_shot_misfire,Dead primer—{0} clicks on a dud round, costing you the shot.
+ne_gun_worn,{0} rattles a little looser after that one.
 ne_shot_miss_0,Your round cracks past {0}'s ear.
 ne_shot_miss_1,Lead sparks off the masonry an inch from {0}.
 ne_shot_miss_2,{0} flinches low just as the shot screams overhead.

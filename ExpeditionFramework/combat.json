@@ -215,6 +215,11 @@
           "do": [
             { "add": { "var": "item.loaded", "value": -1 } },
             { "alarm": "item.suppressed ? 0 : 1" },
+            // 5% a shot the gun drops one condition step (new, excellent, good, fair, poor); never below poor.
+            { "if": { "when": "item.condition > 1 && dice(1, 20) == 1", "then": [
+              { "wear": 1 },
+              { "say": { "text": "ne_gun_worn", "args": ["item.name"], "tone": "bad" } }
+            ] } },
             // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
             // the same line the reload sound draws.
             { "cond": [

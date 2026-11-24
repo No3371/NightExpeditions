@@ -256,6 +256,7 @@ ne_roll_d6,[d6 {0}]
 ne_round,第 {0} 回合
 ne_target_set,你的准星锁定了 {0}。
 ne_shot_misfire,{0} 咔哒一声轻响——臭子儿哑火了，白白浪费一发。
+ne_gun_worn,这一枪过后，{0} 摸上去松垮了些。
 ne_shot_miss_0,子弹呼啸着从 {0} 耳畔擦过。
 ne_shot_miss_1,子弹打在 {0} 身旁的墙上，迸出一溜火星。
 ne_shot_miss_2,{0} 猛地一缩脖子，险险避开了这一枪。
