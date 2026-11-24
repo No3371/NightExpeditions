@@ -65,6 +65,9 @@ when two mods patch the same thing: the later one wins.
 - The `non_lethal` tag makes a gun, a round or a melee weapon knock people out. See
   [Non-lethal takedowns](non-lethal.md).
 - The `makeshift` tag takes 1 off a melee weapon's hit bonus.
+- `burst_fire` and `auto_fire` pick a suppressed gun's sound: a silenced burst or a silenced full-auto instead of the
+  single silenced shot. Unsuppressed, a gun plays its own `item_stats` `sound`. The three sounds are
+  `night_expeditions:silenced_shot`, `silenced_burst` and `silenced_auto`, free for any pack's attacks too.
 - The framework's `cut` tag makes a melee weapon's hits slash in Night Expeditions; every other melee hit is a punch. See
   [Melee weapons](melee.md).
 

@@ -211,10 +211,12 @@
       "do": [
         { "add": { "var": "item.loaded", "value": -1 } },
         { "alarm": "item.suppressed ? 0 : 1" },
-        // A suppressed gun's shot, as its button has no sound of its own: a gun that fires a burst (item_stats tag
-        // burst_fire) gets the silenced burst, any other one silenced shot.
+        // A suppressed gun's shot, as its button has no sound of its own: a gun tagged burst_fire (item_stats) gets the
+        // silenced burst, one tagged auto_fire the silenced full-auto, any other one the silenced shot. No gun here is
+        // auto_fire; the tag is for other packs' guns.
         { "if": { "when": "item.suppressed == 1", "then": [ { "cond": [
           { "when": "item.#burst_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_burst" } ] } } ] },
+          { "when": "item.#auto_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_auto" } ] } } ] },
           { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_shot" } ] } } ] }
         ] } ] } },
         // 5% a shot the gun drops one condition step (new, excellent, good, fair, poor); never below poor.
