@@ -81,7 +81,7 @@
                 { "bind": { "self": "role.local", "do": [ { "drop": {} } ] } }
               ] } }
             ],
-            "failure": [ { "cond": [
+            "failure": [ { "fail_cue": {} }, { "cond": [
               { "when": "run.natural == 1", "do": [
                 { "set": { "var": "run.searches", "value": 0 } },
                 { "alarm": 3 },
@@ -121,7 +121,7 @@
               { "say": { "text": "ne_home_clear", "tone": "good" } },
               { "leave": "extracted" }
             ],
-            "failure": [
+            "failure": [ { "fail_cue": {} },
               { "set": { "var": "run.caught", "value": 1 } },
               { "set": { "var": "run.hunted", "value": 0 } },
               { "set": { "var": "run.claimant", "value": 0 } },

@@ -78,6 +78,7 @@
       ]
     },
     "slots_lose": [
+      { "fail_cue": {} },
       { "cond": [
         { "when": "run.natural == 1", "do": [
           { "say": { "text": "ne_event_slots_jam", "tone": "bad" } },
@@ -136,7 +137,7 @@
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
             "success": [ { "say": { "text": "ne_sneak_ok", "tone": "good" } } ],
-            "failure": [ { "say": { "text": "ne_sneak_fail", "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_sneak_fail", "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
           }
         },
         {
@@ -151,7 +152,7 @@
           "check": {
             "die": 20, "dc": 6,
             "success": [ { "say": { "text": "ne_bribe_ok", "args": ["run.bribe_paid"], "tone": "good" } } ],
-            "failure": [ { "say": { "text": "ne_bribe_fail", "args": ["run.bribe_paid"], "tone": "bad" } }, { "fight_now": {} } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_bribe_fail", "args": ["run.bribe_paid"], "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
         {
@@ -168,7 +169,7 @@
           "check": {
             "die": 20, "dc": 6,
             "success": [ { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
-            "failure": [ { "say": { "text": "ne_smokes_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": {} } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_smokes_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
         // Security's own deserters hear your name out when the city's security likes you: offered only against a group
@@ -181,7 +182,7 @@
           "check": {
             "die": 20, "dc": 7,
             "success": [ { "say": { "text": "ne_talk_down_ok", "tone": "good" } } ],
-            "failure": [ { "say": { "text": "ne_talk_down_fail", "tone": "bad" } }, { "fight_now": {} } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_talk_down_fail", "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
         {
@@ -198,7 +199,7 @@
               { "say": "ne_bait_rest" },
               { "stay": {} }
             ],
-            "failure": [ { "say": { "text": "ne_bait_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_bait_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
           }
         },
         {
@@ -417,7 +418,7 @@
               { "give_loot": "ne_drop_stranger" },
               { "find_credits": { "amount": "dice(2, run.tip)" } }
             ],
-            "failure": [
+            "failure": [ { "fail_cue": {} },
               { "say": { "text": "ne_event_stranger_rob_fail", "tone": "bad" } },
               { "set": { "var": "run.stranger_fate", "value": 0 } },
               { "muster": { "enemy": "ne_enemy_stranger" } },
@@ -447,7 +448,7 @@
               { "find_loot": { "count": 2 } },
               { "locker_owner": 15 }
             ],
-            "failure": [ { "say": { "text": "ne_event_locker_pry_slip", "args": ["item.name"] } }, { "alarm": 1 }, { "stay": {} } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_event_locker_pry_slip", "args": ["item.name"] } }, { "alarm": 1 }, { "stay": {} } ]
           }
         },
         {
@@ -465,7 +466,7 @@
               { "find_loot": { "count": 2 } },
               { "locker_owner": 10 }
             ],
-            "failure": [ { "say": { "text": "ne_event_locker_jammed", "tone": "bad" } } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_event_locker_jammed", "tone": "bad" } } ]
           }
         },
         {
@@ -477,7 +478,7 @@
               { "find_loot": { "count": 2 } },
               { "locker_owner": 15 }
             ],
-            "failure": [
+            "failure": [ { "fail_cue": {} },
               { "add": { "var": "run.lock_tries", "value": -1 } },
               { "cond": [
                 { "when": "run.lock_tries > 0", "do": [ { "say": "ne_event_locker_slip" }, { "alarm": 1 }, { "stay": {} } ] },
@@ -539,7 +540,7 @@
                 { "event": "straggler" }
               ] } }
             ],
-            "failure": [
+            "failure": [ { "fail_cue": {} },
               { "say": { "text": "ne_event_patrol_found", "tone": "bad" } },
               { "muster": { "pool": "fights" } },
               { "fight_now": { "describe": 1 } }
@@ -696,7 +697,7 @@
               { "say": { "text": "ne_event_barricade_pried", "args": ["item.name"], "tone": "good" } },
               { "find_loot": { "count": 2 } }
             ],
-            "failure": [
+            "failure": [ { "fail_cue": {} },
               { "add": { "var": "run.lock_tries", "value": -1 } },
               { "cond": [
                 { "when": "run.lock_tries > 0", "do": [ { "say": { "text": "ne_event_barricade_pry_slip", "args": ["item.name"] } }, { "stay": {} } ] },
@@ -782,7 +783,7 @@
               { "say": { "text": "ne_event_vent_valve_ok", "args": ["item.name"], "tone": "good" } },
               { "find_loot": {} }
             ],
-            "failure": [ { "say": { "text": "ne_event_vent_valve_fail", "args": ["item.name"], "tone": "bad" } }, { "alarm": 1 } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_event_vent_valve_fail", "args": ["item.name"], "tone": "bad" } }, { "alarm": 1 } ]
           }
         },
         {

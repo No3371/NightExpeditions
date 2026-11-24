@@ -675,6 +675,13 @@
       { "reload": {} },
       { "set": { "var": "item.round_ap", "value": "with.#armor_piercing" } },
       { "set": { "var": "item.round_soft", "value": "with.#non_lethal || item.#non_lethal" } }
+    ],
+
+    // The cue for a failed try: a lock, a search, a bribe, a sneak, a tactic, a slot pull. Not for attack misses, which have
+    // their own sounds, nor for a failure that hurts you, whose impact thud already says so. Its own channel, so a quick
+    // second failure replaces the first instead of stacking.
+    "fail_cue": [
+      { "sound": { "sounds": [ { "audio": "night_expeditions:fail" } ], "channel": "fail" } }
     ]
   },
 

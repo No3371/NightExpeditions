@@ -192,7 +192,7 @@
           { "set": { "var": "run.boss_read", "value": 1 } },
           { "say": { "text": "ne_weak_exposed", "args": ["target.name"], "tone": "good" } }
         ],
-        "failure": [ { "say": { "text": "ne_weak_read_fail", "args": ["target.name"] } } ]
+        "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_weak_read_fail", "args": ["target.name"] } } ]
       }
     }
   },
@@ -290,7 +290,7 @@
               { "set": { "var": "run.aim", "value": "min(5, run.aim + (run.natural >= 15 ? 5 : 3))" } },
               { "say": { "text": "ne_aim_ok", "args": ["target.name", "run.aim"], "tone": "good" } }
             ],
-            "failure": [ { "say": { "text": "ne_aim_fail", "tone": "bad" } } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_aim_fail", "tone": "bad" } } ]
           }
         },
         {
@@ -303,7 +303,7 @@
               { "status": { "to": "player", "id": "cover" } },
               { "say": { "text": "ne_cover_ok", "variants": 2, "tone": "good" } }
             ],
-            "failure": [
+            "failure": [ { "fail_cue": {} },
               { "clear_status": { "to": "player", "id": "cover" } },
               { "say": { "text": "ne_cover_fail", "tone": "bad" } }
             ]
@@ -320,7 +320,7 @@
               { "set": { "var": "run.close", "value": 0 } },
               { "say": { "text": "ne_fall_back_ok", "tone": "good" } }
             ],
-            "failure": [ { "say": { "text": "ne_fall_back_fail", "tone": "bad" } } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_fall_back_fail", "tone": "bad" } } ]
           }
         },
         {
@@ -377,7 +377,7 @@
               { "rival_beat_you": {} },
               { "end_fight": { "won": false } }
             ],
-            "failure": [ { "say": { "text": "ne_flee_fail", "tone": "bad" } } ]
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_flee_fail", "tone": "bad" } } ]
           }
         }
       ],

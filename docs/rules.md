@@ -38,6 +38,12 @@ Rules of a night that no other page covers.
   Gunsmith's pistols among them, keep the game's sound.
 - A shot from a gun with no playable sound always falls back to the pistol sound.
 
+## Failed tries
+
+- A failed try plays a short buzz: a lock, a search, a bribe or talking someone down, sneaking past, running, a tactic
+  in a fight, an event choice, a slot pull. A missed attack keeps its own miss sound, and a failure that hurts you
+  keeps just the impact thud.
+
 ## Gunsmith Expansion
 
 With Gunsmith Expansion installed, its loot joins the tables in `loot.json`: reload and steel ammo in supplies and
