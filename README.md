@@ -53,14 +53,14 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Install
 
-1. Install and enable the [Expedition Framework](../ExpeditionFramework/README.md). This mod needs it.
+1. Install and enable **Expedition Framework**. This mod needs it.
 2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
 Optional:
 
-- [Zoh Framework](../ZohFramework/README.md) lets customers tell you the night's rumours. Without it, they simply
+- **Zoh Framework** lets customers tell you the night's rumours. Without it, they simply
   show on the map.
-- Gunsmith Expansion's guns, ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
+- Gunsmith Expansion's ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
 
 The text is in English, Japanese and Chinese. Status: 1.0.1, for game version 0.46.
 
@@ -68,15 +68,14 @@ If you would rather know the odds than find them out, every rule and number is i
 
 ## For developers
 
-All of the content is in `ExpeditionFramework/*.json` and `Localization/`. `src/` holds an
-IMod class, there because the game lists a mod only if it ships a DLL with one, and the debug panel's self-tests (see
-[Testing](docs/testing.md)).
+All of the content is in `ExpeditionFramework/*.json`, `ZohFramework/main.zoh`, `Localization/` and `Sounds/`. `src/` holds an
+`IMod` class (the game lists a mod only if it ships a DLL with one) and the optional debug-panel self-tests, which compile only with `-p:SelfTests=true` (see [In-game self-tests](docs/self-tests.md)).
 
 ```bash
 dotnet build -c Release
 ```
 
-builds it and installs the mod to the game's `Mods/NightExpeditions` folder.
+builds the mod (without self-tests) and installs it to the game's `Mods/NightExpeditions` folder.
 
 ### Files
 
@@ -115,7 +114,8 @@ Checking and tuning:
 
 | Doc | Covers |
 |---|---|
-| [Testing](docs/testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py`, the in-game self-tests |
+| [Testing](docs/testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py` |
+| [In-game self-tests](docs/self-tests.md) | `-p:SelfTests=true` debug-panel checks for customer rumours and day rolls |
 | [Balance](docs/balance.md) | Knock-out and clear rates per area and kit, and the Foundry against the Annex |
 
 Building on it from another mod:
@@ -124,4 +124,4 @@ Building on it from another mod:
 |---|---|
 | [Extending and patching Night Expeditions](docs/extending.md) | Adding items, loot, enemies, events and areas from another pack, and patching Night Expeditions' numbers |
 
-For the pack format itself, see the Expedition Framework's [documentation](../ExpeditionFramework/docs/README.md).
+For the pack format itself, see Expedition Framework's documentation.

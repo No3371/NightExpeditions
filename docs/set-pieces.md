@@ -8,5 +8,5 @@ search if you clear it by 5. A rat warren is a fight that skips the standoff (ra
 room on), then two searches of their hoard. The map never hints at them. A forecast room scheduled at that depth still
 takes the room (so does the crowd a blown door brings, which the Sump never has), and that night has no set piece; with
 map cards in play that is a little less than one night in three that gets one. A late
-arrival or the peddler's quiet stretch waits for the next plain floor. Set pieces are in `areas.json` (`ne_sump` layout and `set_pieces` pool);
-the Annex and the Foundry have none yet.
+arrival or the peddler's quiet stretch waits for the next plain floor. Set pieces are in `areas.json` (`ne_sump` layout
+and `set_pieces` pool); only the Sump has set pieces.

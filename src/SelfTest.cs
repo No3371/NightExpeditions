@@ -9,7 +9,7 @@ namespace NightExpeditions
 {
     // F9 > Modding > "Night Expeditions: run self-tests" checks the customer rumours in a loaded save, and
     // "Night Expeditions: check today's roll" looks at the real day's map cards. Results go to the F8 console and
-    // Player.log, one line per check, led by the number the check has in docs/testing.md.
+    // Player.log, one line per check, led by the number the check has in docs/self-tests.md.
     //
     // The first button plays days that never happen: it marks the areas as not rolled, runs the story's small-talk entries
     // as a customer's visit would, and reads the map cards that come up. For that it changes the three standings the cards

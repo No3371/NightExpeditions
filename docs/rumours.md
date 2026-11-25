@@ -1,12 +1,13 @@
 # Customer rumours
 
-With [Zoh Framework](../../ZohFramework/README.md) enabled, the map cards of [The city hears](reputation.md) come from people instead of appearing
-on their own: a regular customer you have traded with mentions one rumour, after the finished deal or, when you send
-them away with business still open, on the way out, and that card is on the area's map card from that moment. A
-customer you make no deal with says nothing. Every intel slot in `areas.json` is `told`,
-so on a day nobody passes anything on, nothing shows. Each customer talks at most once a day, about 30 in 100 of the
-eligible ones you trade with do, and the framework hands out no more cards than the day's roll would have: the slot's
-own odds are its daily budget and `intel_max` still caps the area. A day with little trade shows fewer cards.
+With **Zoh Framework** enabled, all of the areas' map cards (boss rumours, room tips, and the standing cards of
+[The city hears](reputation.md)) come from people instead of appearing on their own: a regular customer you have traded
+with mentions one rumour, after the finished deal or, when you send them away with business still open, on the way out,
+and that card is on the area's map card from that moment. A customer you make no deal with says nothing. Every intel
+slot in `areas.json` is `told`, so on a day nobody passes anything on, nothing shows. Each customer talks at most once a
+day, about 30 in 100 of the eligible ones you trade with do, and the framework hands out no more cards than the day's
+roll would have: the slot's own odds are its daily budget and `intel_max` still caps the area. A day with little trade
+shows fewer cards.
 
 When customers talk, and how often, is the `at` map in the header of `ZohFramework/main.zoh`:
 
@@ -28,7 +29,7 @@ visit. A visit with a deal ends through one or the other, so with both at 30 abo
   second pointless and Zoh Framework warns about it.
 
 Editing the map is all it takes: `@smalltalk_arrive` and its five lead-ins stay in place, unused while `arrive` is not
-in the map, and `tools/rumour_keys.py` and the in-game self-test read the map.
+in the map.
 
 Without Zoh Framework nothing changes: the cards roll at the start of the day as described in
 [The city hears](reputation.md). Zoh Framework is not a prerequisite of this mod; it finds the story by the file.
@@ -36,6 +37,6 @@ Without Zoh Framework nothing changes: the cards roll at the start of the day as
 The lines are in `Localization/*.csv` under "Customer rumours", one per card: `rumour_<area>_<slot>_<pick>` (the
 peddler the street talks about and the peddler asking after you are different cards). Before the rumour the customer
 says a lead-in, one of five per moment picked at random: `rumour_lead_<moment>_1` to `_5`, with `arrive`, `done` or
-`dismiss` for the moment. A new pool entry needs its line: `python tools/rumour_keys.py` lists what is missing. Another
-lead-in needs its line in all three languages, the `/rand 1, 6;` of all three entries in `ZohFramework/main.zoh` raised, and the
-count in `tools/rumour_keys.py` and `src/SelfTest.cs`; the script fails when they disagree.
+`dismiss` for the moment. A new pool entry needs its rumour line in every language; adding another lead-in needs its
+line in every language and the `/rand 1, 6;` of all three entries in `ZohFramework/main.zoh` raised (see
+[Testing](testing.md) for the repo's key-parity check).

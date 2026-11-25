@@ -9,10 +9,10 @@ reputation with them, the same reputation the game's own events, trades and perk
 | Robbed a stranger, finished off people who gave up, or robbed or finished someone you knocked out | Lower level | -0.25 each |
 | Paid a bribe or handed over smokes in a standoff | Black market | +0.25 each |
 | Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
-| Beat the Annex boss | Security | +0.5 |
+| Clear the Annex (beat the boss, or search the empty room when the boss is away) | Security | +0.5 |
 | A loud night in the Annex (half the district heard you) | Security | -0.75 |
 | In the Annex, knocked someone out and killed nobody | Security | +0.25 |
-| Beat the Foundry boss, whichever it is | Upper level | +0.5 |
+| Clear the Foundry (beat either boss, or search the empty room when the boss is away) | Upper level | +0.5 |
 | Beat the slag leader, the workers' boss, in the Foundry | Revolution | -0.5 |
 
 Each faction settles at most once a night, and only if it hears: a rolled chance of 40%, plus 5% per point of the
@@ -27,8 +27,9 @@ game's own events. Each change logs its own night log line saying who heard.
 
 The city's standing also colors four scenes, each only past 50 either way:
 
-- The peddler, at black market 50 or more, greets you as a regular (and is friendly); at -50 or less keeps the cart
-  half shut (and is wary). Neither ever refuses to trade; a robbery that night still wins over both.
+- The peddler, at black market 50 or more, greets you as a regular (dialogue only; it does not set the friendly
+  quiet-room tip); at -50 or less keeps the cart half shut and is wary (halving the cart's budget). Neither ever refuses
+  to trade; a robbery that night still wins over both.
 - A patrol, at security -50 or less, is calling your name and the hide check is 12; at 50 or more they look away and
   it is 5; otherwise it stays 8.
 - In a standoff against rogue enforcers only, at security 50 or more, you can talk them down: a d20 check against 7

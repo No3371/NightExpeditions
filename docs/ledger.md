@@ -1,7 +1,7 @@
 # Ledger of the Night
 
 Each night keeps four counts of how you played it. They only choose which lines you read: no roll, DC, loot count or
-alarm value reads them, so they leave the [balance table](balance.md) as it was.
+alarm value reads them, so they don't affect the [balance table](balance.md).
 
 | Count | Goes up when you |
 |---|---|
@@ -15,7 +15,7 @@ Three places read the night back, each taking the first case that holds:
 - **Boss intro:** one line after the boss's own. Mercy and 3 or more greed together, then greed (3 or more), mercy,
   debts, and noise (8 or more, unless the boss already heard you coming). A night with none of these adds no line.
 - **Final room:** when the boss is beaten, or when you search the room the boss left. The same order, with noise at 12
-  or more, then a quiet night (noise 3 or less), then an even one.
+  or more, then a quiet night (noise 3 or less). A night matching none of these adds no line.
 - **Night log:** a line after the night's own, in the same order as the final room. A knocked-out night already
   says what was lost, so its ledger line only says how you played (never "quiet").
 
@@ -24,6 +24,6 @@ Three places read the night back, each taking the first case that holds:
 At the end of every night, knocked-out nights included, the four counts add into totals kept in your save
 (`memory.ledger_mercy`, `memory.ledger_greed`, `memory.ledger_noise`, `memory.ledger_debts`). They only grow, and a new
 game starts from none. The boss intro reads them: when tonight's greed, mercy, debts or noise line would play and earlier
-nights already add up to twice that line's threshold (greed 6, mercy 2, debts 2, noise 24), the boss intro gives an
-"again" line in its place, such as "This isn't the first time you've let someone walk away, or the second." Your third
+nights already reach its repeat threshold (greed 6, mercy 2, debts 2, noise 24 — twice the loud-night threshold of 12),
+the boss intro gives an "again" line in its place, such as `"You've made a habit of letting beaten folks walk away. None of that goodwill means a damn thing to {0}."` Your third
 act of mercy is the earliest it can come. Mixed nights keep their own line.

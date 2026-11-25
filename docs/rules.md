@@ -8,10 +8,11 @@ Rules of a night that no other page covers.
   tool.
 - Heading home is checked against 4 (plus half the alarm while the boss stands, plus 1 with six or more finds in the
   bag), so a quiet exit is cut off or meets someone 15% of the time.
-- Coming home at half health or less risks a minor wound. The health bar turns red at the same point.
+- Coming home bleeding or at half health or less risks a minor wound. The health bar turns red at half health.
 - Getting knocked out loses each carried piece with 10% per grid cell it takes up, up to 90%.
-- No line at the start of a night names the boss. The boss is known beforehand only from a rumour: the area's map card,
-  or the customer who passes it on.
+- No line at the start of a night names the boss. Before you set out, the boss is known only from a rumour: the area's
+  map card, or the customer who passes it on. During a run, sparing someone or hearing out a friendly stranger right
+  before the final room can also name who is waiting.
 - The boss jackpot is 200 in the Sump, 600 in the Annex and 1000 in the Foundry, rolled between 50% and 100% of that.
 
 ## Fighting
@@ -35,9 +36,9 @@ Rules of a night that no other page covers.
 - Each ammo item is worth 4 rounds in any gun, and a reload takes as many rounds as fit. A partly used item stays in
   the bag and is drawn from first. Topping up keeps the rounds already loaded; only changing ammo type dumps them.
 - The status line's "spare mags" counts all ammo carried.
-- Each of the game's pistols has its own shot: the printed gun and the Glock receiver a 9mm, the handmade pistol a
-  lighter crack, the heavy handmade pistol a .45. The SMG and Gunsmith's compact SMG fire a burst. Other guns,
-  Gunsmith's pistols among them, keep the game's sound.
+- Each of the game's non-revolver pistols has its own shot: the printed gun and the Glock receiver a 9mm, the handmade
+  pistol a lighter crack, the heavy handmade pistol a .45. The SMG and Gunsmith's compact SMG fire a burst. The revolver
+  and other guns, Gunsmith's pistols among them, keep the game's sound.
 - A suppressed gun is heard as a quiet, silenced shot instead, or a silenced burst from either SMG.
 - A shot from a gun with no playable sound always falls back to the pistol sound.
 

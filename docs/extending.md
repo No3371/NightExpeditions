@@ -2,7 +2,7 @@
 
 Another mod can add to these nights or change them without editing this one. It ships its own
 `ExpeditionFramework/main.json`, which makes it a pack, and reaches into Night Expeditions through the Expedition Framework. This page
-shows the ways in, with Night Expeditions' own ids. The framework's [Packs](../../ExpeditionFramework/docs/packs.md) page is the
+shows the ways in, with Night Expeditions' own ids. Expedition Framework's Packs documentation is the
 reference for everything used here.
 
 Night Expeditions' pack id is `night_expeditions`. From another pack, every Night Expeditions definition is written with it:
@@ -39,7 +39,7 @@ them in their own file:
 ```json
 {
   "include": [
-    { "file": "with_ner.json", "requires": ["night_expeditions"] }
+    { "file": "with_night_expeditions.json", "requires": ["night_expeditions"] }
   ]
 }
 ```
@@ -84,8 +84,8 @@ The tables, all in `loot.json`:
 
 | Table | Used for |
 |---|---|
-| `ne_supplies` | Food, medicine, ammo and other supplies |
-| `ne_arms` | Weapons |
+| `ne_supplies` | Medicine (bandages) and ammo |
+| `ne_arms` | Weapons, heavy pistol ammo, and Gunsmith parts/weapon crates |
 | `ne_tier0`, `ne_tier1`, `ne_tier2` | What a search finds in the Sump, the Annex and the Foundry |
 | `ne_drop_*` | What each enemy drops, such as `ne_drop_looter` or `ne_drop_foreman` |
 | `ne_peddler_kit` (in `events.json`) | The peddler's stock |
@@ -127,8 +127,7 @@ compiled as part of Night Expeditions, so a plain id in it means Night Expeditio
 ```
 
 That enemy is Night Expeditions' looter with other numbers: the fields are the ones `ne_enemy_looter` has in `enemies.json`. Copy
-the Night Expeditions enemy nearest to yours and change it. Night Expeditions' behaviors (`melee`, `ranged`, `person_melee`, `person_ranged`,
-their `_boss` and `hurt_` forms) and intents are in `combat.json`. The name key (`my_enemy_smuggler`) and any other
+the Night Expeditions enemy nearest to yours and change it. Night Expeditions' behaviors (`melee`, `ranged`, their `_boss` and `hurt_` forms, `person_melee`, `person_ranged`, `rival` and `rival_hurt`) and intents are in `combat.json`. The name key (`my_enemy_smuggler`) and any other
 text key go in your own `Localization/*.csv`.
 
 Night Expeditions' intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot one tagged
@@ -138,8 +137,7 @@ line looks the key up in Night Expeditions' pack unless it names one, so write `
 tags: `full_auto` a burst; `projectile`, `beam` or `spray` a shot; then on a hit `cut` a slash and `blunt` a punch, on a
 miss a whoosh (a hammer smash for a `heavy` blunt blow); anything else a thud on a hit and nothing on a miss. The
 attack's own `sound`, `hit_sound` or `miss_sound` comes before all of that. An enemy without `attacks` uses the lines
-`{id}_hit_0`, `{id}_hit_1`, `{id}_miss_0` and `{id}_miss_1`. See
-[Attacks](../../ExpeditionFramework/docs/combat.md#attacks).
+`{id}_hit_0`, `{id}_hit_1`, `{id}_miss_0` and `{id}_miss_1`. See Expedition Framework's Combat documentation (`Attacks`).
 
 Each area's pools, in `areas.json`:
 
@@ -154,8 +152,8 @@ Each area's pools, in `areas.json`:
 ## Adding a room event
 
 An event goes in the same way: define it in your pack and add it to an area's `events` pool.
-[Rooms and events](../../ExpeditionFramework/docs/rooms-events.md) and [Actions](../../ExpeditionFramework/docs/actions.md)
-describe the format, and Night Expeditions' `events.json` has nineteen to copy from (`locker` is a short one).
+Expedition Framework's Rooms and events and Actions documentation describe the format, and Night Expeditions' `events.json`
+has twelve room-pool events to copy from (`locker` is a short one), alongside seven internal follow-up scenes.
 
 ```json
 "patch": [
@@ -166,9 +164,10 @@ describe the format, and Night Expeditions' `events.json` has nineteen to copy f
 The `events` and `bosses` pools also feed the map's cards, and those cards build their text keys from the id that was
 picked:
 
-- an event in `events` needs `ne_forecast_<id>_title`, `ne_forecast_<id>_desc` and `ne_forecast_<id>_help`, and with
-  Zoh Framework a [rumour line](rumours.md) for customers to say;
-- a boss in `bosses` needs `<id>_rumor` and a name the boss card's title can show.
+- an event in `events` needs `ne_forecast_<id>_name`, `ne_forecast_<id>_title`, `ne_forecast_<id>_desc` and
+  `ne_forecast_<id>_help`, and with Zoh Framework a [rumour line](rumours.md) for customers to say;
+- a boss in `bosses` needs `<id>_intro`, `<id>_rumor`, a name for the boss card's title, and its `texts.weak` keys
+  (`<weak>_tell`, `<weak>_hit`, `<weak>_lost`) if it uses `read_boss`.
 
 Those keys are built while the game runs, so lint does not check them. After adding an event or a boss, look at that
 area's map cards over several days to see its lines show. An encounter in `fights` has no card and needs none of this.
@@ -179,7 +178,7 @@ area's map cards over several days to see its lines show. An encounter in `fight
 "patch": [
   { "target": "night_expeditions:enemies.ne_enemy_looter", "set": { "stats.hp": 14 } },
   { "target": "night_expeditions:values.sneak_dc", "replace": "12 + run.alarm / 2" },
-  { "target": "night_expeditions:loot.ne_supplies", "remove": { "items": ["cup_noodle"] } },
+  { "target": "night_expeditions:loot.ne_drop_scav", "remove": { "items": ["cup_noodle"] } },
   { "target": "night_expeditions:areas.ne_sump", "set": { "vars.jackpot": 300 } },
   { "target": "night_expeditions:areas.*", "add": { "kits": ["my_mod:my_kit"] } }
 ]

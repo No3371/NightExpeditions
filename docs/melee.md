@@ -29,7 +29,7 @@ Curated numbers go in any pack's `item_stats`:
 The model never reads `sides` or `bonus`: the framework's `main.json` gives every melee weapon `sides`, so having one
 says nothing about whether anyone chose it. A bonus can't switch itself on either, because a prop nobody set reads 0,
 which is also a real bonus; so `ne_sides` switches both. When two melee weapons are in hand, the one with the higher die
-plus bonus swings, as before.
+plus bonus swings.
 
 | Weapon | Cells, reach | Price | Other uses | This mod | Framework's table |
 |---|---|---|---|---|---|
@@ -47,6 +47,5 @@ plus bonus swings, as before.
 | Combat machete | 9, 9 | 185 | | d9 +1, reach | d8 +1 |
 | Stun gun | 10, 4 | 250 | | d3 +1, stun (`ne_sides` 3, `ne_bonus` 1) | d3 +1, stun |
 
-The hatchet's head is weight its outline doesn't show, so it gets 3 more sides back to its d8. The stun gun's bulk is
-its battery and grip, not a striking edge, so it keeps its d3. The cells and reach above were measured in the game with
-the debug panel's "Expeditions: log melee weapon facts".
+The hatchet's head is weight its outline doesn't show, so it gets 3 more sides for d8. The stun gun's bulk is
+its battery and grip, not a striking edge, so it uses d3.
