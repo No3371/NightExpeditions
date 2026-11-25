@@ -75,7 +75,6 @@
             "success": [
               { "say": { "text": "ne_search_ok", "variants": 3, "tone": "good" } },
               { "find_loot": { "count": "run.natural >= 16 ? 2 : 1" } },
-              { "if": { "when": "run.natural >= 16", "then": [ { "win_cue": {} } ] } },
               { "if": { "when": "run.depth >= 2 && dice(1, 100) <= 8", "then": [
                 { "say": "ne_search_body" },
                 { "local_person": {} },
