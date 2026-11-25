@@ -1,6 +1,6 @@
 # Night Expeditions reads the framework's melee model; private model and ne_* names go
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Sonnet 5.5 (Plan)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief): a weapon should have one universal model with per-weapon override or modifier
