@@ -101,7 +101,15 @@
     "find_loot": {
       "params": { "count": 1, "tier": "run.loot_tier", "deeper": 1 },
       "do": [ { "repeat": { "count": "arg.count", "do": [
-        { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, arg.tier + (arg.deeper && dice(1, 100) <= val.haul ? 1 : 0))" } }
+        { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, arg.tier + (arg.deeper && dice(1, 100) <= val.haul ? 1 : 0))" } },
+        // About 1 find in 300 also turns up a ship bay (ne_bays); at some six finds a night, that is one bay in about 50
+        // nights. It rolls beside the find rather than as an entry in the tier tables: their whole-number weights can't go
+        // that low without scaling every other entry, and the peddler's cart, stocked from those tables, would sell bays
+        // too. run.bays_found is read only by ef-sim's tally.
+        { "if": { "when": "dice(1, 300) == 1", "then": [
+          { "give_loot": "ne_bays" },
+          { "add": { "var": "run.bays_found", "value": "run.given" } }
+        ] } }
       ] } } ]
     },
     "find_credits": {

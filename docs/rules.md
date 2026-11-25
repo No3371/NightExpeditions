@@ -50,6 +50,14 @@ Rules of a night that no other page covers.
 - A try that pays off plays a chime: the same tries and event choices, a slot win, a double find on a search, a boss
   jackpot. Not for a hit, and not for tries that almost never fail: aiming, heading home, prying a locker or barricade.
 
+## Ship bays
+
+- About 1 find in 300 also turns up a ship bay: a Storage Bay or a Machine Bay, at even odds. Any find counts, from a
+  search to the boss's hoard, except what an enemy drops. The peddler never sells one.
+- At about six finds a night, that is one bay in about 50 nights. A player who finds more sees one sooner: about one
+  in 35 nights with an SMG in the Sump, one in 100 with a knife in the Annex.
+- A bay is a container, so it won't go in a bag. Carry it home in a hand.
+
 ## Gunsmith Expansion
 
 With Gunsmith Expansion installed, its loot joins the tables in `loot.json`: reload and steel ammo in supplies and

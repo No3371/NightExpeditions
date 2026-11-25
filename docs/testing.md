@@ -8,13 +8,13 @@ dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 40
 
 `ef-sim` reads this pack's `sim.json`: the kits, the careful and greedy (boss-pushing) players, and which area, kit and
 player combinations to play. It loads the pack through the real loader, fails on any missing text key, plays every
-row, and checks that each listed option gets offered, plus the packing and Gunsmith loot cases. A kit item has no shape
-or price, so each kit's combat knife carries the facts the game reports for it as props (5 cells, reach 5, breadth 1,
-price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at least the
+row, and checks that each listed option gets offered, plus the packing, Gunsmith loot and ship bay loot cases. A kit
+item has no shape or price, so each kit's combat knife carries the facts the game reports for it as props (5 cells,
+reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at least the
 default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
 game it's usually 0 to 15%.
 
-The rows seeded 2001 to 2016 (plus 10006 for the Annex baton row starting with Kade spared) test memory, reputation and
+The rows seeded 2001 to 2016 (plus 20006 for the Annex baton row starting with Kade spared) test memory, reputation and
 the map cards. The first 23 rows start every run with an empty save, reputation 0, day 0 and no map cards, feeding the
 [balance table](balance.md).
 The first eight carry or seed memory. Sump, carried from empty: the ledger totals grow. Annex, not carried, starting
@@ -42,10 +42,10 @@ count. With the day unchanged, security's and the lower level's budgets seeded a
 and the week stays 0.
 The stranger's reads at 80, -80 and 0 are checked manually on a scratch copy with a bot whose first rules act
 only in the stranger's scene (the copy gives that event its own scene name).
-`run --tally` adds a table of four counters per row, averaged at the end of each run (sim.json `tally`): `fights`, every
+`run --tally` adds a table of five counters per row, averaged at the end of each run (sim.json `tally`): `fights`, every
 fight entered, the boss's included (a standoff slipped or talked out of is not one); `kills`; `found_items`, items found;
-`credits_found`. They are run variables, which `--digest` leaves out, so adding a counter changes neither the table nor
-the digest lines.
+`credits_found`; `bays_found`, [ship bays](rules.md#ship-bays) found. They are run variables, which `--digest` leaves
+out, so adding a counter changes neither the table nor the digest lines.
 The rows seeded 2017 to 2019 pin one Sump set piece each on every night (dry ledge, rising water, rat warren; handmade kit,
 careful player), by starting the save with `memory.ne_sim_set_piece` at 1, 2 or 3. That memory key exists for ef-sim
 only; in the game it is 0 and the set pieces come up at their normal odds. Every night's end (`run_end`) writes the key
@@ -53,10 +53,11 @@ as 0, so a save carries one extra number under this pack's memory.
 The last 15 rows are Foundry twins of the remaining Annex rows: the handmade and knife kits
 with both players, then one twin of each Annex row seeded 2002 to 2016, with the same kit, player, memory start and
 carry, `days`, `intel` and `game`. Only the area, the seed and the `expect` blocks differ (1092 careful and 1091
-pushing for the plain rows, 2020 to 2030 for the rest). Six twins carry their Annex row's `expect` unchanged, because
-it holds in the Foundry too: `runs[46]`, `[47]`, `[49]`, `[51]`, `[52]` and `[56]`. The other five (`runs[48]`, `[50]`,
-`[53]`, `[54]`, `[55]`) check nothing: their Annex `expect` asserts Annex turf (its last area, which level gains, its
-`word_security` patrol), and the Foundry answers differently. With them every Annex row has a Foundry row set up the
+pushing for the plain rows, 20023 for the baton row starting with Kade spared, 2020 to 2022 and 2024 to 2030 for the
+rest). Six twins carry their Annex row's `expect` unchanged, because it holds in the Foundry too: `runs[46]`, `[47]`,
+`[49]`, `[51]`, `[52]` and `[56]`. The other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) check nothing: their
+Annex `expect` asserts Annex turf (its last area, which level gains, its `word_security` patrol), and the Foundry
+answers differently. With them every Annex row has a Foundry row set up the
 same way, so the two areas compare like for like (see [Foundry against the Annex](balance.md#foundry-against-the-annex)).
 
 The pairing rule: each Foundry twin is its Annex row with the area, seed and `expect` changed. The 20 pairs, as

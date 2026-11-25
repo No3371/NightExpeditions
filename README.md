@@ -46,6 +46,7 @@ which until you are standing in front of them, unless someone tells you first.
 - Bring a weapon. A blade will do; a gun is no use without rounds that fit it.
 - Medicine, a light, something to pry with, something to eat or smoke: none of it is required, and all of it opens
   a door somewhere.
+- Once in a long while a find is a ship's Storage Bay or Machine Bay. It won't go in a bag, so keep a hand free.
 - Getting carried out costs you. The bigger the thing you were hauling, the less likely it made the trip back.
 - Noise adds up. The louder the night, the less likely anyone is surprised to see you, and the harder it is to leave
   quietly.
@@ -108,7 +109,7 @@ How each system works, with its data keys and save memory:
 | [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
 | [Customer rumours](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumour and lead-in lines |
 | [Set pieces](docs/set-pieces.md) | The Sump's dry ledge, rising water and rat warren |
-| [Other rules](docs/rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, Gunsmith loot |
+| [Other rules](docs/rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, ship bays, Gunsmith loot |
 
 Checking and tuning:
 

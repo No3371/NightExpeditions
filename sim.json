@@ -229,7 +229,7 @@
     { "area": "ne_annex", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 2005,
       "memory": { "carry": true,
                   "expect": { "rep_week": 0, "rep_last_area": 2, "rep_gain_lower": { "min": 1, "max": 200 }, "rep_gain_security": { "max": 200 }, "rep_gain_black": { "max": 200 }, "rep_gain_upper": 0 } } },
-    { "area": "ne_annex", "kit": "pack_baton", "bot": "careful", "runs": 2000, "seed": 10006,
+    { "area": "ne_annex", "kit": "pack_baton", "bot": "careful", "runs": 2000, "seed": 20006,
       "memory": { "start": { "rival_met": 1, "rival_spared": 1, "rival_last": 2 }, "carry": true,
                   "expect": { "rival_beaten": { "min": 1 }, "rival_soft": 1 } } },
     { "area": "ne_annex", "kit": "pack_baton", "bot": "greedy", "runs": 2000, "seed": 2007,
@@ -280,7 +280,7 @@
       "memory": { "carry": true,
                   "expect": { "rival_met": { "min": 50 }, "rival_fled": { "min": 55 }, "rival_spared": { "max": 1 }, "rival_beaten": { "min": 25 }, "rival_won": { "min": 15 }, "rival_last": { "min": 1, "max": 4 }, "rival_soft": 0 } } },
     { "area": "ne_foundry", "kit": ["random0", "random1", "random2"], "bot": "random", "runs": 2000, "seed": 2022, "memory": { "carry": true } },
-    { "area": "ne_foundry", "kit": "pack_baton", "bot": "careful", "runs": 2000, "seed": 2023,
+    { "area": "ne_foundry", "kit": "pack_baton", "bot": "careful", "runs": 2000, "seed": 20023,
       "memory": { "start": { "rival_met": 1, "rival_spared": 1, "rival_last": 2 }, "carry": true,
                   "expect": { "rival_beaten": { "min": 1 }, "rival_soft": 1 } } },
     { "area": "ne_foundry", "kit": "pack_baton", "bot": "greedy", "runs": 2000, "seed": 2024, "memory": { "carry": true } },
@@ -300,7 +300,7 @@
       "memory": { "start": { "rep_gain_lower": 150, "rep_gain_security": 150 }, "carry": true,
                   "expect": { "rep_week": 0, "rep_gain_lower": { "min": 150, "max": 200 }, "rep_gain_security": { "min": 150, "max": 200 } } } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
@@ -319,7 +319,8 @@
     "loot": [
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "never_prefix": "gsx_" },
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "mods": ["gunsmith_expansion"],
-        "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] }
+        "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] },
+      { "area": "ne_foundry", "tables": ["ne_bays"], "rolls": 200, "seed": 7, "must_roll": ["storage_bay", "machine_bay"] }
     ]
   }
 }

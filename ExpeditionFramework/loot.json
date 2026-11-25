@@ -629,6 +629,18 @@
           "weight": 3
         }
       ]
+    },
+    "ne_bays": {
+      "items": [
+        {
+          "item": "storage_bay",
+          "weight": 1
+        },
+        {
+          "item": "machine_bay",
+          "weight": 1
+        }
+      ]
     }
   }
 }
