@@ -60,8 +60,8 @@ when two mods patch the same thing: the later one wins.
 ```
 
 - A melee weapon from any mod already gets a damage die and a hit bonus from its size, reach, price and other uses.
-  `sides` (with `bonus`) replaces those numbers, and `sides_adj` and `bonus_adj` add to them. See
-  [Melee weapons](melee.md).
+  `sides` (with `bonus`) replaces those numbers, and `sides_adj` and `bonus_adj` add to them. See Expedition
+  Framework's Items documentation (Melee numbers).
 - The `non_lethal` tag makes a gun, a round or a melee weapon knock people out. See
   [Non-lethal takedowns](non-lethal.md).
 - `burst_fire` and `auto_fire` pick a suppressed gun's sound: a silenced burst or a silenced full-auto instead of the

@@ -54,7 +54,7 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Install
 
-1. Install and enable **Expedition Framework**. This mod needs it.
+1. Install and enable **Expedition Framework** 1.0.0 or later. This mod needs it.
 2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
 Optional:
@@ -104,7 +104,7 @@ How each system works, with its data keys and save memory:
 |---|---|
 | [Ledger of the Night](docs/ledger.md) | The four counts, what raises them, where they are read back, totals across nights |
 | [The rival](docs/rival.md) | How Kade comes to be, when he returns, how he fights, his save memory |
-| [Melee weapons](docs/melee.md) | How melee numbers come from the framework's model, curated overrides, the weapon table |
+| [Melee weapons](docs/melee.md) | The framework's melee numbers in Night Expeditions: the rush refund, stun weapons, hit sounds, the weapon table |
 | [Non-lethal takedowns](docs/non-lethal.md) | Soft hits, the choice after a fight, making another pack's item non-lethal |
 | [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
 | [Customer rumours](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumour and lead-in lines |

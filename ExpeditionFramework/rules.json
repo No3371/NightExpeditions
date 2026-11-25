@@ -75,9 +75,8 @@
     "gun_damage": "item.firepower <= 20 ? 1d6 + 2 : item.firepower <= 35 ? 1d8 + 2 : item.firepower <= 50 ? 1d10 + 2 : item.firepower <= 70 ? 2d6 + 3 : 2d8 + 3",
     "melee_mod": "val.sick - (!run.close || run.rushing ? 2 : 0)",
     // The die and the hit bonus come from the framework's melee model (the die and the bonus it reads from expedition_framework).
-    // The rush refund is NER's own rule, so it reads the weapon's reach fact itself.
-    // 6 is the long-weapon line (crowbar, stun baton, machete); rushing costs 2 to hit and such a weapon refunds 1 of it,
-    // so a long weapon is half as hurt by closing in, not immune.
+    // Rushing in costs 2 to hit (melee_mod). A weapon with reach 6 or more (crowbar, stun baton, machete) gets 1 of that
+    // back, so a long weapon is half as hurt by closing in, not immune.
     "melee_reach": "run.rushing && item.reach >= 6 ? 1 : 0"
   },
 
