@@ -59,70 +59,67 @@ which until you are standing in front of them, unless someone tells you first.
 
 Optional:
 
-- **Zoh Framework** lets customers tell you the night's rumours. Without it, they simply
-  show on the map.
-- Gunsmith Expansion's ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
+- **Zoh Framework** lets customers tell you the night's rumors. Without it, they simply show on the map.
+- **Gunsmith Expansion**'s ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
 
 The text is in English, Japanese and Chinese. Status: 1.0.1, for game version 0.46.
 
-If you would rather know the odds than find them out, every rule and number is in the docs below.
+## Documentation
 
-## For developers
+If you would rather know the odds than find them out, every rule and number is documented in [`docs/`](docs/README.md).
+
+> [!NOTE]
+> **Spoilers:** The mechanics pages below explain hidden rules, exact odds, save memory keys, and late-run surprises. If you prefer to discover them in play, stop here.
+
+| Doc | Covers |
+|---|---|
+| [Core rules](docs/rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, ship bays, Gunsmith loot |
+| [Melee weapons](docs/melee.md) | The framework's melee numbers in Night Expeditions: the rush refund, stun weapons, hit sounds, the weapon table |
+| [Non-lethal takedowns](docs/non-lethal.md) | Soft hits, the choice after a fight, making another pack's item non-lethal |
+| [Ledger of the Night](docs/ledger.md) | The four counts, what raises them, where they are read back, totals across nights |
+| [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
+| [The rival](docs/rival.md) | How a recurring rival forms, returns, and fights, plus save memory |
+| [Set pieces](docs/set-pieces.md) | Special floors in the Sump and how they interact with map cards |
+| [Customer rumors](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumor and lead-in lines |
+
+## For modders and developers
 
 All of the content is in `ExpeditionFramework/*.json`, `ZohFramework/main.zoh`, `Localization/` and `Sounds/`. `src/` holds an
 `IMod` class (the game lists a mod only if it ships a DLL with one) and the optional debug-panel self-tests, which compile only with `-p:SelfTests=true` (see [In-game self-tests](docs/self-tests.md)).
 
-```bash
+Close the game before building (the game locks mod DLLs while running):
+
+```powershell
 dotnet build -c Release
 ```
 
-builds the mod (without self-tests) and installs it to the game's `Mods/NightExpeditions` folder.
+This builds the mod (without self-tests) and installs it to the game's `Mods/NightExpeditions` folder.
 
 ### Files
 
 | File | Contents |
 |---|---|
 | `ExpeditionFramework/main.json` | Lists the other files and the debug panel's test kit |
-| `rules.json` | Item groups, item stats, shared values (the melee rush refund among them) and effects, statuses |
-| `kit.json` | What you can always do: press on, search, heal, reload, head home |
-| `combat.json` | Fighting: attacks, enemy intents and behaviors |
-| `enemies.json` | The 23 enemies, including each boss's weak point and the rival |
-| `loot.json` | Loot tables |
-| `events.json` | Room events and the peddler |
-| `areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
+| `ExpeditionFramework/rules.json` | Item groups, item stats, shared values (the melee rush refund among them) and effects, statuses |
+| `ExpeditionFramework/kit.json` | What you can always do: press on, search, heal, reload, head home |
+| `ExpeditionFramework/combat.json` | Fighting: attacks, enemy intents and behaviors |
+| `ExpeditionFramework/enemies.json` | The 23 enemies, including each boss's weak point and the rival |
+| `ExpeditionFramework/loot.json` | Loot tables |
+| `ExpeditionFramework/events.json` | Room events and the peddler |
+| `ExpeditionFramework/areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
 | `ZohFramework/main.zoh` | The Zoh Framework story: ordinary customers pass on the pack's intel as small talk |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |
 | `Sounds/*.ogg` | Each area's loops and far-off noises, the sounds of a fight (a suppressed gun's silenced shots among them), a short buzz when a try fails, and a chime when one pays off. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
 | `sim.json` | The simulator's kits, players and rows (see [Testing](docs/testing.md)) |
 | `tools/` | `matched.py` and `rumour_keys.py`, the checks beside the pack (see [Testing](docs/testing.md)) |
 
-### Documentation
-
-How each system works, with its data keys and save memory:
-
-| Doc | Covers |
-|---|---|
-| [Ledger of the Night](docs/ledger.md) | The four counts, what raises them, where they are read back, totals across nights |
-| [The rival](docs/rival.md) | How Kade comes to be, when he returns, how he fights, his save memory |
-| [Melee weapons](docs/melee.md) | The framework's melee numbers in Night Expeditions: the rush refund, stun weapons, hit sounds, the weapon table |
-| [Non-lethal takedowns](docs/non-lethal.md) | Soft hits, the choice after a fight, making another pack's item non-lethal |
-| [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
-| [Customer rumours](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumour and lead-in lines |
-| [Set pieces](docs/set-pieces.md) | The Sump's dry ledge, rising water and rat warren |
-| [Other rules](docs/rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, ship bays, Gunsmith loot |
-
-Checking and tuning:
-
-| Doc | Covers |
-|---|---|
-| [Testing](docs/testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py` |
-| [In-game self-tests](docs/self-tests.md) | `-p:SelfTests=true` debug-panel checks for customer rumours and day rolls |
-| [Balance](docs/balance.md) | Knock-out and clear rates per area and kit, and the Foundry against the Annex |
-
-Building on it from another mod:
+### Modding, testing, and balance
 
 | Doc | Covers |
 |---|---|
 | [Extending and patching Night Expeditions](docs/extending.md) | Adding items, loot, enemies, events and areas from another pack, and patching Night Expeditions' numbers |
+| [Testing](docs/testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py` |
+| [In-game self-tests](docs/self-tests.md) | `-p:SelfTests=true` debug-panel checks for customer rumors and day rolls |
+| [Balance](docs/balance.md) | Knock-out and clear rates per area and kit, and the Foundry against the Annex |
 
-For the pack format itself, see Expedition Framework's documentation.
+For the pack format itself, see Expedition Framework's `docs/`.

@@ -1,65 +1,78 @@
-# Other rules
+# Core rules
 
-Rules of a night that no other page covers.
+[All docs](README.md)
+
+> [!NOTE]
+> **Spoilers:** This page lists exact check rolls, DCs, knockout penalties, and loot/audio mechanics across a night.
+
+Rules of a night that no other page covers. Unless noted otherwise, checks roll a **d20** against the target DC.
 
 ## Setting out and coming home
 
-- Only a weapon is needed to set out: a blade, or a gun with ammo that fits it. Medicine is optional, like any other
-  tool.
-- Heading home is checked against 4 (plus half the alarm while the boss stands, plus 1 with six or more finds in the
-  bag), so a quiet exit is cut off or meets someone 15% of the time.
-- Coming home bleeding or at half health or less risks a minor wound. The health bar turns red at half health.
-- Getting knocked out loses each carried piece with 10% per grid cell it takes up, up to 90%.
-- No line at the start of a night names the boss. Before you set out, the boss is known only from a rumour: the area's
-  map card, or the customer who passes it on. During a run, sparing someone or hearing out a friendly stranger right
-  before the final room can also name who is waiting.
-- The boss jackpot is 200 in the Sump, 600 in the Annex and 1000 in the Foundry, rolled between 50% and 100% of that.
+- **Minimum kit:** Only a weapon is needed to set out — a blade, or a gun with ammo that fits it. Medicine is optional,
+  like any other tool.
+- **Heading home:** A d20 check against DC 4 (plus half the alarm while the boss stands, plus 1 with six or more finds
+  in the bag), so a quiet exit fails 15% of the time. On a failed exit, 40% of the time you spot them first and open in
+  a standoff rather than a close fight; retrying `head_home` after being caught drops the DC to `min(home_dc, 2)`.
+- **Coming home hurt:** Returning while bleeding or at half health or less (where the health bar turns red) risks a
+  minor wound unless a luck roll saves you.
+- **Getting knocked out:** Wipes all loot found during the night (`lose_found`), inflicts a **major wound**, and rolls
+  to lose each carried kit item at 10% per grid cell it takes up, up to 90%.
+- **Boss identity:** No line at the start of a night names the boss. Before setting out, the boss is known only from a
+  rumor (the area's map card or a customer who passes it on; see [Customer rumors](rumours.md)). During a run, sparing
+  someone or hearing out a friendly stranger right before the final room can also name who is waiting.
+- **Boss jackpot:** 200 credits in the Sump, 600 in the Annex, and 1000 in the Foundry, rolled between 50% and 100% of
+  that figure.
 
 ## Fighting
 
-- Enemies in a room can spot you first and attack before you act: 15%, plus 2% per point of alarm.
-- Running from a fight is harder when you are hurt: the check is 1 higher at half health or less (where the health bar
-  turns red) and 2 higher at a quarter or less, 5% a step. The odds on the button include it.
-- Rushing in costs 2 to hit, or 1 with a long weapon (see [Melee weapons](melee.md)).
-- A soft round takes armor off first and then halves what is left (see [Non-lethal takedowns](non-lethal.md)).
-- A gun tagged `non_lethal` loads only non-lethal rounds. With Gunsmith Expansion installed, that is its less-lethal
-  pistol, which takes the game's non-lethal 10mm. Its riot gun is the exception: no rubber 12 gauge exists, so it
-  loads any 12 gauge and fires it soft (tag `soft_shells`). After the conversion kit both are live guns and take any
-  rounds.
-- Each shot has a 5% chance to wear the gun one condition step (good to fair, say), never below poor. Its stats and
-  value drop with it, as in the game.
-- Each enemy fights with its own weapons. A heavy blow uses its heaviest one when it has one, an aimed shot its
-  single-shot gun, and the sound says which. So does the line, except for a heavy blow or aimed shot that lands.
+- **First strikes:** Enemies in a room can spot you first and attack before you act: 15% chance, plus 2% per point of
+  alarm.
+- **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
+  or less (5% per step). The percentage shown on the button already includes this penalty.
+- **Melee rushing:** Rushing in costs 2 to hit, or 1 with a long weapon (see [Melee weapons](melee.md)).
+- **Non-lethal guns and soft rounds:** Soft rounds strip armor first and halve what remains, and `non_lethal` guns
+  accept only non-lethal ammo unless also tagged `soft_shells` (as Gunsmith Expansion's riot gun is before conversion).
+  See [Non-lethal takedowns](non-lethal.md).
+- **Weapon wear:** Each shot has a 5% chance to drop the gun one condition step (e.g., good to fair), never below poor.
+  Stats and value drop with condition, as in the base game.
+- **Enemy weapons and lines:** Each enemy fights with its own weapons. A heavy blow prefers a `heavy` attack, an aimed
+  shot a `single_shot` gun, and the sound reflects which fired. The combat line also uses the attack's own hit/miss
+  text, except that a heavy blow or aimed shot that lands uses Night Expeditions' dedicated line, and any miss while you
+  are in cover uses the cover-miss line (see [Extending](extending.md#adding-an-enemy-or-a-fight)).
 
 ## Ammo
 
-- Each ammo item is worth 4 rounds in any gun, and a reload takes as many rounds as fit. A partly used item stays in
-  the bag and is drawn from first. Topping up keeps the rounds already loaded; only changing ammo type dumps them.
-- The status line's "spare mags" counts all ammo carried.
-- Each of the game's non-revolver pistols has its own shot: the printed gun and the Glock receiver a 9mm, the handmade
-  pistol a lighter crack, the heavy handmade pistol a .45. The SMG and Gunsmith's compact SMG fire a burst. The revolver
-  and other guns, Gunsmith's pistols among them, keep the game's sound.
-- A suppressed gun is heard as a quiet, silenced shot instead, or a silenced burst from either SMG.
-- A shot from a gun with no playable sound always falls back to the pistol sound.
+- Each ammo item holds 4 rounds for any gun, and reloading takes only as many rounds as fit. A partly used item stays in
+  the bag and is drawn from first. Topping up keeps already-loaded rounds; only switching ammo type dumps them.
+- The status line's "Spare mags" counts all carried ammo items.
+- Each base-game non-revolver pistol has its own shot sound (printed gun and Glock receiver: 9mm; handmade pistol:
+  lighter crack; heavy handmade pistol: .45), the SMG and Gunsmith's compact SMG fire a burst, and revolvers and other
+  guns keep the game's default sound. Suppressed guns play silenced single-shot or silenced burst sounds instead (see
+  [Extending](extending.md#items-no-patch-needed) for tags). Any gun with no playable sound falls back to the pistol
+  sound.
 
 ## Failed and successful tries
 
-- A failed try plays a short buzz: a lock, a search, a bribe or talking someone down, sneaking past, running, a tactic
-  in a fight, an event choice, a slot pull. A missed attack keeps its own miss sound, and a failure that hurts you
-  keeps just the impact thud.
-- A try that pays off plays a chime: the same tries and event choices, a slot win, a double find on a search, a boss
-  jackpot. Not for a hit, and not for tries that almost never fail: aiming, heading home, prying a locker or barricade.
+- **Buzz (`fail.ogg`):** Plays when a try fails — locks, searches, bribes or talking someone down, sneaking past,
+  running, combat tactics, event choices, or slot pulls. Missed attacks keep their own miss sound, and failures that
+  hurt you keep only the impact thud.
+- **Chime (`success.ogg`):** Plays when a try pays off — those same tries and event choices, slot wins, double finds on
+  a search, and boss jackpots. Not played for normal attack hits or near-certain tries (aiming, heading home, or prying
+  a locker or barricade).
 
 ## Ship bays
 
-- About 1 find in 300 also turns up a ship bay: a Storage Bay or a Machine Bay, at even odds. Any find counts, from a
-  search to the boss's hoard, except what an enemy drops. The peddler never sells one.
-- At about six finds a night, that is one bay in about 50 nights. A player who finds more sees one sooner: about one
-  in 35 nights with an SMG in the Sump, one in 100 with a knife in the Annex.
-- A bay is a container, so it won't go in a bag. Carry it home in a hand.
+- About 1 find in 300 also turns up a ship bay — a Storage Bay or a Machine Bay, at even odds. Any find counts, from a
+  room search to the boss's hoard, except enemy drops. The peddler never sells one.
+- At roughly six finds per night, that averages one bay in about 50 nights (about 1 in 35 with an SMG in the Sump, or 1
+  in 100 with a knife in the Annex).
+- A bay is a container and will not fit inside a bag; carry it home in a hand.
 
 ## Gunsmith Expansion
 
-With Gunsmith Expansion installed, its loot joins the tables in `loot.json`: reload and steel ammo in supplies and
-scavenger and enforcer drops, its ammo, parts and weapon crates in drops and the arms table, and a rare collector crate
-from the Foundry bosses. Crates open at home with Gunsmith's own odds. Without Gunsmith these entries never roll.
+With Gunsmith Expansion installed, its loot joins the tables in `ExpeditionFramework/loot.json`: reload and steel ammo
+in supplies and scavenger/enforcer drops, ammo/parts/weapon crates in drops and the arms table, and a rare collector
+crate from Foundry bosses. Crates open at home using Gunsmith's own odds. Its less-lethal pistol and riot gun also
+integrate with [Non-lethal takedowns](non-lethal.md) (and become live guns after conversion). Without Gunsmith
+Expansion, none of these entries roll.

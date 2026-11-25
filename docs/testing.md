@@ -1,83 +1,97 @@
 # Testing
 
+[All docs](README.md)
+
 From the `ExpeditionFramework` folder:
 
-```bash
+```powershell
 dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 4000
 ```
 
-`ef-sim` reads this pack's `sim.json`: the kits, the careful and greedy (boss-pushing) players, and which area, kit and
-player combinations to play. It loads the pack through the real loader, fails on any missing text key, plays every
-row, and checks that each listed option gets offered, plus the packing, Gunsmith loot and ship bay loot cases. A kit
-item has no shape or price, so each kit's combat knife carries the facts the game reports for it as props (5 cells,
-reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at least the
-default 2000 runs: with few runs, a rare option can go unoffered by chance. The simulator rolls luck at 50%; in the
-game it's usually 0 to 15%.
+`ef-sim` reads this pack's `sim.json`: the kits, the careful and greedy (boss-pushing) players, and which area, kit, and
+player combinations to run. It loads the pack through the real loader, fails on any missing text key, plays every row,
+and verifies that each listed option gets offered, plus the packing, Gunsmith loot, and ship bay loot cases. Because a
+simulated kit item has no in-game shape or price, each kit's combat knife carries the game's reported facts as props
+(5 cells, reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at
+least the default 2000 runs — with fewer runs, a rare option can go unoffered by chance. The simulator rolls luck at
+50%; in the game it is usually 0% to 15%.
 
-The rows seeded 2001 to 2016 (plus 20006 for the Annex baton row starting with Kade spared) test memory, reputation and
-the map cards. The first 23 rows start every run with an empty save, reputation 0, day 0 and no map cards, feeding the
-[balance table](balance.md).
-The first eight carry or seed memory. Sump, carried from empty: the ledger totals grow. Annex, not carried, starting
-every night with high totals: the boss's "again" lines come up. Annex in a row from no rival: an enforcer walks away,
-Kade comes back, is beaten and sometimes wins or runs, and `memory.rival_soft` stays 0 (a knife-and-gun kit never puts
-him down softly). Foundry in a row after you let Kade go once: `memory.rival_spared` stays 1 (a surrender would count
-as a second spare). Annex in a row with a random player: the lower level's weekly gain lands (at least 1) and never
-passes the budget of 200, security's and the black market's stay within it, the upper level gains nothing, and the
-last area is the Annex; the row plays day 0, so its week never turns over. Then three Annex rows with `pack_baton`, a
-fictional melee item tagged `non_lethal` but not `stun`, standing in for another pack's item (its facts, 6 cells,
-reach 5, price 300, read as d6 +2): careful, Kade is beaten
-at least once and `memory.rival_soft` ends at 1; greedy, a soft takedown books security gain (at least 1, at most
-200); the finisher bot, which kills what it downs, keeps security's gain within the budget.
-The next eight use the row keys `game`, `days`, `intel` and `expect`, or `memory.expect` (see Expedition Framework's testing docs). Two Annex rows
-set security and the black market to 80 and to -80 and roll the map cards: at 80 the black market's card shows and
-security's never does, at -80 the other way round, and the boss and rooms forecasts show at least once; the in-run
-standing reads past 50 are played but not asserted. A carried Sump row at lower-level 150 shows the lower level's card and never books a
-gain (none above 100); a Sump row at -80 shows neither the lower level's nor the black market's card. An Annex row
-plays nights in a row from day 6: the week counter moves on (`memory.rep_week` at least 1; not which week) and the
-upper level never moves. A Foundry row plays nights in a row: the upper level only gains and the revolution only loses.
-Two Annex rows pin the weekly budget. At day 14 with `memory.rep_week` seeded 0 and `memory.rep_gain_upper` seeded 150,
-the first night starts week 2 and clears every budget: `memory.rep_week` ends at exactly 2 and the upper level's budget
-at exactly 0 (the Annex gives it nothing to gain). That row stays on day 14, so its result doesn't depend on the run
-count. With the day unchanged, security's and the lower level's budgets seeded at 150 never drop and never pass 200,
-and the week stays 0.
-The stranger's reads at 80, -80 and 0 are checked manually on a scratch copy with a bot whose first rules act
-only in the stranger's scene (the copy gives that event its own scene name).
-`run --tally` adds a table of five counters per row, averaged at the end of each run (sim.json `tally`): `fights`, every
-fight entered, the boss's included (a standoff slipped or talked out of is not one); `kills`; `found_items`, items found;
-`credits_found`; `bays_found`, [ship bays](rules.md#ship-bays) found. They are run variables, which `--digest` leaves
-out, so adding a counter changes neither the table nor the digest lines.
-The rows seeded 2017 to 2019 pin one Sump set piece each on every night (dry ledge, rising water, rat warren; handmade kit,
-careful player), by starting the save with `memory.ne_sim_set_piece` at 1, 2 or 3. That memory key exists for ef-sim
-only; in the game it is 0 and the set pieces come up at their normal odds. Every night's end (`run_end`) writes the key
-as 0, so a save carries one extra number under this pack's memory.
-The last 15 rows are Foundry twins of the remaining Annex rows: the handmade and knife kits
-with both players, then one twin of each Annex row seeded 2002 to 2016, with the same kit, player, memory start and
-carry, `days`, `intel` and `game`. Only the area, the seed and the `expect` blocks differ (1092 careful and 1091
-pushing for the plain rows, 20023 for the baton row starting with Kade spared, 2020 to 2022 and 2024 to 2030 for the
-rest). Six twins carry their Annex row's `expect` unchanged, because it holds in the Foundry too: `runs[46]`, `[47]`,
-`[49]`, `[51]`, `[52]` and `[56]`. The other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) check nothing: their
-Annex `expect` asserts Annex turf (its last area, which level gains, its `word_security` patrol), and the Foundry
-answers differently. With them every Annex row has a Foundry row set up the
-same way, so the two areas compare like for like (see [Foundry against the Annex](balance.md#foundry-against-the-annex)).
+## What `sim.json` rows check
 
-The pairing rule: each Foundry twin is its Annex row with the area, seed and `expect` changed. The 20 pairs, as
-`runs[Annex]` and `runs[Foundry]`: 1/2, 5/42, 6/8, 7/9, 11/43, 15/44, 16/18, 17/19, 21/45, 24/46, 25/47, 27/48,
-28/49, 29/50, 30/51, 31/52, 32/53, 35/54, 37/55, 38/56. `tools/matched.py` compares them from a `run --digest --tally`
-output: it stops with an error if a pair differs beyond area, seed and `expect`, or an Annex row has no pair, then prints
-each pair's gap and the matched means, and exits 1 if the matched knock-out gap is under 3 points. It is a script beside
-the pack rather than a pack file, so the build never installs it; it needs Python 3, and its pair list names rows by
-position, so a row added or moved in `sim.json` needs the list updated. From the `ExpeditionFramework` folder:
+| Rows (`runs[i]`) | Seeds | Coverage |
+|---|---|---|
+| `0–22` | `998–1092` | Baseline balance rows across Sump, Annex, and Foundry (empty save, reputation 0, day 0, no map cards). Feeds [Balance](balance.md). |
+| `23–30` | `2001–2005`, `20006`, `2007–2008` | Save-memory carry and seeding: ledger accumulation and "again" boss lines; Kade's origin, returns, non-surrender (`rival_spared` stays 1 — a surrender would count as a second spare), and `rival_soft` (0 with a lethal knife-and-gun kit, which never puts him down softly; 1 with non-lethal `pack_baton`); weekly reputation gain budgets; and non-lethal Annex security gain vs. finisher bot. |
+| `31–38` | `2009–2016` | Reputation, standing map cards, and weekly rollover using the row keys `game`, `days`, `intel`, `expect`, or `memory.expect`: Annex security/black-market cards at ±80, Sump lower-level card at 150 (no gain above 100) and -80, day 6 → week rollover, Foundry upper-level gain / revolution loss, day 14 budget reset (`rep_week == 2`, `rep_gain_upper == 0`), and same-week budget clamping at 150–200. |
+| `39–41` | `2017–2019` | Pinned Sump set pieces (dry ledge, rising water, rat warren; handmade kit, careful player) via `memory.ne_sim_set_piece` set to `1`, `2`, or `3`. |
+| `42–56` | `1092` careful / `1091` pushing (plain), `2020–2022`, `20023` (baton, Kade spared), `2024–2030` | Foundry twins of the remaining Annex rows (handmade/knife kits with both bots, plus twins of Annex rows seeded `2002–2016`), giving every Annex row a like-for-like Foundry counterpart for [Foundry against the Annex](balance.md#foundry-against-the-annex). |
 
-```bash
-dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 4000 --digest --tally > run.txt
+### Special row notes
+
+- **`pack_baton` (rows `28–30` and twins `49–51`):** A fictional melee item tagged `non_lethal` (not `stun`) standing in
+  for another pack's weapon (6 cells, reach 5, breadth 2, price 300 → d6 +2).
+- **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
+  (given its own scene name) at lower-level standing 80, -80, and 0.
+- **Set-piece pin (`memory.ne_sim_set_piece`):** Exists for `ef-sim` only; in play it is always 0. `run_end` resets it
+  to 0 after each night so a pin never outlives its run.
+- **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
+  row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
+  Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
+- **Tally counters (`--tally`):** Appends a per-row mean table for five `run.*` variables: `fights` (every fight
+  entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, and `bays_found` (see
+  [Ship bays](rules.md#ship-bays)). `--digest` ignores run variables, so adding a tally counter never alters digests.
+
+## Matched Annex vs. Foundry check (`tools/matched.py`)
+
+Every Annex row is paired with one Foundry row whose config differs only in `area`, `seed`, and `expect` blocks. The 20
+pairs (`runs[Annex]` / `runs[Foundry]`): `1/2`, `5/42`, `6/8`, `7/9`, `11/43`, `15/44`, `16/18`, `17/19`, `21/45`,
+`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`.
+
+From the `ExpeditionFramework` folder (in PowerShell, pipe to `Set-Content -Encoding utf8` rather than using `>` —
+Windows PowerShell 5.1 writes UTF-16LE for `>`, which `matched.py`'s UTF-8 reader will reject):
+
+```powershell
+dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 4000 --digest --tally | Set-Content -Encoding utf8 run.txt
 python ../NightExpeditions/tools/matched.py ../NightExpeditions/sim.json run.txt
 ```
 
-`python tools/rumour_keys.py` (from the pack folder) checks that every told intel card has its rumour line in all three
-languages, that each moment has its five lead-ins, and that the story and the in-game self-test count the same five;
-lint cannot, since the keys are built when the story runs. Its second line prints the small-talk setting it read from
-the story header, such as `done_after_deal 30%, dismiss_after_deal 30%`.
+Optional regression arguments:
 
-In the game, the debug panel's Modding category has a test kit and an unlock for each locked area when Expedition
-Framework is built with `-p:DevTools=true`. For the `-p:SelfTests=true` in-game rumour checks, see
+```powershell
+python ../NightExpeditions/tools/matched.py <sim.json> <run.txt> [<ref_table> [<ref_digest>]]
+```
+
+- **Reference checks:** When `ref_table` (and optionally `ref_digest`) is supplied, `matched.py` also verifies that the
+  first `len(ref)` table rows and digest lines are byte-identical to the reference.
+- **Exit codes:** `0` = KO gap gate met (`>= +3.0 pp`) and any reference files identical; `1` = matched Foundry-over-Annex
+  KO gap under `3.0 pp` or a reference line differs; `2` = structural error (missing `--tally`, unpaired Annex row,
+  config mismatch beyond `area`/`seed`/`expect`, or invalid arguments).
+- **Positional coupling:** `PAIRS` and `FIRST_NEW = 42` in `tools/matched.py` index `sim.json` rows by position; adding
+  or reordering rows in `sim.json` requires updating both. `tools/` is never installed into `Mods/NightExpeditions`.
+
+## Customer rumor key check (`tools/rumour_keys.py`)
+
+From the `NightExpeditions` folder:
+
+```powershell
+python tools/rumour_keys.py
+```
+
+Verifies that every `told` intel card has its rumor line in `en.csv`, `zh.csv`, and `jp.csv`, that each moment has all
+five lead-ins, and that `ZohFramework/main.zoh`, `tools/rumour_keys.py`, and `src/SelfTest.cs` agree on the lead-in
+count (lint cannot check dynamically assembled keys). Its second output line reports the active `at` map read from the
+story header (for example, `done_after_deal 30%, dismiss_after_deal 30%`).
+
+When adding or removing a lead-in, update its lines in all three `Localization/*.csv` files and keep all three of these
+places in sync so `rumour_keys.py` passes:
+
+1. `/rand 1, 6;` in all three `@smalltalk_*` entries of `ZohFramework/main.zoh` (`/rand` is exclusive of its upper
+   bound, so `N` lead-ins requires `/rand 1, N + 1;`)
+2. `LEAD_INS_PER_MOMENT` in `tools/rumour_keys.py`
+3. `LeadIns` in `src/SelfTest.cs`
+
+## In-game tools
+
+In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit and area unlocks when Expedition
+Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
 [In-game self-tests](self-tests.md).

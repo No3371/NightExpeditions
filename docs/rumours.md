@@ -1,42 +1,59 @@
-# Customer rumours
+# Customer rumors
 
-With **Zoh Framework** enabled, all of the areas' map cards (boss rumours, room tips, and the standing cards of
-[The city hears](reputation.md)) come from people instead of appearing on their own: a regular customer you have traded
-with mentions one rumour, after the finished deal or, when you send them away with business still open, on the way out,
-and that card is on the area's map card from that moment. A customer you make no deal with says nothing. Every intel
-slot in `areas.json` is `told`, so on a day nobody passes anything on, nothing shows. Each customer talks at most once a
-day, about 30 in 100 of the eligible ones you trade with do, and the framework hands out no more cards than the day's
-roll would have: the slot's own odds are its daily budget and `intel_max` still caps the area. A day with little trade
-shows fewer cards.
+[All docs](README.md)
 
-When customers talk, and how often, is the `at` map in the header of `ZohFramework/main.zoh`:
+## How customer rumors work
+
+With **Zoh Framework** enabled, all of the areas' map cards (boss rumors, room tips, and the standing cards of
+[The city hears](reputation.md)) come from people instead of appearing automatically at the start of the day. A regular
+customer you have traded with mentions one rumor — either after the finished deal, or on the way out when you send them
+away with business still open — and that card appears on the area's map card from that moment.
+
+- A customer you make no deal with says nothing.
+- Every intel slot in `ExpeditionFramework/areas.json` is marked `told`, so on a day nobody passes anything on, nothing
+  shows on the map.
+- Each customer talks at most once a day, and roughly 30 in 100 eligible customers you trade with pass on a rumor.
+- The framework never hands out more cards than the day's roll would have: each slot's own odds act as its daily budget
+  and `intel_max` still caps each area. A quiet shop day simply reveals fewer cards.
+
+Without Zoh Framework nothing changes: cards roll automatically at the start of the day as described in
+[The city hears](reputation.md). Zoh Framework is optional and not a prerequisite; it discovers the story automatically
+from `ZohFramework/main.zoh`.
+
+## Configuring and extending
+
+### Adjusting when customers talk (`at` map)
+
+When customers talk, and how often, is controlled by the `at` map in the header of `ZohFramework/main.zoh`:
 
 ```zoh
 smalltalk: { "at": { "done_after_deal": 30, "dismiss_after_deal": 30 } };
 ```
 
-Each name is a moment of the visit and its number is the percent chance that a customer who reaches that moment passes
-a rumour on there. `done_after_deal` runs `@smalltalk_done` at the customer's goodbye and `dismiss_after_deal` runs
-`@smalltalk_dismiss` when you send the customer away, each only if a deal was made with that customer during the
-visit. A visit with a deal ends through one or the other, so with both at 30 about 30 in 100 such customers talk.
+Each key names a moment of the visit and its value is the percent chance (0 to 100) that a customer reaching that moment
+passes on a rumor:
 
-- To make rumours rarer or more common at one moment, change its number (1 to 100). 0, or leaving the name out, turns
-  that moment off.
-- To let rumours come at any time, name the plain moments instead, for example
-  `{ "arrive": 10, "done": 30, "dismiss": 30 }`. Customers then also open the visit with a rumour, before any
-  business, and pass one on when sent away without a deal, so more of the day's rumours get told. The five names are
-  `arrive`, `done`, `dismiss`, `done_after_deal` and `dismiss_after_deal`; `done` beside `done_after_deal` makes the
-  second pointless and Zoh Framework warns about it.
+- `done_after_deal` runs `@smalltalk_done` at the customer's goodbye, only if a deal was made.
+- `dismiss_after_deal` runs `@smalltalk_dismiss` when you send the customer away, only if a deal was made.
+- Because a visit with a deal ends through one or the other, setting both to `30` means about 30% of deal customers
+  talk.
+- Setting a moment to `0` (or omitting it) disables it.
+- To let rumors arrive without requiring a deal, use the plain moment names instead — for example
+  `{ "arrive": 10, "done": 30, "dismiss": 30 }`. The five valid names are `arrive`, `done`, `dismiss`,
+  `done_after_deal`, and `dismiss_after_deal` (listing both `done` and `done_after_deal` makes the second redundant and
+  causes Zoh Framework to warn).
 
-Editing the map is all it takes: `@smalltalk_arrive` and its five lead-ins stay in place, unused while `arrive` is not
-in the map.
+Editing the `at` map is all that is required: `@smalltalk_arrive` and its five lead-ins are already in place and simply
+stay unused while `arrive` is omitted.
 
-Without Zoh Framework nothing changes: the cards roll at the start of the day as described in
-[The city hears](reputation.md). Zoh Framework is not a prerequisite of this mod; it finds the story by the file.
+### Localization keys and adding lead-ins
 
-The lines are in `Localization/*.csv` under "Customer rumours", one per card: `rumour_<area>_<slot>_<pick>` (the
-peddler the street talks about and the peddler asking after you are different cards). Before the rumour the customer
-says a lead-in, one of five per moment picked at random: `rumour_lead_<moment>_1` to `_5`, with `arrive`, `done` or
-`dismiss` for the moment. A new pool entry needs its rumour line in every language; adding another lead-in needs its
-line in every language and the `/rand 1, 6;` of all three entries in `ZohFramework/main.zoh` raised (see
-[Testing](testing.md) for the repo's key-parity check).
+The text lines live in `Localization/*.csv` under `# Customer rumours`:
+
+- **Rumor lines:** One per card, formatted `rumour_<area>_<slot>_<pick>` (the peddler the street talks about and the
+  peddler asking after you are separate cards). Every new pool entry needs its rumor line in all three languages.
+- **Lead-in lines:** Spoken before the rumor, picked randomly from `rumour_lead_<moment>_1` through `_5` (where
+  `<moment>` is `arrive`, `done`, or `dismiss`).
+
+For adding or removing lead-ins and verifying localization key parity with `tools/rumour_keys.py`, see
+[Testing](testing.md#customer-rumor-key-check-toolsrumour_keyspy).
