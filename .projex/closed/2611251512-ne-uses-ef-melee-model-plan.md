@@ -1,8 +1,11 @@
 # Night Expeditions reads the framework's melee model; private model and ne_* names go
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-11-25
+> **Walkthrough:** 2611251512-ne-uses-ef-melee-model-walkthrough.md
 > **Author:** Sonnet 5.5 (Plan)
 > **Parent:** Orchestrator
+> **Log:** 2611251512-ne-uses-ef-melee-model-log.md
 > **Source:** Direct request (orchestrator brief): a weapon should have one universal model with per-weapon override or modifier
 > **Related Projex:** 2611251512-melee-model-in-ef-plan.md (EF repo; Requires: this plan is stacked on its execution) | 2611151326-melee-model-plan.md (closed; the private model this plan retires) | 2611151326-melee-model-walkthrough.md | 2611151422-melee-model-execution-audit.md | 2611151429-melee-model-rationale-comments-patch.md
 > **Worktree:** Yes. Orchestrator-decided; the main checkout also holds untracked `.projex/*imagine*` and `.projex/*eval` drafts, `art-reference/` and `workshop/screenshots/` that must stay untouched. Branch from `master`: `projex/2611251512-ne-uses-ef-melee-model`, work-root `.projexwt/2611251512-ne-uses-ef-melee-model`.

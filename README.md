@@ -82,7 +82,7 @@ builds the mod (without self-tests) and installs it to the game's `Mods/NightExp
 | File | Contents |
 |---|---|
 | `ExpeditionFramework/main.json` | Lists the other files and the debug panel's test kit |
-| `rules.json` | Item groups, item stats, shared values (the melee model among them) and effects, statuses |
+| `rules.json` | Item groups, item stats, shared values (the melee rush refund among them) and effects, statuses |
 | `kit.json` | What you can always do: press on, search, heal, reload, head home |
 | `combat.json` | Fighting: attacks, enemy intents and behaviors |
 | `enemies.json` | The 23 enemies, including each boss's weak point and the rival |
@@ -103,7 +103,7 @@ How each system works, with its data keys and save memory:
 |---|---|
 | [Ledger of the Night](docs/ledger.md) | The four counts, what raises them, where they are read back, totals across nights |
 | [The rival](docs/rival.md) | How Kade comes to be, when he returns, how he fights, his save memory |
-| [Melee weapons](docs/melee.md) | The melee model's four values, curated overrides, the weapon table |
+| [Melee weapons](docs/melee.md) | How melee numbers come from the framework's model, curated overrides, the weapon table |
 | [Non-lethal takedowns](docs/non-lethal.md) | Soft hits, the choice after a fight, making another pack's item non-lethal |
 | [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
 | [Customer rumours](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumour and lead-in lines |

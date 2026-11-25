@@ -54,17 +54,16 @@ when two mods patch the same thing: the later one wins.
 ```json
 "item_stats": {
   "my_taser":  { "tags": ["non_lethal"] },
-  "my_maul":   { "ne_sides": 10, "ne_bonus": -1 },
-  "my_hammer": { "ne_sides_adj": 2 }
+  "my_maul":   { "sides": 10, "bonus": -1 },
+  "my_hammer": { "sides_adj": 2 }
 }
 ```
 
 - A melee weapon from any mod already gets a damage die and a hit bonus from its size, reach, price and other uses.
-  `ne_sides` (with `ne_bonus`) replaces those numbers, and `ne_sides_adj` and `ne_bonus_adj` add to them. See
+  `sides` (with `bonus`) replaces those numbers, and `sides_adj` and `bonus_adj` add to them. See
   [Melee weapons](melee.md).
 - The `non_lethal` tag makes a gun, a round or a melee weapon knock people out. See
   [Non-lethal takedowns](non-lethal.md).
-- The `makeshift` tag takes 1 off a melee weapon's hit bonus.
 - `burst_fire` and `auto_fire` pick a suppressed gun's sound: a silenced burst or a silenced full-auto instead of the
   single silenced shot. Unsuppressed, a gun plays its own `item_stats` `sound`. The three sounds are
   `night_expeditions:silenced_shot`, `silenced_burst` and `silenced_auto`, free for any pack's attacks too.
@@ -195,7 +194,8 @@ Where the numbers live:
 
 | To change | Patch |
 |---|---|
-| A check or a formula: `sneak_dc`, `home_dc`, `flee_dc`, `bribe`, `bait_dc`, the melee model's `melee_sides`, `melee_bonus`, `melee_price` and `melee_reach` | `values.NAME` (`rules.json`) |
+| A check or a formula: `sneak_dc`, `home_dc`, `flee_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach` | `values.NAME` (`rules.json`) |
+| The melee die and hit bonus, for every pack | `expedition_framework:values.melee_sides` and `melee_bonus` |
 | An area's length, hazard, search difficulty, loot tier or jackpot | `areas.ne_sump`, `areas.ne_annex`, `areas.ne_foundry`, under `vars` |
 | An enemy's health, defense, damage, bribe or drops | `enemies.ne_enemy_NAME` |
 | Who fights together, and from which room on | `encounters.NAME` (`areas.json`) |
