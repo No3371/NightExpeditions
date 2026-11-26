@@ -7,7 +7,7 @@
 > **Type:** Gap Analysis + Compatibility
 > **Tier:** Standard
 > **Lenses Applied:** Constraint Mapping | First Principles | Inversion
-> **Related Projex:** none yet. Feeds the next plan-projex step on branch `feat/combat-consumables`.
+> **Related Projex:** 2611270222-combat-consumables-plan.md (the plan this eval feeds, on branch `feat/combat-consumables`).
 
 ---
 
