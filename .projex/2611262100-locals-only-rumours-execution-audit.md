@@ -3,7 +3,7 @@
 > **Status:** Complete
 > **Author:** Claude Opus 5.5 (audit-projex subagent)
 > **Parent:** 2611261916-locals-only-rumours-log.md
-> **Related Projex:** 2611261916-locals-only-rumours-plan.md | 2611261916-locals-only-rumours-log.md | 2611262029-customer-check-selftest-only-patch.md | 2611261916-customer-lists-and-smalltalk-filter-plan.md (ZohFramework)
+> **Related Projex:** 2611261916-locals-only-rumours-plan.md | 2611261916-locals-only-rumours-log.md | 2611262029-customer-check-selftest-only-patch.md | 2611261916-customer-lists-and-smalltalk-filter-plan.md (ZohFramework) | 2611262111-locals-rumours-audit-minor-fixes-patch.md (fixes m1, m2)
 > **Audit Date:** 2026-11-26 | **Auditor:** Claude Opus 5.5 | **Work Period:** 2026-11-26 19:33–20:40
 > **Subject:** branch `projex/2611261916-locals-only-rumours` (head `fe41e06`) vs base `feat/customer-registry` (`b5bee69`), NE worktree `.projexwt/customer-registry`
 
@@ -18,8 +18,8 @@
 **Assessment:** Completeness: High | Correctness: High | Quality: High | Value: High
 
 **Top Issues:**
-1. Docs tell modders to add `-<id>` lines / drop tourist lines, but `SelfTest.CheckCustomers` asserts equality with regular − hard-coded `Tourists`, so following that advice fails check 28 (Minor).
-2. `rumour_keys.py` `customers_mismatches` is stricter than ZF: a bare regular id in `include`, or a list name in `except`, is reported wrong although ZF accepts it (Minor, conservative).
+1. Docs tell modders to add `-<id>` lines / drop tourist lines, but `SelfTest.CheckCustomers` asserts equality with regular − hard-coded `Tourists`, so following that advice fails check 28 (Minor). **[FIXED — 2611262111-locals-rumours-audit-minor-fixes-patch.md]**
+2. `rumour_keys.py` `customers_mismatches` is stricter than ZF: a bare regular id in `include`, or a list name in `except`, is reported wrong although ZF accepts it (Minor, conservative). **[FIXED — 2611262111-locals-rumours-audit-minor-fixes-patch.md]**
 3. In-game run (J1) still outstanding: needs a human install of ZF + NE SELFTEST builds (condition).
 
 ---
@@ -130,8 +130,8 @@
 ### Undocumented Issues
 | Issue | Severity | Affects |
 |---|---|---|
-| Doc's change advice vs check-28 equality (m1) | Low | modders editing `[locals]` |
-| rumour_keys stricter than ZF (m2) | Low | header authors using ids / except lists |
+| Doc's change advice vs check-28 equality (m1) — fixed | Low | modders editing `[locals]` |
+| rumour_keys stricter than ZF (m2) — fixed | Low | header authors using ids / except lists |
 
 ### Unhandled Edge Cases
 - Another mod adds a regular customer: expected set follows the live registry → PASS (handled).
@@ -155,8 +155,8 @@
 - None.
 
 ### Minor (Nice to Fix)
-- **m1 Change advice vs check 28** — `docs/rumours.md` § "Who passes rumors on" says add `-<id>` / delete tourist lines; `SelfTest.CheckCustomers` compares with live regular − `SelfTest.Tourists`, so either edit FAILs check 28 ("regular customers left out" / "tourists inside"). Tourist ids live in three places (`customer_lists.txt`, `rumour_keys.TOURISTS`, `SelfTest.Tourists`). → add one doc sentence that `SelfTest.Tourists` / `rumour_keys.TOURISTS` change with the list, or accept.
-- **m2 rumour_keys stricter than ZF** — `customers_mismatches` rejects a bare regular id in `include` and ignores list names in `except`. Fails safe. → accept, or let a bare name that is a known id pass.
+- **m1 Change advice vs check 28** — `docs/rumours.md` § "Who passes rumors on" says add `-<id>` / delete tourist lines; `SelfTest.CheckCustomers` compares with live regular − `SelfTest.Tourists`, so either edit FAILs check 28 ("regular customers left out" / "tourists inside"). Tourist ids live in three places (`customer_lists.txt`, `rumour_keys.TOURISTS`, `SelfTest.Tourists`). → add one doc sentence that `SelfTest.Tourists` / `rumour_keys.TOURISTS` change with the list, or accept. **[FIXED]** `docs/rumours.md` change bullet now names all three places and says check 28 expects exactly regular − those (2611262111-locals-rumours-audit-minor-fixes-patch.md).
+- **m2 rumour_keys stricter than ZF** — `customers_mismatches` rejects a bare regular id in `include` and ignores list names in `except`. Fails safe. → accept, or let a bare name that is a known id pass. **[FIXED]** bare non-list names read as ids (labelled `(customer id)` in the third line), `except` entries resolved through own lists; other mods' lists stay unknown (include: holds, except: removes none) (2611262111-locals-rumours-audit-minor-fixes-patch.md).
 - **m3 README self-test wording** (pre-existing) → handled by the patch doc's open recommendation.
 
 ### Positive
@@ -169,7 +169,7 @@
 ## Recommendations
 
 **Immediate:** human J1: install ZF + NE SELFTEST builds, run check 28, confirm "log regular-customer registry" shows `night_expeditions:locals <- regular` (+0 −3) and "log state" `customers: locals (114 of 117 regular)`.
-**Future:** m1 doc sentence; compile self-test code out of release (patch doc).
+**Future:** ~~m1 doc sentence~~ (done); compile self-test code out of release (patch doc).
 **Process:** none.
 
 ---
