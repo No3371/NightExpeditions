@@ -82,9 +82,12 @@ five lead-ins, and that `ZohFramework/main.zoh`, `tools/rumour_keys.py`, and `sr
 count (lint cannot check dynamically assembled keys). Its second output line reports the active `at` map read from the
 story header (for example, `done_after_deal 30%, dismiss_after_deal 30%`).
 
-It also checks the header's `customers`: it must be there, every list it includes must be in
-`ZohFramework/customer_lists.txt` (or be `regular`), and no tourist (`cluelessTouristBuyer`, `touristJunkSouvenirBuyer`,
-`touristWeaponSouvenirBuyer`) may be left in. The third output line reports who passes rumors on (for example,
+It also checks the header's `customers`: it must be there, a `night_expeditions:<name>` it includes must be in
+`ZohFramework/customer_lists.txt`, and no tourist (`cluelessTouristBuyer`, `touristJunkSouvenirBuyer`,
+`touristWeaponSouvenirBuyer`) may be left in. As in Zoh Framework, a bare name in `include` or `except` is a list of
+that file when it has one and a customer id otherwise (reported as `<id> (customer id)`); another mod's list cannot be
+read here, so in `include` it counts as holding the tourists and in `except` as removing none. The third output line
+reports who passes rumors on (for example,
 `locals (base regular, removes cluelessTouristBuyer, touristJunkSouvenirBuyer, touristWeaponSouvenirBuyer)`).
 
 When adding or removing a lead-in, update its lines in all three `Localization/*.csv` files and keep all three of these

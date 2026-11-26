@@ -73,9 +73,12 @@ It starts from Zoh Framework's regular customers (`base: regular`) and removes t
 customer for this story only when the customer is in the list, so a customer left out keeps their one talk of the day
 for other stories.
 
-- To keep another customer quiet, add a `-<id>` line to `[locals]`; to let the tourists talk again, delete their lines.
-- `"except": ["<id>"]` beside `include` leaves customers out in the header itself, and `include` may also name
-  `regular` or another mod's list as `<mod_id>:<name>`.
+- Who is left out is written in three places that change together: the `-<id>` lines of `[locals]`, `TOURISTS` in
+  `tools/rumour_keys.py`, and `Tourists` in `src/SelfTest.cs` (self-test check 28 expects the story's customers to be
+  exactly the regular customers minus those). To keep another customer quiet, add a `-<id>` line to `[locals]` and
+  the id to `TOURISTS` and `Tourists`; to let the tourists talk again, delete their ids in all three.
+- `"except": ["<id>"]` beside `include` leaves customers out in the header itself, and `include` and `except` may also
+  name `regular`, another mod's list as `<mod_id>:<name>`, or a customer id.
 - A list only narrows: a customer who is not one of Zoh Framework's regular customers never talks, whatever the list says.
 - `tools/rumour_keys.py` fails when a tourist is no longer left out (see
   [Testing](testing.md#customer-rumor-key-check-toolsrumour_keyspy)).

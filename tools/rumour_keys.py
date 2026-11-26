@@ -18,11 +18,13 @@ the header names it or not, so that letting rumours come at any time is an edit 
 second result line says what the header has, in the order Zoh Framework's log uses.
 
 The header's "customers" says who Zoh Framework may roll for this story: the names in "include" (default regular)
-minus the names in "except". The pack relies on it to keep tourists from passing rumours on, so it must be there,
-every bare name in "include" must be a list in ZohFramework/customer_lists.txt (or regular), and each tourist id
-must be removed by every included list (following base: inside the file) or named in "except". A list of another mod
-(mod:name) cannot be read from here, so it counts as holding the tourists. The third result line says what the
-header names.
+minus the names in "except". As in Zoh Framework, an entry is regular, another mod's list (mod:name), a list of
+ZohFramework/customer_lists.txt (bare or as night_expeditions:name), or else a customer id; a bare word that is a list
+of the file means the list. The pack relies on it to keep tourists from passing rumours on, so it must be there, a
+night_expeditions:name in "include" must be a list of the file, and each tourist id must be left out by every
+included entry (following base: inside the file) or by some "except" entry. A list of another mod cannot be read
+from here, so in "include" it counts as holding the tourists and in "except" as removing none. The third result line
+says what the header names.
 
 Exit 1 and list what is wrong.
 
@@ -121,6 +123,13 @@ def holds(name, customer, sections, seen=()):
     return section["base"] is not None and holds(section["base"], customer, sections, seen + (id(section),))
 
 
+def leaves_out(name, customer, sections):
+    """Whether an except name removes the customer. Another mod's list is unknown here and removes nobody."""
+    if ":" in name and not name.startswith(MOD_ID + ":"):
+        return False
+    return holds(name, customer, sections)
+
+
 def customers_mismatches(customers, sections):
     """What is wrong with the header's "customers": its shape, unknown own lists, tourists it lets through."""
     where = "ZohFramework/main.zoh: smalltalk customers"
@@ -133,11 +142,12 @@ def customers_mismatches(customers, sections):
     for key, names in (("include", include), ("except", excluded)):
         if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
             return [f'{where} "{key}" must be a list of names']
+    # A bare word that is no list is a customer id to Zoh Framework, so only a namespaced name of this mod can miss.
     wrong = [f'{where} names "{name}", which is no list in ZohFramework/customer_lists.txt'
-             for name in include if name != "regular" and own_list(name, sections) is None
-             and (":" not in name or name.startswith(MOD_ID + ":"))]
+             for name in include if name.startswith(MOD_ID + ":") and own_list(name, sections) is None]
     for tourist in TOURISTS:
-        if tourist not in excluded and any(holds(name, tourist, sections) for name in include):
+        if not any(leaves_out(name, tourist, sections) for name in excluded) \
+                and any(holds(name, tourist, sections) for name in include):
             wrong.append(f"{where}: a tourist can pass rumours on: {tourist}")
     return wrong
 
@@ -148,7 +158,7 @@ def describe_customers(customers, sections):
     for name in customers.get("include", ["regular"]):
         section = own_list(name, sections)
         if section is None:
-            parts.append(name)
+            parts.append(name if name == "regular" or ":" in name else f"{name} (customer id)")
             continue
         said = [f"base {section['base']}"] if section["base"] else []
         said += [f"adds {', '.join(section['add'])}"] if section["add"] else []
