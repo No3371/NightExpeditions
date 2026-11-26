@@ -117,7 +117,11 @@ namespace NightExpeditions
                 object pump = create.DynamicInvoke();
                 for (int i = 0; i < MaxSteps; i++)
                 {
-                    object step = next.Invoke(pump, new object[] { null });
+                    // MethodInfo.Invoke fills in no optional parameter, so both of ScenePump.Next's (the answer and the
+                    // milliseconds slept) are passed, with the values a plain Next() call gives them. A count that no
+                    // longer matches throws TargetParameterCountException here; tools/zoh_members.py compares the
+                    // counts with Zoh Framework's source before a build reaches the game.
+                    object step = next.Invoke(pump, new object[] { null, 0d });
                     string kind = stepKind.GetValue(step).ToString();
                     if (kind == "End")
                     {

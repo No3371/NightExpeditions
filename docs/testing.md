@@ -98,6 +98,24 @@ places in sync so `rumour_keys.py` passes:
 2. `LEAD_INS_PER_MOMENT` in `tools/rumour_keys.py`
 3. `LeadIns` in `src/SelfTest.cs`
 
+## Zoh Framework member check (`tools/zoh_members.py`)
+
+From the `NightExpeditions` folder, with Zoh Framework's source beside it (or its folder as the argument):
+
+```powershell
+python tools/zoh_members.py [../ZohFramework]
+```
+
+`src/ZohStory.cs` reaches Zoh Framework by reflection only, so a renamed member or a changed parameter list in Zoh
+Framework still builds and fails only when the in-game self-test runs (for example, `simulated days:
+TargetParameterCountException`). The check reads `ZohStory.cs` and Zoh Framework's `src/` as text and verifies that
+every type it names exists, that each `GetField`/`GetProperty`/`GetMethod` names a member of that kind (one method, not
+overloads), and that each `Invoke` passes as many arguments as the method has parameters, optional ones included
+(`MethodInfo.Invoke` fills none in). A `DynamicInvoke` of the delegate a method returns is checked against its
+`Func`/`Action` type. Argument types are not compared. `StoryRegistry.SmallTalkCustomers` missing (a Zoh Framework
+without customer lists) is printed as a note, since the self-test skips that check there. Exit `1` lists the problems;
+`2` means the folder has no `src/`. Run it against the Zoh Framework the self-test build will meet in the game.
+
 ## In-game tools
 
 In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit and area unlocks when Expedition
