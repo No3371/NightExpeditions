@@ -70,7 +70,7 @@ $installDir = ($contentDir -replace '\\', '/') + '/'
 dotnet build (Join-Path $root 'NightExpeditions.csproj') -c Release --nologo "-p:InstallDir=$installDir" -p:SelfTests=false
 if ($LASTEXITCODE) { throw 'Build failed.' }
 
-foreach ($required in 'NightExpeditions.dll', 'manifest.xml', 'ExpeditionFramework/main.json', 'ZohFramework/main.zoh', 'Localization/en.csv') {
+foreach ($required in 'NightExpeditions.dll', 'manifest.xml', 'ExpeditionFramework/main.json', 'ZohFramework/main.zoh', 'ZohFramework/customer_lists.txt', 'Localization/en.csv') {
     if (-not (Test-Path (Join-Path $contentDir $required))) { throw "Staged content is missing $required" }
 }
 # Sounds/ is not in the repository, so a fresh clone builds without it and would upload a silent mod.
