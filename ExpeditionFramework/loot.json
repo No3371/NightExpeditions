@@ -475,6 +475,14 @@
     "ne_drop_slag": {
       "items": [
         {
+          "item": "scrap_metal",
+          "weight": 2
+        },
+        {
+          "item": "metal_ingot",
+          "weight": 1
+        },
+        {
           "table": "materialTable",
           "weight": 4
         },
@@ -604,6 +612,21 @@
     },
     "ne_tier2": {
       "items": [
+        {
+          "item": "scrap_metal",
+          "weight": 2,
+          "when": "run.area_no == 3"
+        },
+        {
+          "item": "metal_ingot",
+          "weight": 1,
+          "when": "run.area_no == 3"
+        },
+        {
+          "table": "junkTable",
+          "weight": 1,
+          "when": "run.area_no == 3"
+        },
         {
           "table": "t2moduleTable",
           "weight": 1
