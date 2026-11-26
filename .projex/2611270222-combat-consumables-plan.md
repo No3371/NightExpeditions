@@ -1,6 +1,6 @@
 # Combat consumables for Night Expeditions
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan subagent, depth 1)
 > **Parent:** 2611270153-combat-consumables-eval.md
 > **Source:** 2611270153-combat-consumables-eval.md (§ A1 obtainability, § A2 anchors, § A3 effects) + orchestrator decisions on its Open Questions
