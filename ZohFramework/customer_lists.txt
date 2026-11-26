@@ -1,0 +1,9 @@
+# Customer lists of Night Expeditions, read by Zoh Framework. The story header's smalltalk "customers" names "locals".
+# locals: the regular customers who live on the station. Tourists are passing through and have no word of the night
+# routes, so they pass no rumour on; Zoh Framework then never rolls them for this story, and their talk of the day
+# stays free for other stories.
+[locals]
+base: regular
+-cluelessTouristBuyer
+-touristJunkSouvenirBuyer
+-touristWeaponSouvenirBuyer

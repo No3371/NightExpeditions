@@ -27,7 +27,7 @@
       <Localization Include="Localization\*.csv" />
       <Packs Include="ExpeditionFramework\*.json" />
       <Art Include="Textures\Items\*.png" />
-      <Stories Include="ZohFramework\*.zoh" />
+      <Stories Include="ZohFramework\*.zoh;ZohFramework\*.txt" />
       <Sounds Include="Sounds\*.ogg" />
     </ItemGroup>
     <Copy SourceFiles="$(TargetPath);manifest.xml" DestinationFolder="$(InstallDir)" />

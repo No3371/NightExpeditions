@@ -17,6 +17,15 @@ a deal with the customer, so it is checked as that moment. Every moment has to k
 the header names it or not, so that letting rumours come at any time is an edit of the map and nothing else; the
 second result line says what the header has, in the order Zoh Framework's log uses.
 
+The header's "customers" says who Zoh Framework may roll for this story: the names in "include" (default regular)
+minus the names in "except". As in Zoh Framework, an entry is regular, another mod's list (mod:name), a list of
+ZohFramework/customer_lists.txt (bare or as night_expeditions:name), or else a customer id; a bare word that is a list
+of the file means the list. The pack relies on it to keep tourists from passing rumours on, so it must be there, a
+night_expeditions:name in "include" must be a list of the file, and each tourist id must be left out by every
+included entry (following base: inside the file) or by some "except" entry. A list of another mod cannot be read
+from here, so in "include" it counts as holding the tourists and in "except" as removing none. The third result line
+says what the header names.
+
 Exit 1 and list what is wrong.
 
     python tools/rumour_keys.py            (from the pack folder)
@@ -32,6 +41,9 @@ AFTER_DEAL = "_after_deal"
 NAMES = MOMENTS + [moment + AFTER_DEAL for moment in MOMENTS if moment != "arrive"]
 LEAD_INS_PER_MOMENT = 5
 LEAD_INS = [f"rumour_lead_{moment}_{n}" for moment in MOMENTS for n in range(1, LEAD_INS_PER_MOMENT + 1)]
+MOD_ID = "night_expeditions"
+# The passing visitors among Zoh Framework's regular customers; they have no word of the night routes.
+TOURISTS = ["cluelessTouristBuyer", "touristJunkSouvenirBuyer", "touristWeaponSouvenirBuyer"]
 
 
 def load_json(path):
@@ -57,7 +69,7 @@ def expected(areas):
 
 
 def small_talk(story):
-    """The header's "at" map, name to percent, or None when it cannot be read."""
+    """The header's smalltalk setting (the whole map: "at", "customers"), or None when it cannot be read."""
     header = story.split("===", 1)[0]
     line = re.search(r"^smalltalk:\s*(\{.*\});\s*$", header, flags=re.M)
     if not line:
@@ -66,8 +78,94 @@ def small_talk(story):
         setting = json.loads(line.group(1))
     except ValueError:
         return None
-    at = setting.get("at")
-    return at if isinstance(at, dict) else None
+    return setting if isinstance(setting, dict) else None
+
+
+def list_sections(text):
+    """The lists of a customer_lists.txt: name to {"base", "add", "remove"}. "#" starts a comment."""
+    sections, current = {}, None
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            current = sections.setdefault(line[1:-1].strip(), {"base": None, "add": [], "remove": []})
+        elif current is None:
+            continue
+        elif line.startswith("base:"):
+            current["base"] = line[len("base:"):].strip()
+        elif line.startswith("-"):
+            current["remove"].append(line[1:].strip())
+        else:
+            current["add"].append(line)
+    return sections
+
+
+def own_list(name, sections):
+    """The section a list name means in this mod's header or file, or None for regular, ids and other mods' lists."""
+    if name.startswith(MOD_ID + ":"):
+        name = name[len(MOD_ID) + 1:]
+    return sections.get(name) if ":" not in name else None
+
+
+def holds(name, customer, sections, seen=()):
+    """Whether an include name can reach the customer. regular holds every tourist; another mod's list is unknown
+    here and counts as holding it; an unknown own list and a base cycle hold nothing, as in Zoh Framework."""
+    if name == "regular" or ":" in name and not name.startswith(MOD_ID + ":"):
+        return True
+    section = own_list(name, sections)
+    if section is None:
+        return name == customer
+    if id(section) in seen or customer in section["remove"]:
+        return False
+    if customer in section["add"]:
+        return True
+    return section["base"] is not None and holds(section["base"], customer, sections, seen + (id(section),))
+
+
+def leaves_out(name, customer, sections):
+    """Whether an except name removes the customer. Another mod's list is unknown here and removes nobody."""
+    if ":" in name and not name.startswith(MOD_ID + ":"):
+        return False
+    return holds(name, customer, sections)
+
+
+def customers_mismatches(customers, sections):
+    """What is wrong with the header's "customers": its shape, unknown own lists, tourists it lets through."""
+    where = "ZohFramework/main.zoh: smalltalk customers"
+    if customers is None:
+        return ['ZohFramework/main.zoh: smalltalk has no "customers"; tourists would pass rumours on']
+    if not isinstance(customers, dict) or set(customers) - {"include", "except"}:
+        return [f'{where} must be a map with only "include" and "except"']
+    include = customers.get("include", ["regular"])
+    excluded = customers.get("except", [])
+    for key, names in (("include", include), ("except", excluded)):
+        if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+            return [f'{where} "{key}" must be a list of names']
+    # A bare word that is no list is a customer id to Zoh Framework, so only a namespaced name of this mod can miss.
+    wrong = [f'{where} names "{name}", which is no list in ZohFramework/customer_lists.txt'
+             for name in include if name.startswith(MOD_ID + ":") and own_list(name, sections) is None]
+    for tourist in TOURISTS:
+        if not any(leaves_out(name, tourist, sections) for name in excluded) \
+                and any(holds(name, tourist, sections) for name in include):
+            wrong.append(f"{where}: a tourist can pass rumours on: {tourist}")
+    return wrong
+
+
+def describe_customers(customers, sections):
+    """The header's customers for the result line: each included list with its base and changes, then "except"."""
+    parts = []
+    for name in customers.get("include", ["regular"]):
+        section = own_list(name, sections)
+        if section is None:
+            parts.append(name if name == "regular" or ":" in name else f"{name} (customer id)")
+            continue
+        said = [f"base {section['base']}"] if section["base"] else []
+        said += [f"adds {', '.join(section['add'])}"] if section["add"] else []
+        said += [f"removes {', '.join(section['remove'])}"] if section["remove"] else []
+        parts.append(f"{name} ({', '.join(said) or 'empty'})")
+    text = "; ".join(parts) or "nobody"
+    return text + (f"; except {', '.join(customers['except'])}" if customers.get("except") else "")
 
 
 def story_mismatches(story):
@@ -105,8 +203,9 @@ def main():
             unsaid[lang] = extra
     story = (ROOT / "ZohFramework" / "main.zoh").read_text(encoding="utf-8")
     wrong = story_mismatches(story)
-    talk = small_talk(story)
-    if talk is None:
+    setting = small_talk(story)
+    talk = setting.get("at") if setting is not None else None
+    if not isinstance(talk, dict):
         wrong.append('ZohFramework/main.zoh: the header has no readable smalltalk line with an "at" map')
         described = "unreadable"
     else:
@@ -120,10 +219,21 @@ def main():
         if not on:
             wrong.append("ZohFramework/main.zoh: smalltalk at turns no moment on")
         described = ", ".join(f"{name} {talk[name]}%" for name in on) or "off"
+    who = None
+    if setting is not None:
+        lists_file = ROOT / "ZohFramework" / "customer_lists.txt"
+        sections = list_sections(lists_file.read_text(encoding="utf-8")) if lists_file.exists() else {}
+        customers = setting.get("customers")
+        found = customers_mismatches(customers, sections)
+        wrong += found
+        if not found:
+            who = describe_customers(customers, sections)
     print(f"rumour keys: {len(want) - len(LEAD_INS)} cards + {len(LEAD_INS)} lead-ins "
           f"({LEAD_INS_PER_MOMENT} per moment), missing: {sum(len(v) for v in missing.values())}, "
           f"never said: {sum(len(v) for v in unsaid.values())}, story mismatches: {len(wrong)}")
     print(f"small talk in the story header: {described}")
+    if who:
+        print(f"small talk customers: {who}")
     for lang, gone in missing.items():
         for key in gone:
             print(f"  {lang}: missing {key}")

@@ -28,6 +28,6 @@
 
 | Doc | Covers |
 |---|---|
-| [Testing](testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py` |
+| [Testing](testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py`, `zoh_members.py` |
 | [In-game self-tests](self-tests.md) | `-p:SelfTests=true` debug-panel checks for customer rumors and day rolls |
 | [Balance](balance.md) | Knock-out and clear rates per area and kit, and the Foundry against the Annex |

@@ -82,6 +82,14 @@ five lead-ins, and that `ZohFramework/main.zoh`, `tools/rumour_keys.py`, and `sr
 count (lint cannot check dynamically assembled keys). Its second output line reports the active `at` map read from the
 story header (for example, `done_after_deal 30%, dismiss_after_deal 30%`).
 
+It also checks the header's `customers`: it must be there, a `night_expeditions:<name>` it includes must be in
+`ZohFramework/customer_lists.txt`, and no tourist (`cluelessTouristBuyer`, `touristJunkSouvenirBuyer`,
+`touristWeaponSouvenirBuyer`) may be left in. As in Zoh Framework, a bare name in `include` or `except` is a list of
+that file when it has one and a customer id otherwise (reported as `<id> (customer id)`); another mod's list cannot be
+read here, so in `include` it counts as holding the tourists and in `except` as removing none. The third output line
+reports who passes rumors on (for example,
+`locals (base regular, removes cluelessTouristBuyer, touristJunkSouvenirBuyer, touristWeaponSouvenirBuyer)`).
+
 When adding or removing a lead-in, update its lines in all three `Localization/*.csv` files and keep all three of these
 places in sync so `rumour_keys.py` passes:
 
@@ -89,6 +97,24 @@ places in sync so `rumour_keys.py` passes:
    bound, so `N` lead-ins requires `/rand 1, N + 1;`)
 2. `LEAD_INS_PER_MOMENT` in `tools/rumour_keys.py`
 3. `LeadIns` in `src/SelfTest.cs`
+
+## Zoh Framework member check (`tools/zoh_members.py`)
+
+From the `NightExpeditions` folder, with Zoh Framework's source beside it (or its folder as the argument):
+
+```powershell
+python tools/zoh_members.py [../ZohFramework]
+```
+
+`src/ZohStory.cs` reaches Zoh Framework by reflection only, so a renamed member or a changed parameter list in Zoh
+Framework still builds and fails only when the in-game self-test runs (for example, `simulated days:
+TargetParameterCountException`). The check reads `ZohStory.cs` and Zoh Framework's `src/` as text and verifies that
+every type it names exists, that each `GetField`/`GetProperty`/`GetMethod` names a member of that kind (one method, not
+overloads), and that each `Invoke` passes as many arguments as the method has parameters, optional ones included
+(`MethodInfo.Invoke` fills none in). A `DynamicInvoke` of the delegate a method returns is checked against its
+`Func`/`Action` type. Argument types are not compared. `StoryRegistry.SmallTalkCustomers` missing (a Zoh Framework
+without customer lists) is printed as a note, since the self-test skips that check there. Exit `1` lists the problems;
+`2` means the folder has no `src/`. Run it against the Zoh Framework the self-test build will meet in the game.
 
 ## In-game tools
 

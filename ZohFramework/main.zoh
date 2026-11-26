@@ -1,7 +1,7 @@
 Night Expeditions
 scenes: [];
 uses: ["expedition_framework"];
-smalltalk: { "at": { "done_after_deal": 30, "dismiss_after_deal": 30 } };
+smalltalk: { "at": { "done_after_deal": 30, "dismiss_after_deal": 30 }, "customers": { "include": ["locals"] } };
 required_verbs: ["ps.entry", "ef.rumour"];
 ===
 
@@ -18,7 +18,12 @@ required_verbs: ["ps.entry", "ef.rumour"];
 :: open with a rumour before any business and pass one on when sent away without a deal, and more of the day's
 :: rumours get told. @smalltalk_arrive and its five lead-ins stay below for it, unused while arrive is not in
 :: the map: without them, adding arrive would mean writing the entry and ten lines of text again.
-:: tools/rumour_keys.py and the in-game self-test read the map, so neither needs changing with it.
+:: "customers" says who may pass a rumour on: locals, this mod's list in ZohFramework/customer_lists.txt (the
+:: regular customers without the three tourists). Zoh Framework leaves a tourist out of this story's roll, so the
+:: tourist may still talk for another story that day. A Zoh Framework without customer lists warns about the key
+:: and lets every regular customer talk.
+:: tools/rumour_keys.py and the in-game self-test read the map and the customers, so neither needs changing with
+:: the numbers.
 /ps.entry; -> *entry;
 /jump ?, *entry;
 

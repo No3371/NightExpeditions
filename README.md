@@ -108,17 +108,18 @@ This builds the mod (without self-tests) and installs it to the game's `Mods/Nig
 | `ExpeditionFramework/events.json` | Room events and the peddler |
 | `ExpeditionFramework/areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
 | `ZohFramework/main.zoh` | The Zoh Framework story: ordinary customers pass on the pack's intel as small talk |
+| `ZohFramework/customer_lists.txt` | The customers who pass rumors on: the regular customers without the tourists |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |
 | `Sounds/*.ogg` | Each area's loops and far-off noises, the sounds of a fight (a suppressed gun's silenced shots among them), a short buzz when a try fails, and a chime when one pays off. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
 | `sim.json` | The simulator's kits, players and rows (see [Testing](docs/testing.md)) |
-| `tools/` | `matched.py` and `rumour_keys.py`, the checks beside the pack (see [Testing](docs/testing.md)) |
+| `tools/` | `matched.py`, `rumour_keys.py` and `zoh_members.py`, the checks beside the pack (see [Testing](docs/testing.md)) |
 
 ### Modding, testing, and balance
 
 | Doc | Covers |
 |---|---|
 | [Extending and patching Night Expeditions](docs/extending.md) | Adding items, loot, enemies, events and areas from another pack, and patching Night Expeditions' numbers |
-| [Testing](docs/testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py` |
+| [Testing](docs/testing.md) | Running `ef-sim`, what each `sim.json` row checks, `matched.py`, `rumour_keys.py`, `zoh_members.py` |
 | [In-game self-tests](docs/self-tests.md) | `-p:SelfTests=true` debug-panel checks for customer rumors and day rolls |
 | [Balance](docs/balance.md) | Knock-out and clear rates per area and kit, and the Foundry against the Annex |
 
