@@ -1,6 +1,6 @@
 # Rumours told by locals only (tourists excluded)
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief + course correction: filter lives in Zoh Framework)
