@@ -969,3 +969,56 @@ rumour_ne_foundry_rooms_barricade,有个怪老头拿废铁把铸造厂一条过�
 rumour_ne_foundry_rooms_cooler,暴乱那会儿落下的医用冷藏箱还在铸造厂里搁着。没贴标签的安瓿瓶，你要是爱赌一把可以去看看。
 rumour_ne_foundry_rooms_peddler,今晚有个小贩把推车拉进铸造厂了，觉得里头炉火热，小毛贼不敢往那儿凑。
 rumour_ne_foundry_rooms_vent,铸造厂一条过道正中间爆了根蒸汽管。把我表弟袖子都烧没了，整条胳膊烫满大水泡。
+# Combat consumables: drugs and injectors from the shop. HUD names, then what happens when they act
+ne_status_wired,亢奋
+ne_status_numb,麻木
+ne_status_high,飘飘然
+ne_status_bad_trip,迷幻失控
+ne_status_surge,爆发
+ne_status_crash,虚脱
+ne_status_alert,清醒
+ne_status_clean,净化
+ne_status_immune,免疫
+ne_status_mending,再生
+ne_status_choking,呛咳
+ne_numb_soak,药片压下了一点痛楚，只有 {0} 点透了进来。
+ne_alert_save,你膝盖一软，嗅盐的刺激又把你硬拽了回来。
+ne_clean_no_bleed,伤口还没来得及流血就合上了。
+ne_immune_no_sick,你的胃翻腾了一下又平复了。不管水里有什么，你的血都不吃这一套。
+ne_dose_mending_tick,再生剂在你体内发挥作用，你恢复了 1 点生命。
+ne_dose_mending_done,再生剂的暖意渐渐散去。
+ne_action_take_stimulant,吞片药提神
+ne_action_take_stimulant_info,{0}（x{1}）：一段时间内手更稳、眼更尖。不耗时间
+ne_action_take_painkiller,压住痛感
+ne_action_take_painkiller_info,{0}（x{1}）：一段时间内挨打更轻，但准头会飘。不耗时间
+ne_action_snort_dream,吸一口
+ne_action_snort_dream_info,{0}（x{1}）：可能让你飘起来，让你平静，也可能反噬你。不耗时间
+ne_action_inject_adrenal,扎白色兴奋剂
+ne_action_inject_adrenal_info,{0}：眼下一股猛劲，之后重重虚脱。会冲掉止痛药和粉末的药效。不耗时间
+ne_action_crack_salts,掰开嗅盐
+ne_action_crack_salts_info,{0}：离开这个房间前，下一次本该放倒你的伤害会让你撑住。每晚一次
+ne_action_throw_nightmare,扬粉
+ne_action_throw_nightmare_info,把 {0} 扬到 {1} 脸上：对方呛咳，难以好好战斗。扬偏了会吹回自己脸上
+ne_action_inject_cleanser,彻底冲洗
+ne_action_inject_cleanser_info,{0}：止血，清除中毒、手抖、虚脱、迷幻失控和止痛药效，恢复生命，并在接下来几个房间保持洁净
+ne_action_inject_immune,强化血液
+ne_action_inject_immune_info,{0}：治愈中毒；今晚剩下的时间不会再中毒，流血也会变慢
+ne_action_inject_regen,注射再生剂
+ne_action_inject_regen_info,{0}：现在恢复一点，之后随着前进再慢慢恢复
+ne_dose_stimulant,你干吞下 {0}。房间的边角变得锐利起来。
+ne_dose_painkiller,你吞下 {0}。一切都变得柔软而遥远。
+ne_dose_dream_nothing,眼底一阵刺痛，然后什么也没发生。
+ne_dose_dream_calm,一股缓慢的暖意从胸口散开。你恢复了 {0} 点生命。
+ne_dose_dream_high,恐惧从你身上干干净净地剥落。周围的一切都比你慢了半拍。
+ne_dose_bad_trip,粉末反噬了你。地板倾斜，而且一直斜下去。
+ne_dose_bad_trip_clean,你的血太干净，药力根本扎不下根。
+ne_dose_adrenal,你把 {0} 扎进脖子。心脏像有人破门而入一样猛地一踹。
+ne_dose_crash,冲劲一下子全退了，只留下一具空壳。
+ne_dose_crash_clean,冲劲退去，而先前冲洗过你的东西在你坠落时接住了你。
+ne_dose_salts,你在鼻子底下掰开 {0}。氨气一巴掌扇散了脑中的迷雾。
+ne_dose_nightmare_hit,黑雾正中 {0} 的脸。对方弯下腰，呛得喘不过气。
+ne_dose_nightmare_miss,黑雾飘偏，没碰到 {0}。
+ne_dose_nightmare_blowback,风向一转，你自己吸了满满一口粉。
+ne_dose_cleanser,你缓缓推入 {0}。血液里所有不该存在的东西都安静了下来。你恢复了 {1} 点生命。
+ne_dose_immune,你把 {0} 整支打进手臂。一阵寒意过后，是深沉稳定的热度。你恢复了 {1} 点生命。
+ne_dose_regen,你注射了 {0}。一阵针刺般的暖意开始把你重新缝合起来。你恢复了 {1} 点生命。

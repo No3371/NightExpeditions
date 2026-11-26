@@ -969,3 +969,56 @@ rumour_ne_foundry_rooms_barricade,Some hermit blocked off a Foundry hall with sc
 rumour_ne_foundry_rooms_cooler,"Medic's cold-box sitting in the Foundry from the riots. Unlabeled ampoules, if you're the gambling type."
 rumour_ne_foundry_rooms_peddler,Peddler hauled his cart into the Foundry tonight. Figures the furnace heat keeps the pickpockets out.
 rumour_ne_foundry_rooms_vent,"Steam pipe ruptured right across a walkway in the Foundry. Burned my cousin's sleeve clean off, blistered his whole arm."
+# Combat consumables: drugs and injectors from the shop. HUD names, then what happens when they act
+ne_status_wired,WIRED
+ne_status_numb,NUMB
+ne_status_high,HIGH
+ne_status_bad_trip,BAD TRIP
+ne_status_surge,SURGING
+ne_status_crash,CRASHING
+ne_status_alert,ALERT
+ne_status_clean,CLEAN
+ne_status_immune,IMMUNE
+ne_status_mending,MENDING
+ne_status_choking,CHOKING
+ne_numb_soak,The pills take the edge off. Only {0} gets through.
+ne_alert_save,Your knees go, and the sting of the salts drags you back up.
+ne_clean_no_bleed,The wound closes before it can start to bleed.
+ne_immune_no_sick,Your stomach turns once and settles. Whatever was in the water, your blood wants none of it.
+ne_dose_mending_tick,The mender works at you. You recover 1 health.
+ne_dose_mending_done,The mender's warmth fades.
+ne_action_take_stimulant,Pop a pill to stay sharp
+ne_action_take_stimulant_info,{0} (x{1}): a steadier hand and sharper eyes for a while. Takes no time
+ne_action_take_painkiller,Dull the pain
+ne_action_take_painkiller_info,{0} (x{1}): blows land softer for a while, but your aim drifts. Takes no time
+ne_action_snort_dream,Take a bump
+ne_action_snort_dream_info,{0} (x{1}): it might lift you, settle you, or turn on you. Takes no time
+ne_action_inject_adrenal,Jab the white stim
+ne_action_inject_adrenal_info,{0}: a hard rush now and a crash after. Washes out painkillers and dust. Takes no time
+ne_action_crack_salts,Crack the smelling salts
+ne_action_crack_salts_info,{0}: until you move on, the next thing that would drop you leaves you standing. Once a night
+ne_action_throw_nightmare,Throw the dust
+ne_action_throw_nightmare_info,{0} in {1}'s face: they choke and fight badly. A bad throw blows back
+ne_action_inject_cleanser,Flush it all out
+ne_action_inject_cleanser_info,{0}: stops bleeding, clears sickness, shakes, a crash, a bad trip and painkillers, heals, and keeps you clean for a few rooms
+ne_action_inject_immune,Boost your blood
+ne_action_inject_immune_info,{0}: cures sickness; for the rest of the night you can't get sick and bleed slower
+ne_action_inject_regen,Inject the mender
+ne_action_inject_regen_info,{0}: heals a little now and a little more as you go
+ne_dose_stimulant,You dry-swallow {0}. The room sharpens at the edges.
+ne_dose_painkiller,You swallow {0}. Everything goes soft and far away.
+ne_dose_dream_nothing,A sting behind the eyes, then nothing.
+ne_dose_dream_calm,A slow warmth spreads out from your chest. You recover {0} health.
+ne_dose_dream_high,The fear lifts clean off you. Everything moves a little slower than you do.
+ne_dose_bad_trip,The dust turns on you. The floor tilts and keeps tilting.
+ne_dose_bad_trip_clean,Your blood is too clean for it to take hold.
+ne_dose_adrenal,You jab {0} into your neck. Your heart kicks like a door coming in.
+ne_dose_crash,The rush drains out all at once and leaves you hollow.
+ne_dose_crash_clean,The rush fades, and whatever cleaned you out catches you on the way down.
+ne_dose_salts,You crack {0} under your nose. Ammonia slaps the fog out of your head.
+ne_dose_nightmare_hit,The black cloud takes {0} full in the face. They double over, choking.
+ne_dose_nightmare_miss,The cloud drifts wide of {0}.
+ne_dose_nightmare_blowback,The draft turns. You get a lungful of your own dust.
+ne_dose_cleanser,You push {0} in slow. Everything in your blood that shouldn't be there goes quiet. You recover {1} health.
+ne_dose_immune,You empty {0} into your arm. A chill, then a deep steady heat. You recover {1} health.
+ne_dose_regen,You inject {0}. A pins-and-needles warmth starts knitting you back together. You recover {1} health.

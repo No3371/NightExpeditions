@@ -830,10 +830,13 @@
               { "set": { "var": "run.harm", "value": "dice(1, 8)" } },
               { "say": { "text": "ne_event_tainted_wade_fail", "args": ["run.harm"], "tone": "bad" } },
               { "hurt": "run.harm" },
-              { "if": { "when": "player.hp > 0", "then": [
-                { "status": { "to": "player", "id": "sick" } },
-                { "say": { "text": "ne_event_tainted_sick", "tone": "bad" } }
-              ] } }
+              { "if": { "when": "player.hp > 0", "then": [ { "cond": [
+                { "when": "player.immune", "do": [ { "say": { "text": "ne_immune_no_sick", "tone": "good" } } ] },
+                { "do": [
+                  { "status": { "to": "player", "id": "sick" } },
+                  { "say": { "text": "ne_event_tainted_sick", "tone": "bad" } }
+                ] }
+              ] } ] } }
             ]
           }
         },

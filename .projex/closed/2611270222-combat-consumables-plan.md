@@ -1,10 +1,13 @@
 # Combat consumables for Night Expeditions
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan subagent, depth 1)
 > **Parent:** 2611270153-combat-consumables-eval.md
 > **Source:** 2611270153-combat-consumables-eval.md (§ A1 obtainability, § A2 anchors, § A3 effects) + orchestrator decisions on its Open Questions
-> **Related Projex:** 2611270153-combat-consumables-eval.md | EF gap plan for G1/G2/G3 (separate EF-scope document, not yet authored, awaits user approval)
+> **Related Projex:** 2611270153-combat-consumables-eval.md | 2611270226-combat-consumable-gaps-plan.md (EF repo: EF gap plan for G1/G2/G3, awaits user approval) | 2611270345-combat-consumables-execution-audit.md | 2611270401-combat-consumables-audit-fixes-patch.md
+> **Log:** 2611270222-combat-consumables-log.md
+> **Completed:** 2026-11-27
+> **Walkthrough:** 2611270222-combat-consumables-walkthrough.md
 > **Worktree:** Yes — execution worktree under `NightExpeditions/.projexwt/` stacked on base `feat/combat-consumables`; close squashes into `feat/combat-consumables` (never `master`)
 
 ---

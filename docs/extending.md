@@ -73,6 +73,30 @@ matters only when two mods patch the same target (the later one wins).
 - The framework's `cut` tag makes a melee weapon's hits slash in Night Expeditions; every other melee hit plays a punch.
   See [Melee weapons](melee.md).
 
+## Making another pack's drug work
+
+The drug buttons find their items by tag, so a pack makes its own item a dose by giving it one of the tags below with
+`item_tags` (or `item_stats` `tags`). Give it `tool` too, so the HUD's kit line lists it:
+
+```json
+"item_tags": { "painkiller": ["my_morphine"], "tool": ["my_morphine"] }
+```
+
+| Tag | Button | What it does |
+|---|---|---|
+| `stimulant` | `take_stimulant` | Wired: +1 to hit and to searches |
+| `painkiller` | `take_painkiller` | Numb: enemy blows do 1 less, -1 to hit |
+| `dream_dust` | `snort_dream` | A d6 gamble: bad trip, nothing, a small heal, or High |
+| `nightmare_dust` | `throw_nightmare` | Thrown at the target: it chokes and loses its next move |
+| `adrenal` | `inject_adrenal` | Surge, then a crash |
+| `smelling_salts` | `crack_salts` | Alert: survive one knockout on 1 health, once a night |
+| `cleanser` | `inject_cleanser` | Stops bleeding; clears sickness, shakes, a crash, numb and a bad trip; heals, then Clean |
+| `immune_booster` | `inject_immune` | Cures sickness, heals, then Immune for the night |
+| `regen_injector` | `inject_regen` | Heals, then Mending |
+
+Each consumes one item per use. Exact numbers are in [Drugs and injectors](consumables.md). Don't also tag a dose
+`medicine`: that puts it on the heal button as well.
+
 ## Adding to loot
 
 ```json
@@ -212,9 +236,15 @@ Where the numbers live:
 | Who fights together, and from which room on | `encounters.NAME` (`areas.json`) |
 | What the player can always do | `kits.night` (`kit.json`) and `kits.fighting` (`combat.json`) |
 | A status such as `bleeding` or `sick` | `statuses.NAME` (`rules.json`) |
+| A drug's effect: `wired`, `numb`, `high`, `bad_trip`, `surge`, `crash`, `alert`, `clean`, `immune`, `mending`, `choking` | `statuses.NAME` (`rules.json`) |
+| What each drug button does and when it shows | `kits.consumables` (`consumables.json`) |
 
 An area that changes its `floors` should update its `intel_max` to match: half the total rooms, rounded down
 (`floor((floors + 1) / 2)`, counting the final room).
+
+A patch that replaces `values.shot_mod`, `values.melee_mod` or `effects.hurt` must keep what the drugs rely on:
+`player.hit_mod` in both values, and in `hurt` the `blow` param with the Numb soak and the Alert knockout save.
+Without them the drugs' to-hit, painkiller and smelling salts stop working.
 
 To add a kit to every area, as in the last patch example above, define the kit in your pack: its actions then appear
 beside Night Expeditions' own in all three areas.

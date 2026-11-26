@@ -11,6 +11,7 @@
 |---|---|
 | [Core rules](rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, ship bays, Gunsmith loot |
 | [Melee weapons](melee.md) | Melee dice and hit bonuses, the rush refund, stun weapons, hit sounds, the weapon table |
+| [Drugs and injectors](consumables.md) | What each drug and injector does on a night, and how long it lasts |
 | [Non-lethal takedowns](non-lethal.md) | Soft hits, post-fight choices, making another pack's item non-lethal |
 | [Ledger of the Night](ledger.md) | The four counts, what raises them, where they are read back, totals across nights |
 | [The city hears](reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |

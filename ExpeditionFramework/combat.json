@@ -28,7 +28,7 @@
     "shot_hit": [
       { "set": { "var": "run.dmg", "value": "val.gun_damage + (val.heavy_gun && run.close ? 2 : 0)" } },
       { "set": { "var": "run.stun", "value": 0 } },
-      { "if": { "when": "run.natural == 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
+      { "if": { "when": "run.natural + player.crit >= 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
       { "set": { "var": "run.dmg", "value": "max(1, run.dmg - (item.round_ap ? 0 : val.armor))" } },
       // A soft round loses half of what gets through armor, so it lands at about half a normal hit.
       { "if": { "when": "item.round_soft", "then": [
@@ -36,7 +36,7 @@
         { "set": { "var": "run.stun", "value": "dice(1, 2) == 2" } }
       ] } },
       { "say": { "cases": [
-        { "when": "run.natural == 20", "text": "ne_shot_hit_crit", "args": ["target.name", "run.dmg"], "tone": "good" },
+        { "when": "run.natural + player.crit >= 20", "text": "ne_shot_hit_crit", "args": ["target.name", "run.dmg"], "tone": "good" },
         { "when": "run.dmg * 2 >= target.max_hp", "text": "ne_shot_hit_heavy", "args": ["target.name", "run.dmg"] },
         { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_shot_hit_solid", "args": ["target.name", "run.dmg"] },
         { "text": "ne_shot_hit_light", "args": ["target.name", "run.dmg"] }
@@ -63,10 +63,10 @@
           { "when": "arg.cut", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:slash_1" }, { "audio": "night_expeditions:slash_2" } ] } } ] },
           { "do": [ { "sound": "night_expeditions:punch" } ] }
         ] },
-        { "set": { "var": "run.dmg", "value": "max(1, dice(1, arg.sides) * (run.natural == 20 ? 2 : 1) - val.armor)" } },
+        { "set": { "var": "run.dmg", "value": "max(1, dice(1, arg.sides) * (run.natural + player.crit >= 20 ? 2 : 1) - val.armor)" } },
         { "set": { "var": "run.stun", "value": "arg.stuns && dice(1, 2) == 2" } },
         { "say": { "cases": [
-          { "when": "run.natural == 20", "text": "ne_melee_hit_crit", "args": ["target.name", "run.dmg", "run.$weapon"], "tone": "good" },
+          { "when": "run.natural + player.crit >= 20", "text": "ne_melee_hit_crit", "args": ["target.name", "run.dmg", "run.$weapon"], "tone": "good" },
           { "when": "run.dmg * 2 >= target.max_hp", "text": "ne_melee_hit_heavy", "args": ["target.name", "run.dmg", "run.$weapon"] },
           { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_melee_hit_solid", "args": ["target.name", "run.dmg", "run.$weapon"] },
           { "text": "ne_melee_hit_light", "args": ["target.name", "run.dmg", "run.$weapon"] }
@@ -120,7 +120,7 @@
             ] } },
             // Before the hurt: the damaged hook stays quiet at 0 health, so a sound played there would drop on a knockout blow.
             { "enemy_hit_sound": {} },
-            { "hurt": { "n": "run.harm", "sounded": 1 } },
+            { "hurt": { "n": "run.harm", "sounded": 1, "blow": 1 } },
             { "if": { "when": "run.crit || (self.bleeds && !self.no_bleed && dice(1, arg.kind == 1 ? 2 : 4) == 1)", "then": [ { "start_bleeding": {} } ] } }
           ],
           "failure": [

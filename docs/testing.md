@@ -25,6 +25,7 @@ least the default 2000 runs — with fewer runs, a rare option can go unoffered 
 | `31–38` | `2009–2016` | Reputation, standing map cards, and weekly rollover using the row keys `game`, `days`, `intel`, `expect`, or `memory.expect`: Annex security/black-market cards at ±80, Sump lower-level card at 150 (no gain above 100) and -80, day 6 → week rollover, Foundry upper-level gain / revolution loss, day 14 budget reset (`rep_week == 2`, `rep_gain_upper == 0`), and same-week budget clamping at 150–200. |
 | `39–41` | `2017–2019` | Pinned Sump set pieces (dry ledge, rising water, rat warren; handmade kit, careful player) via `memory.ne_sim_set_piece` set to `1`, `2`, or `3`. |
 | `42–56` | `1092` careful / `1091` pushing (plain), `2020–2022`, `20023` (baton, Kade spared), `2024–2030` | Foundry twins of the remaining Annex rows (handmade/knife kits with both bots, plus twins of Annex rows seeded `2002–2016`), giving every Annex row a like-for-like Foundry counterpart for [Foundry against the Annex](balance.md#foundry-against-the-annex). |
+| `57–59` | `999`, `1092`, `1091` | Drugs and injectors: kits `hm-dose` / `smg-dose` (the `handmade` / `smg-5med` kits plus one or two of each dose) with bots `doser` (`careful` behind seven drug rules) and `doser_p` (`greedy` behind the same rules). Each shares its seed with a twin without drugs (`runs[3]`, `[8]`, `[18]`) for [Combat consumables](balance.md#combat-consumables). They check that every drug button is offered and pressed, that a crash follows a surge, and that the knockout save fires at most once a night. Sump and Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -37,9 +38,12 @@ least the default 2000 runs — with fewer runs, a rare option can go unoffered 
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for five `run.*` variables: `fights` (every fight
-  entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, and `bays_found` (see
-  [Ship bays](rules.md#ship-bays)). `--digest` ignores run variables, so adding a tally counter never alters digests.
+- **Tally counters (`--tally`):** Appends a per-row mean table for eight `run.*` variables: `fights` (every fight
+  entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
+  [Ship bays](rules.md#ship-bays)), and three for [drugs and injectors](consumables.md): `surges` (white stims
+  injected), `crashes` (crashes that followed), and `ko_saves` (knockouts the smelling salts turned into 1 health). The
+  last three are written only for the tally; nothing in play reads them. `--digest` ignores run variables, so adding a
+  tally counter never alters digests.
 
 ## Matched Annex vs. Foundry check (`tools/matched.py`)
 

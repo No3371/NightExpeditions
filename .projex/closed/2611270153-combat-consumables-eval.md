@@ -1,13 +1,13 @@
 # Combat consumables for Night Expeditions
 
-> **Status:** Draft
+> **Status:** Complete
 > **Author:** Claude (eval subagent, depth 1)
 > **Parent:** Orchestrator
 > **Subject:** Which base-game drug and medical items a player can really own, and what each should do when used in an EF fight
 > **Type:** Gap Analysis + Compatibility
 > **Tier:** Standard
 > **Lenses Applied:** Constraint Mapping | First Principles | Inversion
-> **Related Projex:** 2611270222-combat-consumables-plan.md (the plan this eval feeds, on branch `feat/combat-consumables`).
+> **Related Projex:** 2611270222-combat-consumables-plan.md (the plan this eval feeds, on branch `feat/combat-consumables`) | 2611270222-combat-consumables-walkthrough.md
 
 ---
 

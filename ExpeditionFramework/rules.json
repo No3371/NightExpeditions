@@ -71,9 +71,9 @@
     "armor": "target.armor_broken ? 0 : target.armor",
     "jam": "item.reliability >= 50 ? 1 : item.reliability >= 25 ? 2 : 3",
     "heavy_gun": "item.firepower > 70 ? 1 : 0",
-    "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + val.sick - (val.heavy_gun && !run.close ? 1 : 0)",
+    "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + player.hit_mod + val.sick - (val.heavy_gun && !run.close ? 1 : 0)",
     "gun_damage": "item.firepower <= 20 ? 1d6 + 2 : item.firepower <= 35 ? 1d8 + 2 : item.firepower <= 50 ? 1d10 + 2 : item.firepower <= 70 ? 2d6 + 3 : 2d8 + 3",
-    "melee_mod": "val.sick - (!run.close || run.rushing ? 2 : 0)",
+    "melee_mod": "val.sick + player.hit_mod - (!run.close || run.rushing ? 2 : 0)",
     // The die and the hit bonus come from the framework's melee model (the die and the bonus it reads from expedition_framework).
     // Rushing in costs 2 to hit (melee_mod). A weapon with reach 6 or more (crowbar, stun baton, machete) gets 1 of that
     // back, so a long weapon is half as hurt by closing in, not immune.
@@ -87,11 +87,29 @@
       { "add": { "var": "run.ledger_noise", "value": "max(0, arg.n)" } }
     ] },
     // sounded: 1 when the hurt needs no thud from the damaged hook: the caller already played the blow's sound
-    // (enemy_attack), or it is no blow at all (a bleeding tick).
-    "hurt": { "params": { "n": 1, "sounded": 0 }, "do": [ { "damage": { "to": "player", "amount": "arg.n", "armor": "ignore", "hit": { "n": "arg.n", "sounded": "arg.sounded" } } } ] },
+    // (enemy_attack), or it is no blow at all (a bleeding tick). n stays the first param: a scalar call such as
+    // { "hurt": "run.harm" } binds it. Callers pass a var or a constant, never dice: n is read several times and dice
+    // would roll on each read.
+    // blow: 1 marks an enemy's blow; only those are dulled by a painkiller (player.numb), never bleeding or traps.
+    // The smelling-salts save (player.alert) sits here because this is the only way NE damages the player, and pack
+    // data has no other way to stop a knockout. run.hurt_n is read before the damage's own hooks run, so a nested hurt
+    // cannot see it; run.ko_saves is read only by the ef-sim's tally.
+    "hurt": { "params": { "n": 1, "sounded": 0, "blow": 0 }, "do": [
+      { "set": { "var": "run.hurt_n", "value": "arg.blow && player.numb > 0 ? max(1, arg.n - player.numb) : arg.n" } },
+      { "if": { "when": "run.hurt_n < arg.n", "then": [ { "say": { "text": "ne_numb_soak", "args": ["run.hurt_n"], "tone": "good" } } ] } },
+      { "if": { "when": "player.alert && run.hurt_n >= player.hp", "then": [
+        { "set": { "var": "run.hurt_n", "value": "player.hp - 1" } },
+        { "add": { "var": "run.ko_saves", "value": 1 } },
+        { "clear_status": { "to": "player", "id": "alert" } },
+        { "say": { "text": "ne_alert_save", "tone": "good" } }
+      ] } },
+      { "damage": { "to": "player", "amount": "run.hurt_n", "armor": "ignore", "hit": { "n": "run.hurt_n", "sounded": "arg.sounded" } } }
+    ] },
     "no_bleed_tick": [ { "if": { "when": "player.bleeding", "then": [ { "set": { "var": "run.skip_bleed", "value": 1 } } ] } } ],
+    // A cleanser shot (player.clean) closes a wound before it can bleed.
     "start_bleeding": [
-      { "if": { "when": "!player.bleeding", "then": [
+      { "if": { "when": "!player.bleeding && player.clean", "then": [ { "say": { "text": "ne_clean_no_bleed", "tone": "good" } } ] } },
+      { "if": { "when": "!player.bleeding && !player.clean", "then": [
         { "status": { "to": "player", "id": "bleeding" } },
         { "say": { "text": "ne_bleeding_start", "tone": "bad" } }
       ] } }
@@ -704,7 +722,10 @@
         "after_action": [
           { "cond": [
             { "when": "run.skip_bleed", "do": [ { "set": { "var": "run.skip_bleed", "value": 0 } } ] },
+            // Boosted blood (player.immune) bleeds on every other tick.
+            { "when": "player.immune && !run.bleed_rest", "do": [ { "set": { "var": "run.bleed_rest", "value": 1 } } ] },
             { "do": [
+              { "set": { "var": "run.bleed_rest", "value": 0 } },
               { "say": { "text": "ne_bleeding_tick", "tone": "bad" } },
               { "hurt": { "n": 1, "sounded": 1 } }
             ] }
@@ -718,6 +739,34 @@
     "cover": { "name": "ne_status_cover", "turns": 2, "stats": { "defense": 4, "shot_mod": 1, "in_cover": 1 } },
     "exposed": { "name": "ne_status_cover", "turns": 1, "stats": { "defense": -1 } },
     "braced": { "name": "ne_intent_brace", "turns": 2, "stats": { "armor": 2 } },
-    "lost_move": { "name": "ne_intent_staggered", "intent": "staggered" }
+    "lost_move": { "name": "ne_intent_staggered", "intent": "staggered" },
+
+    // Drug statuses; the actions that give them are in consumables.json. A fight effect carries rooms as well as turns
+    // because a turns-only status is kept into the next fight.
+    "wired":    { "name": "ne_status_wired",    "turns": 3, "rooms": 2, "stats": { "hit_mod": 1, "search_mod": 1, "wired": 1 } },
+    "numb":     { "name": "ne_status_numb",     "turns": 4, "rooms": 1, "stats": { "numb": 1, "hit_mod": -1 } },
+    "high":     { "name": "ne_status_high",     "turns": 3, "rooms": 1, "stats": { "hit_mod": 2, "defense": 1, "high": 1 } },
+    "bad_trip": { "name": "ne_status_bad_trip", "turns": 3, "rooms": 1, "stats": { "hit_mod": -2, "defense": -2, "bad_trip": 1 } },
+    "surge":    { "name": "ne_status_surge",    "turns": 3, "rooms": 1, "stats": { "hit_mod": 3, "crit": 2, "defense": 1, "surge": 1 } },
+    "crash":    { "name": "ne_status_crash",    "turns": 4, "rooms": 2, "stats": { "hit_mod": -2, "defense": -1, "search_mod": -2, "crash": 1 } },
+    "alert":    { "name": "ne_status_alert",    "rooms": 1, "stats": { "alert": 1 } },
+    "clean":    { "name": "ne_status_clean",    "rooms": 3, "stats": { "clean": 1 } },
+    "immune":   { "name": "ne_status_immune",   "stats": { "immune": 1 } },
+    "mending":  { "name": "ne_status_mending",  "rooms": 2, "stats": { "search_mod": -1, "mending": 1 },
+      // A fixed number of heals (run.mend_left, set by the injection) rather than turns: turns count only in fights, and
+      // a room-only limit would heal once per search for as long as the rooms last.
+      "on": { "after_action": [
+        { "if": { "when": "run.mend_left > 0 && player.hp < player.max_hp", "then": [
+          { "heal": { "amount": 1 } },
+          { "add": { "var": "run.mend_left", "value": -1 } },
+          { "say": { "text": "ne_dose_mending_tick", "tone": "good" } }
+        ] } },
+        { "if": { "when": "run.mend_left <= 0", "then": [
+          { "clear_status": { "to": "player", "id": "mending" } },
+          { "say": { "text": "ne_dose_mending_done", "tone": "dim" } }
+        ] } }
+      ] } },
+    // On an enemy: enemy_attack's roll reads self.attack, statuses included; it ticks after that enemy acts.
+    "choking":  { "name": "ne_status_choking",  "turns": 3, "stats": { "attack": -3, "choking": 1 } }
   }
 }

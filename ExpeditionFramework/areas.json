@@ -98,7 +98,7 @@
       "ambience": "dumping_ground",
       "player": { "hp": "max(10, 30 - game.wounds * 2)", "defense": 12, "search_mod": 0, "shot_mod": 0, "sick_mod": 0 },
       "entrance": "entrance",
-      "kits": ["night", "fighting"],
+      "kits": ["night", "fighting", "consumables"],
       "groups": ["explore", "attack", "tactics", "supplies", "move"],
       "luck": { "value": "game.luck", "low": 5, "high": 16 },
       "layout": [
@@ -204,7 +204,17 @@
             { "when": "player.bleeding", "text": "ne_status_bleeding", "tone": "bad" },
             { "when": "player.sick", "text": "ne_status_sick", "tone": "bad" },
             { "when": "player.shaky", "text": "ne_status_shaky", "tone": "bad" },
-            { "when": "player.steady", "text": "ne_status_steady", "args": ["player.steady"], "tone": "good" }
+            { "when": "player.steady", "text": "ne_status_steady", "args": ["player.steady"], "tone": "good" },
+            { "when": "player.wired", "text": "ne_status_wired", "tone": "good" },
+            { "when": "player.surge", "text": "ne_status_surge", "tone": "good" },
+            { "when": "player.crash", "text": "ne_status_crash", "tone": "bad" },
+            { "when": "player.numb", "text": "ne_status_numb", "tone": "good" },
+            { "when": "player.high", "text": "ne_status_high", "tone": "good" },
+            { "when": "player.bad_trip", "text": "ne_status_bad_trip", "tone": "bad" },
+            { "when": "player.alert", "text": "ne_status_alert", "tone": "good" },
+            { "when": "player.clean", "text": "ne_status_clean", "tone": "good" },
+            { "when": "player.immune", "text": "ne_status_immune", "tone": "good" },
+            { "when": "player.mending", "text": "ne_status_mending", "tone": "good" }
           ] },
           { "separator": true },
           { "when": "carried(#firearm+in_hand) > 0", "parts": [

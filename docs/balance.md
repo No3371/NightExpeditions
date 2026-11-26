@@ -44,3 +44,22 @@ the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Te
 Per pair it knocks out more in all 20 rows, by 0.5 (the random row played over days) to 10.3 (handmade, careful), though
 the smallest gaps (0.5 to 1.5 points) sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched
 mean is the reliable measure.
+
+## Combat consumables
+
+Drugs and injectors (see [Drugs and injectors](consumables.md)) are measured by three `doser` rows, each run on the same
+seed as a twin without them, so the only difference is the drugs. The `hm-dose` and `smg-dose` kits are `handmade` and
+`smg-5med` plus 2 caffeine pills, 1 smelling salts, 1 fentanyl pill, 2 dream dust, 1 nightmare dust, 1 pure white,
+1 black (Synaprest), 1 large purple (Immunivax) and 2 pink injectors. The `doser` bot is `careful` and `doser_p` is
+`greedy` (pushing), each with seven drug rules put first. At 4000 runs per row:
+
+| Row (twin) | Twin KO (%) | Doser KO (%) | Twin clear (%) | Doser clear (%) |
+|---|---:|---:|---:|---:|
+| Sump, handmade, careful (57 vs 3) | 8.1 | 3.7 | 42.1 | 51.7 |
+| Foundry, SMG, careful (58 vs 8) | 22.3 | 15.1 | 32.2 | 41.3 |
+| Foundry, SMG, pushing (59 vs 18) | 39.6 | 29.0 | 46.5 | 56.5 |
+
+A full kit of drugs keeps 46% to 73% of the twin's knockouts (the target band is 40% to 95%): it helps a lot without
+making a night safe. The first tuning pass found the Sump row too safe (2.0% against 8.1%); a painkiller now takes 1
+off each enemy blow (was 2), the pink injector's mending heals 4 times (was 6), and the black injector heals 1d6 (was
+2d6). No baseline row carries drugs, so every number above this section is unchanged by them.
