@@ -1,11 +1,12 @@
 # Rumours told by locals only (tourists excluded)
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief + course correction: filter lives in Zoh Framework)
 > **Related Projex:** 2611261916-customer-lists-and-smalltalk-filter-plan.md (ZohFramework, upstream: customer lists, `smalltalk.customers`, `StoryRegistry.SmallTalkCustomers`)
 > **Worktree:** Yes
+> **Log:** 2611261916-locals-only-rumours-log.md
 
 ---
 
