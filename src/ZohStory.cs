@@ -57,6 +57,10 @@ namespace NightExpeditions
             return null;
         }
 
+#if SELFTEST
+        // Only a self-test build has the two customer lookups below. Compiled into every build, they would add
+        // reflection into Zoh Framework's customer registry to the release DLL, the one the mod ships, which never runs
+        // the self-test and so never calls them.
         /// <summary>
         /// The regular customers Zoh Framework may roll for the consumer's small talk, or null when the story offers none.
         /// Throws NotSupportedException on a Zoh Framework without customer lists, which rolls every regular customer.
@@ -78,6 +82,7 @@ namespace NightExpeditions
             object current = Type.GetType("ZohFramework.CustomerRegistryLoader, ZohFramework", true).GetProperty("Current", Any).GetValue(null);
             return Strings(Type.GetType("ZohFramework.CustomerRegistry, ZohFramework", true).GetProperty("Ids", Any).GetValue(current));
         }
+#endif
 
         /// <summary>The provider mods the consumer's story header lists in uses:, or null when the story is not registered.</summary>
         public static List<string> Uses(string consumer)
