@@ -108,6 +108,7 @@ This builds the mod (without self-tests) and installs it to the game's `Mods/Nig
 | `ExpeditionFramework/events.json` | Room events and the peddler |
 | `ExpeditionFramework/areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
 | `ZohFramework/main.zoh` | The Zoh Framework story: ordinary customers pass on the pack's intel as small talk |
+| `ZohFramework/customer_lists.txt` | The customers who pass rumors on: the regular customers without the tourists |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |
 | `Sounds/*.ogg` | Each area's loops and far-off noises, the sounds of a fight (a suppressed gun's silenced shots among them), a short buzz when a try fails, and a chime when one pays off. The game loads them as `night_expeditions:FILE_NAME`. Not kept in the repo; their sources are in [CREDITS.md](CREDITS.md) |
 | `sim.json` | The simulator's kits, players and rows (see [Testing](docs/testing.md)) |
