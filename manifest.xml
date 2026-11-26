@@ -3,7 +3,7 @@
   <ID>night_expeditions</ID>
   <Name>Night Expeditions</Name>
   <Author>BA</Author>
-  <ModVersion>1.0.1</ModVersion>
+  <ModVersion>1.1.0</ModVersion>
   <Description>Three places to go at night, the Sump, Annex Nine and the Foundry, played on the Expedition Framework.</Description>
   <GameVersions>
     <Version>0.46</Version>
