@@ -217,9 +217,11 @@ namespace NightExpeditions
         private static void CheckCustomers()
         {
             List<string> customers;
+            List<string> regular;
             try
             {
                 customers = ZohStory.SmallTalkCustomers(ModEntry.ModId);
+                regular = ZohStory.RegularCustomers();
             }
             catch (NotSupportedException)
             {
@@ -236,7 +238,7 @@ namespace NightExpeditions
                 Fail("28", "tourists pass no rumour on", "Zoh Framework has no customers for the story's small talk");
                 return;
             }
-            List<string> expected = ZohStory.RegularCustomers().Except(Tourists).ToList();
+            List<string> expected = regular.Except(Tourists).ToList();
             List<string> problems = new List<string>();
             List<string> tourists = customers.Intersect(Tourists).ToList();
             List<string> left = expected.Except(customers).ToList();
