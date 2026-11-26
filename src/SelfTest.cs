@@ -29,6 +29,10 @@ namespace NightExpeditions
         // lets it talk only after a deal with the customer.
         private const string AfterDealSuffix = "_after_deal";
         private static readonly string[] Verbs = { "ef.rumour", "ef.tell" };
+        // The list the header's smalltalk "customers" names (ZohFramework/customer_lists.txt): the regular customers
+        // without the tourists, who are passing through and have no word of the night routes.
+        private const string CustomerList = "locals";
+        private static readonly string[] Tourists = { "cluelessTouristBuyer", "touristJunkSouvenirBuyer", "touristWeaponSouvenirBuyer" };
         private const string LeadPrefix = "rumour_lead_";
         // How many lead-ins each moment has: rumour_lead_<moment>_1 to _5. The story rolls 1 to 5 itself; the number is
         // repeated here, not read from the story, because the test has to notice a roll that goes past the lines the CSV
@@ -173,6 +177,7 @@ namespace NightExpeditions
                     bool same = header.Count == shown.Percent.Count && header.All(pair => shown.Percent.TryGetValue(pair.Key, out int percent) && percent == pair.Value);
                     return same ? null : "the header says " + string.Join(", ", header.Select(pair => pair.Key + " " + pair.Value + "%"));
                 });
+                CheckCustomers();
             }
             Check("28", $"the story uses {Provider} and has the verbs {string.Join(", ", Verbs)}", () =>
             {
@@ -197,13 +202,59 @@ namespace NightExpeditions
                 string verbs = "C# verbs: " + string.Join(", ", Verbs);
                 bool hasVerbs = loaded.Contains(verbs) || lines.Any(l => l.Text.Contains("provider " + Provider + " loaded, C# verbs now: " + string.Join(", ", Verbs)));
                 bool ok = loaded.Contains(": 0 scenes") && loaded.Contains("uses: " + Provider) && hasVerbs
-                    && offer != null && loaded.Contains("small talk " + Describe(offer));
-                Report("28", "the load log line says 0 scenes, uses, small talk and verbs", ok, loaded);
+                    && offer != null && loaded.Contains("small talk " + Describe(offer) + " (customers: " + CustomerList + ")");
+                Report("28", "the load log line says 0 scenes, uses, small talk with its customers, and verbs", ok, loaded);
             }
             List<string> bad = lines.Where(l => l.Type != LogType.Log || l.Text.Contains("invalid_syntax") || l.Text.Contains("missing_required_verb") || l.Text.Contains("has no customers"))
                 .Select(l => Short200(l.Text)).ToList();
             Report("28", $"no warning has named this mod since it was enabled ({lines.Count} log lines seen)", bad.Count == 0,
                 bad.Count + " warnings: " + string.Join(" | ", bad.Take(MaxProblems)));
+        }
+
+        // Who Zoh Framework may roll for the story must be every regular customer but the tourists. The expected set is
+        // the live registry minus the tourists, not a fixed count, so a regular customer another mod adds is expected to
+        // pass rumours on as well.
+        private static void CheckCustomers()
+        {
+            List<string> customers;
+            try
+            {
+                customers = ZohStory.SmallTalkCustomers(ModEntry.ModId);
+            }
+            catch (NotSupportedException)
+            {
+                Skip("28", "tourists pass no rumour on", "Zoh Framework has no customer lists (older version): every regular customer tells rumours");
+                return;
+            }
+            catch (Exception e)
+            {
+                Fail("28", "tourists pass no rumour on", Describe(e));
+                return;
+            }
+            if (customers == null)
+            {
+                Fail("28", "tourists pass no rumour on", "Zoh Framework has no customers for the story's small talk");
+                return;
+            }
+            List<string> expected = ZohStory.RegularCustomers().Except(Tourists).ToList();
+            List<string> problems = new List<string>();
+            List<string> tourists = customers.Intersect(Tourists).ToList();
+            List<string> left = expected.Except(customers).ToList();
+            List<string> extra = customers.Except(expected).Except(Tourists).ToList();
+            if (tourists.Count > 0)
+            {
+                problems.Add("tourists inside: " + string.Join(", ", tourists));
+            }
+            if (left.Count > 0)
+            {
+                problems.Add("regular customers left out: " + string.Join(", ", left.Take(MaxProblems * 2)));
+            }
+            if (extra.Count > 0)
+            {
+                problems.Add("not regular customers: " + string.Join(", ", extra.Take(MaxProblems * 2)));
+            }
+            Report("28", $"tourists pass no rumour on ({string.Join(", ", Tourists)} are outside the story's {customers.Count} customers) and every other regular customer may",
+                problems.Count == 0, string.Join("; ", problems));
         }
 
         // ---- 29: every line a customer can say has text in the current language.

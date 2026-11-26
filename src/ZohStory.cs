@@ -57,6 +57,28 @@ namespace NightExpeditions
             return null;
         }
 
+        /// <summary>
+        /// The regular customers Zoh Framework may roll for the consumer's small talk, or null when the story offers none.
+        /// Throws NotSupportedException on a Zoh Framework without customer lists, which rolls every regular customer.
+        /// </summary>
+        public static List<string> SmallTalkCustomers(string consumer)
+        {
+            MethodInfo get = Type.GetType("ZohFramework.StoryRegistry, ZohFramework", true).GetMethod("SmallTalkCustomers", Any);
+            if (get == null)
+            {
+                throw new NotSupportedException("this Zoh Framework has no customer lists");
+            }
+            object customers = get.Invoke(null, new object[] { consumer });
+            return customers == null ? null : Strings(customers);
+        }
+
+        /// <summary>Zoh Framework's list of regular customers, the ones small talk may reach at all.</summary>
+        public static List<string> RegularCustomers()
+        {
+            object current = Type.GetType("ZohFramework.CustomerRegistryLoader, ZohFramework", true).GetProperty("Current", Any).GetValue(null);
+            return Strings(Type.GetType("ZohFramework.CustomerRegistry, ZohFramework", true).GetProperty("Ids", Any).GetValue(current));
+        }
+
         /// <summary>The provider mods the consumer's story header lists in uses:, or null when the story is not registered.</summary>
         public static List<string> Uses(string consumer)
         {
