@@ -73,6 +73,8 @@ seed as a twin without them, so the only difference is the drugs. The `hm-dose` 
 A full kit of drugs keeps 36% to 72% of the twin's knockouts (the target band is 40% to 95%): it helps a lot without
 making a night safe. The Sump row sits at the bottom edge of the band: over three other seed pairs it keeps 35% to 41%
 (and 32% to 42% before side passages and keypad lockers were merged in, so they did not move it); the 46% it showed
-when the drugs were tuned was a lucky seed. The two Foundry rows keep 66% and 72%. The first tuning pass found the Sump row too safe (2.0% against 8.1%); a painkiller now takes 1
+when the drugs were tuned was a lucky seed. The two Foundry rows keep 66% and 72%. The Sump row is a deliberate
+extreme, not a target: drugs cost far more than a Sump night pays, so nobody carries a full kit there, and the drugs
+are not tuned to it. The Foundry rows, where the price of a dose is worth paying, are the ones the band is for. The first tuning pass found the Sump row too safe (2.0% against 8.1%); a painkiller now takes 1
 off each enemy blow (was 2), the pink injector's mending heals 4 times (was 6), and the black injector heals 1d6 (was
 2d6). No baseline row carries drugs, so every number above this section is unchanged by them.
