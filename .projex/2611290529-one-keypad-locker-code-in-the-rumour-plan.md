@@ -1,6 +1,6 @@
 # One keypad locker, code in the rumour
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (agent)
 > **Parent:** User
 > **Source:** Direct request — playtest feedback: "One code can be used for multiple rooms, not desirable" / "Ideally, include codes in the rumour"
