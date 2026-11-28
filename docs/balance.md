@@ -16,7 +16,7 @@ Each simulated kit carries 12 to 16 rounds (4 rounds per ammo item) plus bandage
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
 | Sump, SMG | 2.0 | 92.0 | 2.0 | 97.0 |
-| Sump, handmade | 8.0 | 44.0 | 22.0 | 65.0 |
+| Sump, handmade | 8.0 | 42.0 | 24.0 | 64.0 |
 | Annex, SMG | 16.5 | 39.0 | 35.5 | 52.5 |
 | Annex, shotgun | 14.5 | 46.0 | 29.0 | 60.0 |
 | Annex, handmade | 22.5 | 4.0 | 53.5 | 5.5 |
@@ -24,7 +24,7 @@ Each simulated kit carries 12 to 16 rounds (4 rounds per ammo item) plus bandage
 | Foundry, shotgun | 20.0 | 38.5 | 32.5 | 54.5 |
 
 With the melee model (see [Melee weapons](melee.md)), the simulated combat knife swings d5 +1 (matching the game). A
-knife-only player in the Sump clears 18% careful, and 36% pushing with 42.5% knocked out.
+knife-only player in the Sump clears 18% careful, and 38% pushing with 41.5% knocked out.
 [Non-lethal takedowns](non-lethal.md) do not affect these rows: the careful and pushing kits carry a combat knife, so
 they never punch or use a gun butt, and a lethal knife blow is never soft.
 

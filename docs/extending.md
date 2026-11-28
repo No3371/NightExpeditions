@@ -89,7 +89,7 @@ The tables, all in `ExpeditionFramework/loot.json`:
 | `ne_supplies` | Medicine (bandages) and ammo |
 | `ne_arms` | Weapons, heavy pistol ammo, and Gunsmith parts/weapon crates |
 | `ne_tier0`, `ne_tier1`, `ne_tier2` | What a search finds in the Sump, the Annex, and the Foundry (a deeper find rolls the next table up; entries with `when: run.area_no == …` appear in one area only) |
-| `ne_sump_water`, `ne_sump_food` | The Sump's water rations, purification supplies and cheap food, rolled from `ne_tier0` and, in the Sump only, `ne_tier1` |
+| `ne_sump_water`, `ne_sump_food` | The Sump's water purification supplies and cheap food, rolled from `ne_tier0` and, in the Sump only, `ne_tier1` |
 | `ne_bays` | The rare ship bay that can come with any find (see [Ship bays](rules.md#ship-bays)) |
 | `ne_drop_*` | What each enemy drops, such as `ne_drop_looter` or `ne_drop_foreman` |
 | `ne_peddler_kit` (in `events.json`) | The peddler's stock |

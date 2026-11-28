@@ -542,18 +542,10 @@
         }
       ]
     },
-    // The Sump's own finds: water rations (they pour basewater), loose purification supplies and cheap food. The game
-    // spawns bottles empty, so a bottle here would be an empty container rather than water.
+    // The Sump's own finds: loose purification supplies and cheap food. No water itself: the game makes a bottle empty,
+    // and its water rations are left out of NE's loot.
     "ne_sump_water": {
       "items": [
-        {
-          "item": "water_ration_small",
-          "weight": 4
-        },
-        {
-          "item": "water_ration",
-          "weight": 2
-        },
         {
           "item": "water_tablet",
           "weight": 3
@@ -602,7 +594,7 @@
       "items": [
         {
           "table": "junkTable",
-          "weight": 1
+          "weight": 2
         },
         {
           "table": "materialTable",
@@ -626,7 +618,7 @@
         },
         {
           "loot": "ne_sump_water",
-          "weight": 3
+          "weight": 2
         },
         {
           "loot": "ne_sump_food",
@@ -635,7 +627,7 @@
       ]
     },
     // Whole-number weights: the other entries sit in threes so the keycard table can weigh 2 (1 in 22 finds) and only
-    // 1 in the Sump (1 in 46), whose deeper finds roll this table. The Sump also adds its water here, and its
+    // 1 in the Sump (1 in 45), whose deeper finds roll this table. The Sump also adds its water supplies here, and its
     // ne_supplies share stays within a point of the Annex's.
     "ne_tier1": {
       "items": [
@@ -671,7 +663,7 @@
         },
         {
           "loot": "ne_sump_water",
-          "weight": 3,
+          "weight": 2,
           "when": "run.area_no == 1"
         },
         {
