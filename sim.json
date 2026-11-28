@@ -387,7 +387,7 @@
         "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] },
       { "area": "ne_foundry", "tables": ["ne_bays"], "rolls": 200, "seed": 7, "must_roll": ["storage_bay", "machine_bay"] },
       { "area": "ne_sump", "tables": ["ne_tier0"], "rolls": 2000, "seed": 7,
-        "must_roll": ["water_tablet", "water_filter", "hydroreed_filter", "uv_filter", "cup_noodle", "cat_bar", "li_eat_snackbar", "processed_cheese"] }
+        "must_roll": ["small_bottled_water with liquid=ghostwater", "bottled_water with liquid=ghostwater", "bottled_water with liquid=basewater", "water_tablet", "water_filter", "hydroreed_filter", "uv_filter", "cup_noodle", "cat_bar", "li_eat_snackbar", "processed_cheese"] }
     ]
   }
 }
