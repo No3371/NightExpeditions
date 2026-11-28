@@ -1,0 +1,204 @@
+// Drugs and injectors brought from the shop: what each does on a night. Their statuses are in rules.json.
+{
+  // One tag per kind of dose, so another pack can opt its own item in. All are #tool so the HUD's kit line lists them;
+  // none is #medicine, which would put them on the heal button.
+  "item_tags": {
+    "stimulant": ["caffeine_pill"],
+    "smelling_salts": ["smelling_salt"],
+    "painkiller": ["fanta_pill"],
+    "dream_dust": ["dream_dust"],
+    "nightmare_dust": ["nightmare_dust"],
+    "adrenal": ["pure_white_injector"],
+    "cleanser": ["black_injector"],
+    "immune_booster": ["large_purple_injector"],
+    "regen_injector": ["pink_injector"],
+    "tool": [
+      "caffeine_pill", "smelling_salt", "fanta_pill", "dream_dust", "nightmare_dust", "pure_white_injector",
+      "black_injector", "large_purple_injector", "pink_injector"
+    ]
+  },
+
+  "effects": {
+    // The white stim's crash is due once its surge is gone. A status has no hook for running out, so the kit checks at
+    // every point a surge can end: the player's new turn (turns ran out), a fight's end, and a new room (rooms ran out).
+    // run.crashes is read only by the ef-sim's tally.
+    "crash_check": [ { "if": { "when": "run.crash_due && !player.surge", "then": [
+      { "set": { "var": "run.crash_due", "value": 0 } },
+      { "cond": [
+        { "when": "player.clean", "do": [ { "say": { "text": "ne_dose_crash_clean", "tone": "good" } } ] },
+        { "do": [
+          { "status": { "to": "player", "id": "crash" } },
+          { "add": { "var": "run.crashes", "value": 1 } },
+          { "say": { "text": "ne_dose_crash", "tone": "bad" } }
+        ] }
+      ] }
+    ] } } ],
+    "dose_bad_trip": [ { "cond": [
+      { "when": "player.clean", "do": [ { "say": { "text": "ne_dose_bad_trip_clean", "tone": "good" } } ] },
+      { "do": [ { "status": { "to": "player", "id": "bad_trip" } }, { "say": { "text": "ne_dose_bad_trip", "tone": "bad" } } ] }
+    ] } ]
+  },
+
+  "kits": {
+    "consumables": {
+      // A pill, dust or the white stim is free (turn: false): a +1 to +3 for a few turns is worth far less than a whole
+      // turn plus an enemy round. A shot that heals or cleans takes the turn, as the heal button does. Each refuses a
+      // second dose while the first still works, so doses never stack.
+      "interactions": [
+        {
+          "id": "take_stimulant",
+          "label": "ne_action_take_stimulant", "info": [ { "icon": "item" }, { "text": "ne_action_take_stimulant_info", "args": [ "item.name", "item.count" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"], "turn": false,
+          "uses": { "select": "#stimulant", "each": false, "consume": 1 },
+          "when": "!player.wired",
+          "do": [
+            { "status": { "to": "player", "id": "wired" } },
+            { "say": { "text": "ne_dose_stimulant", "args": ["item.name"], "tone": "good" } }
+          ]
+        },
+        {
+          "id": "take_painkiller",
+          "label": "ne_action_take_painkiller", "info": [ { "icon": "item" }, { "text": "ne_action_take_painkiller_info", "args": [ "item.name", "item.count" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"], "turn": false,
+          "uses": { "select": "#painkiller", "each": false, "consume": 1 },
+          "when": "!player.numb",
+          "do": [
+            { "status": { "to": "player", "id": "numb" } },
+            { "say": { "text": "ne_dose_painkiller", "args": ["item.name"], "tone": "good" } }
+          ]
+        },
+        {
+          // Once a room: without it, the free 1d4 heal could be pressed bump after bump.
+          "id": "snort_dream",
+          "label": "ne_action_snort_dream", "info": [ { "icon": "item" }, { "text": "ne_action_snort_dream_info", "args": [ "item.name", "item.count" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"], "turn": false, "once": true,
+          "uses": { "select": "#dream_dust", "each": false, "consume": 1 },
+          "when": "!player.high && !player.bad_trip",
+          "do": [ { "roll": { "die": 6, "do": [ { "cond": [
+            { "when": "run.natural == 1", "do": [ { "dose_bad_trip": {} } ] },
+            { "when": "run.natural == 2", "do": [ { "say": { "text": "ne_dose_dream_nothing" } } ] },
+            { "when": "run.natural <= 4", "do": [
+              { "heal": { "amount": "dice(1, 4)" } },
+              { "say": { "text": "ne_dose_dream_calm", "args": ["run.healed"], "tone": "good" } }
+            ] },
+            { "do": [
+              { "status": { "to": "player", "id": "high" } },
+              { "say": { "text": "ne_dose_dream_high", "tone": "good" } }
+            ] }
+          ] } ] } } ]
+        },
+        {
+          // The white stim washes out the painkiller and the dust (in the game it is Naloxgone, an antidote).
+          // Caffeine's Wired stays: an antidote has nothing to undo in a plain stimulant. The free surge is paid for by
+          // the crash that crash_check gives once the surge is gone. run.surges is read only by the ef-sim's tally.
+          "id": "inject_adrenal",
+          "label": "ne_action_inject_adrenal", "info": [ { "icon": "item" }, { "text": "ne_action_inject_adrenal_info", "args": [ "item.name" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"], "turn": false,
+          "uses": { "select": "#adrenal", "each": false, "consume": 1 },
+          "when": "!player.surge && !player.crash && !run.crash_due",
+          "do": [
+            { "clear_status": { "to": "player", "id": "numb" } },
+            { "clear_status": { "to": "player", "id": "high" } },
+            { "clear_status": { "to": "player", "id": "bad_trip" } },
+            { "status": { "to": "player", "id": "surge" } },
+            { "set": { "var": "run.crash_due", "value": 1 } },
+            { "add": { "var": "run.surges", "value": 1 } },
+            { "say": { "text": "ne_dose_adrenal", "args": ["item.name"], "tone": "good" } }
+          ]
+        },
+        {
+          // Once a night: a cheap, sure save from every knockout would make fights nearly safe. The save itself is in
+          // rules.json hurt. Fights only, as the game's salts answer someone already going down: it can't be cracked
+          // at the door to cover a whole room ahead of trouble.
+          "id": "crack_salts",
+          "label": "ne_action_crack_salts", "info": [ { "icon": "item" }, { "text": "ne_action_crack_salts_info", "args": [ "item.name" ] } ],
+          "group": "supplies", "in": "combat", "turn": false,
+          "uses": { "select": "#smelling_salts", "each": false, "consume": 1 },
+          "when": "!run.salts_used",
+          "do": [
+            { "set": { "var": "run.salts_used", "value": 1 } },
+            { "status": { "to": "player", "id": "alert" } },
+            { "clear_status": { "to": "player", "id": "shaky" } },
+            { "clear_status": { "to": "player", "id": "crash" } },
+            { "clear_status": { "to": "player", "id": "bad_trip" } },
+            { "say": { "text": "ne_dose_salts", "args": ["item.name"], "tone": "good" } }
+          ]
+        },
+        {
+          // Only something that breathes chokes: machines are left out. A boss resists on DC 11, the same roll a
+          // boss makes against a flashbang (combat.json).
+          "id": "throw_nightmare",
+          "label": "ne_action_throw_nightmare", "info": [ { "icon": "item" }, { "text": "ne_action_throw_nightmare_info", "args": [ "item.name", "target.name" ] } ],
+          "group": "tactics", "in": "combat", "targets": "focus",
+          "where": "target.#human || target.#animal",
+          "uses": { "select": "#nightmare_dust", "each": false, "consume": 1 },
+          "do": [ { "check": {
+            "die": 20, "dc": "target.#boss ? 11 : 6", "fail_at": 3,
+            "success": [
+              { "status": { "to": "target", "id": "choking" } },
+              { "intent": { "id": "staggered" } },
+              { "say": { "text": "ne_dose_nightmare_hit", "args": ["target.name"], "tone": "good" } }
+            ],
+            "failure": [ { "cond": [
+              { "when": "run.natural <= 3", "do": [
+                { "say": { "text": "ne_dose_nightmare_blowback", "tone": "bad" } },
+                { "dose_bad_trip": {} }
+              ] },
+              { "do": [ { "fail_cue": {} }, { "say": { "text": "ne_dose_nightmare_miss", "args": ["target.name"] } } ] }
+            ] } ]
+          } } ]
+        },
+        {
+          "id": "inject_cleanser",
+          "label": "ne_action_inject_cleanser", "info": [ { "icon": "item" }, { "text": "ne_action_inject_cleanser_info", "args": [ "item.name" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"],
+          "uses": { "select": "#cleanser", "each": false, "consume": 1 },
+          "when": "player.bleeding || player.sick || player.shaky || player.crash || player.numb || player.bad_trip || player.hp < player.max_hp",
+          "do": [
+            { "clear_status": { "to": "player", "id": "bleeding" } },
+            { "clear_status": { "to": "player", "id": "sick" } },
+            { "clear_status": { "to": "player", "id": "shaky" } },
+            { "clear_status": { "to": "player", "id": "crash" } },
+            { "clear_status": { "to": "player", "id": "numb" } },
+            { "clear_status": { "to": "player", "id": "bad_trip" } },
+            { "heal": { "amount": "dice(1, 6)" } },
+            { "status": { "to": "player", "id": "clean" } },
+            { "say": { "text": "ne_dose_cleanser", "args": ["item.name", "run.healed"], "tone": "good" } }
+          ]
+        },
+        {
+          // Every copy acts genuine: the framework cannot tell a counterfeit or expired one apart.
+          "id": "inject_immune",
+          "label": "ne_action_inject_immune", "info": [ { "icon": "item" }, { "text": "ne_action_inject_immune_info", "args": [ "item.name" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"],
+          "uses": { "select": "#immune_booster", "each": false, "consume": 1 },
+          "when": "!player.immune",
+          "do": [
+            { "clear_status": { "to": "player", "id": "sick" } },
+            { "heal": { "amount": "dice(1, 4)" } },
+            { "status": { "to": "player", "id": "immune" } },
+            { "say": { "text": "ne_dose_immune", "args": ["item.name", "run.healed"], "tone": "good" } }
+          ]
+        },
+        {
+          "id": "inject_regen",
+          "label": "ne_action_inject_regen", "info": [ { "icon": "item" }, { "text": "ne_action_inject_regen_info", "args": [ "item.name" ] } ],
+          "group": "supplies", "in": ["room", "standoff", "combat"],
+          "uses": { "select": "#regen_injector", "each": false, "consume": 1 },
+          "when": "!player.mending",
+          "do": [
+            { "heal": { "amount": "dice(1, 4)" } },
+            { "set": { "var": "run.mend_left", "value": 4 } },
+            { "status": { "to": "player", "id": "mending" } },
+            { "say": { "text": "ne_dose_regen", "args": ["item.name", "run.healed"], "tone": "good" } }
+          ]
+        }
+      ],
+      "on": {
+        "turn_start": [ { "if": { "when": "self.#player", "then": [ { "crash_check": {} } ] } } ],
+        "room_enter": [ { "crash_check": {} } ],
+        "combat_end": [ { "crash_check": {} } ]
+      }
+    }
+  }
+}

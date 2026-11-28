@@ -1084,3 +1084,56 @@ ne_weak_heavy_slag_bot_tell,車体から突き出た誘導アンテナが、こ�
 ne_weak_heavy_slag_bot_action,{0}で誘導信号をジャミングする
 ne_weak_heavy_slag_bot_hit,スキャナーが誘導帯域で甲高い干渉音を唸らせた。大型ロボはキャタピラを急停止させると、その場でぐるぐると旋回し始め、壁じゅうにスラグを撒き散らす。
 ne_weak_heavy_slag_bot_lost,大型スラグ処理ロボはその場で旋回し続け、見失った誘導線を探している。
+# Combat consumables: drugs and injectors from the shop. HUD names, then what happens when they act
+ne_status_wired,覚醒
+ne_status_numb,鎮痛
+ne_status_high,高揚
+ne_status_bad_trip,悪酔い
+ne_status_surge,興奮
+ne_status_crash,反動
+ne_status_alert,気付け
+ne_status_clean,浄化
+ne_status_immune,免疫
+ne_status_mending,再生中
+ne_status_choking,むせ込み
+ne_numb_soak,薬が痛みを少し和らげた。届いたのは {0} だけだ。
+ne_alert_save,膝が崩れかけたが、気付け薬の刺激が意識を引き戻した。
+ne_clean_no_bleed,傷口は血が流れ出す前に塞がった。
+ne_immune_no_sick,胃が一度ひっくり返り、すぐに落ち着いた。水に何が混じっていようと、血がそれを受け付けない。
+ne_dose_mending_tick,再生剤が体を癒やしていく。体力が 1 回復した。
+ne_dose_mending_done,再生剤の温もりが消えていった。
+ne_action_take_stimulant,錠剤で気を張る
+ne_action_take_stimulant_info,{0}（x{1}）：しばらく手元が安定し、目が冴える。時間を使わない
+ne_action_take_painkiller,痛みを鈍らせる
+ne_action_take_painkiller_info,{0}（x{1}）：しばらく打撃が軽くなるが、狙いがぶれる。時間を使わない
+ne_action_snort_dream,一服吸う
+ne_action_snort_dream_info,{0}（x{1}）：気分が上がるか、落ち着くか、牙をむくか。時間を使わない
+ne_action_inject_adrenal,白い刺激剤を打つ
+ne_action_inject_adrenal_info,{0}：今は激しい高揚、後で反動が来る。鎮痛剤と粉の効き目を洗い流す。時間を使わない
+ne_action_crack_salts,気付け薬を割る
+ne_action_crack_salts_info,{0}：この部屋を出るまで、次に倒れるはずの痛手を受けても踏みとどまる。一晩に一度
+ne_action_throw_nightmare,粉を投げつける
+ne_action_throw_nightmare_info,{0}を{1}の顔に：むせ込んで動きが鈍る。投げ損じると自分に返ってくる
+ne_action_inject_cleanser,すべて洗い流す
+ne_action_inject_cleanser_info,{0}：出血を止め、中毒・手の震え・反動・悪酔い・鎮痛剤を消し、体力を回復し、数部屋の間は体を清浄に保つ
+ne_action_inject_immune,血を強化する
+ne_action_inject_immune_info,{0}：中毒を治す。今夜の残りは中毒にならず、出血も遅くなる
+ne_action_inject_regen,再生剤を打つ
+ne_action_inject_regen_info,{0}：今少し回復し、進むにつれてさらに少しずつ回復する
+ne_dose_stimulant,{0}を水なしで飲み込む。部屋の輪郭が鋭くなった。
+ne_dose_painkiller,{0}を飲み込む。何もかもが柔らかく、遠くなっていく。
+ne_dose_dream_nothing,目の奥がちくりとして、それきり何も起きない。
+ne_dose_dream_calm,胸の奥からゆっくりと温もりが広がる。体力が {0} 回復した。
+ne_dose_dream_high,恐怖がきれいに剥がれ落ちた。周りの何もかもが自分より少し遅く動いている。
+ne_dose_bad_trip,粉が牙をむいた。床が傾き、傾き続ける。
+ne_dose_bad_trip_clean,血が澄みすぎていて、粉は効かなかった。
+ne_dose_adrenal,{0}を首に突き立てる。心臓がドアを蹴破るように跳ねた。
+ne_dose_crash,高揚が一気に抜け落ち、空っぽの体だけが残った。
+ne_dose_crash_clean,高揚が引いていくが、体を清めた何かが、落ちていく体を受け止めた。
+ne_dose_salts,{0}を鼻先で割る。アンモニアが頭の霧を叩き出した。
+ne_dose_nightmare_hit,黒い煙が{0}の顔面を直撃した。体を折り曲げてむせ込んでいる。
+ne_dose_nightmare_miss,煙は{0}を逸れて漂っていった。
+ne_dose_nightmare_blowback,風向きが変わった。自分の粉を思いきり吸い込んでしまう。
+ne_dose_cleanser,{0}をゆっくりと押し込む。血の中にあってはならないものがすべて静まった。体力が {1} 回復した。
+ne_dose_immune,{0}を腕に打ち切る。悪寒の後、深く安定した熱が来る。体力が {1} 回復した。
+ne_dose_regen,{0}を注射する。ピリピリとした温もりが体を繋ぎ直し始めた。体力が {1} 回復した。

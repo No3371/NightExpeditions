@@ -32,6 +32,9 @@ which until you are standing in front of them, unless someone tells you first.
   them after that is also your call.
 - **Anything can be a weapon, and it shows.** A machete is not a box cutter. A weapon is as good as its size, its
   reach and its make, including the ones other mods add.
+- **Drugs help, at a price.** Pills, dust and injectors from your shop work down there: a sharper eye, a dulled blow,
+  a gamble, a choking cloud, a second wind, a flush. Most wear off, the white stim crashes hard, and smelling salts
+  only pull you up once a night.
 - **The night remembers how you played it.** Merciful, greedy, loud, in debt: the boss has something to say about
   the kind of person who just walked in, and more to say if you make a habit of it.
 - **Someone remembers you.** Sooner or later an enforcer walks away from a fight with you. He has a name, he keeps
@@ -75,6 +78,7 @@ If you would rather know the odds than find them out, every rule and number is d
 |---|---|
 | [Core rules](docs/rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, ship bays, Gunsmith loot |
 | [Melee weapons](docs/melee.md) | The framework's melee numbers in Night Expeditions: the rush refund, stun weapons, hit sounds, the weapon table |
+| [Drugs and injectors](docs/consumables.md) | What each drug and injector does on a night, and how long it lasts |
 | [Non-lethal takedowns](docs/non-lethal.md) | Soft hits, the choice after a fight, making another pack's item non-lethal |
 | [Ledger of the Night](docs/ledger.md) | The four counts, what raises them, where they are read back, totals across nights |
 | [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
@@ -107,6 +111,7 @@ This builds the mod (without self-tests) and installs it to the game's `Mods/Nig
 | `ExpeditionFramework/loot.json` | Loot tables |
 | `ExpeditionFramework/events.json` | Room events and the peddler |
 | `ExpeditionFramework/areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |
+| `ExpeditionFramework/consumables.json` | Drugs and injectors: what each does when used on a night |
 | `ZohFramework/main.zoh` | The Zoh Framework story: ordinary customers pass on the pack's intel as small talk |
 | `ZohFramework/customer_lists.txt` | The customers who pass rumors on: the regular customers without the tourists |
 | `Localization/*.csv` | Every line of text, in English, Japanese and Chinese |

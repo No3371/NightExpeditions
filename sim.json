@@ -99,6 +99,42 @@
         { "id": "bandage_item", "count": 3 },
         { "id": "pack_baton", "tags": ["melee", "weapon", "in_hand", "non_lethal"], "props": { "cells": 6, "reach": 5, "breadth": 2, "price": 300, "kinds": 0, "purposes": 0 } }
       ]
+    },
+    "hm-dose": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4 } },
+        { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } },
+        { "id": "caffeine_pill", "count": 2 },
+        { "id": "smelling_salt" },
+        { "id": "fanta_pill" },
+        { "id": "dream_dust", "count": 2 },
+        { "id": "nightmare_dust" },
+        { "id": "pure_white_injector" },
+        { "id": "black_injector" },
+        { "id": "large_purple_injector" },
+        { "id": "pink_injector", "count": 2 }
+      ]
+    },
+    "smg-dose": {
+      "credits": 60,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 5 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } },
+        { "id": "caffeine_pill", "count": 2 },
+        { "id": "smelling_salt" },
+        { "id": "fanta_pill" },
+        { "id": "dream_dust", "count": 2 },
+        { "id": "nightmare_dust" },
+        { "id": "pure_white_injector" },
+        { "id": "black_injector" },
+        { "id": "large_purple_injector" },
+        { "id": "pink_injector", "count": 2 }
+      ]
     }
   },
   "bots": {
@@ -240,6 +276,74 @@
       { "pick": ["search"] },
       { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 30 || (!val.offered.heal && player.hp * 100 < player.max_hp * 40) || (val.has_gun && val.shots_left <= 0)", "pick": ["head_home"] },
       { "pick": ["press_on"] }
+    ],
+    "doser": [
+      { "when": "val.scene.combat && player.hp * 100 <= player.max_hp * 40", "pick": ["crack_salts"] },
+      { "when": "player.bleeding > 0 && player.hp * 10 <= player.max_hp * 6", "pick": ["inject_cleanser"] },
+      { "when": "player.bleeding > 0", "pick": ["inject_immune"] },
+      { "when": "player.hp * 100 <= player.max_hp * 60", "pick": ["inject_regen"] },
+      { "when": "val.scene.combat && (run.boss_fight > 0 || player.hp * 2 <= player.max_hp)", "pick": ["inject_adrenal"] },
+      { "when": "val.scene.combat && count_enemies() >= 2", "pick": ["throw_nightmare"] },
+      { "when": "val.scene.combat", "pick": ["take_stimulant", "take_painkiller", "snort_dream"] },
+      { "when": "player.hp * 100 <= player.max_hp * 45 || (player.bleeding > 0 && player.hp * 10 <= player.max_hp * 7)", "pick": ["heal"] },
+      { "when": "val.scene.combat && (player.hp <= 5 || (!val.offered.shoot && !val.offered.reload && player.hp * 2 <= player.max_hp))", "pick": ["smoke_run", "flee"] },
+      { "when": "val.scene.combat", "pick": ["read_boss", "weak_point"] },
+      { "when": "val.scene.combat && run.boss_read > 0 && val.foes_with.weak_flash > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0 && player.in_cover == 0 && val.coin", "pick": ["cover"] },
+      { "when": "val.scene.combat && !val.focus_is_weakest", "pick": ["switch_target"], "target": "weakest" },
+      { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
+      { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
+      { "when": "val.scene.standoff", "pick": ["ambush"] },
+      { "when": "val.scene.event", "pick": ["spare", "search"] },
+      { "when": "val.scene.event", "pick": ["leave_be"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6 && run.boss_fight == 0 && run.depth == run.rooms", "pick": ["wait"] },
+      { "when": "val.scene.event", "pick": ["card", "scan", "light", "cut", "pry", "food", "wire", "clean", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["rob", "dive", "shove", "wade", "dash"] },
+      { "when": "val.scene.event", "pick": ["wait", "move_on", "back"] },
+      { "when": "val.scene.event", "first_except": ["counter"] },
+      { "when": "val.loaded == 0", "pick": ["reload"] },
+      { "pick": ["search"] },
+      { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 55 || (!val.offered.heal && player.hp * 100 < player.max_hp * 70) || (val.has_gun && val.shots_left <= 2) || (run.depth + 1 == run.rooms && ((val.has_gun && val.shots_left < 8) || player.hp * 10 < player.max_hp * 7))", "pick": ["head_home"] },
+      { "pick": ["press_on"] }
+    ],
+    "doser_p": [
+      { "when": "val.scene.combat && player.hp * 100 <= player.max_hp * 40", "pick": ["crack_salts"] },
+      { "when": "player.bleeding > 0 && player.hp * 10 <= player.max_hp * 6", "pick": ["inject_cleanser"] },
+      { "when": "player.bleeding > 0", "pick": ["inject_immune"] },
+      { "when": "player.hp * 100 <= player.max_hp * 60", "pick": ["inject_regen"] },
+      { "when": "val.scene.combat && (run.boss_fight > 0 || player.hp * 2 <= player.max_hp)", "pick": ["inject_adrenal"] },
+      { "when": "val.scene.combat && count_enemies() >= 2", "pick": ["throw_nightmare"] },
+      { "when": "val.scene.combat", "pick": ["take_stimulant", "take_painkiller", "snort_dream"] },
+      { "when": "player.hp * 100 <= player.max_hp * 45 || (player.bleeding > 0 && player.hp * 10 <= player.max_hp * 7)", "pick": ["heal"] },
+      { "when": "val.scene.combat && player.hp <= 5", "pick": ["smoke_run", "flee"] },
+      { "when": "val.scene.combat", "pick": ["read_boss", "weak_point"] },
+      { "when": "val.scene.combat && run.boss_read > 0 && val.foes_with.weak_flash > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0", "pick": ["flashbang"] },
+      { "when": "val.scene.combat && val.intent_ends.heavy + val.intent_ends.aimed_shot > 0 && player.in_cover == 0 && val.coin", "pick": ["cover"] },
+      { "when": "val.scene.combat && !val.focus_is_weakest", "pick": ["switch_target"], "target": "weakest" },
+      { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
+      { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
+      { "when": "val.scene.standoff", "pick": ["ambush"] },
+      { "when": "val.scene.event", "pick": ["spare", "search"] },
+      { "when": "val.scene.event", "pick": ["strip"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6 && run.boss_fight == 0 && run.depth == run.rooms", "pick": ["wait"] },
+      { "when": "val.scene.event", "pick": ["card", "scan", "light", "cut", "pry", "food", "wire", "clean", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel"] },
+      { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["rob", "dive", "shove", "wade", "dash"] },
+      { "when": "val.scene.event", "pick": ["wait", "move_on", "back"] },
+      { "when": "val.scene.event", "first_except": ["counter"] },
+      { "when": "val.loaded == 0", "pick": ["reload"] },
+      { "pick": ["search"] },
+      { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 30 || (!val.offered.heal && player.hp * 100 < player.max_hp * 40) || (val.has_gun && val.shots_left <= 0)", "pick": ["head_home"] },
+      { "pick": ["press_on"] }
     ]
   },
   "bridge": {
@@ -362,16 +466,21 @@
       "expect": { "intel.keypad": { "min": 1 } } },
     { "area": "ne_sump", "kit": "smg", "bot": "delver", "runs": 2000, "seed": 2031, "memory": { "start": { "ne_sim_branch": 1 } } },
     { "area": "ne_annex", "kit": "smg-5med", "bot": "delver", "runs": 2000, "seed": 2032, "memory": { "start": { "ne_sim_branch": 1 } } },
-    { "area": "ne_foundry", "kit": "smg-5med", "bot": "delver", "runs": 2000, "seed": 2033, "memory": { "start": { "ne_sim_branch": 1 } } }
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "delver", "runs": 2000, "seed": 2033, "memory": { "start": { "ne_sim_branch": 1 } } },
+    { "area": "ne_sump", "kit": "hm-dose", "bot": "doser", "runs": 2000, "seed": 999 },
+    { "area": "ne_foundry", "kit": "smg-dose", "bot": "doser", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "smg-dose", "bot": "doser_p", "runs": 2000, "seed": 1091 }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
       "smoke_run", "flee", "read_boss", "weak_point", "ambush", "sneak", "bribe", "feed", "smokes", "bait", "smoke_slip", "hand_back", "spare", "finish", "take",
       "give", "food", "rob", "pry", "cut", "pick", "force", "wait", "smoke", "light", "feel", "scan", "dive", "card", "blow", "wire", "shove", "dash", "valve",
       "stim", "test", "wade", "clean", "back", "pull10", "pull25", "pull50", "ticket", "counter", "move_on", "antitoxin", "strip", "leave_be", "finish_off", "keypad", "side_passage",
-      "toll_pay", "toll_hand", "toll_fight"
+      "toll_pay", "toll_hand", "toll_fight",
+      "take_stimulant", "take_painkiller", "snort_dream", "inject_adrenal", "crack_salts", "throw_nightmare", "inject_cleanser",
+      "inject_immune", "inject_regen"
     ],
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },

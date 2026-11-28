@@ -1,8 +1,10 @@
 // Night Expeditions as data. Each file below owns one concern.
 {
-  "include": ["rules.json", "kit.json", "combat.json", "enemies.json", "loot.json", "events.json", "areas.json"],
+  "include": ["rules.json", "kit.json", "combat.json", "enemies.json", "loot.json", "events.json", "areas.json", "consumables.json"],
   "debug_kit": [
     "satchel", "handmade_pistol", "small_pistol_ammo", "small_pistol_ammo", "small_pistol_ammo", "small_pistol_ammo",
-    "bandage_item", "bandage_item", "bandage_item", "combat_knife", "flashlight", "crowbar", "smoke_grenade", "cup_noodle"
+    "bandage_item", "bandage_item", "bandage_item", "combat_knife", "flashlight", "crowbar", "smoke_grenade", "cup_noodle",
+    "caffeine_pill", "smelling_salt", "fanta_pill", "dream_dust", "nightmare_dust", "pure_white_injector", "black_injector",
+    "large_purple_injector", "pink_injector"
   ]
 }

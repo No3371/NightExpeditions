@@ -55,3 +55,24 @@ The Foundry knocks out **3.91 percentage points** more (+3.9 in the rounded tabl
 the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Testing](testing.md#matched-annex-vs-foundry-check-toolsmatchedpy)).
 Per pair it knocks out more in 19 of the 20 rows, by 0.9 (random, `[memory,game]`) to 9.8 (handmade, careful). The one
 exception, `pack_baton` pushing (60.4 in both), and the smallest gaps sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.
+
+## Combat consumables
+
+Drugs and injectors (see [Drugs and injectors](consumables.md)) are measured by three `doser` rows, each run on the same
+seed as a twin without them, so the only difference is the drugs. The `hm-dose` and `smg-dose` kits are `handmade` and
+`smg-5med` plus 2 caffeine pills, 1 smelling salts, 1 fentanyl pill, 2 dream dust, 1 nightmare dust, 1 pure white,
+1 black (Synaprest), 1 large purple (Immunivax) and 2 pink injectors. The `doser` bot is `careful` and `doser_p` is
+`greedy` (pushing), each with seven drug rules put first. At 4000 runs per row:
+
+| Row (twin) | Twin KO (%) | Doser KO (%) | Twin clear (%) | Doser clear (%) |
+|---|---:|---:|---:|---:|
+| Sump, handmade, careful (61 vs 3) | 8.1 | 2.9 | 43.5 | 50.5 |
+| Foundry, SMG, careful (62 vs 8) | 22.7 | 15.1 | 32.3 | 41.3 |
+| Foundry, SMG, pushing (63 vs 18) | 40.2 | 29.1 | 43.7 | 54.3 |
+
+A full kit of drugs keeps 36% to 72% of the twin's knockouts (the target band is 40% to 95%): it helps a lot without
+making a night safe. The Sump row sits at the bottom edge of the band: over three other seed pairs it keeps 35% to 41%
+(and 32% to 42% before side passages and keypad lockers were merged in, so they did not move it); the 46% it showed
+when the drugs were tuned was a lucky seed. The two Foundry rows keep 66% and 72%. The first tuning pass found the Sump row too safe (2.0% against 8.1%); a painkiller now takes 1
+off each enemy blow (was 2), the pink injector's mending heals 4 times (was 6), and the black injector heals 1d6 (was
+2d6). No baseline row carries drugs, so every number above this section is unchanged by them.

@@ -30,6 +30,7 @@ use, and for loot entries' `with` and its `liquid` modifier, which fill the Sump
 | `42–56` | `1092` careful / `1091` pushing (plain), `2020–2022`, `20023` (baton, Kade spared), `2024–2030` | Foundry twins of the remaining Annex rows (handmade/knife kits with both bots, plus twins of Annex rows seeded `2002–2016`), giving every Annex row a like-for-like Foundry counterpart for [Foundry against the Annex](balance.md#foundry-against-the-annex). |
 | `57` | `2040` | [Keypad lockers](rules.md#keypad-lockers): Sump, `smg` kit, bot `coder`, `intel`, `codes.locker` pinned to `4071`, `code_entry` weights right 2 / wrong 1 / cancel 1 (right, wrong-then-right, dead keypad, and backing away then trying again), and `expect` `intel.keypad ≥ 1`. |
 | `58–60` | `2031–2033` | Pinned [side passages](side-passages.md): Sump `smg`, Annex `smg-5med`, Foundry `smg-5med`, bot `delver`, `memory.ne_sim_branch` set to `1` (the passage is offered in room 1 of every night); the passage is taken on every night (tally `branched` 1.00). |
+| `61–63` | `999`, `1092`, `1091` | Drugs and injectors: kits `hm-dose` / `smg-dose` (the `handmade` / `smg-5med` kits plus one or two of each dose) with bots `doser` (`careful` behind seven drug rules) and `doser_p` (`greedy` behind the same rules). Each shares its seed with a twin without drugs (`runs[3]`, `[8]`, `[18]`) for [Combat consumables](balance.md#combat-consumables). They check that every drug button is offered and pressed, that a crash follows a surge, and that the knockout save fires at most once a night (each kit carries one smelling salts, so the once-a-night guard itself is not yet put to the test). Sump and Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -55,14 +56,17 @@ use, and for loot entries' `with` and its `liquid` modifier, which fill the Sump
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for ten `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for thirteen `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
-  [Ship bays](rules.md#ship-bays)), and five for [side passages](side-passages.md): `branched` (a passage was taken),
+  [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
   nights with an offer), `branch_new_boss` (the passage ended at a side-passage boss), `branch_trap` (a trappers' lure
   was taken and its leader cast) and `branch_paid` (the trappers were paid); rows `58–60` measure the last three (see
-  [Balance](balance.md)). A counter that stays 0 in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest`
-  ignores run variables, so adding a tally counter never alters digests.
+  [Balance](balance.md)), and three for [drugs and injectors](consumables.md): `surges` (white stims injected),
+  `crashes` (crashes that followed), and `ko_saves` (knockouts the smelling salts turned into 1 health), measured by
+  rows `61–63`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
+  in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
+  counter never alters digests.
 
 ## Matched Annex vs. Foundry check (`tools/matched.py`)
 
