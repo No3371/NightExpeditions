@@ -70,8 +70,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Keycards** (the game's access card table): none in a plain Sump find, 1 in 46 of the Sump's deeper finds, 1 in 22
   Annex finds, 2 in 11 of the Annex's deeper finds, and 2 in 17 Foundry finds. Looters drop one 1 time in 10, an
   enforcer's kit about 1 in 10 (sec keycard), and the Annex and Foundry bosses' drops keep their own odds.
-- **The Sump's water and food:** 3 in 14 Sump finds are water: bottles of ghostwater, now and then one of basewater,
-  or purification supplies (tablets, water filters, hydroreed filters and the odd UV filter). 2 in 14 are cheap food
+- **The Sump's water and food:** 3 in 14 Sump finds are water: bottles of ghostwater, a quarter to nine tenths full,
+  now and then one of basewater, four tenths to full (each bottle its own amount), or purification supplies (tablets, water filters, hydroreed filters and the odd UV filter). 2 in 14 are cheap food
   (cup noodles, snack bars, processed cheese, or a pick from the game's packed food). The Sump's deeper finds carry
   the water too.
 

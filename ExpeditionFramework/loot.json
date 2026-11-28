@@ -544,23 +544,24 @@
     },
     // The Sump's own finds: bottled water, loose purification supplies and cheap food. The water comes in bottles rather
     // than the game's water rations, which always pour basewater: a bottle can hold the Sump's own grade. The game makes
-    // a bottle empty, so each entry names its liquid: mostly ghostwater, now and then basewater.
+    // a bottle empty, so each entry names its liquid: mostly ghostwater, now and then basewater. Each bottle holds its
+    // own amount: ghostwater a quarter to nine tenths full, the cleaner basewater from four tenths to full.
     "ne_sump_water": {
       "items": [
         {
           "item": "small_bottled_water",
           "weight": 3,
-          "with": { "liquid": "ghostwater" }
+          "with": { "liquid": "ghostwater", "normalized_min_volume": 0.25, "normalized_max_volume": 0.9 }
         },
         {
           "item": "bottled_water",
           "weight": 2,
-          "with": { "liquid": "ghostwater" }
+          "with": { "liquid": "ghostwater", "normalized_min_volume": 0.25, "normalized_max_volume": 0.9 }
         },
         {
           "item": "bottled_water",
           "weight": 1,
-          "with": { "liquid": "basewater" }
+          "with": { "liquid": "basewater", "normalized_min_volume": 0.4, "normalized_max_volume": 1.0 }
         },
         {
           "item": "water_tablet",

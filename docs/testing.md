@@ -17,7 +17,8 @@ least the default 2000 runs — with fewer runs, a rare option can go unoffered 
 50%; in the game it is usually 0% to 15%. The pack uses day codes and the `code_entry` keypad, so `ef-sim` must come
 from an Expedition Framework that has them ([keypad lockers](rules.md#keypad-lockers)); an older one fails to load the
 pack. The same goes for the `reroute` effect and `lose_found` with `percent`, which [side passages](side-passages.md)
-use, and for loot entries' `with` and its `liquid` modifier, which fill the Sump's bottles of water.
+use, and for loot entries' `with` with its `liquid` modifier and its `normalized_min_volume` and
+`normalized_max_volume` range, which fill each of the Sump's bottles of water with its own amount.
 
 ## What `sim.json` rows check
 
