@@ -71,17 +71,19 @@ when bleeding or at half health or less, and the pink injector at 65% or less. A
 | Foundry, SMG, careful (62 vs 8) | 22.7 | 4.5 | 32.3 | 55.2 |
 | Foundry, SMG, pushing (63 vs 18) | 40.2 | 14.1 | 43.7 | 74.5 |
 
-The band goal (a full kit keeps 40% to 95% of the twin's knockouts) is for the two Foundry rows, where the price of a
-dose is worth paying. The Sump row is a deliberate extreme, not a target: drugs cost far more than a Sump night pays,
+The band goal (a full kit keeps 15% to 95% of the twin's knockouts) is for the two Foundry rows, where the price of a
+dose is worth paying. It was 40% to 95% until the healing shots were made to match their prices; it was lowered rather
+than weakening the drugs, because a full kit costs about two Foundry nights' finds and should feel like it. The Sump row is a deliberate extreme, not a target: drugs cost far more than a Sump night pays,
 so nobody carries a full kit there, and the drugs are not tuned to it.
 
-The Foundry rows now keep 20% (careful) and 35% (pushing), below the band. The healing shots were made to match their
+The Foundry rows now keep 20% (careful) and 35% (pushing), inside the band. The healing shots were made to match their
 game prices (see [What the healing shots are worth](consumables.md#what-the-healing-shots-are-worth)): before, the
 three of them healed about 19 health between them, less than four bandages, at 76 times a bandage's price. Now the
 full kit heals far more, and it costs about 760 credits, roughly two Foundry nights' finds (333 credits a night for
 the careful twin). Synaprest's heal to full is enough on its own to take the careful row to the band's edge: with only
-that change, and the other two shots as before, it keeps 39%. Bringing the Foundry rows back into the band would take
-the healing shots back down near their old strength; whether to keep the band or move it is still open.
+that change, and the other two shots as before, it keeps 39%. Keeping the old 40% floor would have taken the healing
+shots back down near their old strength, so the floor moved instead. Below 15% a full kit would make a Foundry night
+close to safe; that is the line to watch if a shot gets stronger.
 
 Before this pass, with the weaker shots (pink 1d4 then 4 mending heals, Immunivax 1d4, Synaprest 1d6), the same rows
 kept 30%, 67% and 72% (Sump 2.5%, Foundry careful 15.1%, Foundry pushing 29.1%). No baseline row carries drugs, so
