@@ -742,6 +742,7 @@ ne_enemy_crane_operator_rumor,Word is the crane cab has every vent taped shut; l
 ne_enemy_slag_leader_rumor,Word is the big slag-hound is starved down to the ribs and follows its nose before its brains.
 ne_peddler_name,Peddler
 ne_event_peddler_counter,Step up to the cart
+ne_event_peddler_counter_info,Sells at {0}% of value, pays {1}% for yours
 ne_event_peddler_counter_open,They throw back the oilcloth and lay the salvage out in neat rows. "Eyes are free. Fingers cost."
 ne_trade_deal,Make an offer
 ne_trade_finish,Close the deal

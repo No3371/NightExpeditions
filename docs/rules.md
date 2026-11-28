@@ -95,6 +95,20 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   in 100 with a knife in the Annex).
 - A bay is a container and will not fit inside a bag; carry it home in a hand.
 
+## The peddler
+
+- **The cart:** two finds from the area's table, one from the table above (the Foundry's own in the Foundry), a
+  bandage, and one tool (flashlight, smoke or flashbang grenade, crowbar, wire cutter or metal scanner). What you sell
+  him joins the cart.
+- **His prices:** he sells at 85% of an item's value and pays 80% for yours. The negotiation screen shows each as a
+  "Discount" line, beside the game's own lines (an addiction, a perfume) and before any bargain. Your shop's retail
+  markup does not apply to him. Paying less than he asks means nothing can be bought and sold back for a profit.
+- **His purse:** 100 credits in the Sump, 240 in the Annex and 320 in the Foundry. What you spend with him he can spend
+  back.
+- **Wary:** robbed earlier in the run (when he doesn't refuse to trade outright, half the time) or at black market
+  standing -50 or below, he sells at full price, pays 60%, and his purse is halved.
+- **Leaving:** after the first time you close the counter, he packs up 30% of the time.
+
 ## Gunsmith Expansion
 
 With Gunsmith Expansion installed, its loot joins the tables in `ExpeditionFramework/loot.json`: reload and steel ammo

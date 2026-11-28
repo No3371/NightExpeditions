@@ -742,6 +742,7 @@ ne_enemy_crane_operator_rumor,噂では、クレーンの操縦室はまった�
 ne_enemy_slag_leader_rumor,噂では、あの群長は餓死寸前で、匂いのする方へ真っ先に突っ込んでいくらしい。
 ne_peddler_name,闇商人
 ne_event_peddler_counter,荷台の品を見る
+ne_event_peddler_counter_info,売値は価値の{0}%、買取は{1}%
 ne_event_peddler_counter_open,商人はシートをめくって品物を並べた。「見るだけならタダだ。触ったら買ってもらうぞ」
 ne_trade_deal,取引を始める
 ne_trade_finish,取引を終える

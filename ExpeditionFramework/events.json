@@ -8,10 +8,21 @@
     "ne_peddler_kit": { "items": ["flashlight", "smoke_grenade", "flashbang_grenade", "crowbar", "wire_cutter", "metal_scanner"] }
   },
 
+  // The peddler's prices, as a percent of each item's value: the cart's and the counter's info line read the same ones.
+  // He sells 15% under value, which is what makes the cart worth a stop, and pays a little less than he asks, so
+  // nothing can be bought and sold back for a profit. A wary peddler (robbed, or black market at -50 or below) sells at
+  // full price and pays well under it.
+  "values": {
+    "peddler_asks": "run.peddler_wary ? 100 : 85",
+    "peddler_pays": "run.peddler_wary ? 60 : 80"
+  },
+
   "carts": {
     "peddler_cart": {
       "name": "ne_peddler_name",
       "budget": "run.peddler_wary ? run.tip * 2 : run.tip * 4",
+      "asks_percent": "val.peddler_asks",
+      "pays_percent": "val.peddler_pays",
       "stock": [
         { "loot": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "run.loot_tier", "count": 2 },
         { "loot": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, run.loot_tier + 1)" },
@@ -1039,6 +1050,7 @@
         },
         {
           "id": "counter", "label": "ne_event_peddler_counter", "group": "supplies",
+          "info": [ { "text": "ne_event_peddler_counter_info", "args": [ "val.peddler_asks", "val.peddler_pays" ] } ],
           "when": "!run.peddler_gone && !run.peddler_refuses",
           "turn": false,
           "do": [ { "trade": { "cart": "peddler_cart", "on_close": [ { "after_counter": {} } ] } }, { "stay": {} } ]

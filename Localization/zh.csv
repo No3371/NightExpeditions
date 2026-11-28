@@ -742,6 +742,7 @@ ne_enemy_crane_operator_rumor,听说天车驾驶室闷得根本不透气，一�
 ne_enemy_slag_leader_rumor,听说那头猎犬头领饿得前胸贴后背，全靠鼻子闻着肉味走。
 ne_peddler_name,小贩
 ne_event_peddler_counter,上前看货交易
+ne_event_peddler_counter_info,售价为价值的{0}%，收购价为{1}%
 ne_event_peddler_counter_open,小贩掀开油布亮出家当：“随便挑随便看，摸坏了可得掏钱。”
 ne_trade_deal,开始交易
 ne_trade_finish,完成交易
