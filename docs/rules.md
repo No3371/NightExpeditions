@@ -72,6 +72,18 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   hydroreed filters and the odd UV filter), and 2 in 14 are cheap food (cup noodles, snack bars, processed cheese, or
   a pick from the game's packed food). The Sump's deeper finds carry the purification supplies too.
 
+## Keypad lockers
+
+- **The card:** on 25% of days, each area may show the map card "Keypads on the lockers" with today's 4-digit code. The
+  code is the same in every area that day and new the next day; reloading a day you didn't save rolls it again, together
+  with the day's other cards. With Zoh Framework a customer tells you about the card, and the card holds the digits.
+- **That night:** the area puts a locker on the way, on a random floor that has nothing else due, and every locker in
+  that area has a keypad beside the padlock.
+- **Punch in the code:** the right code opens the locker silently with 3 finds (one more than the tools), and someone
+  claims it 10% of the time. Each wrong code adds 1 alarm. A locker takes 2 wrong codes in all: backing away and coming
+  back keeps the count, and after the second the keypad is dead. Prying, cutting, picking and forcing still work.
+- **Write it down:** nothing inside shows the code again or fills it in. Note it from the card before you go in.
+
 ## Ship bays
 
 - About 1 find in 300 also turns up a ship bay — a Storage Bay or a Machine Bay, at even odds. Any find counts, from a

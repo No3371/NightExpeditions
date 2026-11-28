@@ -14,7 +14,9 @@ and verifies that each listed option gets offered, plus the packing, Gunsmith lo
 simulated kit item has no in-game shape or price, each kit's combat knife carries the game's reported facts as props
 (5 cells, reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at
 least the default 2000 runs — with fewer runs, a rare option can go unoffered by chance. The simulator rolls luck at
-50%; in the game it is usually 0% to 15%.
+50%; in the game it is usually 0% to 15%. The pack uses day codes and the `code_entry` keypad, so `ef-sim` must come
+from an Expedition Framework that has them ([keypad lockers](rules.md#keypad-lockers)); an older one fails to load the
+pack.
 
 ## What `sim.json` rows check
 
@@ -25,11 +27,16 @@ least the default 2000 runs — with fewer runs, a rare option can go unoffered 
 | `31–38` | `2009–2016` | Reputation, standing map cards, and weekly rollover using the row keys `game`, `days`, `intel`, `expect`, or `memory.expect`: Annex security/black-market cards at ±80, Sump lower-level card at 150 (no gain above 100) and -80, day 6 → week rollover, Foundry upper-level gain / revolution loss, day 14 budget reset (`rep_week == 2`, `rep_gain_upper == 0`), and same-week budget clamping at 150–200. |
 | `39–41` | `2017–2019` | Pinned Sump set pieces (dry ledge, rising water, rat warren; handmade kit, careful player) via `memory.ne_sim_set_piece` set to `1`, `2`, or `3`. |
 | `42–56` | `1092` careful / `1091` pushing (plain), `2020–2022`, `20023` (baton, Kade spared), `2024–2030` | Foundry twins of the remaining Annex rows (handmade/knife kits with both bots, plus twins of Annex rows seeded `2002–2016`), giving every Annex row a like-for-like Foundry counterpart for [Foundry against the Annex](balance.md#foundry-against-the-annex). |
+| `57` | `2040` | [Keypad lockers](rules.md#keypad-lockers): Sump, `smg` kit, bot `coder`, `intel`, `codes.locker` pinned to `4071`, `code_entry` weights right 2 / wrong 1 / cancel 1 (right, wrong-then-right, dead keypad, and backing away then trying again), and `expect` `intel.keypad ≥ 1`. |
 
 ### Special row notes
 
 - **`pack_baton` (rows `28–30` and twins `49–51`):** A fictional melee item tagged `non_lethal` (not `stun`) standing in
   for another pack's weapon (6 cells, reach 5, breadth 2, price 300 → d6 +2).
+- **`coder` (row `57`):** A copy of `careful` with one rule more, `keypad` on any event, placed before `careful`'s
+  `spare`/`search` rule. The other named bots never press `keypad`, and nights without intel have no keypad, so no other
+  row meets it except the `random` bot on intel rows. Copied rules that never fire in this one Sump row print
+  `WARN sim.json: bots.coder[i] never picked an option`; only `bots.coder[13]` (the `keypad` rule) has to fire.
 - **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
   (given its own scene name) at lower-level standing 80, -80, and 0.
 - **Set-piece pin (`memory.ne_sim_set_piece`):** Exists for `ef-sim` only; in play it is always 0. `run_end` resets it

@@ -9,7 +9,7 @@
 
 | Doc | Covers |
 |---|---|
-| [Core rules](rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, ship bays, Gunsmith loot |
+| [Core rules](rules.md) | Setting out, heading home, first strikes, running, ammo, the jackpot, keypad lockers, ship bays, Gunsmith loot |
 | [Melee weapons](melee.md) | Melee dice and hit bonuses, the rush refund, stun weapons, hit sounds, the weapon table |
 | [Non-lethal takedowns](non-lethal.md) | Soft hits, post-fight choices, making another pack's item non-lethal |
 | [Ledger of the Night](ledger.md) | The four counts, what raises them, where they are read back, totals across nights |

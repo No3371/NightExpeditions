@@ -681,6 +681,16 @@ ne_forecast_locker_name,an uncracked locker
 ne_forecast_locker_title,An untouched locker sits inside
 ne_forecast_locker_desc,The scavs have been jawing about a heavy locker nobody's managed to pop yet.
 ne_forecast_locker_help,Bring: a crowbar or wire cutters
+ne_forecast_keypad_title,Keypads on the lockers
+ne_forecast_keypad_desc,Maintenance riveted keypads onto the old lockers down there. Today's code is going round: {0}
+ne_forecast_keypad_help,Write the code down: this card stays up here when you go in.
+ne_event_locker_keypad_seen,Someone has riveted a maintenance keypad beside the padlock.
+ne_event_locker_keypad,Punch in the code
+ne_event_locker_keypad_info,Today's maintenance code, if you kept it
+ne_event_locker_keypad_prompt,The keypad wants four digits.
+ne_event_locker_keypad_open,The bolt clacks back and the door swings open without a sound.
+ne_event_locker_keypad_buzz,The keypad gives a sour buzz. One more wrong code and it locks up.
+ne_event_locker_keypad_dead,The keypad's light turns red and stays red. It won't take another code tonight.
 ne_forecast_patrol_name,hired guards
 ne_forecast_patrol_title,Hired guns are walking the halls
 ne_forecast_patrol_desc,Somebody's paying for private muscle tonight. Watch for flashlight beams in the dark.
@@ -969,3 +979,6 @@ rumour_ne_foundry_rooms_barricade,Some hermit blocked off a Foundry hall with sc
 rumour_ne_foundry_rooms_cooler,"Medic's cold-box sitting in the Foundry from the riots. Unlabeled ampoules, if you're the gambling type."
 rumour_ne_foundry_rooms_peddler,Peddler hauled his cart into the Foundry tonight. Figures the furnace heat keeps the pickpockets out.
 rumour_ne_foundry_rooms_vent,"Steam pipe ruptured right across a walkway in the Foundry. Burned my cousin's sleeve clean off, blistered his whole arm."
+rumour_ne_sump_keypad_locker,Maintenance put keypads on the old lockers in the Sump. A pipe-fitter let today's code slip; I wrote it on your map.
+rumour_ne_annex_keypad_locker,Annex Nine's lockers got keypads this week. A guard sold me today's code cheap; it's on your map now.
+rumour_ne_foundry_keypad_locker,Foundry crews keep their lockers on a day code. Got today's off a shift boss; it's on your map.

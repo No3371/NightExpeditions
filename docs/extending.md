@@ -155,6 +155,7 @@ Each area's pools in `ExpeditionFramework/areas.json`:
 | `events` | Events | A room's event, and the room tips on the map |
 | `set_pieces` (Sump only) | Rooms | The night's one set-piece floor; `sump_plain` is the entry for "none" |
 | `word_security`, `word_black`, `word_lower` | Events | The room a [city card](reputation.md) puts on the way |
+| `keypad` | Events | The locker the [keypad card](rules.md#keypad-lockers) puts on the way (`locker`; empty for no keypads) |
 
 ## Adding a room event
 
@@ -237,7 +238,7 @@ An area in your own pack can build on the shared `night_area` template:
       "fights": ["dock_guard"],
       "bosses": ["my_enemy_harbormaster"],
       "events": ["night_expeditions:locker", "night_expeditions:peddler"],
-      "word_security": [], "word_black": [], "word_lower": []
+      "word_security": [], "word_black": [], "word_lower": [], "keypad": []
     }
   }
 }
@@ -270,6 +271,10 @@ Key details when extending `night_area`:
   easily here and whether [Kade](rival.md) can appear.
 - **No deep merge:** Extending a template replaces whole top-level keys — giving your area its own `intel` or `texts`
   drops the template's entirely.
+- **Every intel pool:** the template's intel slots name the pools `word_security`, `word_black`, `word_lower` and
+  `keypad`, so an area extending `night_area` needs all four (an empty list is fine), or it fails to load with "must
+  name one of this area's pools". With Zoh Framework, a keypad card in your area also needs its customer line
+  `rumour_<area>_keypad_<pick>` (`rumour_my_docks_keypad_locker` for a `locker` pick).
 
 ## Text
 

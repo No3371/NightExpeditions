@@ -16,6 +16,8 @@ that moment.
   at all, so a tourist may still talk for another story that day.
 - Every intel slot in `ExpeditionFramework/areas.json` is marked `told`, so on a day nobody passes anything on, nothing
   shows on the map.
+- The [keypad card](rules.md#keypad-lockers)'s line can't say the digits: the customer says the code is on your map,
+  and the card it puts there carries them.
 - Each customer talks at most once a day, and roughly 30 in 100 eligible customers you trade with pass on a rumor.
 - The framework never hands out more cards than the day's roll would have: each slot's own odds act as its daily budget
   and `intel_max` still caps each area. A quiet shop day simply reveals fewer cards.

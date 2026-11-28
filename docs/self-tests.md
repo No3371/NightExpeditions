@@ -42,5 +42,5 @@ Zoh Framework's own self-test), or dialogue-box formatting.
 | **31** | Standing cards gate at ±50 (Annex sweep <= -50, peddler >= 50, Sump stranger >= 50) | Simulated days at `0`, `49` short, and `50` per faction confirm each card appears only past threshold and only in its areas. | — |
 | **32** | Cards roll automatically when Zoh Framework is disabled | Runs only when Zoh Framework is disabled (`SKIP` when enabled), verifying checks 31 and 34 on rolled cards. | Disabling Zoh Framework, restarting, and pressing the button again |
 | **33** | Locked areas never leak into rumors | Simulated days with Annex and Foundry locked and all standings past 50 confirm only Sump cards appear. | — |
-| **34** | Daily card counts stay within caps and expected means | Never exceeds `intel_max` (Sump 2, Annex/Foundry 3); at standing 0, mean stays within ±0.35 of 1.25 (Sump) and 1.35 (Annex/Foundry). | — |
+| **34** | Daily card counts stay within caps and expected means | Never exceeds `intel_max` (Sump 2, Annex/Foundry 3); at standing 0, mean stays within ±0.35 of 1.39 (Sump) and 1.58 (Annex/Foundry). | — |
 | **35** | Prose quality and doc accuracy | — | Manual review of lines, README, and docs |

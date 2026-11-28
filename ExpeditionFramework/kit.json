@@ -170,6 +170,9 @@
           ] } },
           { "if": { "when": "intel(word_black) > 0", "then": [ { "schedule": { "pool": "word_black", "at": "dice(1, run.rooms - 1)" } } ] } },
           { "if": { "when": "intel(word_lower) > 0", "then": [ { "schedule": { "pool": "word_lower", "at": "dice(1, run.rooms - 1)" } } ] } },
+          // The keypad card's locker goes on the way like a city card's event: at a random floor, only when nothing is due
+          // there, since schedule with intel would overwrite a rooms pick and make that card lie.
+          { "if": { "when": "intel(keypad) > 0", "then": [ { "schedule": { "pool": "keypad", "at": "dice(1, run.rooms - 1)" } } ] } },
           { "if": { "when": "run.scheduled > 0", "then": [
             { "say": { "text": "ne_forecast_recall", "args": [ { "scheduled": "ne_forecast_{run.$pick}_name" } ], "tone": "hint" } }
           ] } },

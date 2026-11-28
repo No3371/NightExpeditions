@@ -1,11 +1,14 @@
 # Keypad lockers
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (planning subagent)
 > **Parent:** 2611290021-code-entry-keypad-plan.md
 > **Source:** Direct request (relayed by orchestrator): events may ask for a numpad code shown earlier (rumour card or earlier room); the player must record or remember it; EF never shows it again or fills it in. NE example: a keypad locker whose code comes from a rumour card
 > **Related Projex:** 2611290021-code-entry-keypad-plan.md (Expedition Framework repo; this plan Requires it) | 2611290001-branch-routes-plan.md, 2611290020-branch-bosses-plan.md (same files, see Risks) | 2611261916-locals-only-rumours-plan.md (told cards, `rumour_keys.py`)
 > **Worktree:** Yes
+> **Log:** 2611290041-keypad-lockers-log.md
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611290041-keypad-lockers-walkthrough.md
 
 ---
 

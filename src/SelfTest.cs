@@ -48,9 +48,10 @@ namespace NightExpeditions
         private const int MaxProblems = 5;
 
         // The most cards an area shows a day (intel_max in areas.json), and how many it shows on average at a standing of
-        // 0: the boss rumour on half the days plus 0.85 room tips, less the Sump's one day in ten with three.
+        // 0: the boss rumour on half the days plus 0.85 room tips, less the Sump's one day in ten with three, plus the
+        // keypad card on a quarter of the days that still have room for it (Sump 0.575 of days, Annex and Foundry 0.9).
         private static readonly Dictionary<string, int> Caps = new Dictionary<string, int> { { "ne_sump", 2 }, { "ne_annex", 3 }, { "ne_foundry", 3 } };
-        private static readonly Dictionary<string, double> Means = new Dictionary<string, double> { { "ne_sump", 1.25 }, { "ne_annex", 1.35 }, { "ne_foundry", 1.35 } };
+        private static readonly Dictionary<string, double> Means = new Dictionary<string, double> { { "ne_sump", 1.39 }, { "ne_annex", 1.58 }, { "ne_foundry", 1.58 } };
         private const double MeanTolerance = 0.35;
 
         // The standing cards: which area and slot, and the standing that brings each up.

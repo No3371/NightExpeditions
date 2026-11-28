@@ -681,6 +681,16 @@ ne_forecast_locker_name,上锁的储物柜
 ne_forecast_locker_title,一口还没人撬开的储物柜
 ne_forecast_locker_desc,拾荒客们都在传，里头有口柜子至今还挂着好锁。
 ne_forecast_locker_help,建议携带：撬棍或剪线钳
+ne_forecast_keypad_title,储物柜装了密码锁
+ne_forecast_keypad_desc,维修队给那边的旧储物柜铆上了密码键盘。今天流传的密码是 {0}。
+ne_forecast_keypad_help,把密码记下来：进去以后就看不到这张卡了。
+ne_event_locker_keypad_seen,挂锁旁边铆着一个维修用的密码键盘。
+ne_event_locker_keypad,输入密码
+ne_event_locker_keypad_info,今天的维修密码——如果你记下了
+ne_event_locker_keypad_prompt,键盘要求输入四位数字。
+ne_event_locker_keypad_open,锁栓咔哒一声退开，柜门无声地打开了。
+ne_event_locker_keypad_buzz,键盘发出一声刺耳的蜂鸣。再错一次就会锁死。
+ne_event_locker_keypad_dead,键盘的指示灯变红后就再没灭过。今晚它不会再接受任何密码了。
 ne_forecast_patrol_name,巡逻队
 ne_forecast_patrol_title,有巡逻队正在清场
 ne_forecast_patrol_desc,今晚有人花钱雇了保镖巡夜，当心暗处的手电光。
@@ -969,3 +979,6 @@ rumour_ne_foundry_rooms_barricade,有个怪老头拿废铁把铸造厂一条过�
 rumour_ne_foundry_rooms_cooler,暴乱那会儿落下的医用冷藏箱还在铸造厂里搁着。没贴标签的安瓿瓶，你要是爱赌一把可以去看看。
 rumour_ne_foundry_rooms_peddler,今晚有个小贩把推车拉进铸造厂了，觉得里头炉火热，小毛贼不敢往那儿凑。
 rumour_ne_foundry_rooms_vent,铸造厂一条过道正中间爆了根蒸汽管。把我表弟袖子都烧没了，整条胳膊烫满大水泡。
+rumour_ne_sump_keypad_locker,维修队给集水坑那些旧储物柜装了密码键盘。有个管道工说漏了今天的密码，我给你写在地图上了。
+rumour_ne_annex_keypad_locker,九号附楼的储物柜这周装上了密码键盘。我从一个保安那儿便宜买了今天的密码，写在你地图上了。
+rumour_ne_foundry_keypad_locker,铸造厂的班组用每日密码锁储物柜。今天的是我从工头那儿套出来的，写在你地图上了。
