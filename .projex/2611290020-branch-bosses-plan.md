@@ -51,7 +51,7 @@ After 2611290001-branch-routes-plan.md both side-passage pools are empty and no 
 - Tag `enforcer` drives the rival (`rules.json:172,291,468-491`: an enforcer who walks away becomes Kade) and the security handshake (`events.json:181`).
 - Weak-point tools on current bosses: Sump smoke, food, flashbang; Annex explosive, smokes, scanner; Foundry water, smoke, food. Tool groups: `rules.json:3-23`.
 - Text keys a boss needs (`docs/extending.md`, `combat.json:163`, `rules.json:351`): `<id>`, `<id>_intro`, `<weak>_tell`, `<weak>_hit`, `<weak>_lost`, plus `_look`, `_hit_N`, `_miss_N`, `_down_N` like every enemy, plus the weak action's own info key. `<id>_rumor` only for `pools.bosses` members.
-- After 2611290001-branch-routes-plan.md: `pools.branch_trappers: []` and `pools.branch_elites: []` in the three areas; no `branch_trappers` var. A lure offer (search, won fight, sim pin; `run.branch_trappers` percent) ends at a cast from `branch_trappers`; its boss room first runs event `branch_toll`, whose text is `{role.boss}_toll` with `{0}` = the price, and whose pay / hand-over choices say `{role.boss}_paid`. An accident passage casts from `branch_elites` 60% of the time. Sim: bot `delver`, pinned rows 57–59, tally columns `branched`, `branch_new_boss`, `branch_trap`, `branch_paid`.
+- After 2611290001-branch-routes-plan.md: `pools.branch_trappers: []` and `pools.branch_elites: []` in the three areas; no `branch_trappers` var. A lure offer (search, won fight, sim pin; `run.branch_trappers` percent) ends at a cast from `branch_trappers`; its boss room first runs event `branch_toll`, whose text is `{role.boss}_toll` with `{0}` = the price in credits, whose hand-over choice takes 50–75% of the found items still held (their pick), and whose pay / hand-over choices say `{role.boss}_paid`. An accident passage casts from `branch_elites` 60% of the time. Sim: bot `delver`, pinned rows 57–59, tally columns `branched`, `branch_new_boss`, `branch_trap`, `branch_paid`.
 
 ### Key Files
 
@@ -84,7 +84,7 @@ After 2611290001-branch-routes-plan.md both side-passage pools are empty and no 
 - A2 — Attack tags used here (`projectile`, `single_shot`, `thrown`, `kinetic`, `semi_auto`, `loud`, `burn`, `blunt`, `heavy`) are in use already or named in `docs/extending.md`; an elite's attacks copy the base regular's tags.
 - A3 — Sim rows 57–59, bot `delver` and the four tally columns exist as 2611290001-branch-routes-plan.md specifies (re-check indices: another session may have added rows).
 - A4 — Two enemies may point their attacks at the same `hit` / `miss` text keys (plain key references).
-- A5 — `delver` reaches a toll with either `run.credits >= val.branch_toll` or `run.found_items > 0` often enough that `branch_paid` is above 0 in at least one pinned row at 2000 runs.
+- A5 — `delver` reaches a toll with either `run.credits >= val.branch_toll` or `run.found_held > 0` (ef-sim counts every item the run gave as held: 2611290001-reroute-effect-plan.md Step 6) often enough that `branch_paid` is above 0 in at least one pinned row at 2000 runs.
 
 ### Impact Analysis
 
@@ -129,7 +129,7 @@ Do-Projex: Encouraged
 ```
 ne_enemy_wrecker_chief,Wrecker chief
 ne_enemy_wrecker_chief_intro,The culvert opens on a flooded cistern. A raft of lashed drums rides the black water with three lamps on it and the one holding the harpoon gun does the talking.
-ne_enemy_wrecker_chief_toll,"Gate's ours and so is the water. Leave {0} credits on the ledge or leave what you picked up tonight and we winch it open and you walk. Or you swim."
+ne_enemy_wrecker_chief_toll,"Gate's ours and so is the water. Leave {0} credits on the ledge or tip your bag out and we take our pick. Then we winch it open and you walk. Or you swim."
 ne_enemy_wrecker_chief_paid,The chief swings a lamp twice. Far behind you a winch starts to clank and the gate you ducked under begins to rise.
 ne_enemy_wrecker_chief_look,Braced on a raft of lashed oil drums, the wrecker chief tracks you with a harpoon gun. The raft's one mooring line creaks taut against the current.
 ne_enemy_wrecker_chief_hit_0,{0}'s harpoon punches into you for {1} health before the line snatches it back.
@@ -144,7 +144,7 @@ ne_weak_wrecker_chief_hit,The line parts and the current takes the raft. The chi
 ne_weak_wrecker_chief_lost,The wrecker chief is busy poling his raft back against the current.
 ne_enemy_ringleader,Looter ringleader
 ne_enemy_ringleader_intro,The sealed wing ends in a records hall stacked with crates somebody has packed for carrying. Behind them a looter in a stripped riot vest thumbs a spliced lockdown remote and looks you over like stock.
-ne_enemy_ringleader_toll,"You walked in on your own. {0} credits opens the doors again, or everything you lifted tonight does. Otherwise we take both off what's left of you."
+ne_enemy_ringleader_toll,"You walked in on your own. {0} credits opens the doors again. Or we go through what you lifted tonight and keep what we like. Otherwise we take all of it off what's left of you."
 ne_enemy_ringleader_paid,The ringleader thumbs the remote. LOCKDOWN LIFTED says the calm voice and the bulkheads behind you unseal one by one.
 ne_enemy_ringleader_look,Behind a wall of packed crates the ringleader rests a carbine on a lid with the lockdown remote taped to its stock.
 ne_enemy_ringleader_hit_0,{0} fires over the crates and the round takes {1} health off you.
@@ -159,7 +159,7 @@ ne_weak_ringleader_hit,Smoke rolls up to the ceiling. A klaxon whoops and a stee
 ne_weak_ringleader_lost,The ringleader is stuck behind the fire shutter, jabbing at a remote that doesn't run it.
 ne_enemy_scrap_boss,Scrap boss
 ne_enemy_scrap_boss_intro,The gallery ends in a breaking yard under the big ladle where half a casting line lies cut up and stacked. The scrapper who whistled for the pour climbs down off the gantry in plate bolted together from the line itself.
-ne_enemy_scrap_boss_toll,"Everything that comes down this gallery gets weighed. {0} credits, or tip out what you found tonight. Then the lift goes up with you in it."
+ne_enemy_scrap_boss_toll,"Everything that comes down this gallery gets weighed. {0} credits, or tip out what you found tonight and we keep the better half. Then the lift goes up with you in it."
 ne_enemy_scrap_boss_paid,The scrap boss whistles twice. Behind the yard a freight lift lights up and its gate rattles open.
 ne_enemy_scrap_boss_look,Plated in mismatched slabs of machine housing, the scrap boss trails a thermal lance that spits white at the tip.
 ne_enemy_scrap_boss_hit_0,{0}'s lance scores across you and burns {1} health away.
@@ -205,7 +205,7 @@ ne_weak_heavy_slag_bot_lost,The heavy slag bot turns in place, hunting for its l
 ```
 ne_enemy_wrecker_chief,難破屋の頭
 ne_enemy_wrecker_chief_intro,暗渠の先は水没した貯水槽だった。ドラム缶を束ねた筏が黒い水に浮かび、ランプが三つ灯っている。口を開いたのは、銛撃ち銃を構えた一人だ。
-ne_enemy_wrecker_chief_toll,「門も水もうちのもんだ。{0} クレジットを縁に置くか、今夜拾った物を置いていけ。そうすりゃ門を巻き上げてやる、歩いて帰れ。嫌なら泳ぐんだな」
+ne_enemy_wrecker_chief_toll,「門も水もうちのもんだ。{0} クレジットを縁に置くか、荷をぶちまけて俺たちに選ばせろ。そうすりゃ門を巻き上げてやる、歩いて帰れ。嫌なら泳ぐんだな」
 ne_enemy_wrecker_chief_paid,頭がランプを二度振った。はるか後方で巻き上げ機が鳴り出し、くぐってきた水門が上がり始める。
 ne_enemy_wrecker_chief_look,ドラム缶を束ねた筏の上で踏ん張り、難破屋の頭が銛撃ち銃でこちらを追う。筏をつなぐ一本きりの係留索が、流れに逆らって軋んでいる。
 ne_enemy_wrecker_chief_hit_0,{0}の銛が突き刺さり、綱で引き戻されるまでに体力を {1} 失った。
@@ -220,7 +220,7 @@ ne_weak_wrecker_chief_hit,索が切れ、流れが筏をさらっていく。頭
 ne_weak_wrecker_chief_lost,難破屋の頭は、流れに逆らって筏を戻すのに必死だ。
 ne_enemy_ringleader,略奪団の頭目
 ne_enemy_ringleader_intro,封鎖された棟の突き当たりは記録庫だった。誰かが運び出せるように詰めた木箱が積み上がっている。その奥で、剥ぎ取った鎮圧ベストを着た略奪者が継ぎ足しの封鎖リモコンを弄び、品定めするようにこちらを眺めた。
-ne_enemy_ringleader_toll,「自分で入ってきたんだろう。{0} クレジットで扉を開けてやる。今夜くすねた物を全部置いていくのでもいい。嫌なら、お前の残骸から両方いただく」
+ne_enemy_ringleader_toll,「自分で入ってきたんだろう。{0} クレジットで扉を開けてやる。今夜くすねた物を見せて、気に入った分を置いていくのでもいい。嫌なら、お前の残骸から全部いただく」
 ne_enemy_ringleader_paid,頭目がリモコンを押した。落ち着いた音声が「ロックダウン解除」と告げ、背後の隔壁がひとつずつ開いていく。
 ne_enemy_ringleader_look,詰め終えた木箱の壁の向こうで、頭目は箱の蓋にカービンを据えている。銃床には封鎖リモコンがテープで留めてある。
 ne_enemy_ringleader_hit_0,{0}が木箱越しに撃ち、その一発で体力を {1} 失った。
@@ -235,7 +235,7 @@ ne_weak_ringleader_hit,煙が天井まで立ちのぼる。警報が鳴り、鋼
 ne_weak_ringleader_lost,頭目は防火シャッターの向こうで、効きもしないリモコンを連打している。
 ne_enemy_scrap_boss,解体屋の親方
 ne_enemy_scrap_boss_intro,通路は大取鍋の下の解体場で終わっていた。鋳造ラインの半分が切り刻まれ、積み上げられている。口笛で湯を落とさせた解体屋が、そのラインの部材をボルトで継いだ装甲をまとって足場から降りてくる。
-ne_enemy_scrap_boss_toll,「この通路を下りてきたもんは全部、秤にかける。{0} クレジットか、今夜見つけた物をここにぶちまけるかだ。済んだらリフトで上へ送ってやる」
+ne_enemy_scrap_boss_toll,「この通路を下りてきたもんは全部、秤にかける。{0} クレジットか、今夜見つけた物をここにぶちまけるかだ。いい方の半分はこっちがもらう。済んだらリフトで上へ送ってやる」
 ne_enemy_scrap_boss_paid,親方が口笛を二度吹いた。解体場の裏で貨物リフトに灯がともり、柵ががらがらと開く。
 ne_enemy_scrap_boss_look,不揃いな機械の外板を装甲にして、解体屋の親方は先端から白い火を噴く溶断ランスを引きずっている。
 ne_enemy_scrap_boss_hit_0,{0}のランスが体をかすめ、体力を {1} 焼き取られた。
@@ -281,7 +281,7 @@ ne_weak_heavy_slag_bot_lost,大型スラグボットはその場で回りなが�
 ```
 ne_enemy_wrecker_chief,打劫船头目
 ne_enemy_wrecker_chief_intro,暗渠尽头是一座淹了水的蓄水池。一只油桶扎成的筏子漂在黑水上，上面亮着三盏灯，开口说话的是端着鱼叉枪的那个。
-ne_enemy_wrecker_chief_toll,“闸门是我们的，水也是。把 {0} 信用点放在台沿上，要不就把今晚捡的东西留下，我们就把门绞起来，你走你的。不然你就游出去。”
+ne_enemy_wrecker_chief_toll,“闸门是我们的，水也是。把 {0} 信用点放在台沿上，要不就把包倒出来让我们挑，我们就把门绞起来，你走你的。不然你就游出去。”
 ne_enemy_wrecker_chief_paid,头目把灯晃了两下。身后很远的地方，绞盘哐啷响了起来，你钻过的那道闸门开始上升。
 ne_enemy_wrecker_chief_look,打劫船头目在油桶扎成的筏子上站稳，用鱼叉枪跟着你。拴住筏子的只有一根缆绳，被水流拽得吱嘎作响。
 ne_enemy_wrecker_chief_hit_0,{0}的鱼叉扎进你身上，又被绳子拽了回去，打掉 {1} 点生命。
@@ -296,7 +296,7 @@ ne_weak_wrecker_chief_hit,缆绳一断，水流就把筏子卷走了。头目扔
 ne_weak_wrecker_chief_lost,打劫船头目正忙着顶着水流把筏子撑回来。
 ne_enemy_ringleader,劫掠团伙头目
 ne_enemy_ringleader_intro,封锁区的尽头是一间档案厅，堆满了有人打包好准备搬走的箱子。箱子后面，一个穿着扒来的防暴背心的劫掠者拨弄着私接的封锁遥控器，像看货一样打量你。
-ne_enemy_ringleader_toll,“是你自己走进来的。{0} 信用点，门就重新打开；把今晚顺走的东西全留下也行。不然，我们就从你剩下的那点东西里两样都拿。”
+ne_enemy_ringleader_toll,“是你自己走进来的。{0} 信用点，门就重新打开；要不就把今晚顺走的东西亮出来，我们看上的留下。不然，我们就从你剩下的那点东西里全拿走。”
 ne_enemy_ringleader_paid,头目按下遥控器。那个平静的声音播报：封锁解除。身后的隔离门一道接一道地打开。
 ne_enemy_ringleader_look,头目躲在一堵打包好的箱子墙后面，把卡宾枪架在箱盖上，封锁遥控器用胶带缠在枪托上。
 ne_enemy_ringleader_hit_0,{0}越过箱子开火，这一枪打掉你 {1} 点生命。
@@ -311,7 +311,7 @@ ne_weak_ringleader_hit,烟一直涌到天花板。警报呜呜响起，一道钢
 ne_weak_ringleader_lost,头目被挡在防火卷帘后面，狂按一只管不了它的遥控器。
 ne_enemy_scrap_boss,拆解帮老大
 ne_enemy_scrap_boss_intro,廊道尽头是大钢水包下面的一片拆解场，半条浇铸线被切碎了码在那里。吹口哨叫人倒铁水的那个拆解工从栈桥上爬下来，身上的甲板就是用这条线的零件拿螺栓拼成的。
-ne_enemy_scrap_boss_toll,“从这条廊道下来的东西，统统要过秤。{0} 信用点，要不就把今晚找到的东西倒出来。完事了，升降机送你上去。”
+ne_enemy_scrap_boss_toll,“从这条廊道下来的东西，统统要过秤。{0} 信用点，要不就把今晚找到的东西倒出来，好的那一半归我们。完事了，升降机送你上去。”
 ne_enemy_scrap_boss_paid,拆解帮老大吹了两声口哨。拆解场后面，一部货运升降机亮起灯，栅门哗啦啦地打开。
 ne_enemy_scrap_boss_look,拆解帮老大披着一身七拼八凑的机器外壳，拖着一根尖端喷着白焰的热切割枪。
 ne_enemy_scrap_boss_hit_0,{0}的切割枪从你身上划过，烫掉 {1} 点生命。
@@ -353,7 +353,7 @@ ne_weak_heavy_slag_bot_hit,你的扫描仪在引导频段上尖啸起来。重�
 ne_weak_heavy_slag_bot_lost,重型熔渣机器人在原地打转，寻找它的引导线。
 ```
 
-**Rationale:** Same key set and argument order as the existing bosses. No `_rumor`: nobody on the street knows these six. Elites have no hit / miss lines of their own: they fight with the regular's weapon and the regular's lines already name the attacker through `{0}`; only the `_down` lines, which say "the scav" / "the enforcer" / "the slag bot", are written anew. Each leader's `_toll` states both prices in his own voice and ends on the threat; `_paid` shows the seal opening by the same means the area's `_branch_trap` line shut it (gate winch, lockdown remote, ladle crew's lift). `_toll` lines are speech: in `en` the value begins and ends with a straight double quote, exactly as the existing `rumour_*` lines are written (`Localization/en.csv:934`), so whatever the loader does with those it does with these; `jp` uses 「」 and `zh` “”. If the first sim run shows the en quotes swallowed where the rumour lines keep theirs, match the rumour lines byte for byte.
+**Rationale:** Same key set and argument order as the existing bosses. No `_rumor`: nobody on the street knows these six. Elites have no hit / miss lines of their own: they fight with the regular's weapon and the regular's lines already name the attacker through `{0}`; only the `_down` lines, which say "the scav" / "the enforcer" / "the slag bot", are written anew. Each leader's `_toll` states both prices in his own voice (credits, or their pick of tonight's finds; the exact count is on the button, so the line names no number for it) and ends on the threat; `_paid` shows the seal opening by the same means the area's `_branch_trap` line shut it (gate winch, lockdown remote, ladle crew's lift). `_toll` lines are speech: in `en` the value begins and ends with a straight double quote, exactly as the existing `rumour_*` lines are written (`Localization/en.csv:934`), so whatever the loader does with those it does with these; `jp` uses 「」 and `zh` “”. If the first sim run shows the en quotes swallowed where the rumour lines keep theirs, match the rumour lines byte for byte.
 
 **Verification:** V1.
 
@@ -478,12 +478,12 @@ Do-Projex: Encouraged
 
 **Changes (docs):**
 
-- `docs/side-passages.md`: section "Who waits at the end" — table of the six by area and kind (numbers, weak point tool, what it does); trappers: the price per area (60 / 180 / 300 cr), what paying, handing over and refusing each cost and give; note that no card or customer names any of them and what a boss rumour means on such a night.
+- `docs/side-passages.md`: section "Who waits at the end" — table of the six by area and kind (numbers, weak point tool, what it does); trappers: the price per area (60 / 180 / 300 cr) or 50–75% of the night's finds at their pick, what paying, handing over and refusing each cost and give; note that no card or customer names any of them and what a boss rumour means on such a night.
 - `docs/extending.md`: pools table rows `branch_trappers | Enemies | The leader at the end of a trapped side passage; needs the boss keys except _rumor, plus <id>_toll ({0} = price) and <id>_paid` and `branch_elites | Enemies | The boss at the end of an untrapped side passage (60%); needs the boss keys except _rumor`; patch example line `"add": { "pools.branch_elites": ["my_mod:my_boss"] }`.
 - `docs/balance.md`: re-run at `--runs 4000`; update the side-passage line (rows 57–59, now with the share that paid) and any baseline number that moved.
 - `README.md:106`: "The 23 enemies" → "The 29 enemies".
 
-**Rationale:** A bot that pays when hurt and fights when not exercises all three exits. The toll rules live here, not in 2611290001-branch-routes-plan.md, because there the ids can never be offered and an unused bot rule and an unmet `expect.offered` both fail the run.
+**Rationale:** A bot that pays when hurt and fights when not exercises all three exits. The rules are unchanged by the goods price becoming a share: the ids are the same, and the sim can offer `toll_hand` at all only because ef-sim now counts finds as held (before that its only finds were the ground pile, emptied on every room change). The toll rules live here, not in 2611290001-branch-routes-plan.md, because there the ids can never be offered and an unused bot rule and an unmet `expect.offered` both fail the run.
 
 **Verification:** V3–V6.
 
@@ -538,6 +538,8 @@ Do-Projex: Encouraged
 ## Revision Log
 
 - **2026-11-29:** Boss set replaced. Out: three named characters (Headgate Keeper, Quartermaster, Pourmaster; 39 keys; pool `branch_bosses`; weak points `#cutter` air hose, `#keycard`, `#pry` tilt gear) — the first draft is in this file's git history. In: three trapper leaders and three elite regulars (72 keys; pools `branch_trappers`, `branch_elites`; area var `branch_trappers: 50`; `_toll` / `_paid` texts; elites reuse the regular's hit / miss keys; `sim.json` bot rules and `expect.offered`). Touched: header, Summary, C1–C4, Out of Scope, Current State, Key Files, Constraints, Assumptions, Overview, Steps 1–4, V1, V3, V4, V6, V7, judgment checks, Decisions D1–D7, Risks. Revised in place rather than superseded: the plan's job (fill the side-passage pools with boss content after the routes plan), its files and its verification shape hold; the content set is what was wrong — trigger: user rejected the three as bland ("Man keep guarding because he's not told to stop."? "Can't help to check your keycards mid-fight"?), noted the pack already has four bosses still holding a post, wants no unique lore-heavy characters, and redirected: trappers who shut you in and want your bag (a crew leader, a type like the Sluice Boss, with a way out besides a fight) and elite versions of regular enemies ("Actually I think both."); weak points must come from what the enemy is or does.
+
+- **2026-11-29 (2):** The three `_toll` lines (× 3 languages) now offer "our pick" of tonight's finds instead of all of them; Current State, A5, the docs line and the sim rationale follow. Bot rules and `expect.offered` unchanged — trigger: user set the trappers' goods price: "Actually 50%-75%" (2611290001-branch-routes-plan.md, Revision Log (3)).
 
 ---
 
