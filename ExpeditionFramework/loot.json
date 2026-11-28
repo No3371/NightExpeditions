@@ -216,40 +216,40 @@
       "items": [
         {
           "item": "heavy_pistol_ammo_p",
-          "weight": 3
+          "weight": 9
         },
         {
           "item": "heavy_pistol_ammo",
-          "weight": 3
+          "weight": 9
         },
         {
           "item": "heavy_pistol_ammo_nl",
-          "weight": 1
+          "weight": 3
         },
         {
           "item": "sec_keycard",
-          "weight": 2
+          "weight": 4
         },
         {
           "item": "flashbang_grenade",
-          "weight": 2
+          "weight": 6
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 2
+          "weight": 6
         },
         {
           "item": "smoke_grenade",
-          "weight": 1
+          "weight": 3
         },
         {
           "item": "gsx_ammo_10_steel",
-          "weight": 1,
+          "weight": 3,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_crate_ammo",
-          "weight": 1,
+          "weight": 3,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -392,23 +392,23 @@
       "items": [
         {
           "loot": "ne_supplies",
-          "weight": 2
+          "weight": 6
         },
         {
           "table": "toolTable",
-          "weight": 2
+          "weight": 6
         },
         {
           "table": "t1moduleTable",
-          "weight": 1
+          "weight": 3
         },
         {
           "table": "accessCardTable",
-          "weight": 1
+          "weight": 2
         },
         {
           "table": "packedFoodTable",
-          "weight": 1
+          "weight": 3
         }
       ]
     },
@@ -542,62 +542,82 @@
         }
       ]
     },
-    "ne_tier0": {
+    // The Sump's own finds: water rations (they pour basewater), loose purification supplies and cheap food. The game
+    // spawns bottles empty, so a bottle here would be an empty container rather than water.
+    "ne_sump_water": {
       "items": [
         {
-          "table": "junkTable",
+          "item": "water_ration_small",
+          "weight": 4
+        },
+        {
+          "item": "water_ration",
+          "weight": 2
+        },
+        {
+          "item": "water_tablet",
           "weight": 3
         },
         {
-          "table": "materialTable",
+          "item": "water_filter",
+          "weight": 2
+        },
+        {
+          "item": "hydroreed_filter",
+          "weight": 2
+        },
+        {
+          "item": "uv_filter",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_sump_food": {
+      "items": [
+        {
+          "item": "cup_noodle",
           "weight": 3
         },
         {
-          "table": "householdTable",
+          "item": "cat_bar",
+          "weight": 3
+        },
+        {
+          "item": "li_eat_snackbar",
+          "weight": 2
+        },
+        {
+          "item": "processed_cheese",
           "weight": 2
         },
         {
           "table": "packedFoodTable",
-          "weight": 1
-        },
-        {
-          "table": "toolTable",
-          "weight": 1
-        },
-        {
-          "table": "medicalTable",
-          "weight": 1
-        },
-        {
-          "loot": "ne_supplies",
-          "weight": 3
+          "weight": 2
         }
       ]
     },
-    "ne_tier1": {
+    // Water and food stand in for most of the junk, materials and household goods rather than diluting ne_supplies:
+    // its 3 in 14 of Sump finds is the ammo and bandage share the balance rows rest on.
+    "ne_tier0": {
       "items": [
+        {
+          "table": "junkTable",
+          "weight": 1
+        },
         {
           "table": "materialTable",
           "weight": 2
         },
         {
+          "table": "householdTable",
+          "weight": 1
+        },
+        {
           "table": "toolTable",
-          "weight": 2
+          "weight": 1
         },
         {
           "table": "medicalTable",
-          "weight": 2
-        },
-        {
-          "table": "makeshiftWeaponTable",
-          "weight": 2
-        },
-        {
-          "table": "t1moduleTable",
-          "weight": 2
-        },
-        {
-          "table": "accessCardTable",
           "weight": 1
         },
         {
@@ -605,8 +625,62 @@
           "weight": 3
         },
         {
+          "loot": "ne_sump_water",
+          "weight": 3
+        },
+        {
+          "loot": "ne_sump_food",
+          "weight": 2
+        }
+      ]
+    },
+    // Whole-number weights: the other entries sit in threes so the keycard table can weigh 2 (1 in 22 finds) and only
+    // 1 in the Sump (1 in 46), whose deeper finds roll this table. The Sump also adds its water here, and its
+    // ne_supplies share stays within a point of the Annex's.
+    "ne_tier1": {
+      "items": [
+        {
+          "table": "materialTable",
+          "weight": 6
+        },
+        {
+          "table": "toolTable",
+          "weight": 6
+        },
+        {
+          "table": "medicalTable",
+          "weight": 6
+        },
+        {
+          "table": "makeshiftWeaponTable",
+          "weight": 6
+        },
+        {
+          "table": "t1moduleTable",
+          "weight": 6
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 2,
+          "when": "run.area_no != 1"
+        },
+        {
+          "table": "accessCardTable",
+          "weight": 1,
+          "when": "run.area_no == 1"
+        },
+        {
+          "loot": "ne_sump_water",
+          "weight": 3,
+          "when": "run.area_no == 1"
+        },
+        {
+          "loot": "ne_supplies",
+          "weight": 9
+        },
+        {
           "loot": "ne_arms",
-          "weight": 1
+          "weight": 3
         }
       ]
     },
@@ -614,34 +688,34 @@
       "items": [
         {
           "item": "scrap_metal",
-          "weight": 2,
+          "weight": 6,
           "when": "run.area_no == 3"
         },
         {
           "item": "metal_ingot",
-          "weight": 1,
+          "weight": 3,
           "when": "run.area_no == 3"
         },
         {
           "table": "junkTable",
-          "weight": 1,
+          "weight": 3,
           "when": "run.area_no == 3"
         },
         {
           "table": "t2moduleTable",
-          "weight": 1
+          "weight": 3
         },
         {
           "table": "accessCardTable",
-          "weight": 2
+          "weight": 4
         },
         {
           "table": "medicalTable",
-          "weight": 2
+          "weight": 6
         },
         {
           "loot": "ne_arms",
-          "weight": 3
+          "weight": 9
         }
       ]
     },

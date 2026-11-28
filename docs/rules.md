@@ -61,6 +61,18 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   a search, and boss jackpots. Not played for normal attack hits or near-certain tries (aiming, heading home, or prying
   a locker or barricade).
 
+## What searches find
+
+- Each area rolls its own table (`ne_tier0` in the Sump, `ne_tier1` in the Annex, `ne_tier2` in the Foundry). Past
+  the first floor a search can turn up a deeper find from the next table up: 25% more likely per floor.
+- **Keycards** (the game's access card table): none in a plain Sump find, 1 in 46 of the Sump's deeper finds, 1 in 22
+  Annex finds, 2 in 11 of the Annex's deeper finds, and 2 in 17 Foundry finds. Looters drop one 1 time in 10, an
+  enforcer's kit about 1 in 10 (sec keycard), and the Annex and Foundry bosses' drops keep their own odds.
+- **The Sump's water and food:** 3 in 14 Sump finds are water supplies (small and large water rations, which pour
+  basewater, purification tablets, water filters, hydroreed filters and the odd UV filter), and 2 in 14 are cheap food
+  (cup noodles, snack bars, processed cheese, or a pick from the game's packed food). The Sump's
+  deeper finds carry the water supplies too.
+
 ## Ship bays
 
 - About 1 find in 300 also turns up a ship bay — a Storage Bay or a Machine Bay, at even odds. Any find counts, from a

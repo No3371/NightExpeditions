@@ -15,16 +15,16 @@ Each simulated kit carries 12 to 16 rounds (4 rounds per ammo item) plus bandage
 
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, SMG | 2.0 | 92.5 | 2.5 | 97.0 |
-| Sump, handmade | 9.0 | 42.0 | 22.5 | 65.0 |
-| Annex, SMG | 17.0 | 39.0 | 36.0 | 52.5 |
-| Annex, shotgun | 14.0 | 45.0 | 28.5 | 60.5 |
-| Annex, handmade | 22.5 | 4.0 | 51.5 | 5.5 |
-| Foundry, SMG | 21.5 | 32.5 | 40.5 | 45.0 |
-| Foundry, shotgun | 18.5 | 39.0 | 34.5 | 53.0 |
+| Sump, SMG | 2.0 | 92.0 | 2.0 | 97.0 |
+| Sump, handmade | 8.0 | 44.0 | 22.0 | 65.0 |
+| Annex, SMG | 16.5 | 39.0 | 35.5 | 52.5 |
+| Annex, shotgun | 14.5 | 46.0 | 29.0 | 60.0 |
+| Annex, handmade | 22.5 | 4.0 | 53.5 | 5.5 |
+| Foundry, SMG | 21.0 | 32.5 | 40.5 | 45.5 |
+| Foundry, shotgun | 20.0 | 38.5 | 32.5 | 54.5 |
 
 With the melee model (see [Melee weapons](melee.md)), the simulated combat knife swings d5 +1 (matching the game). A
-knife-only player in the Sump clears 16.5% careful, and 38% pushing with 41% knocked out.
+knife-only player in the Sump clears 18% careful, and 36% pushing with 42.5% knocked out.
 [Non-lethal takedowns](non-lethal.md) do not affect these rows: the careful and pushing kits carry a combat knife, so
 they never punch or use a gun butt, and a lethal knife blow is never soft.
 
@@ -32,15 +32,15 @@ they never punch or use a gun butt, and a lethal knife blow is never soft.
 
 Compare the two areas row by row rather than averaging an unbalanced mix. Both areas have 20 matched rows — including
 five with the random player (about 78% knocked out in the Annex) and seven with weak kits (`handmade`, `knife`,
-`pack_baton`; 16% to 59%). Over the 20 Annex rows and their 20 Foundry twins at 4000 runs per row:
+`pack_baton`; 16% to 61%). Over the 20 Annex rows and their 20 Foundry twins at 4000 runs per row:
 
 | Matched rows | Annex KO (%) | Foundry KO (%) | Annex clear (%) | Foundry clear (%) |
 |---|---:|---:|---:|---:|
-| All 20 pairs | 42.5 | 46.5 | 23.0 | 20.0 |
-| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 35.8 | 40.8 | 25.2 | 21.9 |
+| All 20 pairs | 43.0 | 46.5 | 22.5 | 19.5 |
+| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 35.8 | 40.3 | 25.3 | 22.0 |
 
-The Foundry knocks out **4.01 percentage points** more (+4.0 in the rounded table) and clears 3.0 points less, passing
+The Foundry knocks out **3.53 percentage points** more (+3.5 in the rounded table) and clears 2.9 points less, passing
 the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Testing](testing.md#matched-annex-vs-foundry-check-toolsmatchedpy)).
-Per pair it knocks out more in all 20 rows, by 0.5 (the random row played over days) to 10.3 (handmade, careful), though
-the smallest gaps (0.5 to 1.5 points) sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched
-mean is the reliable measure.
+Per pair it knocks out more in 18 of the 20 rows, by 0.5 (the plain random row) to 10.2 (handmade, careful). The two
+exceptions, `pack_baton` pushing (-0.2) and the random row with memory and `game` (-1.8), and the smallest gaps sit within
+sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.
