@@ -684,13 +684,13 @@ ne_forecast_locker_help,Bring: a crowbar or wire cutters
 ne_forecast_keypad_title,Keypads on the old lockers
 ne_forecast_keypad_desc,Maintenance riveted keypads onto the old lockers down there. Word on today's code: {0}.
 ne_forecast_keypad_help,Jot it down before you go—this card stays on the map once you step inside.
-ne_event_locker_keypad_seen,"Bolted beside the padlock sits a fresh maintenance keypad, its little LED winking green."
+ne_event_locker_keypad_seen,Bolted beside the padlock sits a fresh maintenance keypad, its little LED winking green.
 ne_event_locker_keypad,Punch in the code
 ne_event_locker_keypad_info,Today's code—if you kept it
 ne_event_locker_keypad_prompt,Four-digit maintenance code.
-ne_event_locker_keypad_open,"A soft green blink, a dry clack of the bolt—the door swings wide without a whisper."
+ne_event_locker_keypad_open,A soft green blink, a dry clack of the bolt—the door swings wide without a whisper.
 ne_event_locker_keypad_buzz,The keypad barks a sour buzz loud enough to carry. One more miss and it locks solid.
-ne_event_locker_keypad_dead,"A harsh buzz, and the LED burns flat red. The keypad is dead for the night."
+ne_event_locker_keypad_dead,A harsh buzz, and the LED burns flat red. The keypad is dead for the night.
 ne_forecast_patrol_name,hired guards
 ne_forecast_patrol_title,Hired guns are walking the halls
 ne_forecast_patrol_desc,Somebody's paying for private muscle tonight. Watch for flashlight beams in the dark.
@@ -985,102 +985,102 @@ rumour_ne_foundry_keypad_locker,Foundry crews keep their lockers on a rolling da
 ne_action_branch,Take the side passage
 ne_action_branch_info,No pulling out until the back room is settled
 ne_confirm_branch,The way back shuts behind you—no pulling out until the back room is settled. Go through?
-ne_confirm_branch_ground,"The way back shuts behind you—no pulling out until it's settled, and {0} item(s) stay on the floor for good. Go through?"
+ne_confirm_branch_ground,The way back shuts behind you—no pulling out until it's settled, and {0} item(s) stay on the floor for good. Go through?
 ne_confirm_branch_yes,Go through
 ne_confirm_branch_no,Stay here
 ne_panel_title_branched,{0} ({1}/?)
 ne_room_header_branched,ROOM {0} OF ?
 ne_status_cornered,CORNERED
-ne_sump_branch_offer,"Off the main bore, a side culvert gapes beneath a sluice gate stuck half-raised on rusted teeth. Black water sucks steadily inward—deeper down, off every route the scavs use."
-ne_sump_branch_take,"You duck under the iron lip. Halfway past, a rusted tooth shears—the gate slams shut behind you with a booming clang, and black water climbs the steps at your back. Only way left is in."
-ne_sump_branch_out,"With the back room quiet, you spot the hand-winch for the outflow gate. Iron gears shriek, the sluice lifts, and a dry culvert climbs back toward street grates."
-ne_annex_branch_offer,"Set flush into the concrete, a service bulkhead stands a hand's width ajar, its status lamp pulsing amber. Whatever wing lies beyond never made it onto the precinct floor plans."
+ne_sump_branch_offer,Off the main bore, a side culvert gapes beneath a sluice gate stuck half-raised on rusted teeth. Black water sucks steadily inward—deeper down, off every route the scavs use.
+ne_sump_branch_take,You duck under the iron lip. Halfway past, a rusted tooth shears—the gate slams shut behind you with a booming clang, and black water climbs the steps at your back. Only way left is in.
+ne_sump_branch_out,With the back room quiet, you spot the hand-winch for the outflow gate. Iron gears shriek, the sluice lifts, and a dry culvert climbs back toward street grates.
+ne_annex_branch_offer,Set flush into the concrete, a service bulkhead stands a hand's width ajar, its status lamp pulsing amber. Whatever wing lies beyond never made it onto the precinct floor plans.
 ne_annex_branch_take,"You slip through the gap. Overhead speakers click live—""LOCKDOWN""—and every bulkhead behind you slams home in crisp sequence. No way back. Only through."
-ne_annex_branch_out,"The override panel beside the door flips green. Deep in the annex behind you, deadbolts cycle back with a distant, rhythmic thud."
-ne_foundry_branch_offer,"Branching off into the heat haze, a narrow casting gallery still spins its amber warning beacons. Nobody's worked this line since the walkout—at least, nobody you'd want to run into."
-ne_foundry_branch_take,"Twelve steps in, a seized chain snaps overhead and a crucible tips. Molten slag floods the corridor behind you—blinding white, then dull orange, then a solid crusting wall. Forward is all that's left."
-ne_foundry_branch_out,"Behind the back room sits an industrial freight lift, its call lamp still glowing warm amber. One button, and it goes up."
-ne_branch_boss_unknown,"Whatever word you caught on the street, it wasn't about this back room."
-ne_sump_branch_lure,"Off the main bore, a side culvert stands open under a sluice gate cranked neatly to half-height. Its chain gleams with fresh grease, and twenty feet in, a lantern burns warm against the brick."
-ne_sump_branch_trap,"You duck under the gate. Somewhere up in the dark a boot kicks the pawl free—iron crashes down behind you, a dry laugh echoes down the pipe, and black water starts climbing the steps."
-ne_annex_branch_lure,"A service bulkhead stands wedged open with a supply crate, its status lamp pulsing amber. Across the threshold, the linoleum dust is chewed up with fresh boot prints coming and going."
+ne_annex_branch_out,The override panel beside the door flips green. Deep in the annex behind you, deadbolts cycle back with a distant, rhythmic thud.
+ne_foundry_branch_offer,Branching off into the heat haze, a narrow casting gallery still spins its amber warning beacons. Nobody's worked this line since the walkout—at least, nobody you'd want to run into.
+ne_foundry_branch_take,Twelve steps in, a seized chain snaps overhead and a crucible tips. Molten slag floods the corridor behind you—blinding white, then dull orange, then a solid crusting wall. Forward is all that's left.
+ne_foundry_branch_out,Behind the back room sits an industrial freight lift, its call lamp still glowing warm amber. One button, and it goes up.
+ne_branch_boss_unknown,Whatever word you caught on the street, it wasn't about this back room.
+ne_sump_branch_lure,Off the main bore, a side culvert stands open under a sluice gate cranked neatly to half-height. Its chain gleams with fresh grease, and twenty feet in, a lantern burns warm against the brick.
+ne_sump_branch_trap,You duck under the gate. Somewhere up in the dark a boot kicks the pawl free—iron crashes down behind you, a dry laugh echoes down the pipe, and black water starts climbing the steps.
+ne_annex_branch_lure,A service bulkhead stands wedged open with a supply crate, its status lamp pulsing amber. Across the threshold, the linoleum dust is chewed up with fresh boot prints coming and going.
 ne_annex_branch_trap,"You step past the threshold. Behind you, hands yank the crate clear and a jury-rigged wall panel spits blue sparks. ""LOCKDOWN,"" purrs the recorded voice right on somebody's cue, and the bulkheads slam home in sequence."
-ne_foundry_branch_lure,"A side casting gallery cuts straight into the furnace heat. Ten paces in sits an open crate of clean copper offcuts—a little too neat—and overhead, the ladle chains are swaying though the line is dead."
-ne_foundry_branch_trap,"Ten paces in, a sharp whistle cuts down from the gantry and the overhead ladle tips on cue. Molten iron seals the gallery at your back; up in the rafters, somebody's already pricing your pack."
+ne_foundry_branch_lure,A side casting gallery cuts straight into the furnace heat. Ten paces in sits an open crate of clean copper offcuts—a little too neat—and overhead, the ladle chains are swaying though the line is dead.
+ne_foundry_branch_trap,Ten paces in, a sharp whistle cuts down from the gantry and the overhead ladle tips on cue. Molten iron seals the gallery at your back; up in the rafters, somebody's already pricing your pack.
 ne_action_toll_pay,Pay the toll
 ne_action_toll_hand,Give them their pick
 ne_action_toll_hand_info,They take {0} of the {1} item(s) you found tonight—their pick. Your credits and your own kit stay with you
 ne_action_toll_fight,Keep it and fight
 ne_toll_handed,They dump your pack on the floor and pocket {0} of tonight's finds: {1}. The rest slides back to your boots.
 ne_enemy_wrecker_chief,Wrecker chief
-ne_enemy_wrecker_chief_intro,"The culvert spills into a flooded cistern. Out on the black water rides a raft of lashed oil drums lit by three caged lamps, and the one steadying a harpoon gun does the talking."
+ne_enemy_wrecker_chief_intro,The culvert spills into a flooded cistern. Out on the black water rides a raft of lashed oil drums lit by three caged lamps, and the one steadying a harpoon gun does the talking.
 ne_enemy_wrecker_chief_toll,"""Gate's ours, and so is the water. Set {0} credits on the ledge, or tip your pack and let us take our pick. Then we winch you clear and you walk. Otherwise, you swim."""
-ne_enemy_wrecker_chief_paid,"The chief dips a lantern twice. Far back down the bore, rusted chain clanks over a winch and the sluice gate grinds upward."
-ne_enemy_wrecker_chief_look,"Braced wide on lashed oil drums, the wrecker chief tracks you over a harpoon gun. One mooring line tied off on your ledge strains tight against the current."
-ne_enemy_wrecker_chief_hit_0,"{0}'s harpoon punches into you for {1} health, then rips free as the line snaps taut."
-ne_enemy_wrecker_chief_hit_1,"{0} whips a rusty grapnel across the water, its prongs raking {1} health from you."
+ne_enemy_wrecker_chief_paid,The chief dips a lantern twice. Far back down the bore, rusted chain clanks over a winch and the sluice gate grinds upward.
+ne_enemy_wrecker_chief_look,Braced wide on lashed oil drums, the wrecker chief tracks you over a harpoon gun. One mooring line tied off on your ledge strains tight against the current.
+ne_enemy_wrecker_chief_hit_0,{0}'s harpoon punches into you for {1} health, then rips free as the line snaps taut.
+ne_enemy_wrecker_chief_hit_1,{0} whips a rusty grapnel across the water, its prongs raking {1} health from you.
 ne_enemy_wrecker_chief_miss_0,The harpoon sparks off the wet brickwork and hisses back through the dark water on its line.
-ne_enemy_wrecker_chief_miss_1,"{0}'s grapnel bites the concrete lip beside your boot, sparks, and tears loose."
+ne_enemy_wrecker_chief_miss_1,{0}'s grapnel bites the concrete lip beside your boot, sparks, and tears loose.
 ne_enemy_wrecker_chief_down_0,The wrecker chief pitches over the drum-edge into the dark current. His three lamps drift on down the cistern without him.
-ne_enemy_wrecker_chief_down_1,"The harpoon gun skids off the wet drums and sinks out of sight. Up in the pipes, the rest of his crew are already gone."
-ne_weak_wrecker_chief_tell,"The current pulls hard through here, and one frayed mooring line tied off on your ledge is all that holds his raft in range. Part it and he'll be fighting the pole instead of firing."
+ne_enemy_wrecker_chief_down_1,The harpoon gun skids off the wet drums and sinks out of sight. Up in the pipes, the rest of his crew are already gone.
+ne_weak_wrecker_chief_tell,The current pulls hard through here, and one frayed mooring line tied off on your ledge is all that holds his raft in range. Part it and he'll be fighting the pole instead of firing.
 ne_weak_wrecker_chief_action,Sever the mooring line with {0}
-ne_weak_wrecker_chief_hit,"The line snaps with a gunshot crack and the current seizes the raft. Cursing, the chief drops his harpoon gun and lunges for the pole."
-ne_weak_wrecker_chief_lost,"Fighting the current with a wet pole, the wrecker chief can't spare a hand for his gun."
+ne_weak_wrecker_chief_hit,The line snaps with a gunshot crack and the current seizes the raft. Cursing, the chief drops his harpoon gun and lunges for the pole.
+ne_weak_wrecker_chief_lost,Fighting the current with a wet pole, the wrecker chief can't spare a hand for his gun.
 ne_enemy_ringleader,Looter ringleader
-ne_enemy_ringleader_intro,"The sealed wing ends in a records hall stacked chest-high with crates packed for haul-out. Behind them, a looter in a stripped riot vest thumbs a jury-rigged lockdown remote and eyes you like inventory."
+ne_enemy_ringleader_intro,The sealed wing ends in a records hall stacked chest-high with crates packed for haul-out. Behind them, a looter in a stripped riot vest thumbs a jury-rigged lockdown remote and eyes you like inventory.
 ne_enemy_ringleader_toll,"""You walked in on your own two feet. {0} credits cycles the doors back open—or empty tonight's haul and we keep what takes our fancy. Otherwise we strip the lot off what's left of you."""
 ne_enemy_ringleader_paid,"The ringleader clicks the remote. ""LOCKDOWN LIFTED,"" purrs the recorded voice, and the bulkheads down the corridor unseal one by one."
-ne_enemy_ringleader_look,"Hunkered behind a breastwork of packed crates, the ringleader rests a carbine across a lid—the spliced lockdown remote taped snug to its stock."
+ne_enemy_ringleader_look,Hunkered behind a breastwork of packed crates, the ringleader rests a carbine across a lid—the spliced lockdown remote taped snug to its stock.
 ne_enemy_ringleader_hit_0,{0} leans over the crates and snaps a clean round into you for {1} health.
 ne_enemy_ringleader_hit_1,{0} sends a tight double-tap down the hall; the second round punches home for {1} health.
-ne_enemy_ringleader_miss_0,"{0}'s round punches through a steel filing cabinet, spilling old dossiers across the tiles."
+ne_enemy_ringleader_miss_0,{0}'s round punches through a steel filing cabinet, spilling old dossiers across the tiles.
 ne_enemy_ringleader_miss_1,A sharp burst from {0} rides high and stars the armored bulkhead behind your head.
-ne_enemy_ringleader_down_0,"The ringleader folds behind the crates. Taped to the carbine stock, the remote's green LED blinks steadily with nobody left to press it."
+ne_enemy_ringleader_down_0,The ringleader folds behind the crates. Taped to the carbine stock, the remote's green LED blinks steadily with nobody left to press it.
 ne_enemy_ringleader_down_1,The carbine clatters across a crate lid and drops. A whole crew's night of packing stands silent and ownerless.
-ne_weak_ringleader_tell,"They bypassed the door locks, not the wing's fire suppression—smoke detectors and shutter tracks still line the ceiling. Flood the hall with smoke and the building drops a steel firewall right across his sights."
+ne_weak_ringleader_tell,They bypassed the door locks, not the wing's fire suppression—smoke detectors and shutter tracks still line the ceiling. Flood the hall with smoke and the building drops a steel firewall right across his sights.
 ne_weak_ringleader_action,Pop {0} under the fire detectors
-ne_weak_ringleader_hit,"Thick grey smoke rolls up to the ceiling. A fire klaxon whoops, and a heavy steel shutter slams down between you and the crates—behind it, the ringleader curses and jabs his useless remote."
-ne_weak_ringleader_lost,"Cut off behind the dropped fire shutter, the ringleader jabs furiously at a remote that can't lift it."
+ne_weak_ringleader_hit,Thick grey smoke rolls up to the ceiling. A fire klaxon whoops, and a heavy steel shutter slams down between you and the crates—behind it, the ringleader curses and jabs his useless remote.
+ne_weak_ringleader_lost,Cut off behind the dropped fire shutter, the ringleader jabs furiously at a remote that can't lift it.
 ne_enemy_scrap_boss,Scrap boss
-ne_enemy_scrap_boss_intro,"The gallery opens onto a breaking yard beneath the main ladle, half a casting line torched down and stacked by grade. The scrapper who whistled the pour drops off the gantry in heavy plate bolted straight off the dead machinery."
+ne_enemy_scrap_boss_intro,The gallery opens onto a breaking yard beneath the main ladle, half a casting line torched down and stacked by grade. The scrapper who whistled the pour drops off the gantry in heavy plate bolted straight off the dead machinery.
 ne_enemy_scrap_boss_toll,"""Everything that comes down this gallery hits the scales. {0} credits, or dump tonight's haul and we take our cut. Pay up and the freight lift rides you out."""
-ne_enemy_scrap_boss_paid,"The scrap boss lets out two sharp whistles. Behind the yard, the freight lift sparks to life and its iron cage rattles open."
-ne_enemy_scrap_boss_look,"Cased in mismatched slabs of cast-iron housing, the scrap boss drags a thermal lance spitting white sparks at the tip."
-ne_enemy_scrap_boss_hit_0,"{0}'s thermal lance scores across you in a blinding hiss, searing away {1} health."
+ne_enemy_scrap_boss_paid,The scrap boss lets out two sharp whistles. Behind the yard, the freight lift sparks to life and its iron cage rattles open.
+ne_enemy_scrap_boss_look,Cased in mismatched slabs of cast-iron housing, the scrap boss drags a thermal lance spitting white sparks at the tip.
+ne_enemy_scrap_boss_hit_0,{0}'s thermal lance scores across you in a blinding hiss, searing away {1} health.
 ne_enemy_scrap_boss_hit_1,{0} rams you shoulder-first with half a ton of bolted iron for {1} health.
 ne_enemy_scrap_boss_miss_0,The white-hot lance slices a molten groove through a stack of scrap beside your ribs.
-ne_enemy_scrap_boss_miss_1,"{0} swings heavy and wide, the sheer weight of the iron plate dragging the blow past you."
+ne_enemy_scrap_boss_miss_1,{0} swings heavy and wide, the sheer weight of the iron plate dragging the blow past you.
 ne_enemy_scrap_boss_down_0,The scrap boss crashes down in a deafening clatter of bolted iron as the thermal lance gutters dead on the floor.
 ne_enemy_scrap_boss_down_1,The bolted slabs settle flat around their wearer—just one more pile of iron waiting for the scales.
-ne_weak_scrap_boss_tell,"None of that iron was forged as armor—just housings and hatch lids held by mismatched bolts, and the chest slab rides loose on two of them. Wedge a pry bar under the lip and the whole plate peels off."
+ne_weak_scrap_boss_tell,None of that iron was forged as armor—just housings and hatch lids held by mismatched bolts, and the chest slab rides loose on two of them. Wedge a pry bar under the lip and the whole plate peels off.
 ne_weak_scrap_boss_action,Pry the chest plate off with {0}
-ne_weak_scrap_boss_hit,"You jam the bar under the iron lip and heave. Both bolts shear clean—the heavy slab swings off one shoulder, spinning the scrap boss half-around."
-ne_weak_scrap_boss_lost,"Off balance and swearing, the scrap boss wrestles a crooked iron slab dangling from one bolt."
+ne_weak_scrap_boss_hit,You jam the bar under the iron lip and heave. Both bolts shear clean—the heavy slab swings off one shoulder, spinning the scrap boss half-around.
+ne_weak_scrap_boss_lost,Off balance and swearing, the scrap boss wrestles a crooked iron slab dangling from one bolt.
 ne_enemy_scav_chief,Scav chief
-ne_enemy_scav_chief_intro,"The culvert ends at a scav roost: a dry concrete shelf above the waterline strewn with damp bedrolls and a scraped-clean pot. The rest bolt into the pipes. Their chief holds his ground, a wire-bound zip gun in each fist."
-ne_enemy_scav_chief_look,"Hollow-cheeked under three ragged coats, the scav chief keeps one zip gun leveled at your chest and a second cocked low—though his eyes keep flicking to your pack."
+ne_enemy_scav_chief_intro,The culvert ends at a scav roost: a dry concrete shelf above the waterline strewn with damp bedrolls and a scraped-clean pot. The rest bolt into the pipes. Their chief holds his ground, a wire-bound zip gun in each fist.
+ne_enemy_scav_chief_look,Hollow-cheeked under three ragged coats, the scav chief keeps one zip gun leveled at your chest and a second cocked low—though his eyes keep flicking to your pack.
 ne_enemy_scav_chief_down_0,The scav chief folds against the cold cook-pot and doesn't rise.
 ne_enemy_scav_chief_down_1,Both zip guns splash into the black water below. The dry shelf belongs to nobody now.
-ne_weak_scav_chief_tell,"The cook-pot is licked to bare tin, and he's eyeing your pack harder than your gun. Days without a meal—pitch food wide and he'll break for it before he pulls a trigger."
+ne_weak_scav_chief_tell,The cook-pot is licked to bare tin, and he's eyeing your pack harder than your gun. Days without a meal—pitch food wide and he'll break for it before he pulls a trigger.
 ne_weak_scav_chief_action,Toss {0} his way
-ne_weak_scav_chief_hit,"He snatches it clean out of the air, hunches half-turned against the brick, and tears in—both zip guns forgotten in his lap."
-ne_weak_scav_chief_lost,"Hunched over the scraps, the scav chief eats like tomorrow isn't coming."
+ne_weak_scav_chief_hit,He snatches it clean out of the air, hunches half-turned against the brick, and tears in—both zip guns forgotten in his lap.
+ne_weak_scav_chief_lost,Hunched over the scraps, the scav chief eats like tomorrow isn't coming.
 ne_enemy_sergeant,Enforcer sergeant
 ne_enemy_sergeant_intro,The sealed wing ends at an old duty room. A rogue enforcer with sergeant's stripes still stitched to his sleeve looks up from a table heaped with other people's belongings and cranks a heavy arc-baton to full charge.
-ne_enemy_sergeant_look,"Badge long pried off, stripes still on the cuff—the sergeant hefts an overcharged arc-baton dripping blue sparks across the tiles."
+ne_enemy_sergeant_look,Badge long pried off, stripes still on the cuff—the sergeant hefts an overcharged arc-baton dripping blue sparks across the tiles.
 ne_enemy_sergeant_down_0,The sergeant hits the duty-room tiles hard. The stripes on his sleeve don't break the fall.
-ne_enemy_sergeant_down_1,"The heavy baton rolls under the desk, still ticking low with stray charge. Its owner doesn't reach for it."
-ne_weak_sergeant_tell,"He's running that baton way past spec—the housing is split under electrical tape, and stray arcs crawl right down the grip. Splash water into the seam and the whole charge grounds straight through his fist."
+ne_enemy_sergeant_down_1,The heavy baton rolls under the desk, still ticking low with stray charge. Its owner doesn't reach for it.
+ne_weak_sergeant_tell,He's running that baton way past spec—the housing is split under electrical tape, and stray arcs crawl right down the grip. Splash water into the seam and the whole charge grounds straight through his fist.
 ne_weak_sergeant_action,Douse the baton with {0}
-ne_weak_sergeant_hit,"Water hits the cracked casing. The baton snaps like a gunshot, kicking the sergeant's elbow skyward—the charge bleeds dead, taking the feeling in his weapon hand with it."
-ne_weak_sergeant_lost,"Wincing hard, the sergeant shakes a dead hand and a smoking baton."
+ne_weak_sergeant_hit,Water hits the cracked casing. The baton snaps like a gunshot, kicking the sergeant's elbow skyward—the charge bleeds dead, taking the feeling in his weapon hand with it.
+ne_weak_sergeant_lost,Wincing hard, the sergeant shakes a dead hand and a smoking baton.
 ne_enemy_heavy_slag_bot,Heavy slag bot
-ne_enemy_heavy_slag_bot_intro,"The gallery terminates at the slag pit. Grinding out of the shimmering heat comes a hauler twice the bulk of the line bots upstairs, its dorsal tank riding full and its nozzle already glowing cherry-bright."
-ne_enemy_heavy_slag_bot_look,"Twice the tonnage of the regular haulers, the heavy slag bot lumbers on doubled treads beneath a pressurized dross tank sweating waves of dry heat."
-ne_enemy_heavy_slag_bot_down_0,"The big hauler's dorsal tank vents in a long, falling whistle, and the chassis settles dead on its treads."
-ne_enemy_heavy_slag_bot_down_1,"Its amber beacon stutters twice and dies. From the drooping nozzle, bright slag goes on dripping onto the grates."
-ne_weak_heavy_slag_bot_tell,"A stubby guide aerial juts from its hull, and the whole chassis twitches whenever your scanner pings. It steers off a floor-line beacon—drown that band and it won't know which way is straight."
+ne_enemy_heavy_slag_bot_intro,The gallery terminates at the slag pit. Grinding out of the shimmering heat comes a hauler twice the bulk of the line bots upstairs, its dorsal tank riding full and its nozzle already glowing cherry-bright.
+ne_enemy_heavy_slag_bot_look,Twice the tonnage of the regular haulers, the heavy slag bot lumbers on doubled treads beneath a pressurized dross tank sweating waves of dry heat.
+ne_enemy_heavy_slag_bot_down_0,The big hauler's dorsal tank vents in a long, falling whistle, and the chassis settles dead on its treads.
+ne_enemy_heavy_slag_bot_down_1,Its amber beacon stutters twice and dies. From the drooping nozzle, bright slag goes on dripping onto the grates.
+ne_weak_heavy_slag_bot_tell,A stubby guide aerial juts from its hull, and the whole chassis twitches whenever your scanner pings. It steers off a floor-line beacon—drown that band and it won't know which way is straight.
 ne_weak_heavy_slag_bot_action,Jam its guide signal with {0}
-ne_weak_heavy_slag_bot_hit,"Your scanner howls across the guide band. The heavy bot locks its treads dead, then starts pivoting in blind circles, hosing white-hot slag across the brickwork."
-ne_weak_heavy_slag_bot_lost,"Blind off its guide track, the heavy slag bot grinds in slow circles hunting for a signal."
+ne_weak_heavy_slag_bot_hit,Your scanner howls across the guide band. The heavy bot locks its treads dead, then starts pivoting in blind circles, hosing white-hot slag across the brickwork.
+ne_weak_heavy_slag_bot_lost,Blind off its guide track, the heavy slag bot grinds in slow circles hunting for a signal.
