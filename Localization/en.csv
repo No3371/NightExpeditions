@@ -1012,3 +1012,75 @@ ne_action_toll_hand,Let them pick through your finds
 ne_action_toll_hand_info,They take {0} of the {1} item(s) you found tonight and choose which. Your credits and your own kit stay with you
 ne_action_toll_fight,Keep it all and fight
 ne_toll_handed,They tip your bag out and keep {0} of tonight's finds: {1}. The rest gets kicked back across the floor to you.
+ne_enemy_wrecker_chief,Wrecker chief
+ne_enemy_wrecker_chief_intro,The culvert opens on a flooded cistern. A raft of lashed drums rides the black water with three lamps on it and the one holding the harpoon gun does the talking.
+ne_enemy_wrecker_chief_toll,"Gate's ours and so is the water. Leave {0} credits on the ledge or tip your bag out and we take our pick. Then we winch it open and you walk. Or you swim."
+ne_enemy_wrecker_chief_paid,The chief swings a lamp twice. Far behind you a winch starts to clank and the gate you ducked under begins to rise.
+ne_enemy_wrecker_chief_look,Braced on a raft of lashed oil drums, the wrecker chief tracks you with a harpoon gun. The raft's one mooring line creaks taut against the current.
+ne_enemy_wrecker_chief_hit_0,{0}'s harpoon punches into you for {1} health before the line snatches it back.
+ne_enemy_wrecker_chief_hit_1,{0} whips a grapnel across the water and it rakes {1} health out of you.
+ne_enemy_wrecker_chief_miss_0,The harpoon sparks off the brickwork and is reeled back hissing through the water.
+ne_enemy_wrecker_chief_miss_1,{0}'s grapnel bites the ledge beside you and tears loose.
+ne_enemy_wrecker_chief_down_0,The wrecker chief goes over the side of the raft and the lamps drift on without him.
+ne_enemy_wrecker_chief_down_1,The harpoon gun slides off the drums into the black water. Up the pipe the rest of the crew are already gone.
+ne_weak_wrecker_chief_tell,The current here pulls hard and one mooring line tied off on your ledge is all that keeps his raft in range. Cut it and he'll be poling instead of shooting.
+ne_weak_wrecker_chief_action,Cut the mooring line with {0}
+ne_weak_wrecker_chief_hit,The line parts and the current takes the raft. The chief drops the harpoon gun and grabs for the pole, cursing.
+ne_weak_wrecker_chief_lost,The wrecker chief is busy poling his raft back against the current.
+ne_enemy_ringleader,Looter ringleader
+ne_enemy_ringleader_intro,The sealed wing ends in a records hall stacked with crates somebody has packed for carrying. Behind them a looter in a stripped riot vest thumbs a spliced lockdown remote and looks you over like stock.
+ne_enemy_ringleader_toll,"You walked in on your own. {0} credits opens the doors again. Or we go through what you lifted tonight and keep what we like. Otherwise we take all of it off what's left of you."
+ne_enemy_ringleader_paid,The ringleader thumbs the remote. LOCKDOWN LIFTED says the calm voice and the bulkheads behind you unseal one by one.
+ne_enemy_ringleader_look,Behind a wall of packed crates the ringleader rests a carbine on a lid with the lockdown remote taped to its stock.
+ne_enemy_ringleader_hit_0,{0} fires over the crates and the round takes {1} health off you.
+ne_enemy_ringleader_hit_1,{0} sends two fast ones down the hall and one finds you for {1} health.
+ne_enemy_ringleader_miss_0,{0}'s shot punches a filing cabinet and sets its drawers rolling.
+ne_enemy_ringleader_miss_1,A burst from {0} goes long and stars the bulkhead behind you.
+ne_enemy_ringleader_down_0,The ringleader slides down behind the crates. The remote on the carbine blinks on with no thumb on it.
+ne_enemy_ringleader_down_1,The carbine clatters across a crate lid. A crew's whole night of packing stands there ownerless.
+ne_weak_ringleader_tell,They spliced into the lockdown but the wing's fire system still runs itself: detectors and shutter tracks all down the hall. Fill it with smoke and the building will drop a fire shutter across his line of fire.
+ne_weak_ringleader_action,Set off {0} under the detectors
+ne_weak_ringleader_hit,Smoke rolls up to the ceiling. A klaxon whoops and a steel fire shutter slams down between you and the crates. Behind it the ringleader swears at his remote.
+ne_weak_ringleader_lost,The ringleader is stuck behind the fire shutter, jabbing at a remote that doesn't run it.
+ne_enemy_scrap_boss,Scrap boss
+ne_enemy_scrap_boss_intro,The gallery ends in a breaking yard under the big ladle where half a casting line lies cut up and stacked. The scrapper who whistled for the pour climbs down off the gantry in plate bolted together from the line itself.
+ne_enemy_scrap_boss_toll,"Everything that comes down this gallery gets weighed. {0} credits, or tip out what you found tonight and we keep the better half. Then the lift goes up with you in it."
+ne_enemy_scrap_boss_paid,The scrap boss whistles twice. Behind the yard a freight lift lights up and its gate rattles open.
+ne_enemy_scrap_boss_look,Plated in mismatched slabs of machine housing, the scrap boss trails a thermal lance that spits white at the tip.
+ne_enemy_scrap_boss_hit_0,{0}'s lance scores across you and burns {1} health away.
+ne_enemy_scrap_boss_hit_1,{0} shoulders into you plate first for {1} health.
+ne_enemy_scrap_boss_miss_0,The lance cuts a dripping line through a stack of scrap beside you.
+ne_enemy_scrap_boss_miss_1,{0} swings wide and the weight of the plate carries the swing past you.
+ne_enemy_scrap_boss_down_0,The scrap boss goes down in a crash of plate and the lance gutters out on the floor.
+ne_enemy_scrap_boss_down_1,The plates settle around their owner like one more stack waiting for the scales.
+ne_weak_scrap_boss_tell,That plate was never made as armor: housings and hatch covers held on with whatever bolts fit, and the chest slab rides loose on two of them. Get a bar under its edge and it comes off.
+ne_weak_scrap_boss_action,Lever the chest slab off with {0}
+ne_weak_scrap_boss_hit,You get the bar under the slab and heave. Two bolts shear and the plate swings off one shoulder, dragging its owner round with it.
+ne_weak_scrap_boss_lost,The scrap boss wrestles with a slab of plate hanging by one bolt.
+ne_enemy_scav_chief,Scav chief
+ne_enemy_scav_chief_intro,The passage ends where the scavs sleep: a dry shelf above the waterline with bedrolls and a cold cook-pot. The rest scatter into the pipes. Their chief doesn't, and he has a zip gun in each hand.
+ne_enemy_scav_chief_look,Gaunt under three coats, the scav chief keeps one zip gun on you and a second one ready. His eyes keep going to your pack.
+ne_enemy_scav_chief_down_0,The scav chief sits down against the cook-pot and doesn't get up.
+ne_enemy_scav_chief_down_1,Both zip guns end up in the water. The dry shelf is nobody's now.
+ne_weak_scav_chief_tell,The pot is scraped clean and he is watching your pack more than your gun. He hasn't eaten in days. Throw him food and he'll go for it before he goes for you.
+ne_weak_scav_chief_action,Throw him {0}
+ne_weak_scav_chief_hit,He snatches it out of the air and tears into it with his back half turned and the guns forgotten.
+ne_weak_scav_chief_lost,The scav chief is eating like it's the last time.
+ne_enemy_sergeant,Enforcer sergeant
+ne_enemy_sergeant_intro,The wing ends at a duty room. A rogue enforcer with a sergeant's stripes still on the sleeve looks up from a table of other people's belongings and thumbs a heavy arc-baton up to full charge.
+ne_enemy_sergeant_look,Stripes on the sleeve and the badge long gone, the sergeant carries an overcharged arc-baton that drips sparks on the tiles.
+ne_enemy_sergeant_down_0,The sergeant hits the duty-room floor and the stripes don't help.
+ne_enemy_sergeant_down_1,The big baton rolls under the table still ticking. Its owner doesn't go after it.
+ne_weak_sergeant_tell,That baton is run far past its rating: the casing is cracked and taped and sparks crawl over the grip. Get water into it and it will short out through the hand that holds it.
+ne_weak_sergeant_action,Douse the baton with {0}
+ne_weak_sergeant_hit,Water goes into the cracked casing. The baton cracks like a shot and the sergeant's arm jumps. The charge is gone and so is the feeling in that hand.
+ne_weak_sergeant_lost,The sergeant shakes a numb arm and a dead baton.
+ne_enemy_heavy_slag_bot,Heavy slag bot
+ne_enemy_heavy_slag_bot_intro,The gallery ends in the slag pit. A hauler twice the size of the ones upstairs grinds out of the heat-haze with a full tank and its nozzle already glowing.
+ne_enemy_heavy_slag_bot_look,Twice the size of the line's haulers, the heavy slag bot rolls on doubled treads with a pressurised dross tank sweating heat on its back.
+ne_enemy_heavy_slag_bot_down_0,The big hauler's tank vents with a long falling whistle and it settles on its treads.
+ne_enemy_heavy_slag_bot_down_1,The heavy bot's beacon stutters and goes out. Its nozzle goes on dribbling slag onto the floor.
+ne_weak_heavy_slag_bot_tell,A guide aerial sticks up from its hull and the whole machine twitches whenever your scanner sweeps. It steers by a line signal. Drown that signal and it won't know where the floor is.
+ne_weak_heavy_slag_bot_action,Drown its guide signal with {0}
+ne_weak_heavy_slag_bot_hit,Your scanner howls on the guide band. The heavy bot stops dead and then starts turning in place, hosing slag at the walls.
+ne_weak_heavy_slag_bot_lost,The heavy slag bot turns in place, hunting for its line.

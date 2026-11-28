@@ -1012,3 +1012,75 @@ ne_action_toll_hand,让他们从你找到的东西里挑
 ne_action_toll_hand_info,今晚找到的 {1} 件物品里，他们拿走 {0} 件，拿哪几件由他们挑。信用点和你自带的装备留在身上
 ne_action_toll_fight,一样不给，动手
 ne_toll_handed,他们把你的包倒了个底朝天，从今晚找到的东西里留下 {0} 件：{1}。剩下的被一脚踢回给你。
+ne_enemy_wrecker_chief,打劫船头目
+ne_enemy_wrecker_chief_intro,暗渠尽头是一座淹了水的蓄水池。一只油桶扎成的筏子漂在黑水上，上面亮着三盏灯，开口说话的是端着鱼叉枪的那个。
+ne_enemy_wrecker_chief_toll,“闸门是我们的，水也是。把 {0} 信用点放在台沿上，要不就把包倒出来让我们挑，我们就把门绞起来，你走你的。不然你就游出去。”
+ne_enemy_wrecker_chief_paid,头目把灯晃了两下。身后很远的地方，绞盘哐啷响了起来，你钻过的那道闸门开始上升。
+ne_enemy_wrecker_chief_look,打劫船头目在油桶扎成的筏子上站稳，用鱼叉枪跟着你。拴住筏子的只有一根缆绳，被水流拽得吱嘎作响。
+ne_enemy_wrecker_chief_hit_0,{0}的鱼叉扎进你身上，又被绳子拽了回去，打掉 {1} 点生命。
+ne_enemy_wrecker_chief_hit_1,{0}隔着水面甩来一只抓钩，在你身上耙掉 {1} 点生命。
+ne_enemy_wrecker_chief_miss_0,鱼叉在砖墙上擦出火星，嘶嘶地划着水被收了回去。
+ne_enemy_wrecker_chief_miss_1,{0}的抓钩咬住你身旁的台沿，又挣脱了。
+ne_enemy_wrecker_chief_down_0,打劫船头目从筏子边栽了下去，那几盏灯没了主人，自顾自漂走。
+ne_enemy_wrecker_chief_down_1,鱼叉枪从油桶上滑进了黑水。管道那头的同伙早就跑光了。
+ne_weak_wrecker_chief_tell,这里水流很急，他的筏子全靠拴在你这边台沿上的一根缆绳才留在射程内。割断它，他就只顾得上撑篙，顾不上开枪了。
+ne_weak_wrecker_chief_action,用{0}割断缆绳
+ne_weak_wrecker_chief_hit,缆绳一断，水流就把筏子卷走了。头目扔下鱼叉枪去抓篙子，嘴里骂个不停。
+ne_weak_wrecker_chief_lost,打劫船头目正忙着顶着水流把筏子撑回来。
+ne_enemy_ringleader,劫掠团伙头目
+ne_enemy_ringleader_intro,封锁区的尽头是一间档案厅，堆满了有人打包好准备搬走的箱子。箱子后面，一个穿着扒来的防暴背心的劫掠者拨弄着私接的封锁遥控器，像看货一样打量你。
+ne_enemy_ringleader_toll,“是你自己走进来的。{0} 信用点，门就重新打开；要不就把今晚顺走的东西亮出来，我们看上的留下。不然，我们就从你剩下的那点东西里全拿走。”
+ne_enemy_ringleader_paid,头目按下遥控器。那个平静的声音播报：封锁解除。身后的隔离门一道接一道地打开。
+ne_enemy_ringleader_look,头目躲在一堵打包好的箱子墙后面，把卡宾枪架在箱盖上，封锁遥控器用胶带缠在枪托上。
+ne_enemy_ringleader_hit_0,{0}越过箱子开火，这一枪打掉你 {1} 点生命。
+ne_enemy_ringleader_hit_1,{0}朝走廊连开两枪，其中一发打中你，打掉 {1} 点生命。
+ne_enemy_ringleader_miss_0,{0}的子弹打穿了一只文件柜，抽屉哗啦啦滑了出来。
+ne_enemy_ringleader_miss_1,{0}的一串子弹打远了，在你身后的隔离门上崩出一片裂纹。
+ne_enemy_ringleader_down_0,头目顺着箱子滑了下去。卡宾枪上的遥控器还在闪，却再没有手指去按。
+ne_enemy_ringleader_down_1,卡宾枪在箱盖上哐当滚过。这伙人打包了一整夜的货，就这么成了无主之物。
+ne_weak_ringleader_tell,他们私接的只是封锁系统，这片区域的消防系统还在自己运转：整条走廊都是探测器和卷帘轨道。用烟把这里灌满，大楼自己会在他的射界上落下一道防火卷帘。
+ne_weak_ringleader_action,在探测器下面引燃{0}
+ne_weak_ringleader_hit,烟一直涌到天花板。警报呜呜响起，一道钢制防火卷帘砸在你和箱子之间。卷帘后面，头目正冲着他的遥控器咒骂。
+ne_weak_ringleader_lost,头目被挡在防火卷帘后面，狂按一只管不了它的遥控器。
+ne_enemy_scrap_boss,拆解帮老大
+ne_enemy_scrap_boss_intro,廊道尽头是大钢水包下面的一片拆解场，半条浇铸线被切碎了码在那里。吹口哨叫人倒铁水的那个拆解工从栈桥上爬下来，身上的甲板就是用这条线的零件拿螺栓拼成的。
+ne_enemy_scrap_boss_toll,“从这条廊道下来的东西，统统要过秤。{0} 信用点，要不就把今晚找到的东西倒出来，好的那一半归我们。完事了，升降机送你上去。”
+ne_enemy_scrap_boss_paid,拆解帮老大吹了两声口哨。拆解场后面，一部货运升降机亮起灯，栅门哗啦啦地打开。
+ne_enemy_scrap_boss_look,拆解帮老大披着一身七拼八凑的机器外壳，拖着一根尖端喷着白焰的热切割枪。
+ne_enemy_scrap_boss_hit_0,{0}的切割枪从你身上划过，烫掉 {1} 点生命。
+ne_enemy_scrap_boss_hit_1,{0}连人带甲用肩膀撞上来，打掉你 {1} 点生命。
+ne_enemy_scrap_boss_miss_0,切割枪在你身旁的废料堆上切出一道淌着铁水的口子。
+ne_enemy_scrap_boss_miss_1,{0}抡空了，甲板的分量带着这一下从你身边甩了过去。
+ne_enemy_scrap_boss_down_0,拆解帮老大哗啦一声倒下，切割枪的火在地上熄了。
+ne_enemy_scrap_boss_down_1,甲板散落在主人四周，不过是又一堆等着过秤的废料。
+ne_weak_scrap_boss_tell,那身甲板本来就不是当盔甲造的：机壳、舱盖，找到什么螺栓就用什么拧上。胸口那一块只靠两颗螺栓挂着，松松垮垮。把撬棍插到边沿底下，就能把它撬下来。
+ne_weak_scrap_boss_action,用{0}撬掉胸口的甲板
+ne_weak_scrap_boss_hit,你把撬棍插到甲板底下猛力一掀。两颗螺栓崩断，甲板挂在一边肩膀上甩开，把它的主人也带得转了半圈。
+ne_weak_scrap_boss_lost,拆解帮老大正跟一块只剩一颗螺栓吊着的甲板较劲。
+ne_enemy_scav_chief,拾荒者头领
+ne_enemy_scav_chief_intro,岔道尽头是拾荒者睡觉的地方：水面上方一块干燥的平台，铺着铺盖，摆着一口冷锅。其他人四散钻进了管道。他们的头领没跑，两只手里各握着一把土制手枪。
+ne_enemy_scav_chief_look,裹着三层外套也瘦得皮包骨的拾荒者头领，一把土制手枪指着你，另一把也端着。他的眼睛老往你的背包上瞟。
+ne_enemy_scav_chief_down_0,拾荒者头领靠着那口锅坐了下去，再也没站起来。
+ne_enemy_scav_chief_down_1,两把土制手枪都掉进了水里。这块干燥的平台如今不属于任何人了。
+ne_weak_scav_chief_tell,那口锅刮得干干净净，他盯着你的背包比盯着你的枪还紧。他已经好几天没吃东西了。扔点吃的过去，他会先扑向吃的，再来对付你。
+ne_weak_scav_chief_action,把{0}扔给他
+ne_weak_scav_chief_hit,他凌空一把抓住，半背过身去狼吞虎咽，手里的枪早就忘了。
+ne_weak_scav_chief_lost,拾荒者头领吃得像是这辈子最后一顿。
+ne_enemy_sergeant,执法队中士
+ne_enemy_sergeant_intro,这片区域的尽头是一间值班室。一个袖子上还留着中士臂章的叛逃执法者，从一张摆满别人财物的桌子后抬起头，把一根重型电弧警棍推到满功率。
+ne_enemy_sergeant_look,臂章还在袖子上，警徽早就没了。中士提着一根超载的电弧警棍，火花一滴滴落在地砖上。
+ne_enemy_sergeant_down_0,中士倒在值班室的地板上，臂章帮不了他。
+ne_enemy_sergeant_down_1,那根大警棍还在噼啪作响，滚到了桌子底下。它的主人没有去捡。
+ne_weak_sergeant_tell,那根警棍远远超出了额定功率：外壳裂了，缠着胶带，火花在握把上乱爬。往里面灌水，它就会顺着握它的那只手短路。
+ne_weak_sergeant_action,用{0}浇那根警棍
+ne_weak_sergeant_hit,水灌进了裂开的外壳。警棍像枪响一样炸了一声，中士的手臂猛地一抖。电放光了，那只手也没了知觉。
+ne_weak_sergeant_lost,中士甩着一条发麻的手臂和一根哑了火的警棍。
+ne_enemy_heavy_slag_bot,重型熔渣机器人
+ne_enemy_heavy_slag_bot_intro,廊道尽头是熔渣坑。一台比上面那些搬运机大一倍的机器从热浪里碾出来，罐子满载，喷嘴已经烧得发亮。
+ne_enemy_heavy_slag_bot_look,个头是产线搬运机的两倍，重型熔渣机器人靠双排履带行进，背上的加压熔渣罐冒着热气。
+ne_enemy_heavy_slag_bot_down_0,大搬运机的罐子拖着一声长长的下滑音泄了压，机身沉在履带上。
+ne_enemy_heavy_slag_bot_down_1,重型机器人的警示灯闪了几下就灭了，喷嘴还在往地上滴熔渣。
+ne_weak_heavy_slag_bot_tell,它的机身上竖着一根引导天线，你的扫描仪每扫一次，整台机器就抽动一下。它是靠产线的引导信号行走的。把信号盖掉，它就连地板在哪儿都不知道了。
+ne_weak_heavy_slag_bot_action,用{0}盖掉它的引导信号
+ne_weak_heavy_slag_bot_hit,你的扫描仪在引导频段上尖啸起来。重型机器人猛地停住，接着原地打转，把熔渣喷得满墙都是。
+ne_weak_heavy_slag_bot_lost,重型熔渣机器人在原地打转，寻找它的引导线。

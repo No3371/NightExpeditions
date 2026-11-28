@@ -304,6 +304,122 @@
         }
       ]
     },
+    // Leads the wreckers who keep a Sump side culvert open as a lure and drop its gate on whoever walks in
+    // (areas.json branch_trappers). Met only at the end of that passage, where he first names a price to raise the gate
+    // again (the branch_toll event). Not in the bosses pool, so no map card or customer rumour names him and he needs no
+    // _rumor text; he needs _toll and _paid instead.
+    "ne_enemy_wrecker_chief": {
+      "name": "ne_enemy_wrecker_chief",
+      "tags": [
+        "ranged_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 22,
+        "defense": 11,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 8,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 30,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "attacks": {
+        "harpoon": { "tags": ["projectile", "single_shot"], "hit": "ne_enemy_wrecker_chief_hit_0", "miss": "ne_enemy_wrecker_chief_miss_0" },
+        "grapnel": { "tags": ["thrown"], "hit": "ne_enemy_wrecker_chief_hit_1", "miss": "ne_enemy_wrecker_chief_miss_1" }
+      },
+      "drops": "ne_drop_sluice",
+      "texts": {
+        "weak": "ne_weak_wrecker_chief"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_wrecker_chief_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#cutter",
+            "each": false
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    // A desperate scav grown into the head of a camp, at the end of a Sump side passage nobody shut on purpose
+    // (areas.json branch_elites). Fights with the scav's zip guns and the scav's hit and miss lines; only his name, intro,
+    // look and down lines are his own. Not in the bosses pool, so he needs no _rumor text.
+    "ne_enemy_scav_chief": {
+      "name": "ne_enemy_scav_chief",
+      "tags": [
+        "ranged_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 20,
+        "defense": 10,
+        "attack": 4,
+        "dice_count": 1,
+        "dice_sides": 6,
+        "armor": 0,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 20,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "attacks": {
+        "zip_gun": { "tags": ["projectile", "kinetic", "single_shot"], "hit": "ne_enemy_scav_hit_0", "miss": "ne_enemy_scav_miss_0" },
+        "panic_shot": { "tags": ["projectile", "kinetic"], "hit": "ne_enemy_scav_hit_1", "miss": "ne_enemy_scav_miss_1" }
+      },
+      "drops": "ne_drop_scav",
+      "texts": {
+        "weak": "ne_weak_scav_chief"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_scav_chief_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#food",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
     "ne_enemy_drone": {
       "name": "ne_enemy_drone",
       // One channel, so two drones powering up together are heard as one.
@@ -597,6 +713,126 @@
         }
       ]
     },
+    // Leads the looters who spliced into an Annex wing's lockdown and trip it on whoever walks in
+    // (areas.json branch_trappers). Met only at the end of that passage, where he first names a price to lift the
+    // lockdown again (the branch_toll event). Not in the bosses pool, so no map card or customer rumour names him and he
+    // needs no _rumor text; he needs _toll and _paid instead.
+    "ne_enemy_ringleader": {
+      "name": "ne_enemy_ringleader",
+      "tags": [
+        "ranged_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 28,
+        "defense": 12,
+        "attack": 6,
+        "dice_count": 1,
+        "dice_sides": 8,
+        "armor": 1,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 60,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "attacks": {
+        "carbine": { "tags": ["projectile", "kinetic", "semi_auto", "loud"], "hit": "ne_enemy_ringleader_hit_0", "miss": "ne_enemy_ringleader_miss_0" },
+        "double": { "tags": ["projectile", "kinetic", "semi_auto"], "hit": "ne_enemy_ringleader_hit_1", "miss": "ne_enemy_ringleader_miss_1" }
+      },
+      "drops": "ne_drop_looter",
+      "texts": {
+        "weak": "ne_weak_ringleader"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_ringleader_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#smoke",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    // A rogue enforcer with rank, at the end of an Annex side passage nobody shut on purpose (areas.json branch_elites).
+    // Fights with the enforcer's baton and the enforcer's hit and miss lines. Not tagged enforcer: that tag makes an
+    // enforcer who walks away the rival (rival_begin, rules.json) and counts him for the security handshake, and neither
+    // belongs to a boss room; the cost is that beating him does not count as beating an enforcer. Not in the bosses pool,
+    // so he needs no _rumor text.
+    "ne_enemy_sergeant": {
+      "name": "ne_enemy_sergeant",
+      "tags": [
+        "melee_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 28,
+        "defense": 13,
+        "attack": 6,
+        "dice_count": 1,
+        "dice_sides": 8,
+        "armor": 2,
+        "bleeds": 1,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 50,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "attacks": {
+        "arc_baton": { "tags": ["blunt", "energy", "stun"], "hit": "ne_enemy_enforcer_hit_0", "miss": "ne_enemy_enforcer_miss_0" },
+        "takedown": { "tags": ["blunt"], "hit": "ne_enemy_enforcer_hit_1", "miss": "ne_enemy_enforcer_miss_1" }
+      },
+      "drops": "ne_drop_enforcer",
+      "texts": {
+        "weak": "ne_weak_sergeant"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_sergeant_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#water",
+            "each": false,
+            "consume": 1
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 1,
+                "weaken": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
     "ne_enemy_welder": {
       "name": "ne_enemy_welder",
       "tags": [
@@ -866,6 +1102,130 @@
               "weak_hit": {
                 "lost": 2,
                 "no_bleed": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    // Leads the scrappers breaking up a Foundry casting line, who pour the gallery shut behind whoever walks in
+    // (areas.json branch_trappers). Met only at the end of that passage, where he first names a price to send the lift
+    // up (the branch_toll event). Not in the bosses pool, so no map card or customer rumour names him and he needs no
+    // _rumor text; he needs _toll and _paid instead.
+    "ne_enemy_scrap_boss": {
+      "name": "ne_enemy_scrap_boss",
+      "tags": [
+        "melee_style",
+        "human",
+        "boss"
+      ],
+      "stats": {
+        "hp": 28,
+        "defense": 13,
+        "attack": 5,
+        "dice_count": 1,
+        "dice_sides": 8,
+        "armor": 2,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 60,
+        "weak_flash": 0
+      },
+      "behavior": "melee_boss",
+      "attacks": {
+        "lance": { "tags": ["burn"], "hit": "ne_enemy_scrap_boss_hit_0", "miss": "ne_enemy_scrap_boss_miss_0" },
+        "shoulder": { "tags": ["blunt", "heavy"], "hit": "ne_enemy_scrap_boss_hit_1", "miss": "ne_enemy_scrap_boss_miss_1" }
+      },
+      "drops": "ne_drop_welder",
+      "texts": {
+        "weak": "ne_weak_scrap_boss"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_scrap_boss_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#pry",
+            "each": false
+          },
+          "do": [
+            {
+              "weak_hit": {
+                "lost": 1,
+                "armor": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    // The big one of the Foundry's slag bots, at the end of a Foundry side passage nobody shut on purpose
+    // (areas.json branch_elites). Fights with the slag bot's nozzle and the slag bot's hit and miss lines. Not in the
+    // bosses pool, so it needs no _rumor text.
+    "ne_enemy_heavy_slag_bot": {
+      "name": "ne_enemy_heavy_slag_bot",
+      "tags": [
+        "ranged_style",
+        "boss"
+      ],
+      "stats": {
+        "hp": 30,
+        "defense": 13,
+        "attack": 5,
+        "dice_count": 2,
+        "dice_sides": 4,
+        "armor": 2,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 100,
+        "drop_credits": 0,
+        "weak_flash": 0
+      },
+      "behavior": "ranged_boss",
+      "attacks": {
+        // By the tag rule spray gets the gunshot and thrown burn the thud; molten slag hisses.
+        "dross": { "tags": ["thrown", "burn"], "hit": "ne_enemy_slag_bot_hit_0", "miss": "ne_enemy_slag_bot_miss_0", "sound": "night_expeditions:steam_hiss" },
+        "jet": { "tags": ["spray", "burn"], "hit": "ne_enemy_slag_bot_hit_1", "miss": "ne_enemy_slag_bot_miss_1", "sound": "night_expeditions:steam_hiss" }
+      },
+      "drops": "ne_drop_slag",
+      "texts": {
+        "weak": "ne_weak_heavy_slag_bot"
+      },
+      "opening": "surprised",
+      "interactions": [
+        {
+          "use": "read_boss"
+        },
+        {
+          "id": "weak_point",
+          "label": "ne_action_weak_point", "info": [ { "icon": "item" }, { "text": "ne_weak_heavy_slag_bot_action", "args": [ "item.name" ] } ],
+          "group": "tactics",
+          "in": "combat",
+          "when": "run.boss_read && !run.weak_used",
+          "uses": {
+            "select": "#scanner",
+            "each": false
+          },
+          "do": [
+            {
+              "say": {
+                "text": "ne_weak_scan_kept",
+                "args": [
+                  "item.name"
+                ]
+              }
+            },
+            {
+              "weak_hit": {
+                "lost": 2
               }
             }
           ]

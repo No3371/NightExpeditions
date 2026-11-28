@@ -198,6 +198,8 @@
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
+      { "when": "val.scene.event && player.hp * 2 <= player.max_hp", "pick": ["toll_pay", "toll_hand"] },
+      { "when": "val.scene.event", "pick": ["toll_fight"] },
       { "when": "val.scene.event", "pick": ["spare", "search"] },
       { "when": "val.scene.event", "pick": ["strip"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
@@ -368,7 +370,8 @@
       "press_on", "search", "head_home", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
       "smoke_run", "flee", "read_boss", "weak_point", "ambush", "sneak", "bribe", "feed", "smokes", "bait", "smoke_slip", "hand_back", "spare", "finish", "take",
       "give", "food", "rob", "pry", "cut", "pick", "force", "wait", "smoke", "light", "feel", "scan", "dive", "card", "blow", "wire", "shove", "dash", "valve",
-      "stim", "test", "wade", "clean", "back", "pull10", "pull25", "pull50", "ticket", "counter", "move_on", "antitoxin", "strip", "leave_be", "finish_off", "keypad", "side_passage"
+      "stim", "test", "wade", "clean", "back", "pull10", "pull25", "pull50", "ticket", "counter", "move_on", "antitoxin", "strip", "leave_be", "finish_off", "keypad", "side_passage",
+      "toll_pay", "toll_hand", "toll_fight"
     ],
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },

@@ -103,7 +103,7 @@ This builds the mod (without self-tests) and installs it to the game's `Mods/Nig
 | `ExpeditionFramework/rules.json` | Item groups, item stats, shared values (the melee rush refund among them) and effects, statuses |
 | `ExpeditionFramework/kit.json` | What you can always do: press on, search, heal, reload, head home |
 | `ExpeditionFramework/combat.json` | Fighting: attacks, enemy intents and behaviors |
-| `ExpeditionFramework/enemies.json` | The 23 enemies, including each boss's weak point and the rival |
+| `ExpeditionFramework/enemies.json` | The 29 enemies, including each boss's weak point and the rival |
 | `ExpeditionFramework/loot.json` | Loot tables |
 | `ExpeditionFramework/events.json` | Room events and the peddler |
 | `ExpeditionFramework/areas.json` | Rooms, encounters, the shared area template, and the Sump, Annex and Foundry |

@@ -1,6 +1,9 @@
 # branch-bosses
 
-> **Status:** Ready
+> **Status:** Complete
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611290020-branch-bosses-walkthrough.md
+> **Log:** 2611290020-branch-bosses-log.md
 > **Author:** Claude Fable 5.2 (planning agent)
 > **Parent:** 2611290001-branch-routes-plan.md
 > **Source:** Direct request (user, on how a side passage ends: "I think we may have new bosses, but sometimes use existing bosses."; then, rejecting the first three: "Actually I think both. And I think it can be trappers shutting you in or an accident/protocol.")

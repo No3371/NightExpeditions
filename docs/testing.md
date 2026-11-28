@@ -39,11 +39,13 @@ use.
   `spare`/`search` rule. The other named bots never press `keypad`, and nights without intel have no keypad, so no other
   row meets it except the `random` bot on intel rows. Copied rules that never fire in this one Sump row print
   `WARN sim.json: bots.coder[i] never picked an option`; only `bots.coder[13]` (the `keypad` rule) has to fire.
-- **`delver` (rows `58–60`):** A copy of `greedy` with one rule more, `side_passage`, placed before `greedy`'s plain
-  `search` rule, so it takes any side passage offered. The other named bots never press `side_passage`, so the baseline
-  rows only see offers go up (tally `branch_offered`) and stay a like-for-like balance table; the `random` bot takes one
-  now and then. Copied rules that never fire in these three rows print `WARN sim.json: bots.delver[i] never picked an
-  option`; only `bots.delver[22]` (the `side_passage` rule) has to fire.
+- **`delver` (rows `58–60`):** A copy of `greedy` with three rules more: `side_passage`, placed before `greedy`'s plain
+  `search` rule, so it takes any side passage offered; and before `greedy`'s first event rule the trappers' price,
+  paid (`toll_pay`, else `toll_hand`) at half health or less and refused (`toll_fight`) otherwise. The other named bots
+  never press `side_passage`, so the baseline rows only see offers go up (tally `branch_offered`) and stay a
+  like-for-like balance table; the `random` bot takes one now and then. Copied rules that never fire in these three rows
+  print `WARN sim.json: bots.delver[i] never picked an option`; only `bots.delver[13]` and `[14]` (the toll rules) and
+  `bots.delver[24]` (the `side_passage` rule) have to fire.
 - **Side passage pin (`memory.ne_sim_branch`):** Exists for `ef-sim` only; in play it is always 0. At `1` the first
   room of the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night.
 - **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
@@ -58,8 +60,8 @@ use.
   [Ship bays](rules.md#ship-bays)), and five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
   nights with an offer), `branch_new_boss` (the passage ended at a side-passage boss), `branch_trap` (a trappers' lure
-  was taken and its leader cast) and `branch_paid` (the trappers were paid). The last three read 0 in every run while
-  the `branch_trappers` and `branch_elites` pools are empty (`WARN tally: run.<name> was 0 in every run`). `--digest`
+  was taken and its leader cast) and `branch_paid` (the trappers were paid); rows `58–60` measure the last three (see
+  [Balance](balance.md)). A counter that stays 0 in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest`
   ignores run variables, so adding a tally counter never alters digests.
 
 ## Matched Annex vs. Foundry check (`tools/matched.py`)

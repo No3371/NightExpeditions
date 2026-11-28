@@ -156,6 +156,8 @@ Each area's pools in `ExpeditionFramework/areas.json`:
 | `set_pieces` (Sump only) | Rooms | The night's one set-piece floor; `sump_plain` is the entry for "none" |
 | `word_security`, `word_black`, `word_lower` | Events | The room a [city card](reputation.md) puts on the way |
 | `keypad` | Events | The locker the [keypad card](rules.md#keypad-lockers) puts on the way (`locker`; empty for no keypads) |
+| `branch_trappers` | Enemies | The leader at the end of a trapped [side passage](side-passages.md); needs the boss keys except `_rumor`, plus `<id>_toll` (`{0}` = price) and `<id>_paid` |
+| `branch_elites` | Enemies | The boss at the end of an untrapped side passage (60%); needs the boss keys except `_rumor` |
 
 ## Adding a room event
 
@@ -179,6 +181,10 @@ The `events` and `bosses` pools also feed the map's cards, whose text keys are a
   Framework installed, a room event also needs its [customer rumor line](rumours.md) (`rumour_<area>_rooms_<pick>`).
 - **Bosses in `pools.bosses`:** Need `<id>_intro`, `<id>_rumor`, a name key (`<id>`) for the boss card title, and its
   `texts.weak` keys (`<weak>_tell`, `<weak>_hit`, `<weak>_lost`) if it uses `read_boss`.
+- **Bosses in `pools.branch_trappers` and `pools.branch_elites`:** No map card or customer rumor names them, so they
+  need the same keys minus `<id>_rumor`; a trapper leader also needs `<id>_toll` (his price, `{0}` = credits) and
+  `<id>_paid` (the seal opening). Add one with
+  `{ "target": "night_expeditions:areas.ne_annex", "add": { "pools.branch_elites": ["my_mod:my_boss"] } }`.
 
 Because these keys are constructed at run time, lint cannot verify them. After adding an event or a boss, inspect that
 area's map cards over several days to confirm all lines resolve cleanly. Encounters in `fights` have no map cards and

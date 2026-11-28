@@ -22,7 +22,7 @@ and the Foundry all have side passages (`"branch": 1` in their `vars`, `Expediti
 | Blowing the Annex bulkhead with a charge | 50% | No |
 
 - **Measured share:** with these rates, the baseline `ef-sim` rows (the 16 named-player gun-kit rows `3–9`, `12–19`,
-  `22`) see at least one offer on **12.1%** of nights on average (9% to 14% per row at `--runs 4000`; 12.3% and 10% to
+  `22`) see at least one offer on **12.4%** of nights on average (10% to 14% per row at `--runs 4000`; 12.3% and 10% to
   15% at the default 2000 runs; tally `branch_offered`, see [Testing](testing.md) and [Balance](balance.md)). Nearly all of it comes from searches and won fights: a gun-kit night has
   about three successful searches and two won fights outside the boss room.
 - **The earned sources** keep a higher rate because their own events are rare: the simulated players get a spared
@@ -59,8 +59,8 @@ A passage seals for one of two reasons, settled when the offer goes up, and the 
   prints in the Annex, copper left in view under swaying ladle chains in the Foundry.
 
 Only a passage you notice yourself (a search, a won fight) can be a lure, in a percentage the area sets
-(`branch_trappers` in its `vars`). One you were told of by someone you spared or helped, or opened with your own
-charge, never is.
+(`branch_trappers` in its `vars`: 50 in all three areas, so half of them). One you were told of by someone you spared
+or helped, or opened with your own charge, never is.
 
 ## Who waits at the end
 
@@ -69,8 +69,27 @@ charge, never is.
 | Trappers | Their leader, from the area's `branch_trappers` pool, who names a price before any fight (below) |
 | Accident or protocol | 60%: one of the area's regulars grown big in a place nobody clears (`branch_elites` pool); otherwise the night's own boss, further down than the street said |
 
-- **Empty pools:** a pool with nobody in it gives the night's own boss, and no area sets `branch_trappers` yet, so for
-  now every passage is an accident ending at the night's boss.
+Each area has one of each (`ExpeditionFramework/enemies.json`, pools in `areas.json`). None is a named character, and
+none is guarding anything: the leaders are there for your bag, the elites live there.
+
+| Area | Kind | Boss | Health / defense / attack | Damage / armor | Weak point (tool) | What it does |
+|---|---|---|---:|---|---|---|
+| Sump | Trapper leader | Wrecker chief (ranged) | 22 / 11 / 4 | 1d8 / 1 | Cut the raft's mooring line (cutter, kept) | Loses 2 turns |
+| Sump | Elite | Scav chief (ranged) | 20 / 10 / 4 | 1d6 / 0 | Throw him food (food, used up) | Loses 2 turns |
+| Annex | Trapper leader | Looter ringleader (ranged) | 28 / 12 / 6 | 1d8 / 1 | Smoke under the fire detectors drops a shutter (smoke grenade, used up) | Loses 2 turns |
+| Annex | Elite | Enforcer sergeant (melee) | 28 / 13 / 6 | 1d8 / 2; can make you bleed | Douse the overcharged baton (water, used up) | Loses 1 turn, hits weaker |
+| Foundry | Trapper leader | Scrap boss (melee) | 28 / 13 / 5 | 1d8 / 2 | Lever the chest plate off (crowbar, kept) | Armor broken, loses 1 turn |
+| Foundry | Elite | Heavy slag bot (ranged) | 30 / 13 / 5 | 2d4 / 2 | Drown its guide signal (scanner, kept) | Loses 2 turns |
+
+- **Sizes:** each is about the size of its area's night bosses; `cornered` (below) puts +1 attack and +1 defense on
+  top. A leader is no tougher than an elite: what sets him apart is the deal.
+- **Elites** fight with their regular's weapon and the regular's hit and miss lines (the scav's zip guns, the
+  enforcer's arc-baton, the slag bot's nozzle) and drop from the regular's table. The sergeant is not an enforcer to
+  the rest of the pack: walking away from him does not make him [Kade](rival.md), and beating him does not count as
+  beating an enforcer.
+- **Weak points** work as on any boss: read the boss first (`read_boss`), then use the tool once.
+- **Empty pools:** a pool with nobody in it gives the night's own boss (an extension pack can add to either, see
+  [Extending](extending.md)).
 - **A boss rumor:** with the night's own boss at the end, a boss map card means what it always does. A side-passage
   boss is nobody the street spoke of: the card was about the known way in, which you left, so the "rumor was wrong" line
   is not said, and a night that set out with a boss card says instead that this is not who it meant. No map card or
@@ -117,5 +136,5 @@ fight's retreat the room is entered again as for any boss.
 
 `ef-sim` pins a side passage via `memory.ne_sim_branch` (the first room of every night offers it) for the bot
 `delver`, a copy of the pushing player that always takes it; see [Testing](testing.md). Pushing through a passage in
-the Annex or the Foundry knocks that player out on about four nights in five, against a third to two fifths on the
-known route ([Balance](balance.md)).
+the Annex or the Foundry knocks that player out on about two nights in three to three in four, against a third to two
+fifths on the known route; it pays the trappers off on about one Annex or Foundry night in ten ([Balance](balance.md)).
