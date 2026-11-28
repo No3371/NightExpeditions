@@ -1,6 +1,6 @@
 # Keypad lockers
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (planning subagent)
 > **Parent:** 2611290021-code-entry-keypad-plan.md
 > **Source:** Direct request (relayed by orchestrator): events may ask for a numpad code shown earlier (rumour card or earlier room); the player must record or remember it; EF never shows it again or fills it in. NE example: a keypad locker whose code comes from a rumour card
