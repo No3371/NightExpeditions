@@ -4,17 +4,17 @@
 > **Author:** Claude Fable 5.2 (planning agent)
 > **Parent:** User
 > **Source:** Direct request
-> **Related Projex:** 2611290001-reroute-effect-plan.md (Expedition Framework repo; this plan Requires it) | 2611290020-branch-bosses-plan.md (fills the `branch_bosses` pools; Requires this plan) | 2611270440-ne-content-expansion-a-imagine.md ("The fork") | 2611270430-ne-content-expansion-b-imagine.md (area lore)
+> **Related Projex:** 2611290001-reroute-effect-plan.md (Expedition Framework repo; this plan Requires it) | 2611290020-branch-bosses-plan.md (fills the `branch_trappers` / `branch_elites` pools and switches trappers on; Requires this plan) | 2611270440-ne-content-expansion-a-imagine.md ("The fork") | 2611270430-ne-content-expansion-b-imagine.md (area lore)
 > **Worktree:** Yes
 
 ---
 
 ## Summary
 
-Side passages: something done in a regular room (a search find, blowing the Annex bulkhead, a spared enemy's tip, a helped stranger, a won fight) can put up a one-room offer. One kit action, "Take the side passage", takes it: lore line, the way back seals, the rest of the night is rerouted through 3+ hidden extra floors to a boss picked at that moment: 70% from the area's `branch_bosses` pool (side-passage bosses, added by 2611290020-branch-bosses-plan.md), otherwise the night's own boss. While sealed in: no Pull out, "room N / ?", enemies get a small buff, rewards are bigger. Clearing the boss room reopens the way home.
+Side passages: something done in a regular room (a search find, blowing the Annex bulkhead, a spared enemy's tip, a helped stranger, a won fight) can put up a one-room offer. One kit action, "Take the side passage", takes it: lore line, the way back seals, the rest of the night is rerouted through 3+ hidden extra floors to a boss picked at that moment. A passage has one of two seal causes, each with its own offer and take lines per area: **an accident or protocol** (the gate drops, the lockdown trips, the ladle tips: ends at an elite regular from `branch_elites` 60%, else the night's own boss) or **trappers** (a crew left the passage open as a lure and shuts it behind you: ends at their leader from `branch_trappers`, who names a price before any fight: pay credits, hand over tonight's finds, or refuse and fight). While sealed in: no Pull out, "room N / ?", enemies get a small buff, rewards are bigger. Clearing the boss room, or paying the trappers, reopens the way home. Both pools are filled by 2611290020-branch-bosses-plan.md; until then every passage is an accident ending at the night's boss.
 
 **Scope:** Night Expeditions content (`ExpeditionFramework/*.json`), `Localization/*.csv`, `sim.json`, `tools/matched.py`, `docs/`. No C# (`src/`), no Zoh story.
-**Estimated Changes:** 6 JSON files, 3 CSV files (+19 lines each), 1 Python constant, 7 doc files (1 new).
+**Estimated Changes:** 6 JSON files, 3 CSV files (+29 lines each), 1 Python constant, 7 doc files (1 new).
 
 ---
 
@@ -26,20 +26,22 @@ A night is linear and fixed at run start (`night_area` layout: `floor` × `run.f
 
 ### Success Criteria
 
-- [ ] C1 — Five sources can raise an offer (`run.branch_offer = 1` + `{area}_branch_offer` line): search success (5%), door `blow` (always), spare's tip (40% of the existing 30% tip), stranger `give`/`food` success (35%), won non-boss fight (6%). No offer when `!run.branch`, already branched, cleared, or in the final room.
+- [ ] C1 — Five sources can raise an offer (`run.branch_offer = 1` + `{area}_branch_offer` line): search success (5%), door `blow` (always), spare's tip (40% of the existing 30% tip), stranger `give`/`food` success (35%), won non-boss fight (6%). No offer when `!run.branch`, already branched, cleared, or in the final room. A passage you notice yourself (search, won fight) is a trappers' lure with the area's `branch_trappers` percent chance (`run.branch_lure = 1`, line `{area}_branch_lure` instead); one you were told about or blew open yourself (tip, stranger, door) never is.
 - [ ] C2 — Offer lasts one room: entering any room clears it.
-- [ ] C3 — Action `side_passage` shows only while an offer is up, not branched, not cleared; pressing it: confirm → ground cleared → `{area}_branch_take` → `run.branched = 1` → boss pick (70%: cast from `pools.branch_bosses` and recast role `boss`, `run.branch_new_boss = 1`; pool empty or the other 30%: the night's boss stays) → `reroute` (`floor` × `run.branch_len`, then `final`) → next room.
-- [ ] C4 — While `run.branched && !run.cleared`: `head_home` not offered. Knock-out and the boss-fight-lost `retreat` unchanged. After the boss room is cleared: `{area}_branch_out` line, `head_home` offered again.
+- [ ] C3 — Action `side_passage` shows only while an offer is up, not branched, not cleared; pressing it: confirm → ground cleared → take line by cause (`{area}_branch_trap` for a lure, else `{area}_branch_take`) → `run.branched = 1` → boss pick by cause (lure: cast from `pools.branch_trappers`, `run.branch_trap = 1`; accident: 60% cast from `pools.branch_elites`; a cast that found someone is recast onto role `boss` with `run.branch_new_boss = 1`; otherwise the night's boss stays) → `reroute` (`floor` × `run.branch_len`, then `final`) → next room.
+- [ ] C4 — While `run.branched && !run.cleared`: `head_home` not offered. Knock-out and the boss-fight-lost `retreat` unchanged. After the boss room is cleared: `{area}_branch_out` line, `head_home` offered again. After the trappers are paid (C10): `head_home` offered, `press_on` not.
 - [ ] C5 — While branched: HUD title `ne_panel_title_branched` ("N/?"), room header `ne_room_header_branched`; unbranched texts unchanged.
 - [ ] C6 — While branched: every enemy that appears gets status `cornered` (+1 attack, +1 defense); won fight gives at least 2 searches; rooms that grant searches grant 1 more; boss jackpot ×1.5 credits and 4 finds instead of 3.
-- [ ] C7 — 19 new text keys present in `en.csv`, `jp.csv`, `zh.csv`; files stay line-parallel.
+- [ ] C7 — 29 new text keys present in `en.csv`, `jp.csv`, `zh.csv`; files stay line-parallel.
 - [ ] C8 — `ef-sim run` passes with new bot `delver`, pinned rows 57–59, `side_passage` in `expect.offered`; pinned rows branch in ≥85% of runs; `tools/matched.py` exits 0 (Foundry-over-Annex KO gate still ≥ +3.0 pp).
+- [ ] C10 — Trappers' deal: on first entering the boss room of a trapped passage (`run.branch_trap`), no fight starts; event `branch_toll` offers `toll_pay` (`val.branch_toll` credits = 30% of the area's jackpot figure, when affordable), `toll_hand` (`lose_found`, when `run.found_items > 0`), `toll_fight`. Pay / hand over → `{role.boss}_paid`, `run.branch_paid = 1`, no jackpot, no clear. Fight → the normal boss fight and the branched jackpot. A lost fight's retreat does not bring the offer back.
 - [ ] C9 — Docs: new `docs/side-passages.md`; `README` index, `rules.md`, `testing.md`, `balance.md` (re-measured), `extending.md`, `set-pieces.md` updated.
 
 ### Out of Scope
 
 - Expedition Framework changes (2611290001-reroute-effect-plan.md).
-- Branch-only rooms and events (D6). The side-passage bosses themselves — enemy definitions, texts, pool entries: 2611290020-branch-bosses-plan.md. This plan ships the pick with empty pools.
+- Branch-only rooms and events (D6). The side-passage bosses themselves — enemy definitions, texts (incl. each trapper leader's `_toll` / `_paid` lines), pool entries, the areas' `branch_trappers` percent, the sim bot's toll rules: 2611290020-branch-bosses-plan.md. This plan ships the pick and the deal with empty pools and trappers off.
+- Handing over only a share of the found items: no effect removes part of the finds (`lose_found` is all of them, `take_back` one ground item, `lose_items` hits the kit you brought). The deal's two prices are the cash part or the goods part of the haul (Decision D8).
 - Peddler as an offer source (its tip-off branch has its own `peddler_friendly` state; add when wanted).
 - Sounds for the seal; night-log / ledger / reputation lines for branched nights.
 - `src/SelfTest.cs`, Zoh story, workshop pages, version bump / release.
@@ -72,7 +74,7 @@ A night is linear and fixed at run start (`night_area` layout: `floor` × `run.f
 |---|---|---|
 | Map-card rooms (`schedule intel rooms`, `kit.json:160`) and city cards (`:169-172`) | depths 1..rooms−1, fixed at run start | Kept (EF keeps the schedule). A card due at a depth not yet reached fires on the branch floor of that depth: `enter_floor` checks `scheduled(run.depth)`. Card promise holds. |
 | Spare's tip / stranger `hear_out` | `run.depth + 1 == run.rooms` → boss name; else schedule at depth+1 | Correct: `run.rooms` is the new total, so the boss tip comes only on the true last floor and names `role.boss` as recast (the boss actually waiting); room tips schedule onto branch floors. A boss tip heard before taking the passage names the night's boss and goes stale with the route. |
-| Boss rumour card (`intel boss`, roles `rumored` / `boss`, `run.rumor_wrong`) | cast at run start | Night's boss kept (30% / empty pool): card and `ne_rumor_wrong` behave as on any night. Side-passage boss (70%): the card's boss is never met — the card spoke of the known route, which the player left; `ne_rumor_wrong` is suppressed and `ne_branch_boss_unknown` is said instead when a card was held. |
+| Boss rumour card (`intel boss`, roles `rumored` / `boss`, `run.rumor_wrong`) | cast at run start | Night's boss kept (accident, 40% / empty pool): card and `ne_rumor_wrong` behave as on any night. Side-passage boss (trapper leader or elite): the card's boss is never met — the card spoke of the known route, which the player left; `ne_rumor_wrong` is suppressed and `ne_branch_boss_unknown` is said instead when a card was held. |
 | `press_on` label `ne_action_final` | `run.depth + 1 == run.rooms` | Still correct; shows only on the last branch floor (the one deliberate reveal of the hidden length). |
 | Sump `set_at` | layout time only | A set-piece slot still ahead is discarded with the rest; one already entered stays history. A branched Sump night taken before `set_at` has no set piece. `sump_ledge`'s `run.depth < run.floors` only runs on original floors. |
 | `val.haul` `max(0, run.depth - 1) * 25` | depth | Keeps growing: depth 7 → 150 (credits ×2.5, tier bump certain, capped `ne_tier2`). This is the main "deeper pays more". |
@@ -85,13 +87,13 @@ A night is linear and fixed at run start (`night_area` layout: `floor` × `run.f
 
 | File | Role | Change Summary |
 |------|------|----------------|
-| `ExpeditionFramework/rules.json` | shared values/effects/statuses | `val.branch_open`; effects `branch_offer`, `branch_out`; `enter_room`, `enter_floor`, `enter_final`, `floor_tail`, `spare`; status `cornered` |
-| `ExpeditionFramework/kit.json` | kit `night` | action `side_passage`; `head_home.when`; search offer; `appeared` hook; pin reset |
-| `ExpeditionFramework/areas.json` | areas | `"branch": 1` in the three areas' `vars`; empty `branch_bosses` pools; HUD title case |
+| `ExpeditionFramework/rules.json` | shared values/effects/statuses | `val.branch_open`, `val.branch_toll`; effects `branch_offer`, `branch_out`, `branch_bought`; `enter_room`, `enter_floor`, `enter_final` (toll case), `floor_tail`, `spare`; status `cornered` |
+| `ExpeditionFramework/kit.json` | kit `night` | action `side_passage`; `head_home.when`; `press_on.when`; search offer; `appeared` hook; pin reset |
+| `ExpeditionFramework/areas.json` | areas | `"branch": 1` in the three areas' `vars`; empty `branch_trappers` and `branch_elites` pools; HUD title case |
 | `ExpeditionFramework/combat.json` | `combat_end` | fight-won offer, branched searches, jackpot, `branch_out` |
-| `ExpeditionFramework/events.json` | events | `door.blow`, `stranger.give`/`food`, `boss_away.search` |
-| `Localization/en.csv`, `jp.csv`, `zh.csv` | text | 19 keys each, appended |
-| `sim.json` | ef-sim | bot `delver`, rows 57–59, tally `branched`, offered `side_passage` |
+| `ExpeditionFramework/events.json` | events | `door.blow`, `stranger.give`/`food`, `boss_away.search`; new event `branch_toll` |
+| `Localization/en.csv`, `jp.csv`, `zh.csv` | text | 29 keys each, appended |
+| `sim.json` | ef-sim | bot `delver`, rows 57–59, tally `branched`, `branch_new_boss`, `branch_trap`, `branch_paid`, offered `side_passage` |
 | `tools/matched.py` | matched check | `EXCLUDED = {58: ...}` |
 | `docs/side-passages.md` (new), `docs/README.md`, `rules.md`, `testing.md`, `balance.md`, `extending.md`, `set-pieces.md` | docs | see Step 5 |
 
@@ -117,6 +119,9 @@ A night is linear and fixed at run start (`night_area` layout: `floor` × `run.f
 - A4 — A `confirm` without `when` always asks (verified in EF: `i.Confirm.When == null ||` in `ExpeditionRun.cs:988`); sim bots pass confirms (as `press_on` with ground items already does).
 - A5 — Lint accepts `run.branch` read in areas that never set it (reads 0), and a `memory.ne_sim_branch` that content only ever writes 0 to.
 - A6 — CSV text with commas needs no quoting in these files (existing event lines such as `ne_event_door_intro` are unquoted); follow the neighbouring lines' convention exactly if the loader says otherwise.
+- A8 — An event's `text` is a line like any other, so `{ "text": "{role.boss}_toll", "args": [...] }` resolves the way `{role.boss}_intro` does in `say` (Expedition Framework `docs/rooms-events.md`: "`text` | A line logged when the event starts").
+- A9 — `run.found_items` counts what was found this run and `lose_found` removes exactly those (Expedition Framework `docs/items.md`, `docs/expressions.md`); credits found are not touched by it.
+- A10 — A role never cast reads `max_hp` 0 (as `role.guard.max_hp > 0` relies on in `enter_final`).
 - A7 — On base, `ef-sim run <ne-root>` and `tools/matched.py` pass (baseline for C8).
 
 ### Impact Analysis
@@ -131,19 +136,28 @@ A night is linear and fixed at run start (`night_area` layout: `floor` × `run.f
 
 ### Overview
 
-Run vars: `run.branch` (area var, 1 = this area has side passages) | `run.branch_offer` (offer up, this room) | `run.branched` | `run.branch_len` (hidden floors rolled on taking) | `run.at_final` (in the boss room) | `run.branch_new_boss` (the passage ends at a side-passage boss, not the night's). Role `branch_boss` (the pick; copied onto `boss`). Sim pin: `memory.ne_sim_branch`.
+Run vars: `run.branch` (area var, 1 = this area has side passages) | `run.branch_offer` (offer up, this room) | `run.branched` | `run.branch_len` (hidden floors rolled on taking) | `run.at_final` (in the boss room) | `run.branch_new_boss` (the passage ends at a side-passage boss, not the night's) | `run.branch_trappers` (area var, percent: how often a noticed passage is a lure; unset = never) | `run.branch_lure` (the offer in this room is a lure; cleared with the offer) | `run.branch_trap` (the passage taken was one and its crew's leader waits at the end) | `run.branch_tolled` (the leader has named the price once) | `run.branch_paid` (the price was paid: the way home is open, the room is not cleared). Role `branch_boss` (the pick; copied onto `boss`). Sim pin: `memory.ne_sim_branch`.
 
 Order: texts first (so each later step can lint without missing keys), then rules → kit/areas → combat/events → sim/docs.
 
 Branch shape (Decision D1): `max(2, run.floors - run.depth) + dice(1, 2)` plain floors, then the area's own `final` room. Always 1–2 floors longer than what was left, never fewer than 3.
 
-Who waits there (Decision D1, revised): picked when the passage is taken. `dice(1, 100) <= 70` → `cast` role `branch_boss` from the area pool `branch_bosses`; if that cast found someone, `cast` `boss` from role `branch_boss` (the same recast `run_start` does from `rumored`, `kit.json:152`) and set `run.branch_new_boss`. Otherwise role `boss` is left alone: the night's own boss, pushed further down. An empty pool casts nobody (Expedition Framework `cast`: no candidate → role cleared), so until 2611290020-branch-bosses-plan.md fills the pools every passage ends at the night's boss. `enter_final`, `boss_appears`, `ledger_boss`, tips and the jackpot all read role `boss`, so they follow the recast without change.
+Why it seals (Decision D1b): decided when the offer goes up, because the offer line already differs. A passage the player notices unprompted (search, won fight; also the sim pin) is a trappers' lure with `run.branch_trappers` percent chance; a passage the player was told of by someone they spared or helped, or opened with their own charge, is never one. The lure line carries a tell (a lamp left burning, boot prints, a crate left in view), so taking it is an informed risk, not a coin flip behind the screen.
+
+Who waits there (Decision D1, revised twice): picked when the passage is taken, from the pool the cause names.
+
+| Cause | Offer / take lines | End of the passage |
+|---|---|---|
+| Trappers (`run.branch_lure`) | `{area}_branch_lure` / `{area}_branch_trap` | their leader, `cast` from `pools.branch_trappers`; `run.branch_trap = 1`; the deal (C10) before any fight |
+| Accident / protocol | `{area}_branch_offer` / `{area}_branch_take` | `dice(1, 100) <= 60` → an elite regular, `cast` from `pools.branch_elites`; else the night's own boss, pushed further down |
+
+In both rows the cast lands on role `branch_boss`; if it found someone, `cast` `boss` from role `branch_boss` (the same recast `run_start` does from `rumored`, `kit.json:152`) and set `run.branch_new_boss`. An empty pool casts nobody (Expedition Framework `cast`: no candidate → role cleared), and `run.branch_trappers` is unset, so until 2611290020-branch-bosses-plan.md lands every passage is an accident ending at the night's boss. `enter_final`, `boss_appears`, `ledger_boss`, tips and the jackpot all read role `boss`, so they follow the recast without change.
 
 ### Step 1: Texts
 
 Do-Projex: Encouraged
 
-**Objective:** 19 keys × 3 languages, appended in the same order to each file (keeps the files line-parallel).
+**Objective:** 29 keys × 3 languages, appended in the same order to each file (keeps the files line-parallel).
 **Confidence:** High
 **Depends on:** None
 
@@ -172,6 +186,16 @@ ne_foundry_branch_offer,Off to one side a casting gallery runs into the heat wit
 ne_foundry_branch_take,You're a dozen steps in when a ladle tips somewhere above. The pour fills the corridor behind you: white then orange then a wall. The only way is on.
 ne_foundry_branch_out,A freight lift waits behind the last room with its call button still lit. It goes up.
 ne_branch_boss_unknown,Whatever the street told you about this place, it wasn't about this.
+ne_sump_branch_lure,You notice a side culvert with its sluice gate cranked half up. The chain is freshly greased and somebody has left a lantern burning a little way in.
+ne_sump_branch_trap,You duck under. Up in the dark somebody kicks a pawl loose and the gate comes down behind you. A laugh carries along the pipe and the water starts climbing the steps.
+ne_annex_branch_lure,A service bulkhead stands propped open with a supply crate and its status light blinks amber. The dust in front of it is full of boot prints coming and going.
+ne_annex_branch_trap,You step through. Behind you somebody drags the crate clear and a spliced panel spits sparks. LOCKDOWN says the calm recorded voice on somebody else's cue and the bulkheads slam in sequence.
+ne_foundry_branch_lure,Off to one side a casting gallery runs into the heat. A crate of copper offcuts sits in plain view a dozen steps in and the ladle chains overhead are swaying though nothing is running.
+ne_foundry_branch_trap,You're a dozen steps in when somebody on the gantry whistles and the ladle tips. The pour fills the corridor behind you. Up there someone is already counting what you carry.
+ne_action_toll_pay,Pay what they ask
+ne_action_toll_hand,Hand over tonight's finds
+ne_action_toll_hand_info,All {0} item(s) you found tonight. Your credits and your own kit stay with you
+ne_action_toll_fight,Keep it all and fight
 ```
 
 `jp.csv`
@@ -195,6 +219,16 @@ ne_foundry_branch_offer,脇へ延びる鋳込み場の通路が熱気の奥へ�
 ne_foundry_branch_take,十歩ほど進んだところで、頭上のどこかで取鍋が傾いた。流れ出た湯が背後の通路を埋め、白から橙へ、そして壁になった。進むしかない。
 ne_foundry_branch_out,最後の部屋の裏で貨物リフトが待っていた。呼び出しボタンはまだ光っている。行き先は上だ。
 ne_branch_boss_unknown,街で聞いた噂は、この先のことなど何ひとつ語っていなかった。
+ne_sump_branch_lure,脇の暗渠に気づいた。水門が半分まで巻き上げてある。鎖には新しい油が差してあり、少し奥には誰かが灯したランタンが置かれている。
+ne_sump_branch_trap,水門をくぐった。頭上の闇で誰かが歯止めを蹴り外し、背後で門が落ちる。管の奥から笑い声が響き、水が階段を這い上がってくる。
+ne_annex_branch_lure,整備用の隔壁が補給箱を噛ませて開けたままにしてある。状態ランプは橙色に点滅中だ。手前の埃には、行き来する靴跡がいくつも残っている。
+ne_annex_branch_trap,足を踏み入れた。背後で誰かが箱を引き抜き、継ぎ足された制御盤が火花を散らす。誰かの合図で、落ち着いた録音音声が「ロックダウン」と告げ、隔壁が次々と閉まっていく。
+ne_foundry_branch_lure,脇へ延びる鋳込み場の通路が熱気の奥へ続いている。十歩ほど先の目につく場所に銅の端材の箱が置かれ、何も動いていないのに頭上の取鍋の鎖が揺れている。
+ne_foundry_branch_trap,十歩ほど進んだところで、通路上の足場から誰かが口笛を吹き、取鍋が傾いた。流れ出た湯が背後の通路を埋める。上では誰かが、もうこちらの荷を値踏みしている。
+ne_action_toll_pay,言い値を払う
+ne_action_toll_hand,今夜の拾い物を渡す
+ne_action_toll_hand_info,今夜見つけた {0} 個の品物すべて。クレジットと自前の装備は手元に残る
+ne_action_toll_fight,何も渡さず戦う
 ```
 
 `zh.csv`
@@ -218,9 +252,21 @@ ne_foundry_branch_offer,一旁有条浇铸廊道伸进热浪深处，警示灯�
 ne_foundry_branch_take,你才走出十来步，头顶某处的钢水包就倾了下来。铁水灌满了身后的走廊，由白转橙，最后凝成一堵墙。只能往前走。
 ne_foundry_branch_out,最后一间屋子后面停着一部货运升降机，呼叫按钮还亮着。它是往上走的。
 ne_branch_boss_unknown,街上那些传闻，说的都不是这里的事。
+ne_sump_branch_lure,你注意到旁边有条暗渠，闸门被摇到半高。链条刚上过油，往里不远处还有人留了一盏点着的提灯。
+ne_sump_branch_trap,你弯腰钻了过去。头顶的暗处有人一脚踢开了棘爪，闸门在你身后落下。管道里传来一阵笑声，水开始漫上台阶。
+ne_annex_branch_lure,一道检修隔离门被一只补给箱卡着敞开，状态灯闪着琥珀色。门前的积灰上满是来来回回的靴印。
+ne_annex_branch_trap,你跨了进去。身后有人把箱子拖开，一块私接的面板迸出火花。那个平静的录音应着别人的信号播报：封锁程序启动。隔离门一道接一道砸下。
+ne_foundry_branch_lure,一旁有条浇铸廊道伸进热浪深处。十来步开外显眼的地方摆着一箱铜边角料，明明什么都没开动，头顶钢水包的吊链却在晃。
+ne_foundry_branch_trap,你才走出十来步，栈桥上有人吹了声口哨，钢水包倾了下来。铁水灌满了身后的走廊。上面已经有人在掂量你身上带了多少东西。
+ne_action_toll_pay,照价付钱
+ne_action_toll_hand,交出今晚找到的东西
+ne_action_toll_hand_info,今晚找到的 {0} 件物品全部交出。信用点和你自带的装备留在身上
+ne_action_toll_fight,一样不给，动手
 ```
 
-**Rationale:** Lore per area as agreed: Annex — lockdown seals the bulkheads (Lockdown Unit / keycard bulkhead lore); Sump — sluice gate drops, water rises; Foundry — a pour fills the corridor. Offer lines are source-neutral (they follow a search, a tip, a blast or a fight alike). `_out` lines explain why Pull out returns. Appending avoids renumbering 971 parallel lines.
+**Rationale:** Lore per area as agreed: Annex — lockdown seals the bulkheads (Lockdown Unit / keycard bulkhead lore); Sump — sluice gate drops, water rises; Foundry — a pour fills the corridor. Offer lines are source-neutral (they follow a search, a tip, a blast or a fight alike). `_out` lines explain why Pull out returns and serve both causes (the gate winch, the lockdown board and the lift are there whoever dropped the seal). Appending avoids renumbering 971 parallel lines.
+
+Two intros per area, by seal cause: `_branch_offer` / `_branch_take` are the accident or protocol (nobody did this to you: the gate, the lockdown, the ladle); `_branch_lure` / `_branch_trap` are the trappers (Sump wreckers at the gate pawl, Annex looters on a spliced lockdown panel, Foundry scrappers on the gantry). Each take line is also the seal line: the take is the seal. Every lure line shows the same place as its accident twin plus one sign of people (greased chain and a lantern; a propping crate and boot prints; bait left in view and swaying chains), so a player who has read both can tell them apart. More intros per cause can be added later with `variants` on the two `say` cases without new plumbing. The toll actions reuse `ne_action_bribe_info` ("{0} cr") for the price. The leader's demand and the line for a paid toll are boss texts (`<id>_toll`, `<id>_paid`), written with each leader in 2611290020-branch-bosses-plan.md.
 
 **Verification:** V1.
 
@@ -246,18 +292,37 @@ Verify-Projex: Encouraged
 // cleared nor the room you are in. The boss room is ruled out because after a lost boss fight the retreat puts that
 // room ahead again, and a reroute from there would lay a second boss room over the one you are standing in.
 "branch_open": "run.branch && !run.branched && !run.cleared && !run.at_final",
+// What a trappers' leader asks to raise the seal again: three tenths of the area's jackpot figure. Less than the
+// room pays if you win it, more than any bribe on the way down.
+"branch_toll": "run.jackpot * 3 / 10",
 ```
 
 2. `effects` — add after `floor_tail`:
 ```jsonc
 // Puts the side passage up for this room. percent 100 draws no die; a lower one draws only when a passage can be
 // offered at all, so an area without side passages and a night already branched roll exactly as before.
-"branch_offer": { "params": { "percent": 100 }, "do": [
+// A passage seals behind you for one of two reasons, settled here because the line already differs. lure 1 (a
+// passage you noticed yourself) makes it a trappers' lure run.branch_trappers times in a hundred: a crew keeps it
+// open and shuts it on whoever walks in. lure 0 (someone you spared or helped told you of it, or your own charge
+// opened it) never is. Otherwise the place itself does the sealing. An area that sets no branch_trappers draws no
+// die for it and has no trappers.
+"branch_offer": { "params": { "percent": 100, "lure": 1 }, "do": [
   { "if": { "when": "val.branch_open && !run.branch_offer && (arg.percent >= 100 || dice(1, 100) <= arg.percent)", "then": [
     { "set": { "var": "run.branch_offer", "value": 1 } },
-    { "say": { "text": "{area}_branch_offer", "tone": "hint" } }
+    { "set": { "var": "run.branch_lure", "value": "arg.lure && run.branch_trappers > 0 && dice(1, 100) <= run.branch_trappers" } },
+    { "say": { "cases": [
+      { "when": "run.branch_lure", "text": "{area}_branch_lure" },
+      { "text": "{area}_branch_offer" }
+    ], "tone": "hint" } }
   ] } }
 ] },
+// The trappers got their price (the branch_toll event, events.json): they raise the seal. The way home opens
+// (head_home, kit.json) but the room is not cleared: no jackpot, no search, nothing booked for the area.
+"branch_bought": [
+  { "win_cue": {} },
+  { "say": { "text": "{role.boss}_paid", "tone": "good" } },
+  { "set": { "var": "run.branch_paid", "value": 1 } }
+],
 // The boss room is dealt with on a branched night: the way home opens again (head_home, kit.json).
 "branch_out": [
   { "if": { "when": "run.branched", "then": [ { "say": { "text": "{area}_branch_out", "tone": "good" } } ] } }
@@ -274,6 +339,7 @@ Verify-Projex: Encouraged
 { "set": { "var": "run.claimant", "value": 0 } },
 // A side passage is offered for one room: walking on without taking it leaves it behind.
 { "set": { "var": "run.branch_offer", "value": 0 } },
+{ "set": { "var": "run.branch_lure", "value": 0 } },
 // Past a side passage nobody knows how far it goes, so the header counts rooms without a total.
 { "say": { "cases": [
   { "when": "run.branched", "text": "ne_room_header_branched", "args": ["run.depth"] },
@@ -289,6 +355,19 @@ Verify-Projex: Encouraged
 ```
 
 5. `enter_final` — after `{ "enter_room": {} }`: `{ "set": { "var": "run.at_final", "value": 1 } },`
+
+5b. `enter_final` — new first case of its `cond` (before `run.alarm >= 8`):
+```jsonc
+// The end of a trapped side passage: the crew that shut you in is waiting, and before anything else its leader
+// names a price (the branch_toll event). Alarm does not matter here: they knew you were coming. Once only: after a
+// lost fight's retreat the room is entered again and the cases below run as for any boss.
+{ "when": "run.branch_trap && !run.branch_tolled", "do": [
+  { "set": { "var": "run.branch_tolled", "value": 1 } },
+  { "set": { "var": "run.boss_fight", "value": 0 } },
+  { "boss_appears": {} },
+  { "event": "branch_toll" }
+] },
+```
 
 6. `floor_tail` — append a second entry:
 ```jsonc
@@ -307,7 +386,7 @@ Verify-Projex: Encouraged
 // After:
 { "cond": [
   // Four tips in ten are about a way in nobody uses, while one can be offered; the rest are as before.
-  { "when": "val.branch_open && !run.branch_offer && dice(1, 100) <= 40", "do": [ { "branch_offer": {} } ] },
+  { "when": "val.branch_open && !run.branch_offer && dice(1, 100) <= 40", "do": [ { "branch_offer": { "lure": 0 } } ] },
   { "when": "run.depth + 1 == run.rooms", "do": [ ...boss tip... ] },
 ```
 
@@ -330,7 +409,7 @@ Verify-Projex: Encouraged
 { "if": { "when": "run.branch_new_boss && intel(boss) > 0", "then": [ { "say": { "text": "ne_branch_boss_unknown", "tone": "hint" } } ] } },
 ```
 
-**Rationale:** One effect owns eligibility and the line, so sources stay one-liners and cannot disagree. Dice sit behind `val.branch_open` so non-branch areas (extension packs) keep their streams. `+1/+1` is the smallest step both stats have; `hp` is not buffed (a status cannot raise `max_hp`, set when the enemy is made).
+**Rationale:** One effect owns eligibility, the seal cause and the line, so sources stay one-liners and cannot disagree. The spare's tip passes `lure: 0`: someone you let live does not walk you into a crew. `boss_fight` is set 0 for the toll as `boss_away` does, so nothing treats the standing-off as a fight. Dice sit behind `val.branch_open` so non-branch areas (extension packs) keep their streams. `+1/+1` is the smallest step both stats have; `hp` is not buffed (a status cannot raise `max_hp`, set when the enemy is made).
 
 **Verification:** V2 (lint), then V4 after Step 4.
 
@@ -354,11 +433,13 @@ Verify-Projex: Encouraged
 ```jsonc
 // The side passage, while one is offered in this room (branch_offer, rules.json). Taking it seals the way back
 // until the boss room is dealt with (head_home below) and replaces the floors ahead with a longer stretch nobody
-// has mapped: always one or two floors more than were left, never fewer than three, then a boss room. Seven times
-// in ten whoever waits there is one of the area's side-passage bosses (pools.branch_bosses, areas.json), whom no
-// map card or customer ever names; otherwise, and always in an area whose pool is empty, it is the night's own boss,
-// further down than the street said. The pick is cast onto the boss role, which is all the boss room, the tips and
-// the ledger read. Map-card rooms keep their depths and turn up on the new floors. The length is rolled here and never shown (the HUD and the room
+// has mapped: always one or two floors more than were left, never fewer than three, then a boss room. Who waits
+// there follows from why the passage sealed (branch_offer, rules.json). A lure ends at the leader of the crew that
+// shut it (pools.branch_trappers, areas.json), who will take a price to open it again (enter_final). Otherwise six
+// times in ten it is one of the area's regulars grown big in a place nobody clears (pools.branch_elites), and the
+// rest of the time, and always when a pool is empty, the night's own boss, further down than the street said. No
+// map card or customer names anyone from the two pools. The pick is cast onto the boss role, which is all the boss
+// room, the tips and the ledger read. Map-card rooms keep their depths and turn up on the new floors. The length is rolled here and never shown (the HUD and the room
 // header count without a total while run.branched).
 {
   "id": "side_passage",
@@ -380,16 +461,23 @@ Verify-Projex: Encouraged
   "do": [
     { "clear_ground": {} },
     { "if": { "when": "run.cleared_ground > 0", "then": [ { "say": { "text": "ne_left_behind", "args": ["run.cleared_ground"] } } ] } },
-    { "say": { "text": "{area}_branch_take", "tone": "bad" } },
+    { "say": { "cases": [
+      { "when": "run.branch_lure", "text": "{area}_branch_trap" },
+      { "text": "{area}_branch_take" }
+    ], "tone": "bad" } },
     { "set": { "var": "run.branch_offer", "value": 0 } },
     { "set": { "var": "run.branched", "value": 1 } },
     { "set": { "var": "run.branch_len", "value": "max(2, run.floors - run.depth) + dice(1, 2)" } },
-    { "if": { "when": "dice(1, 100) <= 70", "then": [
-      { "cast": { "as": "branch_boss", "pool": "branch_bosses" } },
-      { "if": { "when": "role.branch_boss.max_hp > 0", "then": [
-        { "cast": { "as": "boss", "role": "branch_boss" } },
-        { "set": { "var": "run.branch_new_boss", "value": 1 } }
-      ] } }
+    { "cond": [
+      { "when": "run.branch_lure", "do": [
+        { "cast": { "as": "branch_boss", "pool": "branch_trappers" } },
+        { "set": { "var": "run.branch_trap", "value": "role.branch_boss.max_hp > 0" } }
+      ] },
+      { "when": "dice(1, 100) <= 60", "do": [ { "cast": { "as": "branch_boss", "pool": "branch_elites" } } ] }
+    ] },
+    { "if": { "when": "role.branch_boss.max_hp > 0", "then": [
+      { "cast": { "as": "boss", "role": "branch_boss" } },
+      { "set": { "var": "run.branch_new_boss", "value": 1 } }
     ] } },
     { "reroute": { "layout": [
       { "room": "floor", "count": "run.branch_len", "unique": false },
@@ -403,9 +491,12 @@ Verify-Projex: Encouraged
 2. `head_home` — add after `"group": "move",`:
 ```jsonc
 // No way home from past a side passage until the boss room is dealt with. A knock-out still ends the night, and a
-// lost boss fight still backs out of the room (combat_end): neither goes through here.
-"when": "!run.branched || run.cleared",
+// lost boss fight still backs out of the room (combat_end): neither goes through here. Trappers who were paid
+// open it too (branch_bought, rules.json).
+"when": "!run.branched || run.cleared || run.branch_paid",
 ```
+
+2b. `press_on` — `"when": "!run.cleared"` → `"when": "!run.cleared && !run.branch_paid"`, with a comment: a paid toll leaves you in the last room with it uncleared, and there is nothing past it.
 
 3. `search` check `success` — append as last entry: `{ "branch_offer": { "percent": 5 } }`
 
@@ -427,7 +518,7 @@ Verify-Projex: Encouraged
 
 6. `vars` of `ne_sump`, `ne_annex`, `ne_foundry`: add `"branch": 1`. Template `night_area` gets none (an area extending it has no side passages unless it sets `branch` and adds its three `{area}_branch_*` texts).
 
-6b. `pools` of `ne_sump`, `ne_annex`, `ne_foundry`: add `"branch_bosses": []` with a comment: who can wait at the end of a side passage in place of the night's boss (the `side_passage` action, `kit.json`); empty means always the night's boss. Not read by any intel slot, so its members get no map card.
+6b. `pools` of `ne_sump`, `ne_annex`, `ne_foundry`: add `"branch_trappers": []` and `"branch_elites": []` with a comment: who can wait at the end of a side passage in place of the night's boss (the `side_passage` action, `kit.json`): the leader of the crew that shut it, or one of the area's regulars grown big; empty means the night's boss. Not read by any intel slot, so their members get no map card. No area sets `branch_trappers` in `vars` here: with no leader to cast, a lure would promise a crew that is not there.
 
 7. HUD title:
 ```jsonc
@@ -443,7 +534,7 @@ Verify-Projex: Encouraged
 
 8. Sump layout comment (`areas.json:251-253`): add one sentence — a side passage taken before the set-piece floor replaces it with the rest of the way, so that night has none.
 
-**Rationale:** Group `explore`, right under Push deeper: it is the alternative to pressing on, and offer + take + press sit together (Decisions D4). Confirm always: the one irreversible button in the pack. `branch_len` uses `run.floors - run.depth` (floors left before the boss) so the passage is always the longer way.
+**Rationale:** The cause is read from `run.branch_lure` before `next_room` clears it (`enter_room`); `run.branch_trap` is what outlives the room, and is 1 only if a leader was actually cast, so a lure with an empty pool degrades to the night's boss without a toll. Group `explore`, right under Push deeper: it is the alternative to pressing on, and offer + take + press sit together (Decisions D4). Confirm always: the one irreversible button in the pack. `branch_len` uses `run.floors - run.depth` (floors left before the boss) so the passage is always the longer way.
 
 **Verification:** V2, V3; V4–V6 after Step 5.
 
@@ -494,11 +585,52 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 
 **Changes (`events.json`):**
 
-- `door` → `blow` `do`: append `{ "branch_offer": {} }` after the `run.next_hot` set (the blast opens more than the door; no die).
-- `stranger` → `give` and `food` check `success`: append `{ "branch_offer": { "percent": 35 } }`.
+- `door` → `blow` `do`: append `{ "branch_offer": { "lure": 0 } }` after the `run.next_hot` set (the blast opens more than the door; no die; a hole you made yourself is nobody's lure).
+- `stranger` → `give` and `food` check `success`: append `{ "branch_offer": { "percent": 35, "lure": 0 } }` (someone you helped does not sell you to a crew).
 - `boss_away` → `search` `do`: `{ "set": { "var": "run.searches", "value": "run.branched ? 3 : 2" } }` and append `{ "branch_out": {} }`.
+- New event `branch_toll`, after `boss_away`:
+```jsonc
+// The end of a trapped side passage (enter_final, rules.json). The crew that shut you in wants what you carry and
+// would rather be handed it than fight for it, so their leader names a price: credits, or everything you found
+// tonight. Either one opens the seal for certain (no die: a crew that cheated would stop being paid) and ends the
+// night's business in this room: no jackpot, no clear. Refusing is the boss fight, and winning it pays as any
+// side-passage boss room does. Paying books a debt in the ledger like any deal struck; the credits also count as
+// paid toward black-market standing like a bribe, the goods do not.
+"branch_toll": {
+  "text": { "text": "{role.boss}_toll", "args": ["val.branch_toll"] },
+  "choices": [
+    {
+      "id": "toll_pay", "label": "ne_action_toll_pay", "info": [ { "text": "ne_action_bribe_info", "args": [ "val.branch_toll" ] } ], "group": "tactics",
+      "when": "run.credits >= val.branch_toll",
+      "do": [
+        { "credits": "-val.branch_toll" },
+        { "add": { "var": "run.ledger_debts", "value": 1 } },
+        { "add": { "var": "run.rep_paid", "value": 1 } },
+        { "branch_bought": {} }
+      ]
+    },
+    {
+      "id": "toll_hand", "label": "ne_action_toll_hand", "info": [ { "text": "ne_action_toll_hand_info", "args": [ "run.found_items" ], "tone": "bad" } ], "group": "tactics",
+      "when": "run.found_items > 0",
+      "do": [
+        { "lose_found": {} },
+        { "add": { "var": "run.ledger_debts", "value": 1 } },
+        { "branch_bought": {} }
+      ]
+    },
+    {
+      "id": "toll_fight", "label": "ne_action_toll_fight", "group": "attack",
+      "do": [
+        { "set": { "var": "run.boss_fight", "value": 1 } },
+        { "muster": { "role": "boss" } },
+        { "fight_now": {} }
+      ]
+    }
+  ]
+},
+```
 
-**Rationale:** Sources named in the agreed design; each is one line through `branch_offer`. Jackpot integer math: `/ 100` before `* 3 / 2` keeps the unbranched result identical to today (`* 2 / 2`).
+**Rationale:** Sources named in the agreed design; each is one line through `branch_offer`. The toll is shaped like `boss_away` (an event in the boss room with `boss_fight` 0, one choice of which musters the boss) and priced like the standoff `bribe` (credits, `ledger_debts`, `rep_paid`), so it adds no new idiom. Three exits that cost different things make it a choice: credits (keep the goods), the goods (keep the credits), or neither and the fight with the ×1.5 jackpot behind it. With neither credits nor finds only the fight is offered: a crew has no use for someone with nothing. Jackpot integer math: `/ 100` before `* 3 / 2` keeps the unbranched result identical to today (`* 2 / 2`).
 
 **Verification:** V2, V4.
 
@@ -523,19 +655,19 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 { "area": "ne_annex", "kit": "smg-5med", "bot": "delver", "runs": 2000, "seed": 2032, "memory": { "start": { "ne_sim_branch": 1 } } },
 { "area": "ne_foundry", "kit": "smg-5med", "bot": "delver", "runs": 2000, "seed": 2033, "memory": { "start": { "ne_sim_branch": 1 } } }
 ```
-3. `tally`: append `"branched"`, `"branch_new_boss"`.
+3. `tally`: append `"branched"`, `"branch_new_boss"`, `"branch_trap"`, `"branch_paid"` (the last two read 0 until 2611290020-branch-bosses-plan.md turns trappers on; that plan also gives `delver` its toll rules and adds the three toll ids to `expect.offered`, which would fail here where they can never be offered).
 4. `expect.offered`: append `"side_passage"`.
 
 **Changes (`tools/matched.py`):** `EXCLUDED = {58: "pinned side passage night (memory.ne_sim_branch): a coverage row, not a balance row"}`; fix the trailing comment on that line accordingly.
 
 **Changes (docs):**
 
-- `docs/side-passages.md` (new; spoiler note like `set-pieces.md`): what raises an offer and how often (table of the five sources); one room only; what taking it does (sealed until the boss room is dealt with; length hidden: 1–2 floors more than were left, at least 3; same boss); who waits at the end (70% a side-passage boss when the area has one, else the night's own; what a boss rumour means then); what changes inside (`cornered` +1/+1, searches, haul keeps growing with depth, jackpot ×1.5 and a fourth find); what carries over (map-card rooms keep their depth, tips, blown-door crowd, Sump set piece lost if not yet reached); per-area lore one-liners; `ef-sim` pin.
+- `docs/side-passages.md` (new; spoiler note like `set-pieces.md`): what raises an offer and how often (table of the five sources); one room only; what taking it does (sealed until the boss room is dealt with or the trappers are paid; length hidden: 1–2 floors more than were left, at least 3); why a passage seals (accident or protocol, or trappers; which sources can be a lure and the tell in the lure line); who waits at the end by cause (trappers: their leader and the deal — price, what each choice costs and gives; accident: 60% an elite regular when the area has one, else the night's own; what a boss rumour means then); what changes inside (`cornered` +1/+1, searches, haul keeps growing with depth, jackpot ×1.5 and a fourth find); what carries over (map-card rooms keep their depth, tips, blown-door crowd, Sump set piece lost if not yet reached); per-area lore one-liners; `ef-sim` pin.
 - `docs/README.md`: index row for the new page.
-- `docs/rules.md` § Setting out and coming home: Heading home — not offered past a side passage until the boss room is dealt with; Boss jackpot — 75%–150% and four finds past a side passage.
+- `docs/rules.md` § Setting out and coming home: Heading home — not offered past a side passage until the boss room is dealt with or the trappers are paid; Boss jackpot — 75%–150% and four finds past a side passage.
 - `docs/set-pieces.md` § Precedence: a side passage taken before the set-piece floor drops it.
-- `docs/extending.md` § extending `night_area`: optional `branch: 1` var + `{area}_branch_offer`, `{area}_branch_take`, `{area}_branch_out`.
-- `docs/testing.md`: rows table gains `57–59` / seeds `2031–2033` (pinned side passages, `delver`); tally "seven" variables incl. `branched`, `branch_new_boss`; note on `memory.ne_sim_branch`; `matched.py` `EXCLUDED` row 58.
+- `docs/extending.md` § extending `night_area`: optional `branch: 1` var + `{area}_branch_offer`, `{area}_branch_take`, `{area}_branch_out`; optional `branch_trappers` percent, which also needs `{area}_branch_lure`, `{area}_branch_trap` and a non-empty `pools.branch_trappers`.
+- `docs/testing.md`: rows table gains `57–59` / seeds `2031–2033` (pinned side passages, `delver`); tally "nine" variables incl. `branched`, `branch_new_boss`, `branch_trap`, `branch_paid`; note on `memory.ne_sim_branch`; `matched.py` `EXCLUDED` row 58.
 - `docs/balance.md`: re-run at `--runs 4000` (commands in `docs/testing.md`) and replace every number that moved (both tables, the knife sentence, the gap sentence); add one line with rows 57–59's KO / clear as "side passage, pushing".
 
 **Rationale:** Named bots never press an unlisted id, so baseline rows change only by dice noise and stay a like-for-like balance table; `delver` + pin gives full-rate coverage (set-piece precedent). `EXCLUDED` exists in `matched.py` for exactly this. Row 59 needs no pair entry (only Annex rows must be covered).
@@ -556,7 +688,7 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 
 | ID | Covers | Command | Expected | Catches |
 |----|--------|---------|----------|---------|
-| V1 | C7, Step 1 | `python -c "import io,sys;k=[[l.split(',',1)[0] for l in io.open(f'<work-root>/Localization/{n}.csv',encoding='utf-8-sig').read().splitlines() if l.strip() and not l.startswith('#')] for n in('en','jp','zh')];new=[x for x in k[0] if 'branch' in x or x=='ne_status_cornered'];print(len(k[0]),len(new));sys.exit(0 if k[0]==k[1]==k[2] and len(new)==19 else 1)"` | prints `960 19`, exit 0 (941 keys at planning + 19; `#` comment lines ignored; the first number moves if other work added keys) | missing / misordered key in a language |
+| V1 | C7, Step 1 | `python -c "import io,sys;k=[[l.split(',',1)[0] for l in io.open(f'<work-root>/Localization/{n}.csv',encoding='utf-8-sig').read().splitlines() if l.strip() and not l.startswith('#')] for n in('en','jp','zh')];new=[x for x in k[0] if 'branch' in x or 'toll' in x or x=='ne_status_cornered'];print(len(k[0]),len(new));sys.exit(0 if k[0]==k[1]==k[2] and len(new)==29 else 1)"` | prints `970 29`, exit 0 (941 keys at planning + 29; no key at planning contains `branch` or `toll`; `#` comment lines ignored; the first number moves if other work added keys) | missing / misordered key in a language |
 | V2 | Steps 2–4 | `dotnet run -c Release --no-build --project <ef-root>/tools/EfSim -- lint <work-root>` | exit 0, no problems (after Step 3: no warning naming `branch`) | bad effect args, unknown refs, missing `reroute` |
 | V3 | C3, dependency | `Select-String -Path <ef-root>/src/Core/Builtins.cs -Pattern 'r.Effects\["reroute"\]' -Quiet` | `True` | EF dependency not present |
 | V4 | C1–C6, C8 | `dotnet run -c Release --no-build --project <ef-root>/tools/EfSim -- run <work-root> --runs 2000 --digest --tally \| Set-Content -Encoding utf8 <scratch>/run.txt; $LASTEXITCODE` | `0` (no `FAIL`, no missing text, every `expect.offered` id offered incl. `side_passage`) | runtime errors, unreachable action, missing keys |
@@ -564,12 +696,14 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 | V6 | C8 (gate) | `python <work-root>/tools/matched.py <work-root>/sim.json <scratch>/run.txt; $LASTEXITCODE` | `0`, output line `gate: ... PASS`, `excluded Annex rows: 1` | balance gate broken; row 58 unpaired |
 | V7 | C8 (bot rule used) | `Select-String -Path <scratch>/run.txt -Pattern 'WARN.*delver'` | no output | `delver`'s `side_passage` rule never picked |
 | V8 | C9 | `Test-Path <work-root>/docs/side-passages.md; (Select-String -Path <work-root>/docs/README.md,<work-root>/docs/rules.md,<work-root>/docs/testing.md,<work-root>/docs/extending.md,<work-root>/docs/set-pieces.md,<work-root>/docs/balance.md -Pattern 'side passage' -List).Count` | `True`, `6` | a doc left out |
-| V9 | C4, C5 (static) | `Select-String -Path <work-root>/ExpeditionFramework/kit.json -Pattern '"when": "!run.branched \|\| run.cleared"' -SimpleMatch -Quiet; Select-String -Path <work-root>/ExpeditionFramework/areas.json,<work-root>/ExpeditionFramework/rules.json -Pattern 'ne_panel_title_branched\|ne_room_header_branched' -List \| Measure-Object \| % Count` | `True`, `2` | escape gate or "N / ?" texts not wired |
+| V10 | C10 (static; the deal cannot run until trappers are switched on) | `(Select-String -Path <work-root>/ExpeditionFramework/events.json -Pattern '"toll_pay"\|"toll_hand"\|"toll_fight"').Count; Select-String -Path <work-root>/ExpeditionFramework/rules.json -Pattern '"when": "run.branch_trap && !run.branch_tolled"' -SimpleMatch -Quiet; Select-String -Path <work-root>/ExpeditionFramework/kit.json -Pattern '"when": "!run.cleared && !run.branch_paid"' -SimpleMatch -Quiet` | `3`, `True`, `True` | toll event, its entry case or the `press_on` gate missing |
+| V9 | C4, C5 (static) | `Select-String -Path <work-root>/ExpeditionFramework/kit.json -Pattern '"when": "!run.branched \|\| run.cleared \|\| run.branch_paid"' -SimpleMatch -Quiet; Select-String -Path <work-root>/ExpeditionFramework/areas.json,<work-root>/ExpeditionFramework/rules.json -Pattern 'ne_panel_title_branched\|ne_room_header_branched' -List \| Measure-Object \| % Count` | `True`, `2` | escape gate or "N / ?" texts not wired |
 
 ### Judgment Checks
 
 | Check | Covers | Why not deterministic |
 |-------|--------|-----------------------|
+| The lure lines can be told from the accident lines without being a giveaway (en / jp / zh) | C1 | prose judgment |
 | In-game night (by the user, after an EF build with `reroute` is installed): take a passage in each area; HUD shows "N/?"; Pull out gone, back after the boss room; knock-out and fled-boss retreat behave | C3–C5 | UI and feel; plan must not launch the game or touch `Mods/` |
 | Lore lines read right in en / jp / zh | C7 | prose quality |
 | Offer rates and branched rewards feel right (`balance.md` rows 57–59 vs baseline) | C1, C6 | tuning judgment |
@@ -584,7 +718,8 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 | C4 | V9, V4 (no bot dead-end `FAIL`), judgment | gate present; runs finish |
 | C5 | V9, V4 (texts resolve), judgment | keys wired |
 | C6 | V2, V4 | `cornered`, searches, jackpot lint and run |
-| C7 | V1 | `960 19` |
+| C7 | V1 | `970 29` |
+| C10 | V2, V10 here (lint + static); run in 2611290020-branch-bosses-plan.md (its V3, V4) | event lints; wired; exercised once a leader exists |
 | C8 | V4, V5, V6, V7 | all pass |
 | C9 | V8 | page + 6 mentions |
 
@@ -601,6 +736,8 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 
 - **2026-11-29:** Branch ending changed from "always the night's boss" to "boss picked on taking the passage: 70% from a per-area `branch_bosses` pool, else the night's boss". Touched: Summary, C3, C7 (19 keys), Out of Scope, depth-keyed table (tips, rumour card), Key Files, Dependencies (Blocks), Overview, Step 1 (`ne_branch_boss_unknown`), Step 2 (`boss_appears`), Step 3 (cast in `side_passage`, empty pools), Step 5 (tally, docs), V1, V5, Decisions D1. Boss content split to 2611290020-branch-bosses-plan.md — trigger: user, on how a branch ends: "I think we may have new bosses, but sometimes use existing bosses."
 
+- **2026-11-29 (2):** Two seal causes instead of one, and the end of a passage follows from the cause. Added: lure offers (`run.branch_lure`, area var `branch_trappers`, `lure` param on `branch_offer`; tip / stranger / door never a lure), per-cause offer and take lines (6 area keys), pools `branch_trappers` + `branch_elites` in place of `branch_bosses`, the trappers' deal (event `branch_toll`, `val.branch_toll`, `branch_bought`, `run.branch_trap` / `branch_tolled` / `branch_paid`, 4 action keys, `enter_final` case, `head_home` / `press_on` gates), criterion C10, V10, tally `branch_trap` / `branch_paid`. The single 70/30 die is gone: trappers always end at their leader; accidents roll 60 elite / 40 night's boss. Touched: header, Summary, C1, C3, C4, C7 (29 keys), Out of Scope, depth-keyed table, Key Files, Assumptions A8–A10, Overview, Steps 1–5, V1, V9, V10, acceptance table, Decisions D1b, D3, D8, Risks, Open Questions — trigger: user rejected the three drafted bosses and redirected: "Actually I think both. And I think it can be trappers shutting you in or an accident/protocol. We don't need to have only one intro to branches."; trappers "want your bag", with a way out besides a fight ("pay them or hand over part of the haul and the seal opens"); "the night's own boss still appears sometimes".
+
 ---
 
 ## Notes
@@ -609,14 +746,22 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 
 - **D1 (superseded 2026-11-29, see Revision Log; kept for the record) — How a branch ends: the original boss, further down.** The reroute's last slot is the area's `final`; the boss cast at run start, its map-card rumour, `run.cleared`, the jackpot, `ledger_final` and the reputation settle all hang off that room and keep working untouched. A branch-own boss + extraction would need new boss content per area, a second clear/jackpot path, and would make a true boss rumour card false on branched nights. Cost of D1: the branch's climax is a boss the player may have been told about; the difference is the road, the buffed boss (`cornered`) and the bigger jackpot. **Flagged for the user.**
 - **D1 (current) — A boss picked on taking the passage: usually a side-passage boss, sometimes the night's own.**
-  - *Pool shape:* per-area pool `branch_bosses` (enemy ids), separate from `bosses`. Separate because `bosses` feeds the map's boss card and the customer rumours; a side-passage boss in it would be rumoured and would turn up on the known route. The 70/30 split is one die rolled before the pool is read, not weights inside a merged pool, so adding a boss to the pool never changes how often the night's boss is kept.
+  - *Pool shape (superseded by D1b for the names and the die):* per-area pool `branch_bosses` (enemy ids), separate from `bosses`. Separate because `bosses` feeds the map's boss card and the customer rumours; a side-passage boss in it would be rumoured and would turn up on the known route. The 70/30 split is one die rolled before the pool is read, not weights inside a merged pool, so adding a boss to the pool never changes how often the night's boss is kept.
   - *"Existing" = the night's already-cast boss*, not any area boss. It needs no recast, keeps a held rumour card true, keeps `run.rumor_wrong` meaningful, and reads as "it was further in than the street said". Re-rolling among all three area bosses would add nothing but more ways for the card to be false.
   - *Recast mid-run:* `cast as branch_boss` from the pool, then `cast as boss` from that role — the run-start idiom (`kit.json:151-152`). Role `rumored` and the old boss entity are simply no longer read. Nothing else holds the boss before the final room (`boss_appears` and `muster role boss` run on entering it).
   - *A now-unmet rumour card:* fine, and said so in play (`ne_branch_boss_unknown`). The card described the known route; the player chose to leave it. The weak-point tool packed for the rumoured boss is the price of that choice; `read_boss` still finds the new one's tell.
   - *Ledger / reputation / jackpot:* unchanged paths. `ledger_boss` names `role.boss`; `ledger_final` is boss-neutral; `run.cleared` still books the area's clear (security in the Annex, upper level in the Foundry — the city knows the place went quiet, not who was in it); `run.rep_rev_boss` reads the recast boss's `rep_rev`, which side-passage bosses do not have, so they never cost revolution standing; the jackpot is the area's figure ×1.5 either way, drops come from whoever was fought.
-  - *Content:* three bosses, one per area, in 2611290020-branch-bosses-plan.md. Split out because it is a separate creative content set (3 enemies, 39 texts × 3 languages) that would take this plan past 5 steps, and because it verifies better second: with the passages in place the pinned sim rows run every boss key the moment the pools are filled. Until then this plan is complete on its own (empty pools → night's boss).
+  - *Content:* six bosses, a trapper leader and an elite regular per area, in 2611290020-branch-bosses-plan.md (first drafted as three named characters, rejected by the user). Split out because it is a separate creative content set (6 enemies, 72 texts × 3 languages) that would take this plan past 5 steps, and because it verifies better second: with the passages in place the pinned sim rows run every boss key the moment the pools are filled. Until then this plan is complete on its own (empty pools → night's boss).
+- **D1b — Two seal causes; the cause picks the pool.**
+  - *Causes:* trappers (a crew keeps the passage open as a lure and shuts it behind you) or accident / protocol (the place does it: gate, lockdown, ladle). One cause per passage, settled when the offer goes up, because the offer line is where the player can read it.
+  - *Which offers can be a lure:* only ones the player notices unprompted (search 5%, won fight 6%, sim pin). A spare's tip, a helped stranger and the player's own charge on the Annex door are never lures. Reason: it gives the cause a rule the player can learn (mercy and your own work are safe; a door that happens to be open may not be) instead of a hidden die on every source, and it keeps the ledger's theme (who you helped helps you).
+  - *Weights:* `branch_trappers` 50 (set per area by 2611290020-branch-bosses-plan.md) → half of noticed passages are lures. Accident passages: 60% elite regular, 40% the night's own boss. On a night that branches from a noticed passage: trapper leader 50% / elite 30% / night's boss 20%. From a tip, a stranger or the door: elite 60% / night's boss 40%. The old 70/30 die is not kept: with trappers always ending at their leader, 70/30 on the remainder would leave the night's boss at 15% of noticed passages, too rare for the user's "still appears sometimes"; 60/40 keeps it at one passage in five to two in five depending on the source, and a rumour card held for it still pays off that often.
+  - *Pools:* `branch_trappers` (leaders) and `branch_elites` (elite regulars), both separate from `bosses` for the reason above. Two pools, not one with tags: the cause has to pick from its own kind without a `where` filter, and a pack can add to either.
+  - *The deal:* trappers want the bag, so the leader names a price before any fight (C10). Sure thing, no die: the price is the cost. Offered once; a lost fight does not reopen it (they have seen you swing).
+  - *Paid is not cleared:* `run.branch_paid` opens `head_home` only. No jackpot, no `ledger_final`, no area clear booked, no extra search: the player bought the door, not the room.
+- **D8 — The deal's two prices are credits or all of tonight's finds, not "part of the found items".** The user's wording was "pay them or hand over part of the haul". The haul is credits plus found items; each price is one part of it, and the player keeps the other. A share of the items (half the finds, say) has no effect behind it: `lose_found` takes all finds, `take_back` one ground item, `lose_items` rolls against the kit the player brought. A `lose_found` with a percent would be an Expedition Framework change for one choice; not planned unless the user wants the split finer. **Flagged for the user.**
 - **D2 — Length: `max(2, floors − depth) + 1d2`, hidden.** Always the longer way; min 3 floors. Sump 3–5, Annex/Foundry 3–6 extra floors depending on when taken.
-- **D3 — Rates (first guess, tune from rows 57–59 and play):** search 5% | fight won 6% | spare tip 40% of tips | stranger success 35% | door blow 100%.
+- **D3 — Rates (first guess, tune from rows 57–59 and play):** search 5% | fight won 6% | spare tip 40% of tips | stranger success 35% | door blow 100% | noticed passage is a lure 50% | accident ends at an elite 60% | toll 30% of the area's jackpot figure (Sump 60, Annex 180, Foundry 300 cr; a won branched boss room pays 75–150% of the figure plus four finds).
 - **D4 — Action sits in group `explore`, directly under Push deeper.** The request said "move group, beside Push deeper"; Push deeper is in `explore` (`kit.json:51`), Pull out in `move`. Chose adjacency. One word to change if `move` is wanted.
 - **D5 — Opt-in per area (`branch` var).** Keeps packs that extend `night_area` loading without new required keys.
 - **D6 — Reuse `floor` and `final`; no branch-only rooms.** Difference comes from depth (haul, encounter gates), `cornered`, extra searches. Content can grow later.
@@ -626,6 +771,9 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 
 - **Release coupling:** this content fails to load on an Expedition Framework without `reroute`. Ship EF first; no version gate exists in the manifest.
 - **Balance drift:** all digests move; `balance.md` numbers change by noise; `random` rows also take passages. KO gate could dip under +3.0 pp by noise alone (margin today +4.0) → Step 5 stop rule.
+- **Dormant until the bosses plan:** the lure lines, the toll event and its three dynamic keys per leader (`_intro`, `_toll`, `_paid`) cannot run in this plan's sim (no area sets `branch_trappers`). Lint and V10 are all that cover them here; 2611290020-branch-bosses-plan.md's run is the first to execute them. Do not ship between the two plans expecting trappers.
+- **Cheap toll:** a player with one worthless find can hand it over and walk. Accepted: that player took the passage's floors for nothing and leaves without the jackpot. Add a floor (`run.found_items >= 3`) only if play shows it abused.
+- **`lose_found` scope (A9):** if it also strips found credits, `toll_hand` costs both parts of the haul and the choice collapses; check its behaviour in Expedition Framework before executing Step 4.
 - **Death spiral by design:** sealed in, low health, boss still up → only Push deeper. Accepted in the agreed design (no escape while branched); the confirm text says so.
 - **Unbounded haul:** depth up to ~11 → `val.haul` 250 (credits ×3.5 on deep finds). Watch rows 57–59 `credits_found` in the tally; cap `val.haul` only if the numbers say so (not in this plan).
 - **A1/A2/A5** resolved by lint/run in Steps 2–3; fallbacks listed there.
@@ -636,4 +784,4 @@ Place the `branch_offer` line so the existing dice of the block (`ne_fight_won` 
 
 ### Open Questions
 
-- (none blocking; D1 answered by the user and revised; D3 (numbers, now incl. the 70/30 boss split) and D4 (action group) are still recorded decisions the user may overrule before execution)
+- (none blocking; D1 answered by the user twice and revised twice. Still recorded decisions the user may overrule before execution: D3 (numbers, now incl. lure 50%, elite 60 / night's boss 40, toll 30%), D4 (action group), D8 (the deal's goods price is all of tonight's finds, not a share))
