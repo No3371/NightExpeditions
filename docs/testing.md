@@ -101,7 +101,7 @@ From the `NightExpeditions` folder:
 python tools/rumour_keys.py
 ```
 
-Verifies that every `told` intel card has its rumor line in `en.csv`, `zh.csv`, and `jp.csv`, that each moment has all
+Verifies that every `told` intel card has its rumor line in `en.csv`, `zh.csv`, and `ja.csv`, that each moment has all
 five lead-ins, and that `ZohFramework/main.zoh`, `tools/rumour_keys.py`, and `src/SelfTest.cs` agree on the lead-in
 count (lint cannot check dynamically assembled keys). Its second output line reports the active `at` map read from the
 story header (for example, `done_after_deal 30%, dismiss_after_deal 30%`).
