@@ -15,8 +15,8 @@ Each simulated kit carries 12 to 16 rounds (4 rounds per ammo item) plus bandage
 
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, SMG | 2.0 | 92.0 | 2.0 | 97.0 |
-| Sump, handmade | 8.5 | 41.5 | 23.0 | 64.0 |
+| Sump, SMG | 2.0 | 91.0 | 2.5 | 97.0 |
+| Sump, handmade | 8.0 | 43.5 | 23.0 | 64.5 |
 | Annex, SMG | 16.0 | 38.5 | 35.0 | 52.5 |
 | Annex, shotgun | 15.5 | 44.0 | 29.5 | 58.5 |
 | Annex, handmade | 23.0 | 4.0 | 53.0 | 5.5 |
@@ -24,20 +24,20 @@ Each simulated kit carries 12 to 16 rounds (4 rounds per ammo item) plus bandage
 | Foundry, shotgun | 19.0 | 39.0 | 34.5 | 54.0 |
 
 With the melee model (see [Melee weapons](melee.md)), the simulated combat knife swings d5 +1 (matching the game). A
-knife-only player in the Sump clears 17% careful, and 36% pushing with 42% knocked out.
+knife-only player in the Sump clears 18% careful, and 37% pushing with 41% knocked out.
 [Non-lethal takedowns](non-lethal.md) do not affect these rows: the careful and pushing kits carry a combat knife, so
 they never punch or use a gun butt, and a lethal knife blow is never soft.
 
 **Side passages, pushing** (rows `58–60`, the pushing player taking a [side passage](side-passages.md) offered in the
-first room of every night): Sump SMG 7.4% knocked out, 90.7% cleared; Annex SMG 65.4% knocked out, 25.9% cleared;
+first room of every night): Sump SMG 7.6% knocked out, 90.8% cleared; Annex SMG 65.4% knocked out, 25.9% cleared;
 Foundry SMG 76.7% knocked out, 16.6% cleared. Half of these passages are trappers' lures (tally `branch_trap` 0.49 to
-0.50) and four in five end at a side-passage boss (`branch_new_boss` 0.79 to 0.81); the trappers are paid off on 2% of
+0.50) and four in five end at a side-passage boss (`branch_new_boss` 0.79 to 0.80); the trappers are paid off on 2% of
 Sump nights, 11% of Annex nights and 9% of Foundry nights (`branch_paid`; the pushing player pays only at half health
 or less). Sealed in with no way out but the boss room, the deeper areas knock out far more than pushing on the known
 route (35% and 40% above).
 
-**How often a side passage is offered:** at least one offer goes up on **12.4%** of nights, the mean of tally
-`branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (10% to 14% per row; 12.3% at the default
+**How often a side passage is offered:** at least one offer goes up on **12.2%** of nights, the mean of tally
+`branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (10% to 14% per row; 12.1% at the default
 2000 runs). The named players never take one, so these rows stay a like-for-like balance table.
 
 ## Foundry against the Annex

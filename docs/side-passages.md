@@ -22,7 +22,7 @@ and the Foundry all have side passages (`"branch": 1` in their `vars`, `Expediti
 | Blowing the Annex bulkhead with a charge | 50% | No |
 
 - **Measured share:** with these rates, the baseline `ef-sim` rows (the 16 named-player gun-kit rows `3–9`, `12–19`,
-  `22`) see at least one offer on **12.4%** of nights on average (10% to 14% per row at `--runs 4000`; 12.3% and 10% to
+  `22`) see at least one offer on **12.2%** of nights on average (10% to 14% per row at `--runs 4000`; 12.1% and 10% to
   15% at the default 2000 runs; tally `branch_offered`, see [Testing](testing.md) and [Balance](balance.md)). Nearly all of it comes from searches and won fights: a gun-kit night has
   about three successful searches and two won fights outside the boss room.
 - **The earned sources** keep a higher rate because their own events are rare: the simulated players get a spared
