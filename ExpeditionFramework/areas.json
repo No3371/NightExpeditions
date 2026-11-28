@@ -178,12 +178,17 @@
           "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger"]
         },
         // Last: intel_max drops it before any other card, and it rolls after them, so they draw the dice they drew
-        // without it. The only place the locker code is shown; kit.json puts the keypad pool's locker on the way.
+        // without it. kit.json puts the keypad pool's locker on the way. The code is this area's own (events.json). A
+        // customer who tells the card says the code (told_args); from then on the card shows told_description, which
+        // leaves it out, so the conversation is the one place it is given. A card nobody told (no Zoh Framework, or an
+        // older one) keeps description with the digits, or the code would reach the player nowhere.
         {
           "id": "keypad", "pool": "keypad", "chance": 25, "tone": "good", "told": true,
           "title": "ne_forecast_keypad_title",
           "description": { "text": "ne_forecast_keypad_desc", "args": ["code.$locker"] },
-          "effect": "ne_forecast_keypad_help"
+          "effect": "ne_forecast_keypad_help",
+          "told_args": ["code.$locker"],
+          "told_description": "ne_forecast_keypad_desc_told"
         }
       ],
       "hud": {

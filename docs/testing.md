@@ -29,17 +29,18 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
 | `31–38` | `2009–2016` | Reputation, standing map cards, and weekly rollover using the row keys `game`, `days`, `intel`, `expect`, or `memory.expect`: Annex security/black-market cards at ±80, Sump lower-level card at 150 (no gain above 100) and -80, day 6 → week rollover, Foundry upper-level gain / revolution loss, day 14 budget reset (`rep_week == 2`, `rep_gain_upper == 0`), and same-week budget clamping at 150–200. |
 | `39–41` | `2017–2019` | Pinned Sump set pieces (dry ledge, rising water, rat warren; handmade kit, careful player) via `memory.ne_sim_set_piece` set to `1`, `2`, or `3`. |
 | `42–56` | `1092` careful / `1091` pushing (plain), `2020–2022`, `20023` (baton, Kade spared), `2024–2030` | Foundry twins of the remaining Annex rows (handmade/knife kits with both bots, plus twins of Annex rows seeded `2002–2016`), giving every Annex row a like-for-like Foundry counterpart for [Foundry against the Annex](balance.md#foundry-against-the-annex). |
-| `57` | `2040` | [Keypad lockers](rules.md#keypad-lockers): Sump, `smg` kit, bot `coder`, `intel`, `codes.locker` pinned to `4071`, `code_entry` weights right 2 / wrong 1 / cancel 1 (right, wrong-then-right, dead keypad, and backing away then trying again), and `expect` `intel.keypad ≥ 1`. |
+| `57` | `2040` | [Keypad lockers](rules.md#keypad-lockers): Sump, `smg` kit, bot `coder`, `intel`, `codes.locker` pinned to `4071` for the Sump (the code is rolled per area, and `ef-sim` pins it for the row's area), `code_entry` weights right 2 / wrong 1 / cancel 1 (right, wrong-then-right, dead keypad, and backing away then trying again), and `expect` `intel.keypad ≥ 1`. Only the card's locker has a keypad. |
 | `58–60` | `2031–2033` | Pinned [side passages](side-passages.md): Sump `smg`, Annex `smg-5med`, Foundry `smg-5med`, bot `delver`, `memory.ne_sim_branch` set to `1` (the passage is offered in room 1 of every night); the passage is taken on every night (tally `branched` 1.00). |
 | `61–63` | `999`, `1092`, `1091` | Drugs and injectors: kits `hm-dose` / `smg-dose` (the `handmade` / `smg-5med` kits plus one or two of each dose) with bots `doser` (`careful` behind seven drug rules) and `doser_p` (`greedy` behind the same rules). Each shares its seed with a twin without drugs (`runs[3]`, `[8]`, `[18]`) for [Combat consumables](balance.md#combat-consumables). They check that every drug button is offered and pressed, that a crash follows a surge, and that the knockout save fires at most once a night (each kit carries one smelling salts, so the once-a-night guard itself is not yet put to the test). Sump and Foundry only, so `matched.py` needs no new pair. |
+| `64` | `2041` | Keypad lockers in the Foundry: row `57`'s keys with kit `smg-5med` and `codes.locker` pinned to `5308` for the Foundry, so a second area's code and keypad floor are played. Appended after the Annex pairs, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
 - **`pack_baton` (rows `28–30` and twins `49–51`):** A fictional melee item tagged `non_lethal` (not `stun`) standing in
   for another pack's weapon (6 cells, reach 5, breadth 2, price 300 → d6 +2).
-- **`coder` (row `57`):** A copy of `careful` with one rule more, `keypad` on any event, placed before `careful`'s
+- **`coder` (rows `57` and `64`):** A copy of `careful` with one rule more, `keypad` on any event, placed before `careful`'s
   `spare`/`search` rule. The other named bots never press `keypad`, and nights without intel have no keypad, so no other
-  row meets it except the `random` bot on intel rows. Copied rules that never fire in this one Sump row print
+  row meets it except the `random` bot on intel rows. Copied rules that never fire in these two rows print
   `WARN sim.json: bots.coder[i] never picked an option`; only `bots.coder[13]` (the `keypad` rule) has to fire.
 - **`delver` (rows `58–60`):** A copy of `greedy` with three rules more: `side_passage`, placed before `greedy`'s plain
   `search` rule, so it takes any side passage offered; and before `greedy`'s first event rule the trappers' price,

@@ -1,8 +1,9 @@
 // Everything that can interrupt a walk through a room. Each event says what you can do, what you need, and what follows.
 {
-  // Today's locker code: rolled the first time a day reads it, the same on the map and in that night's run. Shown only
-  // by the keypad card (areas.json); the locker's keypad below asks for it and never shows it.
-  "codes": { "locker": { "digits": 4 } },
+  // Today's locker code: rolled the first time a day reads it, the same on the map and in that night's run, and its own
+  // in each area, so a code heard for one area opens nothing in another. Given only by the keypad card (areas.json) and
+  // the customer who tells it; the locker's keypad below asks for it and never shows it.
+  "codes": { "locker": { "digits": 4, "per_area": true } },
 
   "loot": {
     "ne_peddler_kit": { "items": ["flashlight", "smoke_grenade", "flashbang_grenade", "crowbar", "wire_cutter", "metal_scanner"] }
@@ -500,16 +501,22 @@
         { "set": { "var": "run.lock_tries", "value": 2 } },
         { "hint": { "missing": "#pry", "text": "ne_hint_pry" } },
         // A keypad only on a day this area's keypad card is up: with no code going round it would be a 1-in-10000
-        // guess, and nights that roll no intel (every balance row) never meet it.
+        // guess, and nights that roll no intel (every balance row) never meet it. Only the card's locker has one, at the
+        // floor kit.json put it on, and only the first locker met there: one code opens one locker. A keypad on every
+        // locker let a single code empty several.
         { "if": { "when": "intel(keypad) > 0", "then": [
-          { "set": { "var": "run.keypad_wrong", "value": 0 } },
-          { "say": { "text": "ne_event_locker_keypad_seen", "tone": "hint" } }
+          { "set": { "var": "run.keypad_here", "value": "run.depth == run.keypad_at && run.keypad_met == 0" } },
+          { "if": { "when": "run.keypad_here > 0", "then": [
+            { "set": { "var": "run.keypad_met", "value": 1 } },
+            { "set": { "var": "run.keypad_wrong", "value": 0 } },
+            { "say": { "text": "ne_event_locker_keypad_seen", "tone": "hint" } }
+          ] } }
         ] } }
       ],
       "choices": [
         {
           "id": "keypad", "label": "ne_event_locker_keypad", "group": "explore",
-          "when": "intel(keypad) > 0 && run.keypad_wrong < 2",
+          "when": "intel(keypad) > 0 && run.keypad_here > 0 && run.keypad_wrong < 2",
           "info": [ { "text": "ne_event_locker_keypad_info" }, { "text": "ne_info_quiet", "tone": "good" } ],
           "do": [ { "code_entry": {
             "code": "code.locker", "text": "ne_event_locker_keypad_prompt",

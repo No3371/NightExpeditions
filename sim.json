@@ -469,7 +469,10 @@
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "delver", "runs": 2000, "seed": 2033, "memory": { "start": { "ne_sim_branch": 1 } } },
     { "area": "ne_sump", "kit": "hm-dose", "bot": "doser", "runs": 2000, "seed": 999 },
     { "area": "ne_foundry", "kit": "smg-dose", "bot": "doser", "runs": 2000, "seed": 1092 },
-    { "area": "ne_foundry", "kit": "smg-dose", "bot": "doser_p", "runs": 2000, "seed": 1091 }
+    { "area": "ne_foundry", "kit": "smg-dose", "bot": "doser_p", "runs": 2000, "seed": 1091 },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "coder", "runs": 2000, "seed": 2041, "intel": true,
+      "codes": { "locker": 5308 }, "code_entry": { "right": 2, "wrong": 1, "cancel": 1 },
+      "expect": { "intel.keypad": { "min": 1 } } }
   ],
   "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves"],
   "expect": {

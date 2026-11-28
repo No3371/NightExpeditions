@@ -681,9 +681,10 @@ ne_forecast_locker_name,施錠されたロッカー
 ne_forecast_locker_title,誰も開けられていないロッカーがある
 ne_forecast_locker_desc,まだ鍵がかかったままのロッカーがあるとスカベンジャーの間で噂になっている。
 ne_forecast_locker_help,有効な品：バール、またはワイヤーカッター
-ne_forecast_keypad_title,古いロッカーにキーパッドが付いた
-ne_forecast_keypad_desc,整備班が中の古いロッカーにキーパッドを取り付けたらしい。街に出回っている今日のコードは {0} だ。
-ne_forecast_keypad_help,行く前に控えておけ――中へ入ったら、このカードは見返せない。
+ne_forecast_keypad_title,古いロッカーにキーパッド
+ne_forecast_keypad_desc,整備班が中の古いロッカーのひとつにキーパッドを取り付けたらしい。街に出回っている今日のコードは {0} だ。
+ne_forecast_keypad_desc_told,整備班が中の古いロッカーのひとつにキーパッドを取り付けたらしい。今日のコードは口伝えで聞いた――控えてあればいいが。
+ne_forecast_keypad_help,開くのはそのロッカーひとつ、今夜のここだけだ。行く前に控えておけ――中では誰も教えてくれない。
 ne_event_locker_keypad_seen,南京錠の脇に、真新しい整備用キーパッドがリベット留めされている。
 ne_event_locker_keypad,コードを打ち込む
 ne_event_locker_keypad_info,今日の整備コード――控えていれば
@@ -980,9 +981,9 @@ rumour_ne_foundry_rooms_barricade,旧鋳造所の通路を鉄屑で塞いでる�
 rumour_ne_foundry_rooms_cooler,暴動の時に置かれた衛生兵の保冷箱が旧鋳造所に残ってる。ラベルなしのアンプル入りだ、賭けが好きならどうぞ。
 rumour_ne_foundry_rooms_peddler,今夜、旧鋳造所に手押し車を持ち込んだ闇商人がいるよ。あの炉の熱さならスリも寄ってこないと思ってるらしい。
 rumour_ne_foundry_rooms_vent,旧鋳造所の通路のど真ん中で蒸気管が破裂したってさ。うちの従兄弟なんか袖ごと焼き切れて、腕じゅう水ぶくれだらけだ。
-rumour_ne_sump_keypad_locker,集水層の古いロッカーに整備班がキーパッドを付けたらしい。配管工が酒の席で今日のコードをうっかり漏らしてさ――あんたの地図に書いといたよ。
-rumour_ne_annex_keypad_locker,第9別館のロッカー、今週キーパッドに替わったんだと。非番の警備員から今日のコードを安く譲ってもらったよ、地図に書いといたからな。
-rumour_ne_foundry_keypad_locker,旧鋳造所の連中は、ロッカーを日替わりコードで閉めてるんだってよ。昔の職長から今日のを聞き出した――地図に書いといたぜ。
+rumour_ne_sump_keypad_locker,集水層の古いロッカーのひとつに、整備班がキーパッドを付けたらしい。配管工が酒の席で今日のコードをうっかり漏らしてさ――{0} だ。
+rumour_ne_annex_keypad_locker,第9別館のロッカーがひとつ、今週キーパッドに替わったんだと。非番の警備員から今日のコードを安く譲ってもらった。{0} だよ。
+rumour_ne_foundry_keypad_locker,旧鋳造所の連中は、ロッカーのひとつを日替わりコードで閉めてるんだってよ。昔の職長から今日のを聞き出した――{0} だ。
 ne_action_branch,脇道へ入る
 ne_action_branch_info,最奥にケリをつけるまで引き返せない
 ne_confirm_branch,踏み込めば退路は断たれ、最奥にケリをつけるまで引き返せない。それでも進むか？

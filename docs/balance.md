@@ -51,7 +51,7 @@ five with the random player (about 78% knocked out in the Annex) and seven with 
 | All 20 pairs | 43.1 | 47.0 | 22.6 | 19.9 |
 | The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 36.0 | 40.9 | 24.9 | 21.8 |
 
-The Foundry knocks out **3.91 percentage points** more (+3.9 in the rounded table) and clears 2.7 points less, passing
+The Foundry knocks out **3.88 percentage points** more (+3.9 in the rounded table) and clears 2.7 points less, passing
 the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Testing](testing.md#matched-annex-vs-foundry-check-toolsmatchedpy)).
 Per pair it knocks out more in 19 of the 20 rows, by 0.9 (random, `[memory,game]`) to 9.8 (handmade, careful). The one
 exception, `pack_baton` pushing (60.4 in both), and the smallest gaps sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.

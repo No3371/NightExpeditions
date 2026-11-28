@@ -77,11 +77,14 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 
 ## Keypad lockers
 
-- **The card:** on 25% of days, each area may show the map card "Keypads on the lockers" with today's 4-digit code. The
-  code is the same in every area that day and new the next day; reloading a day you didn't save rolls it again, together
-  with the day's other cards. With Zoh Framework a customer tells you about the card, and the card holds the digits.
-- **That night:** the area puts a locker on the way, on a random floor that has nothing else due, and every locker in
-  that area has a keypad beside the padlock.
+- **The card:** on 25% of days, each area may show the map card "A keypad on an old locker" with today's 4-digit code.
+  Each area has its own code, new the next day, so a code for one area or day opens nothing elsewhere; reloading a day
+  you didn't save rolls it again, together with the day's other cards. With Zoh Framework the customer who tells you
+  about the card says the code, and the card then only says it came by word of mouth: the conversation is the one place
+  to get it. Without Zoh Framework (or with one too old to word the line), the card shows the digits.
+- **That night:** the area puts one locker on the way, on a random floor, moving on to the next floor when something
+  else is already due there. That locker, the first one met on that floor, is the only one with a keypad beside the
+  padlock: one code opens one locker. Every other locker is a plain one.
 - **Punch in the code:** the right code opens the locker silently with 3 finds (one more than the tools), and someone
   claims it 10% of the time. Each wrong code adds 1 alarm. A locker takes 2 wrong codes in all: backing away and coming
   back keeps the count, and after the second the keypad is dead. Prying, cutting, picking and forcing still work.

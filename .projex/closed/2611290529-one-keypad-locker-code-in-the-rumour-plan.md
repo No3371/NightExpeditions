@@ -1,12 +1,15 @@
 # One keypad locker, code in the rumour
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (agent)
 > **Parent:** User
 > **Source:** Direct request — playtest feedback: "One code can be used for multiple rooms, not desirable" / "Ideally, include codes in the rumour"
 > **Related Projex:** 2611290041-keypad-lockers-plan.md (original feature), 2611290529-area-codes-and-told-line-args-plan.md (EF, required), 2611290529-provider-line-text-plan.md (Zoh, required by EF)
 > **Worktree:** Yes
 > **Auto-Close:** Yes
+> **Log:** 2611290529-one-keypad-locker-code-in-the-rumour-log.md
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611290529-one-keypad-locker-code-in-the-rumour-walkthrough.md
 
 ---
 
@@ -27,16 +30,16 @@ The keypad card now puts exactly one keypad locker on the way and that locker al
 - The rumour line says "it's on your map": a Zoh line can't carry args (see Zoh/EF plans).
 
 ### Success Criteria
-- [ ] `codes.locker` has `"per_area": true`.
-- [ ] kit.json picks the keypad floor (`run.keypad_at`): a random floor, moved to the next free floor (wrapping) when taken, then schedules the keypad pool there.
-- [ ] Locker keypad line + choice require `run.depth == run.keypad_at`; no other locker offers `keypad`.
-- [ ] Slot `keypad`: `told_args: ["code.$locker"]`, `told_description: "ne_forecast_keypad_desc_told"`; `description` keeps `{0}` digits for no-teller play.
-- [ ] en/ja/zh: three rumour lines carry `{0}`; new `ne_forecast_keypad_desc_told`; title/desc/help reworded for one locker; same keys, same order, same placeholders in all three.
-- [ ] `tools/rumour_keys.py` checks rumour-line placeholders: lines of a slot with `told_args` have exactly `{0}`…`{n-1}`, others none; passes.
-- [ ] sim: row 57 kept (Sump coder, pin per-area); new row 64 Foundry coder (`intel`, `codes.locker` 5308) appended; `ef-sim run --runs 4000 --digest --tally` all checks passed; rows other than 57/64 digest-identical to base.
-- [ ] `matched.py` PASS (≥ +3.0 pp); NE lint 31 warnings, none new.
-- [ ] Release build succeeds (scratch InstallDir).
-- [ ] Docs updated.
+- [x] `codes.locker` has `"per_area": true`.
+- [x] kit.json picks the keypad floor (`run.keypad_at`): a random floor, moved to the next free floor (wrapping) when taken, then schedules the keypad pool there.
+- [x] Locker keypad line + choice require `run.depth == run.keypad_at`; no other locker offers `keypad`.
+- [x] Slot `keypad`: `told_args: ["code.$locker"]`, `told_description: "ne_forecast_keypad_desc_told"`; `description` keeps `{0}` digits for no-teller play.
+- [x] en/ja/zh: three rumour lines carry `{0}`; new `ne_forecast_keypad_desc_told`; title/desc/help reworded for one locker; same keys, same order, same placeholders in all three.
+- [x] `tools/rumour_keys.py` checks rumour-line placeholders: lines of a slot with `told_args` have exactly `{0}`…`{n-1}`, others none; passes.
+- [x] sim: row 57 kept (Sump coder, pin per-area); new row 64 Foundry coder (`intel`, `codes.locker` 5308) appended; `ef-sim run --runs 4000 --digest --tally` all checks passed; rows other than 57/64 digest-identical to base.
+- [x] `matched.py` PASS (≥ +3.0 pp); NE lint 31 warnings, none new.
+- [x] Release build succeeds (scratch InstallDir).
+- [x] Docs updated.
 
 ### Out of Scope
 - `peddler_cart`, prices.

@@ -6,6 +6,10 @@ rumour_<area>_<slot>_<pick>, the key template ZohFramework/main.zoh passes to /e
 rumour_lead_<moment>_1 to _N, must exist in Localization/en.csv, zh.csv and ja.csv. Lint cannot do this: the keys are built
 at run time, like the ne_forecast_{run.$pick}_* keys.
 
+A slot's "told_args" are the arguments Expedition Framework fills the customer's line with, {0} first, so each of its
+lines must hold exactly {0} to {n-1} in every language (a missing one drops the code, a stray one shows as written);
+the lines of any other slot, and the lead-ins, must hold none.
+
 The number of lead-ins per moment is written in three places that nothing else ties together: here, the /rand roll
 of each small-talk entry in ZohFramework/main.zoh, and LeadIns in src/SelfTest.cs. A roll wider than the CSV shows a bare
 key in the game; a narrower one leaves a line nobody says. So the story and the self-test are read as text and must
@@ -51,21 +55,33 @@ def load_json(path):
     return json.loads(text)
 
 
-def csv_keys(path):
-    return {line.split(",", 1)[0] for line in path.read_text(encoding="utf-8").splitlines()
-            if line and not line.startswith("#")}
+def csv_lines(path):
+    return dict(line.split(",", 1) if "," in line else (line, "") for line in path.read_text(encoding="utf-8").splitlines()
+                if line and not line.startswith("#"))
 
 
 def expected(areas):
-    keys = set(LEAD_INS)
+    """Every key the story may say, with how many told_args its line takes."""
+    keys = dict.fromkeys(LEAD_INS, 0)
     for area_id, area in areas["areas"].items():
         intel = area.get("intel") or areas["templates"][area["extends"]]["intel"]
         for slot in intel:
             if not slot.get("told"):
                 continue
             for pick in area["pools"].get(slot["pool"], []):
-                keys.add(TEMPLATE.format(area=area_id, slot=slot["id"], pick=pick))
+                keys[TEMPLATE.format(area=area_id, slot=slot["id"], pick=pick)] = len(slot.get("told_args", []))
     return keys
+
+
+def placeholder_mismatches(lang, lines, want):
+    wrong = []
+    for key, count in sorted(want.items()):
+        if key not in lines:
+            continue
+        found = sorted({int(n) for n in re.findall(r"\{(\d+)\}", lines[key])})
+        if found != list(range(count)):
+            wrong.append(f"{lang}: {key} has placeholders {found or 'none'}, its slot's told_args give {list(range(count)) or 'none'}")
+    return wrong
 
 
 def small_talk(story):
@@ -193,9 +209,12 @@ def main():
     want = expected(load_json(ROOT / "ExpeditionFramework" / "areas.json"))
     missing = {}
     unsaid = {}
+    placeholders = []
     for lang in ("en", "zh", "ja"):
-        have = csv_keys(ROOT / "Localization" / f"{lang}.csv")
-        gone = sorted(want - have)
+        lines = csv_lines(ROOT / "Localization" / f"{lang}.csv")
+        have = set(lines)
+        placeholders += placeholder_mismatches(lang, lines, want)
+        gone = sorted(set(want) - have)
         if gone:
             missing[lang] = gone
         extra = sorted(key for key in have if key.startswith("rumour_lead_") and key not in want)
@@ -230,7 +249,8 @@ def main():
             who = describe_customers(customers, sections)
     print(f"rumour keys: {len(want) - len(LEAD_INS)} cards + {len(LEAD_INS)} lead-ins "
           f"({LEAD_INS_PER_MOMENT} per moment), missing: {sum(len(v) for v in missing.values())}, "
-          f"never said: {sum(len(v) for v in unsaid.values())}, story mismatches: {len(wrong)}")
+          f"never said: {sum(len(v) for v in unsaid.values())}, story mismatches: {len(wrong)}, "
+          f"placeholder mismatches: {len(placeholders)} ({sum(1 for n in want.values() if n)} lines take told_args)")
     print(f"small talk in the story header: {described}")
     if who:
         print(f"small talk customers: {who}")
@@ -240,9 +260,9 @@ def main():
     for lang, extra in unsaid.items():
         for key in extra:
             print(f"  {lang}: {key} is a lead-in the story never says")
-    for line in wrong:
+    for line in wrong + placeholders:
         print(f"  {line}")
-    return 1 if missing or unsaid or wrong else 0
+    return 1 if missing or unsaid or wrong or placeholders else 0
 
 
 if __name__ == "__main__":

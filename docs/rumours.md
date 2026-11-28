@@ -16,8 +16,10 @@ that moment.
   at all, so a tourist may still talk for another story that day.
 - Every intel slot in `ExpeditionFramework/areas.json` is marked `told`, so on a day nobody passes anything on, nothing
   shows on the map.
-- The [keypad card](rules.md#keypad-lockers)'s line can't say the digits: the customer says the code is on your map,
-  and the card it puts there carries them.
+- The [keypad card](rules.md#keypad-lockers)'s line says the digits: its `{0}` is that area's code for the day,
+  filled in by Expedition Framework (the slot's `told_args`). The card it puts on the map then says the code came by
+  word of mouth and leaves the digits out, so the conversation is the one place to get them. Needs a Zoh Framework that
+  ships `ZohFramework.Api2`; with an older one the line shows `{0}` as written and the card keeps the digits.
 - Each customer talks at most once a day, and roughly 30 in 100 eligible customers you trade with pass on a rumor.
 - The framework never hands out more cards than the day's roll would have: each slot's own odds act as its daily budget
   and `intel_max` still caps each area. A quiet shop day simply reveals fewer cards.

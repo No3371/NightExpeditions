@@ -232,9 +232,19 @@
           ] } },
           { "if": { "when": "intel(word_black) > 0", "then": [ { "schedule": { "pool": "word_black", "at": "dice(1, run.rooms - 1)" } } ] } },
           { "if": { "when": "intel(word_lower) > 0", "then": [ { "schedule": { "pool": "word_lower", "at": "dice(1, run.rooms - 1)" } } ] } },
-          // The keypad card's locker goes on the way like a city card's event: at a random floor, only when nothing is due
-          // there, since schedule with intel would overwrite a rooms pick and make that card lie.
-          { "if": { "when": "intel(keypad) > 0", "then": [ { "schedule": { "pool": "keypad", "at": "dice(1, run.rooms - 1)" } } ] } },
+          // The keypad card's locker goes on the way at a random floor. A floor something is already due at is passed over
+          // for the next free one, wrapping round, since schedule would not replace it (and replacing a rooms pick would
+          // make that card lie). run.keypad_at is the floor whose locker has the keypad (events.json); with every floor
+          // taken nothing is scheduled, and only a locker that happens to come up there has it.
+          { "if": { "when": "intel(keypad) > 0", "then": [
+            { "set": { "var": "run.keypad_at", "value": "dice(1, run.rooms - 1)" } },
+            { "repeat": { "count": "run.rooms - 2", "do": [
+              { "if": { "when": "scheduled(run.keypad_at)", "then": [
+                { "set": { "var": "run.keypad_at", "value": "run.keypad_at >= run.rooms - 1 ? 1 : run.keypad_at + 1" } }
+              ] } }
+            ] } },
+            { "schedule": { "pool": "keypad", "at": "run.keypad_at" } }
+          ] } },
           { "if": { "when": "run.scheduled > 0", "then": [
             { "say": { "text": "ne_forecast_recall", "args": [ { "scheduled": "ne_forecast_{run.$pick}_name" } ], "tone": "hint" } }
           ] } },

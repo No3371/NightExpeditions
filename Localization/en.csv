@@ -681,9 +681,10 @@ ne_forecast_locker_name,an uncracked locker
 ne_forecast_locker_title,An untouched locker sits inside
 ne_forecast_locker_desc,The scavs have been jawing about a heavy locker nobody's managed to pop yet.
 ne_forecast_locker_help,Bring: a crowbar or wire cutters
-ne_forecast_keypad_title,Keypads on the old lockers
-ne_forecast_keypad_desc,Maintenance riveted keypads onto the old lockers down there. Word on today's code: {0}.
-ne_forecast_keypad_help,Jot it down before you go—this card stays on the map once you step inside.
+ne_forecast_keypad_title,A keypad on an old locker
+ne_forecast_keypad_desc,Maintenance riveted a keypad onto one of the old lockers down there. Word on today's code: {0}.
+ne_forecast_keypad_desc_told,Maintenance riveted a keypad onto one of the old lockers down there. Today's code came by word of mouth—hope you wrote it down.
+ne_forecast_keypad_help,One code, one locker—tonight and only here. Jot it down before you go: nothing inside says it again.
 ne_event_locker_keypad_seen,Bolted beside the padlock sits a fresh maintenance keypad, its little LED winking green.
 ne_event_locker_keypad,Punch in the code
 ne_event_locker_keypad_info,Today's code—if you kept it
@@ -980,9 +981,9 @@ rumour_ne_foundry_rooms_barricade,Some hermit blocked off a Foundry hall with sc
 rumour_ne_foundry_rooms_cooler,"Medic's cold-box sitting in the Foundry from the riots. Unlabeled ampoules, if you're the gambling type."
 rumour_ne_foundry_rooms_peddler,Peddler hauled his cart into the Foundry tonight. Figures the furnace heat keeps the pickpockets out.
 rumour_ne_foundry_rooms_vent,"Steam pipe ruptured right across a walkway in the Foundry. Burned my cousin's sleeve clean off, blistered his whole arm."
-rumour_ne_sump_keypad_locker,Maintenance slapped keypads on the old Sump lockers. Pipe-fitter let today's code slip over a drink—jotted it on your map.
-rumour_ne_annex_keypad_locker,Annex Nine's lockers got keypads this week. Bought today's code cheap off an off-duty guard—it's on your map.
-rumour_ne_foundry_keypad_locker,Foundry crews keep their lockers on a rolling day code. Pulled today's off an old shift boss—put it on your map.
+rumour_ne_sump_keypad_locker,Maintenance slapped a keypad on one of the old Sump lockers. Pipe-fitter let today's code slip over a drink: {0}.
+rumour_ne_annex_keypad_locker,One of Annex Nine's lockers got a keypad this week. Bought today's code cheap off an off-duty guard: {0}.
+rumour_ne_foundry_keypad_locker,Foundry crews keep one locker on a rolling day code. Pulled today's off an old shift boss: {0}.
 ne_action_branch,Take the side passage
 ne_action_branch_info,No pulling out until the back room is settled
 ne_confirm_branch,The way back shuts behind you—no pulling out until the back room is settled. Go through?
