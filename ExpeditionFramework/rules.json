@@ -822,7 +822,7 @@
     "alert":    { "name": "ne_status_alert",    "rooms": 1, "stats": { "alert": 1 } },
     "clean":    { "name": "ne_status_clean",    "rooms": 3, "stats": { "clean": 1 } },
     "immune":   { "name": "ne_status_immune",   "stats": { "immune": 1 } },
-    "mending":  { "name": "ne_status_mending",  "rooms": 2, "stats": { "search_mod": -1, "mending": 1 },
+    "mending":  { "name": "ne_status_mending",  "rooms": 3, "stats": { "search_mod": -1, "mending": 1 },
       // A fixed number of heals (run.mend_left, set by the injection) rather than turns: turns count only in fights, and
       // a room-only limit would heal once per search for as long as the rooms last.
       "on": { "after_action": [

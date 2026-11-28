@@ -90,7 +90,7 @@ The drug buttons find their items by tag, so a pack makes its own item a dose by
 | `nightmare_dust` | `throw_nightmare` | Thrown at the target: it chokes and loses its next move |
 | `adrenal` | `inject_adrenal` | Surge, then a crash |
 | `smelling_salts` | `crack_salts` | Alert: survive one knockout on 1 health, once a night |
-| `cleanser` | `inject_cleanser` | Stops bleeding; clears sickness, shakes, a crash, numb and a bad trip; heals, then Clean |
+| `cleanser` | `inject_cleanser` | Stops bleeding; clears sickness, shakes, a crash, numb and a bad trip; heals to full, then Clean; once a room |
 | `immune_booster` | `inject_immune` | Cures sickness, heals, then Immune for the night |
 | `regen_injector` | `inject_regen` | Heals, then Mending |
 

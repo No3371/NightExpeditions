@@ -1117,11 +1117,11 @@ ne_action_crack_salts_info,{0}: until you move on, the next thing that would dro
 ne_action_throw_nightmare,Throw the dust
 ne_action_throw_nightmare_info,{0} in {1}'s face: they choke and fight badly. A bad throw blows back
 ne_action_inject_cleanser,Flush it all out
-ne_action_inject_cleanser_info,{0}: stops bleeding, clears sickness, shakes, a crash, a bad trip and painkillers, heals, and keeps you clean for a few rooms
+ne_action_inject_cleanser_info,{0}: stops bleeding, clears sickness, shakes, a crash, a bad trip and painkillers, heals you to full, and keeps you clean for a few rooms. Once a room
 ne_action_inject_immune,Boost your blood
-ne_action_inject_immune_info,{0}: cures sickness; for the rest of the night you can't get sick and bleed slower
+ne_action_inject_immune_info,{0}: cures sickness and heals a good deal; for the rest of the night you can't get sick and bleed slower
 ne_action_inject_regen,Inject the mender
-ne_action_inject_regen_info,{0}: heals a little now and a little more as you go
+ne_action_inject_regen_info,{0}: heals some now and keeps healing as you go
 ne_dose_stimulant,You dry-swallow {0}. The room sharpens at the edges.
 ne_dose_painkiller,You swallow {0}. Everything goes soft and far away.
 ne_dose_dream_nothing,A sting behind the eyes, then nothing.

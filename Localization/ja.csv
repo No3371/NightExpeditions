@@ -1117,11 +1117,11 @@ ne_action_crack_salts_info,{0}：この部屋を出るまで、次に倒れる�
 ne_action_throw_nightmare,粉を投げつける
 ne_action_throw_nightmare_info,{0}を{1}の顔に：むせ込んで動きが鈍る。投げ損じると自分に返ってくる
 ne_action_inject_cleanser,すべて洗い流す
-ne_action_inject_cleanser_info,{0}：出血を止め、中毒・手の震え・反動・悪酔い・鎮痛剤を消し、体力を回復し、数部屋の間は体を清浄に保つ
+ne_action_inject_cleanser_info,{0}：出血を止め、中毒・手の震え・反動・悪酔い・鎮痛剤を消し、体力を全回復し、数部屋の間は体を清浄に保つ。一部屋に一度
 ne_action_inject_immune,血を強化する
-ne_action_inject_immune_info,{0}：中毒を治す。今夜の残りは中毒にならず、出血も遅くなる
+ne_action_inject_immune_info,{0}：中毒を治し、体力を大きく回復する。今夜の残りは中毒にならず、出血も遅くなる
 ne_action_inject_regen,再生剤を打つ
-ne_action_inject_regen_info,{0}：今少し回復し、進むにつれてさらに少しずつ回復する
+ne_action_inject_regen_info,{0}：今いくらか回復し、進むにつれて回復し続ける
 ne_dose_stimulant,{0}を水なしで飲み込む。部屋の輪郭が鋭くなった。
 ne_dose_painkiller,{0}を飲み込む。何もかもが柔らかく、遠くなっていく。
 ne_dose_dream_nothing,目の奥がちくりとして、それきり何も起きない。

@@ -149,9 +149,13 @@
           } } ]
         },
         {
+          // The three healing shots are priced by the game far above a bandage (8): pink 50, Immunivax 160, Synaprest
+          // 350. Health caps at 30, so no shot can heal its price in bandages; each is instead clearly stronger than the
+          // one below it, and Synaprest heals to full. Once a room: a second Synaprest in the same boss fight would
+          // refill the bar twice and make the fight close to unlosable for whoever carries two.
           "id": "inject_cleanser",
           "label": "ne_action_inject_cleanser", "info": [ { "icon": "item" }, { "text": "ne_action_inject_cleanser_info", "args": [ "item.name" ] } ],
-          "group": "supplies", "in": ["room", "standoff", "combat"],
+          "group": "supplies", "in": ["room", "standoff", "combat"], "once": true,
           "uses": { "select": "#cleanser", "each": false, "consume": 1 },
           "when": "player.bleeding || player.sick || player.shaky || player.crash || player.numb || player.bad_trip || player.hp < player.max_hp",
           "do": [
@@ -161,7 +165,7 @@
             { "clear_status": { "to": "player", "id": "crash" } },
             { "clear_status": { "to": "player", "id": "numb" } },
             { "clear_status": { "to": "player", "id": "bad_trip" } },
-            { "heal": { "amount": "dice(1, 6)" } },
+            { "heal": { "amount": "player.max_hp" } },
             { "status": { "to": "player", "id": "clean" } },
             { "say": { "text": "ne_dose_cleanser", "args": ["item.name", "run.healed"], "tone": "good" } }
           ]
@@ -175,7 +179,7 @@
           "when": "!player.immune",
           "do": [
             { "clear_status": { "to": "player", "id": "sick" } },
-            { "heal": { "amount": "dice(1, 4)" } },
+            { "heal": { "amount": "dice(3, 6) + 3" } },
             { "status": { "to": "player", "id": "immune" } },
             { "say": { "text": "ne_dose_immune", "args": ["item.name", "run.healed"], "tone": "good" } }
           ]
@@ -187,8 +191,8 @@
           "uses": { "select": "#regen_injector", "each": false, "consume": 1 },
           "when": "!player.mending",
           "do": [
-            { "heal": { "amount": "dice(1, 4)" } },
-            { "set": { "var": "run.mend_left", "value": 4 } },
+            { "heal": { "amount": "dice(2, 4)" } },
+            { "set": { "var": "run.mend_left", "value": 8 } },
             { "status": { "to": "player", "id": "mending" } },
             { "say": { "text": "ne_dose_regen", "args": ["item.name", "run.healed"], "tone": "good" } }
           ]

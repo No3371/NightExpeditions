@@ -1117,11 +1117,11 @@ ne_action_crack_salts_info,{0}：离开这个房间前，下一次本该放倒�
 ne_action_throw_nightmare,扬粉
 ne_action_throw_nightmare_info,把 {0} 扬到 {1} 脸上：对方呛咳，难以好好战斗。扬偏了会吹回自己脸上
 ne_action_inject_cleanser,彻底冲洗
-ne_action_inject_cleanser_info,{0}：止血，清除中毒、手抖、虚脱、迷幻失控和止痛药效，恢复生命，并在接下来几个房间保持洁净
+ne_action_inject_cleanser_info,{0}：止血，清除中毒、手抖、虚脱、迷幻失控和止痛药效，生命完全恢复，并在接下来几个房间保持洁净。每个房间一次
 ne_action_inject_immune,强化血液
-ne_action_inject_immune_info,{0}：治愈中毒；今晚剩下的时间不会再中毒，流血也会变慢
+ne_action_inject_immune_info,{0}：治愈中毒并大量恢复生命；今晚剩下的时间不会再中毒，流血也会变慢
 ne_action_inject_regen,注射再生剂
-ne_action_inject_regen_info,{0}：现在恢复一点，之后随着前进再慢慢恢复
+ne_action_inject_regen_info,{0}：现在恢复一些，之后随着前进持续恢复
 ne_dose_stimulant,你干吞下 {0}。房间的边角变得锐利起来。
 ne_dose_painkiller,你吞下 {0}。一切都变得柔软而遥远。
 ne_dose_dream_nothing,眼底一阵刺痛，然后什么也没发生。
