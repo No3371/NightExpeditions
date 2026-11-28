@@ -12,7 +12,7 @@ PAIRS = [  # (Annex row, Foundry row)
     (1, 2), (5, 42), (6, 8), (7, 9), (11, 43), (15, 44), (16, 18), (17, 19), (21, 45),
     (24, 46), (25, 47), (27, 48), (28, 49), (29, 50), (30, 51), (31, 52), (32, 53), (35, 54), (37, 55), (38, 56),
 ]
-EXCLUDED = {}  # Annex row -> reason; none: every Annex set-up means the same in the Foundry
+EXCLUDED = {59: "pinned side passage night (memory.ne_sim_branch): a coverage row, not a balance row"}  # Annex row -> reason
 GATE_PP = 3.0
 FIRST_NEW = 42  # rows from here on are the appended Foundry rows
 SAME_EXCEPT = ("area", "seed", "expect")

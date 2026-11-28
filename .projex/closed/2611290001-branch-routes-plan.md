@@ -1,6 +1,9 @@
 # branch-routes
 
-> **Status:** Ready
+> **Status:** Complete
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611290001-branch-routes-walkthrough.md
+> **Log:** 2611290001-branch-routes-log.md
 > **Author:** Claude Fable 5.2 (planning agent)
 > **Parent:** User
 > **Source:** Direct request

@@ -4,7 +4,7 @@
 > **Author:** Claude Fable 5.2 (planning agent)
 > **Parent:** 2611290001-branch-routes-plan.md
 > **Source:** Direct request (user, on how a side passage ends: "I think we may have new bosses, but sometimes use existing bosses."; then, rejecting the first three: "Actually I think both. And I think it can be trappers shutting you in or an accident/protocol.")
-> **Related Projex:** 2611290001-branch-routes-plan.md (this plan Requires it) | 2611290001-reroute-effect-plan.md (Expedition Framework repo)
+> **Related Projex:** 2611290001-branch-routes-plan.md (this plan Requires it; closed 2026-11-29, see 2611290001-branch-routes-walkthrough.md: its sim rows landed as 58 / 59 / 60, Annex row 59 in `EXCLUDED`) | 2611290001-reroute-effect-plan.md (Expedition Framework repo)
 > **Worktree:** Yes
 
 ---

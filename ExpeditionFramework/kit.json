@@ -49,7 +49,8 @@
             { "when": "run.ground > 0", "text": "ne_action_press_leave_info", "args": [ "run.ground" ], "tone": "bad" }
           ],
           "group": "explore",
-          "when": "!run.cleared",
+          // A paid trappers' toll leaves you in the last room with it uncleared, and there is nothing past it.
+          "when": "!run.cleared && !run.branch_paid",
           "confirm": {
             "when": "run.ground > 0",
             "text": { "text": "ne_confirm_press", "args": ["run.ground"] },
@@ -59,6 +60,61 @@
           "do": [
             { "clear_ground": {} },
             { "if": { "when": "run.cleared_ground > 0", "then": [ { "say": { "text": "ne_left_behind", "args": ["run.cleared_ground"] } } ] } },
+            { "next_room": {} }
+          ]
+        },
+        // The side passage, while one is offered in this room (branch_offer, rules.json). Taking it seals the way back
+        // until the boss room is dealt with (head_home below) and replaces the floors ahead with a longer stretch nobody
+        // has mapped: always one or two floors more than were left, never fewer than three, then a boss room. Who waits
+        // there follows from why the passage sealed (branch_offer, rules.json). A lure ends at the leader of the crew that
+        // shut it (pools.branch_trappers, areas.json), who will take a price to open it again (enter_final). Otherwise six
+        // times in ten it is one of the area's regulars grown big in a place nobody clears (pools.branch_elites), and the
+        // rest of the time, and always when a pool is empty, the night's own boss, further down than the street said. No
+        // map card or customer names anyone from the two pools. The pick is cast onto the boss role, which is all the boss
+        // room, the tips and the ledger read. Map-card rooms keep their depths and turn up on the new floors. The length
+        // is rolled here and never shown (the HUD and the room header count without a total while run.branched).
+        {
+          "id": "side_passage",
+          "label": "ne_action_branch",
+          "info": [
+            { "text": "ne_action_branch_info", "tone": "bad" },
+            { "when": "run.ground > 0", "text": "ne_action_press_leave_info", "args": [ "run.ground" ], "tone": "bad" }
+          ],
+          "group": "explore",
+          "when": "run.branch_offer && !run.branched && !run.cleared",
+          "confirm": {
+            "text": { "cases": [
+              { "when": "run.ground > 0", "text": "ne_confirm_branch_ground", "args": ["run.ground"] },
+              { "text": "ne_confirm_branch" }
+            ] },
+            "yes": "ne_confirm_branch_yes",
+            "no": "ne_confirm_branch_no"
+          },
+          "do": [
+            { "clear_ground": {} },
+            { "if": { "when": "run.cleared_ground > 0", "then": [ { "say": { "text": "ne_left_behind", "args": ["run.cleared_ground"] } } ] } },
+            { "say": { "cases": [
+              { "when": "run.branch_lure", "text": "{area}_branch_trap" },
+              { "text": "{area}_branch_take" }
+            ], "tone": "bad" } },
+            { "set": { "var": "run.branch_offer", "value": 0 } },
+            { "set": { "var": "run.branched", "value": 1 } },
+            { "set": { "var": "run.branch_len", "value": "max(2, run.floors - run.depth) + dice(1, 2)" } },
+            { "cond": [
+              { "when": "run.branch_lure", "do": [
+                { "cast": { "as": "branch_boss", "pool": "branch_trappers" } },
+                { "set": { "var": "run.branch_trap", "value": "role.branch_boss.max_hp > 0" } }
+              ] },
+              { "when": "dice(1, 100) <= 60", "do": [ { "cast": { "as": "branch_boss", "pool": "branch_elites" } } ] }
+            ] },
+            { "if": { "when": "role.branch_boss.max_hp > 0", "then": [
+              { "cast": { "as": "boss", "role": "branch_boss" } },
+              { "set": { "var": "run.branch_new_boss", "value": 1 } }
+            ] } },
+            { "reroute": { "layout": [
+              { "room": "floor", "count": "run.branch_len", "unique": false },
+              { "room": "final" }
+            ] } },
             { "next_room": {} }
           ]
         },
@@ -79,7 +135,9 @@
                 { "say": "ne_search_body" },
                 { "local_person": {} },
                 { "bind": { "self": "role.local", "do": [ { "drop": {} } ] } }
-              ] } }
+              ] } },
+              // Now and then a search turns up a way in nobody uses (a side passage, branch_offer in rules.json).
+              { "branch_offer": { "percent": 2 } }
             ],
             "failure": [ { "fail_cue": {} }, { "cond": [
               { "when": "run.natural == 1", "do": [
@@ -115,6 +173,10 @@
           "id": "head_home",
           "label": "ne_action_home",
           "group": "move",
+          // No way home from past a side passage until the boss room is dealt with. A knock-out still ends the night, and a
+          // lost boss fight still backs out of the room (combat_end): neither goes through here. Trappers who were paid
+          // open it too (branch_bought, rules.json).
+          "when": "!run.branched || run.cleared || run.branch_paid",
           "check": {
             "die": 20, "dc": "run.caught ? min(val.home_dc, 2) : val.home_dc",
             "success": [
@@ -206,6 +268,11 @@
           { "if": { "when": "self.#player && self.hp > 0 && hit.n * 3 >= self.max_hp", "then": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shock" } ], "channel": "shock", "volume": 0.45 } } ] } }
         ],
 
+        // Past a side passage everyone you meet is sealed in too (the cornered status, rules.json).
+        "appeared": [
+          { "if": { "when": "run.branched", "then": [ { "status": { "to": "self", "id": "cornered" } } ] } }
+        ],
+
         "knocked_out": [
           { "say": { "text": "ne_knocked_out", "tone": "bad" } },
           { "sound": "debris_impact" },
@@ -256,7 +323,9 @@
           { "set": { "var": "memory.rep_last_area", "value": "run.area_no" } },
           // memory.ne_sim_set_piece pins one Sump set piece for ef-sim (areas.json) and is 0 in play. This is its only
           // write: it keeps a pin from outliving its night, and without a write lint warns that the name always reads 0.
-          { "set": { "var": "memory.ne_sim_set_piece", "value": 0 } }
+          { "set": { "var": "memory.ne_sim_set_piece", "value": 0 } },
+          // memory.ne_sim_branch pins a side passage offer for ef-sim (enter_floor, rules.json) and is 0 in play; this is its only write.
+          { "set": { "var": "memory.ne_sim_branch", "value": 0 } }
         ]
       }
     }

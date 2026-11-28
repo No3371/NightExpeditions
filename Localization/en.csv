@@ -982,3 +982,33 @@ rumour_ne_foundry_rooms_vent,"Steam pipe ruptured right across a walkway in the 
 rumour_ne_sump_keypad_locker,Maintenance put keypads on the old lockers in the Sump. A pipe-fitter let today's code slip; I wrote it on your map.
 rumour_ne_annex_keypad_locker,Annex Nine's lockers got keypads this week. A guard sold me today's code cheap; it's on your map now.
 rumour_ne_foundry_keypad_locker,Foundry crews keep their lockers on a day code. Got today's off a shift boss; it's on your map.
+ne_action_branch,Take the side passage
+ne_action_branch_info,No pulling out until the last room is dealt with
+ne_confirm_branch,There's no coming back this way and no pulling out until it's finished. Go through?
+ne_confirm_branch_ground,There's no coming back this way and {0} item(s) stay on the floor. Go through?
+ne_confirm_branch_yes,Go through
+ne_confirm_branch_no,Stay here
+ne_panel_title_branched,{0} ({1}/?)
+ne_room_header_branched,ROOM {0} OF ?
+ne_status_cornered,CORNERED
+ne_sump_branch_offer,You notice a side culvert with its sluice gate hanging half-raised. The current beyond pulls hard—deeper in and not the way anyone goes.
+ne_sump_branch_take,You duck under. The gate drops behind you with a clang that carries for miles and the water starts climbing the steps you came down. No going back that way.
+ne_sump_branch_out,With the back room quiet you find the winch for the outflow gate. It grinds open on a tunnel that climbs toward the street.
+ne_annex_branch_offer,A service bulkhead you hadn't noticed stands ajar with its status light blinking amber. The wing behind it isn't on any floor plan you've seen.
+ne_annex_branch_take,You step through. A calm recorded voice says LOCKDOWN and every bulkhead behind you slams and seals in sequence. The only way out is through.
+ne_annex_branch_out,The lockdown board by the door goes green. Somewhere behind you the bulkheads unseal one by one.
+ne_foundry_branch_offer,Off to one side a casting gallery runs into the heat with its warning lamps still turning. Nobody has worked this line in years—nobody you'd want to meet.
+ne_foundry_branch_take,You're a dozen steps in when a ladle tips somewhere above. The pour fills the corridor behind you: white then orange then a wall. The only way is on.
+ne_foundry_branch_out,A freight lift waits behind the last room with its call button still lit. It goes up.
+ne_branch_boss_unknown,Whatever the street told you about this place, it wasn't about this.
+ne_sump_branch_lure,You notice a side culvert with its sluice gate cranked half up. The chain is freshly greased and somebody has left a lantern burning a little way in.
+ne_sump_branch_trap,You duck under. Up in the dark somebody kicks a pawl loose and the gate comes down behind you. A laugh carries along the pipe and the water starts climbing the steps.
+ne_annex_branch_lure,A service bulkhead stands propped open with a supply crate and its status light blinks amber. The dust in front of it is full of boot prints coming and going.
+ne_annex_branch_trap,You step through. Behind you somebody drags the crate clear and a spliced panel spits sparks. LOCKDOWN says the calm recorded voice on somebody else's cue and the bulkheads slam in sequence.
+ne_foundry_branch_lure,Off to one side a casting gallery runs into the heat. A crate of copper offcuts sits in plain view a dozen steps in and the ladle chains overhead are swaying though nothing is running.
+ne_foundry_branch_trap,You're a dozen steps in when somebody on the gantry whistles and the ladle tips. The pour fills the corridor behind you. Up there someone is already counting what you carry.
+ne_action_toll_pay,Pay what they ask
+ne_action_toll_hand,Let them pick through your finds
+ne_action_toll_hand_info,They take {0} of the {1} item(s) you found tonight and choose which. Your credits and your own kit stay with you
+ne_action_toll_fight,Keep it all and fight
+ne_toll_handed,They tip your bag out and keep {0} of tonight's finds: {1}. The rest gets kicked back across the floor to you.

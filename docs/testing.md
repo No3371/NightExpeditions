@@ -16,7 +16,8 @@ simulated kit item has no in-game shape or price, each kit's combat knife carrie
 least the default 2000 runs — with fewer runs, a rare option can go unoffered by chance. The simulator rolls luck at
 50%; in the game it is usually 0% to 15%. The pack uses day codes and the `code_entry` keypad, so `ef-sim` must come
 from an Expedition Framework that has them ([keypad lockers](rules.md#keypad-lockers)); an older one fails to load the
-pack.
+pack. The same goes for the `reroute` effect and `lose_found` with `percent`, which [side passages](side-passages.md)
+use.
 
 ## What `sim.json` rows check
 
@@ -28,6 +29,7 @@ pack.
 | `39–41` | `2017–2019` | Pinned Sump set pieces (dry ledge, rising water, rat warren; handmade kit, careful player) via `memory.ne_sim_set_piece` set to `1`, `2`, or `3`. |
 | `42–56` | `1092` careful / `1091` pushing (plain), `2020–2022`, `20023` (baton, Kade spared), `2024–2030` | Foundry twins of the remaining Annex rows (handmade/knife kits with both bots, plus twins of Annex rows seeded `2002–2016`), giving every Annex row a like-for-like Foundry counterpart for [Foundry against the Annex](balance.md#foundry-against-the-annex). |
 | `57` | `2040` | [Keypad lockers](rules.md#keypad-lockers): Sump, `smg` kit, bot `coder`, `intel`, `codes.locker` pinned to `4071`, `code_entry` weights right 2 / wrong 1 / cancel 1 (right, wrong-then-right, dead keypad, and backing away then trying again), and `expect` `intel.keypad ≥ 1`. |
+| `58–60` | `2031–2033` | Pinned [side passages](side-passages.md): Sump `smg`, Annex `smg-5med`, Foundry `smg-5med`, bot `delver`, `memory.ne_sim_branch` set to `1` (the passage is offered in room 1 of every night); the passage is taken on every night (tally `branched` 1.00). |
 
 ### Special row notes
 
@@ -37,6 +39,13 @@ pack.
   `spare`/`search` rule. The other named bots never press `keypad`, and nights without intel have no keypad, so no other
   row meets it except the `random` bot on intel rows. Copied rules that never fire in this one Sump row print
   `WARN sim.json: bots.coder[i] never picked an option`; only `bots.coder[13]` (the `keypad` rule) has to fire.
+- **`delver` (rows `58–60`):** A copy of `greedy` with one rule more, `side_passage`, placed before `greedy`'s plain
+  `search` rule, so it takes any side passage offered. The other named bots never press `side_passage`, so the baseline
+  rows only see offers go up (tally `branch_offered`) and stay a like-for-like balance table; the `random` bot takes one
+  now and then. Copied rules that never fire in these three rows print `WARN sim.json: bots.delver[i] never picked an
+  option`; only `bots.delver[22]` (the `side_passage` rule) has to fire.
+- **Side passage pin (`memory.ne_sim_branch`):** Exists for `ef-sim` only; in play it is always 0. At `1` the first
+  room of the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night.
 - **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
   (given its own scene name) at lower-level standing 80, -80, and 0.
 - **Set-piece pin (`memory.ne_sim_set_piece`):** Exists for `ef-sim` only; in play it is always 0. `run_end` resets it
@@ -44,15 +53,21 @@ pack.
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for five `run.*` variables: `fights` (every fight
-  entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, and `bays_found` (see
-  [Ship bays](rules.md#ship-bays)). `--digest` ignores run variables, so adding a tally counter never alters digests.
+- **Tally counters (`--tally`):** Appends a per-row mean table for ten `run.*` variables: `fights` (every fight
+  entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
+  [Ship bays](rules.md#ship-bays)), and five for [side passages](side-passages.md): `branched` (a passage was taken),
+  `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
+  nights with an offer), `branch_new_boss` (the passage ended at a side-passage boss), `branch_trap` (a trappers' lure
+  was taken and its leader cast) and `branch_paid` (the trappers were paid). The last three read 0 in every run while
+  the `branch_trappers` and `branch_elites` pools are empty (`WARN tally: run.<name> was 0 in every run`). `--digest`
+  ignores run variables, so adding a tally counter never alters digests.
 
 ## Matched Annex vs. Foundry check (`tools/matched.py`)
 
 Every Annex row is paired with one Foundry row whose config differs only in `area`, `seed`, and `expect` blocks. The 20
 pairs (`runs[Annex]` / `runs[Foundry]`): `1/2`, `5/42`, `6/8`, `7/9`, `11/43`, `15/44`, `16/18`, `17/19`, `21/45`,
-`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`.
+`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`. One Annex row is in
+`EXCLUDED` instead: `59`, the pinned side passage night, a coverage row with no balance meaning.
 
 From the `ExpeditionFramework` folder (in PowerShell, pipe to `Set-Content -Encoding utf8` rather than using `>` —
 Windows PowerShell 5.1 writes UTF-16LE for `>`, which `matched.py`'s UTF-8 reader will reject):

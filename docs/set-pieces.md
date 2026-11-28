@@ -24,4 +24,6 @@ fourth floor (never the first), and at most one per night. The map never hints a
   replacing the set piece.
 - **Free searches:** A carried-over free search still lands on a set piece (unless it opens into combat), just as on a
   plain floor.
+- **Side passage:** A side passage taken before the set-piece floor replaces the rest of the way, set piece included,
+  so that night has none (see [Side passages](side-passages.md)). One already entered stays behind you.
 - **Testing:** `ef-sim` pins each Sump set piece individually via `memory.ne_sim_set_piece` (see [Testing](testing.md)).

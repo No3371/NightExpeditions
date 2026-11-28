@@ -189,6 +189,8 @@
       "hud": {
         "title": { "cases": [
           { "when": "run.cleared", "text": "ne_panel_title_cleared", "args": [ { "text": "{area}_title" } ] },
+          // Past a side passage the room count has no total (the length is never shown).
+          { "when": "run.branched", "text": "ne_panel_title_branched", "args": [ { "text": "{area}_title" }, "run.depth" ] },
           { "text": "ne_panel_title", "args": [ { "text": "{area}_title" }, "min(run.depth, run.rooms)", "run.rooms" ] }
         ] },
         "rows": [
@@ -253,12 +255,13 @@
         { "when": "player.hp * 3 < player.max_hp", "fade": 3, "volume": 0.12, "sounds": [ { "audio": "night_expeditions:danger" } ] },
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
-      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "set_at": "1 + dice(1, 3)" },
+      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "branch": 1, "set_at": "1 + dice(1, 3)" },
       // 4 floors + the final room = 5 rooms, half rounded down (the template's rule beside intel_max).
       "intel_max": 2,
       // One pool slot at floor run.set_at (2, 3 or 4; never the first, so a night opens as it always has) picks a set
       // piece or a plain floor, so a night has at most one and keeps its floors + 1 rooms (the HUD's "of N"). A set
-      // piece in a pool on every floor would allow two or more on one night.
+      // piece in a pool on every floor would allow two or more on one night. A side passage taken before the set-piece
+      // floor replaces it with the rest of the way, so that night has none.
       "layout": [
         { "room": "floor", "count": "run.set_at - 1", "unique": false },
         { "pool": "set_pieces" },
@@ -270,7 +273,12 @@
         "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
         "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"],
         "word_security": [], "word_black": ["peddler"], "word_lower": ["stranger"], "keypad": ["locker"],
-        "set_pieces": ["sump_plain", "sump_ledge", "sump_flood", "sump_warren"]
+        "set_pieces": ["sump_plain", "sump_ledge", "sump_flood", "sump_warren"],
+        // Who can wait at the end of a side passage in place of the night's boss (the side_passage action, kit.json):
+        // the leader of the crew that shut it (branch_trappers), or one of the area's regulars grown big (branch_elites);
+        // empty means the night's boss. No intel slot reads them, so their members get no map card. No area sets
+        // branch_trappers in vars yet: with no leader to cast, a lure would promise a crew that is not there.
+        "branch_trappers": [], "branch_elites": []
       }
     },
     "ne_annex": {
@@ -285,12 +293,14 @@
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_sump",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1 },
       "pools": {
         "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter"],
         "bosses": ["ne_enemy_lockdown", "ne_enemy_riot_captain", "ne_enemy_drone_swarm"],
         "events": ["stranger", "locker", "patrol", "dark", "door", "barricade", "cooler", "slots", "peddler"],
-        "word_security": ["patrol"], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"]
+        "word_security": ["patrol"], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"],
+        // Side-passage bosses, as in ne_sump; empty means the night's boss.
+        "branch_trappers": [], "branch_elites": []
       }
     },
     "ne_foundry": {
@@ -306,12 +316,14 @@
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_annex",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1 },
       "pools": {
         "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],
         "events": ["stranger", "locker", "patrol", "dark", "barricade", "cooler", "peddler", "vent"],
-        "word_security": [], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"]
+        "word_security": [], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"],
+        // Side-passage bosses, as in ne_sump; empty means the night's boss.
+        "branch_trappers": [], "branch_elites": []
       }
     }
   }

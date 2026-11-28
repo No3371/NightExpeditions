@@ -275,6 +275,13 @@ Key details when extending `night_area`:
   `keypad`, so an area extending `night_area` needs all four (an empty list is fine), or it fails to load with "must
   name one of this area's pools". With Zoh Framework, a keypad card in your area also needs its customer line
   `rumour_<area>_keypad_<pick>` (`rumour_my_docks_keypad_locker` for a `locker` pick).
+- **Side passages (optional):** An area extending `night_area` has no [side passages](side-passages.md) unless it sets
+  `"branch": 1` in its `vars` and adds `{area}_branch_offer` (the offer), `{area}_branch_take` (taking it: the way back
+  seals) and `{area}_branch_out` (the boss room dealt with: the way home opens). Add pools `branch_trappers` and
+  `branch_elites` (enemy IDs; empty lists are fine) for side-passage bosses in place of your night's boss. Trappers
+  are a second option on top: a `branch_trappers` var (the percent of noticed passages that are a lure) also needs
+  `{area}_branch_lure`, `{area}_branch_trap` and a non-empty `pools.branch_trappers`, whose leaders each need
+  `<id>_toll` and `<id>_paid` lines.
 
 ## Text
 

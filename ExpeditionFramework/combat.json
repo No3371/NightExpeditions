@@ -466,18 +466,24 @@
             ] },
             { "do": [
               { "say": { "text": "ne_fight_won", "variants": 3, "tone": "good" } },
-              { "set": { "var": "run.searches", "value": "max(run.searches, 1)" } },
+              // Past a side passage a won fight leaves two searches, not one.
+              { "set": { "var": "run.searches", "value": "max(run.searches, run.branched ? 2 : 1)" } },
+              // Whoever you beat was standing in front of something: now and then, a way in nobody uses. Not after the boss.
+              { "if": { "when": "!run.boss_fight", "then": [ { "branch_offer": { "percent": 3 } } ] } },
               { "if": { "when": "run.boss_fight", "then": [
                 { "set": { "var": "run.boss_fight", "value": 0 } },
                 { "set": { "var": "run.cleared", "value": 1 } },
                 { "set": { "var": "run.rep_rev_boss", "value": "role.boss.rep_rev" } },
                 { "set": { "var": "run.searches", "value": 0 } },
                 { "say": { "text": "{area}_jackpot", "tone": "good" } }, { "win_cue": {} },
-                { "find_loot": { "count": 3, "tier": "run.loot_tier + 1", "deeper": 0 } },
-                // The jackpot rolls 50% to 100% of the area's figure (49 + 1..51), never more than areas.json states. A roll up
-                // to 150% would put the mean at the stated figure and let one boss room pay half again over it.
-                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 51)) / 100", "deeper": 0 } },
-                { "ledger_final": {} }
+                { "find_loot": { "count": "run.branched ? 4 : 3", "tier": "run.loot_tier + 1", "deeper": 0 } },
+                // The jackpot rolls 50% to 100% of the area's figure (49 + 1..51), never more than areas.json states, except
+                // past a side passage, where the boss room pays half again: 75% to 150% of the figure. A roll up to 150% on
+                // every night would put the mean at the stated figure and let one boss room pay half again over it. The
+                // division by 100 comes before the * 3 / 2 so an unbranched night (* 2 / 2) pays exactly what it did.
+                { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 51)) / 100 * (run.branched ? 3 : 2) / 2", "deeper": 0 } },
+                { "ledger_final": {} },
+                { "branch_out": {} }
               ] } },
               // One event replaces another, so the subdued choice waits for the surrender choice (see events.json).
               { "cond": [

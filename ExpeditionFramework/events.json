@@ -343,7 +343,9 @@
             { "say": { "text": "ne_boss_away_searched", "tone": "good" } },
             { "ledger_final": {} },
             { "set": { "var": "run.cleared", "value": 1 } },
-            { "set": { "var": "run.searches", "value": 2 } }
+            // Past a side passage nobody has picked the boss's room over either: one search more.
+            { "set": { "var": "run.searches", "value": "run.branched ? 3 : 2" } },
+            { "branch_out": {} }
           ]
         },
         {
@@ -355,6 +357,50 @@
             { "boss_appears": {} },
             { "muster": { "role": "boss" } },
             { "fight_now": { "surprised": 1 } }
+          ]
+        }
+      ]
+    },
+
+    // The end of a trapped side passage (enter_final, rules.json). The crew that shut you in wants what you carry and
+    // would rather be handed it than fight for it, so their leader names a price: credits, or their pick of what you
+    // found tonight. How much they pick is rolled once as he speaks, half to three quarters (run.branch_share), rounded
+    // up as lose_found rounds it, so the button can say how many of how many before you choose; if the button and the
+    // count taken ever disagree, lose_found's rounding is the truth and the button's first argument is what to fix.
+    // Either price opens the seal for certain (no die: a crew that cheated would stop being paid) and ends the night's
+    // business in this room: no jackpot, no clear. Refusing is the boss fight, and winning it pays as any side-passage
+    // boss room does. Paying books a debt in the ledger like any deal struck; the credits also count as paid toward
+    // black-market standing like a bribe, the goods do not. With neither credits nor finds only the fight is offered.
+    "branch_toll": {
+      "text": { "text": "{role.boss}_toll", "args": ["val.branch_toll"] },
+      "enter": [ { "set": { "var": "run.branch_share", "value": "49 + dice(1, 26)" } } ],
+      "choices": [
+        {
+          "id": "toll_pay", "label": "ne_action_toll_pay", "info": [ { "text": "ne_action_bribe_info", "args": [ "val.branch_toll" ] } ], "group": "tactics",
+          "when": "run.credits >= val.branch_toll",
+          "do": [
+            { "credits": "-val.branch_toll" },
+            { "add": { "var": "run.ledger_debts", "value": 1 } },
+            { "add": { "var": "run.rep_paid", "value": 1 } },
+            { "branch_bought": {} }
+          ]
+        },
+        {
+          "id": "toll_hand", "label": "ne_action_toll_hand", "info": [ { "text": "ne_action_toll_hand_info", "args": [ "(run.found_held * run.branch_share + 99) / 100", "run.found_held" ], "tone": "bad" } ], "group": "tactics",
+          "when": "run.found_held > 0",
+          "do": [
+            { "lose_found": { "percent": "run.branch_share" } },
+            { "say": { "text": "ne_toll_handed", "args": [ "run.lost_found", "run.$lost" ], "tone": "bad" } },
+            { "add": { "var": "run.ledger_debts", "value": 1 } },
+            { "branch_bought": {} }
+          ]
+        },
+        {
+          "id": "toll_fight", "label": "ne_action_toll_fight", "group": "attack",
+          "do": [
+            { "set": { "var": "run.boss_fight", "value": 1 } },
+            { "muster": { "role": "boss" } },
+            { "fight_now": {} }
           ]
         }
       ]
@@ -394,7 +440,9 @@
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 8,
-            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
+            // Someone you helped may know a way in nobody uses (a side passage), and does not sell you to a crew: never a lure.
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
+              { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": "ne_event_stranger_thanks" }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
@@ -405,7 +453,8 @@
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
             "die": 20, "dc": 10,
-            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } } ],
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
+              { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_food_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
@@ -691,7 +740,11 @@
             { "sound": "night_expeditions:grenade" },
             { "alarm": 4 },
             { "find_loot": { "count": 3, "tier": "run.loot_tier + 1" } },
-            { "set": { "var": "run.next_hot", "value": 1 } }
+            { "set": { "var": "run.next_hot", "value": 1 } },
+            // Half the time the blast opens more than the door: a side passage, and a hole you made yourself is nobody's
+            // lure. Not always: the door turns up on about one Annex night in fourteen, and a sure offer would hand a
+            // passage to anyone who packs a charge for it on most of those nights.
+            { "branch_offer": { "percent": 50, "lure": 0 } }
           ]
         },
         {

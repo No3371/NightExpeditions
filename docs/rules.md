@@ -14,6 +14,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Heading home:** A d20 check against DC 4 (plus half the alarm while the boss stands, plus 1 with six or more finds
   in the bag), so a quiet exit fails 15% of the time. On a failed exit, 40% of the time you spot them first and open in
   a standoff rather than a close fight; retrying `head_home` after being caught drops the DC to `min(home_dc, 2)`.
+  Past a side passage heading home is not offered until the boss room is dealt with or the trappers are paid (see
+  [Side passages](side-passages.md)).
 - **Coming home hurt:** Returning while bleeding or at half health or less (where the health bar turns red) risks a
   minor wound unless a luck roll saves you.
 - **Getting knocked out:** Wipes all loot found during the night (`lose_found`), inflicts a **major wound**, and rolls
@@ -22,7 +24,7 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   rumor (the area's map card or a customer who passes it on; see [Customer rumors](rumours.md)). During a run, sparing
   someone or hearing out a friendly stranger right before the final room can also name who is waiting.
 - **Boss jackpot:** 200 credits in the Sump, 600 in the Annex, and 1000 in the Foundry, rolled between 50% and 100% of
-  that figure.
+  that figure, with three finds. Past a side passage it rolls between 75% and 150% of the figure, with four finds.
 
 ## Fighting
 

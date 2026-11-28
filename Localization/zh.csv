@@ -982,3 +982,33 @@ rumour_ne_foundry_rooms_vent,铸造厂一条过道正中间爆了根蒸汽管。
 rumour_ne_sump_keypad_locker,维修队给集水坑那些旧储物柜装了密码键盘。有个管道工说漏了今天的密码，我给你写在地图上了。
 rumour_ne_annex_keypad_locker,九号附楼的储物柜这周装上了密码键盘。我从一个保安那儿便宜买了今天的密码，写在你地图上了。
 rumour_ne_foundry_keypad_locker,铸造厂的班组用每日密码锁储物柜。今天的是我从工头那儿套出来的，写在你地图上了。
+ne_action_branch,走岔道
+ne_action_branch_info,不解决最深处就无法撤离
+ne_confirm_branch,一旦进去，回头路就断了，不到了结无法撤离。确定要进去吗？
+ne_confirm_branch_ground,一旦进去，回头路就断了，地上的 {0} 件物品也只能丢下。确定要进去吗？
+ne_confirm_branch_yes,进去
+ne_confirm_branch_no,留在原地
+ne_panel_title_branched,{0} ({1}/?)
+ne_room_header_branched,第 {0} / ? 个房间
+ne_status_cornered,困兽
+ne_sump_branch_offer,你注意到旁边有条暗渠，闸门半吊在上方。里头水流很急，通往更深处，平常没人走这条路。
+ne_sump_branch_take,你弯腰钻了过去。闸门在身后轰然落下，响声传遍整条坑道，水开始漫上你刚走下来的台阶。回不去了。
+ne_sump_branch_out,最深处安静下来后，你找到了排水闸的绞盘。闸门嘎吱着打开，后面是一条通往街面的上行坑道。
+ne_annex_branch_offer,一道你先前没留意的检修隔离门半掩着，状态灯闪着琥珀色。门后的那片区域，你见过的任何平面图上都没有。
+ne_annex_branch_take,你刚跨进去，一个平静的录音便播报：封锁程序启动。身后的隔离门一道接一道砸下、锁死。唯一的出路只能往前闯。
+ne_annex_branch_out,门边的封锁面板转成了绿色。身后某处，隔离门正一道接一道地解锁。
+ne_foundry_branch_offer,一旁有条浇铸廊道伸进热浪深处，警示灯还在转。这条线已经多年没人干活了，至少没有你想碰见的人。
+ne_foundry_branch_take,你才走出十来步，头顶某处的钢水包就倾了下来。铁水灌满了身后的走廊，由白转橙，最后凝成一堵墙。只能往前走。
+ne_foundry_branch_out,最后一间屋子后面停着一部货运升降机，呼叫按钮还亮着。它是往上走的。
+ne_branch_boss_unknown,街上那些传闻，说的都不是这里的事。
+ne_sump_branch_lure,你注意到旁边有条暗渠，闸门被摇到半高。链条刚上过油，往里不远处还有人留了一盏点着的提灯。
+ne_sump_branch_trap,你弯腰钻了过去。头顶的暗处有人一脚踢开了棘爪，闸门在你身后落下。管道里传来一阵笑声，水开始漫上台阶。
+ne_annex_branch_lure,一道检修隔离门被一只补给箱卡着敞开，状态灯闪着琥珀色。门前的积灰上满是来来回回的靴印。
+ne_annex_branch_trap,你跨了进去。身后有人把箱子拖开，一块私接的面板迸出火花。那个平静的录音应着别人的信号播报：封锁程序启动。隔离门一道接一道砸下。
+ne_foundry_branch_lure,一旁有条浇铸廊道伸进热浪深处。十来步开外显眼的地方摆着一箱铜边角料，明明什么都没开动，头顶钢水包的吊链却在晃。
+ne_foundry_branch_trap,你才走出十来步，栈桥上有人吹了声口哨，钢水包倾了下来。铁水灌满了身后的走廊。上面已经有人在掂量你身上带了多少东西。
+ne_action_toll_pay,照价付钱
+ne_action_toll_hand,让他们从你找到的东西里挑
+ne_action_toll_hand_info,今晚找到的 {1} 件物品里，他们拿走 {0} 件，拿哪几件由他们挑。信用点和你自带的装备留在身上
+ne_action_toll_fight,一样不给，动手
+ne_toll_handed,他们把你的包倒了个底朝天，从今晚找到的东西里留下 {0} 件：{1}。剩下的被一脚踢回给你。

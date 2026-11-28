@@ -57,6 +57,13 @@
     // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night, three rolls in twenty. At 3 an early
     // exit fails one time in ten, which makes turning back with a full bag after a few rooms close to free.
     "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag",
+    // A side passage can be offered: the area has them (run.branch), none was taken tonight, the boss room is neither
+    // cleared nor the room you are in. The boss room is ruled out because after a lost boss fight the retreat puts that
+    // room ahead again, and a reroute from there would lay a second boss room over the one you are standing in.
+    "branch_open": "run.branch && !run.branched && !run.cleared && !run.at_final",
+    // What a trappers' leader asks to raise the seal again: three tenths of the area's jackpot figure. Less than the
+    // room pays if you win it, more than any bribe on the way down.
+    "branch_toll": "run.jackpot * 3 / 10",
     "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0)",
     "bait_dc": "10 + run.alarm / 2",
     "bribe": "all_enemies(target.bribe > 0) ? sum_enemies(target.bribe) : 0",
@@ -347,7 +354,11 @@
     },
 
     "boss_appears": [
-      { "if": { "when": "run.rumor_wrong", "then": [ { "say": { "text": "ne_rumor_wrong", "args": ["role.rumored.name"], "tone": "bad" } } ] } },
+      // A side-passage boss is nobody the street spoke of. The rumour was about the known way in, which you left, so it
+      // is neither wrong nor right here: the "rumour was wrong" line stays for nights on the known route, and a night
+      // that set out with a boss card says instead that this is not who the card meant.
+      { "if": { "when": "run.rumor_wrong && !run.branch_new_boss", "then": [ { "say": { "text": "ne_rumor_wrong", "args": ["role.rumored.name"], "tone": "bad" } } ] } },
+      { "if": { "when": "run.branch_new_boss && intel(boss) > 0", "then": [ { "say": { "text": "ne_branch_boss_unknown", "tone": "hint" } } ] } },
       { "say": { "text": "{role.boss}_intro", "tone": "bad" } },
       { "ledger_boss": {} }
     ],
@@ -457,6 +468,8 @@
       { "if": { "when": "self.drop_credits > 0", "then": [ { "find_credits": { "amount": "max(1, dice(2, self.drop_credits) / 2)" } } ] } },
       { "if": { "when": "dice(1, 100) <= 30", "then": [
         { "cond": [
+          // One tip in four is about a way in nobody uses, while one can be offered; the rest are as before.
+          { "when": "val.branch_open && !run.branch_offer && dice(1, 100) <= 25", "do": [ { "branch_offer": { "lure": 0 } } ] },
           { "when": "run.depth + 1 == run.rooms", "do": [ { "say": { "text": "ne_surrender_tip_boss", "args": ["role.boss.name"], "tone": "hint" } } ] },
           { "when": "run.depth + 1 < run.rooms", "do": [
             { "schedule": { "pool": "events", "at": "run.depth + 1", "then": [
@@ -578,7 +591,14 @@
       { "set": { "var": "run.searches", "value": 0 } },
       { "set": { "var": "run.hunted", "value": 0 } },
       { "set": { "var": "run.claimant", "value": 0 } },
-      { "say": { "text": "ne_room_header", "args": ["run.depth", "run.rooms"], "tone": "heading" } },
+      // A side passage is offered for one room: walking on without taking it leaves it behind.
+      { "set": { "var": "run.branch_offer", "value": 0 } },
+      { "set": { "var": "run.branch_lure", "value": 0 } },
+      // Past a side passage nobody knows how far it goes, so the header counts rooms without a total.
+      { "say": { "cases": [
+        { "when": "run.branched", "text": "ne_room_header_branched", "args": ["run.depth"] },
+        { "text": "ne_room_header", "args": ["run.depth", "run.rooms"] }
+      ], "tone": "heading" } },
       { "say": { "text": "ne_travel", "variants": 6 } }
     ],
 
@@ -596,13 +616,51 @@
         { "add": { "var": "run.searches", "value": "run.free_searches" } },
         { "set": { "var": "run.free_searches", "value": 0 } },
         { "say": { "text": "ne_free_search", "tone": "good" } }
+      ] } },
+      // Past a side passage nobody has picked the rooms over: a room that has anything to search has one search more.
+      { "if": { "when": [ "run.branched", "run.searches > 0", { "not": { "scene": "combat" } } ], "then": [
+        { "add": { "var": "run.searches", "value": 1 } }
       ] } }
+    ],
+    // Puts the side passage up for this room. percent 100 draws no die; a lower one draws only when a passage can be
+    // offered at all, so an area without side passages and a night already branched roll exactly as before.
+    // A passage seals behind you for one of two reasons, settled here because the line already differs. lure 1 (a
+    // passage you noticed yourself) makes it a trappers' lure run.branch_trappers times in a hundred: a crew keeps it
+    // open and shuts it on whoever walks in. lure 0 (someone you spared or helped told you of it, or your own charge
+    // opened it) never is. Otherwise the place itself does the sealing. An area that sets no branch_trappers draws no
+    // die for it and has no trappers.
+    "branch_offer": { "params": { "percent": 100, "lure": 1 }, "do": [
+      { "if": { "when": "val.branch_open && !run.branch_offer && (arg.percent >= 100 || dice(1, 100) <= arg.percent)", "then": [
+        { "set": { "var": "run.branch_offer", "value": 1 } },
+        // Stays 1 for the rest of the night: ef-sim's tally reads it to measure how many nights see an offer at all
+        // (meant to be a minority, about one in eight). Nothing in play reads it.
+        { "set": { "var": "run.branch_offered", "value": 1 } },
+        { "set": { "var": "run.branch_lure", "value": "arg.lure && run.branch_trappers > 0 && dice(1, 100) <= run.branch_trappers" } },
+        { "say": { "cases": [
+          { "when": "run.branch_lure", "text": "{area}_branch_lure" },
+          { "text": "{area}_branch_offer" }
+        ], "tone": "hint" } }
+      ] } }
+    ] },
+    // The trappers got their price (the branch_toll event, events.json): they raise the seal. The way home opens
+    // (head_home, kit.json) but the room is not cleared: no jackpot, no search, nothing booked for the area.
+    "branch_bought": [
+      { "win_cue": {} },
+      { "say": { "text": "{role.boss}_paid", "tone": "good" } },
+      { "set": { "var": "run.branch_paid", "value": 1 } }
+    ],
+    // The boss room is dealt with on a branched night: the way home opens again (head_home, kit.json).
+    "branch_out": [
+      { "if": { "when": "run.branched", "then": [ { "say": { "text": "{area}_branch_out", "tone": "good" } } ] } }
     ],
     // A plain floor. The set pieces in areas.json call forecast_room, hot_room and floor_tail too rather than copy
     // them, so a forecast keeps the map card's promise and a free search lands on either kind of floor; a copy
     // would drift the first time one of them changed.
     "enter_floor": [
       { "enter_room": {} },
+      // memory.ne_sim_branch is for ef-sim only and is 0 in play: 1 offers the side passage in the first room of every
+      // night (the pinned rows at the end of sim.json). run_end (kit.json) writes it back to 0.
+      { "if": { "when": "memory.ne_sim_branch && run.depth == 1", "then": [ { "branch_offer": {} } ] } },
       { "cond": [
         { "when": "scheduled(run.depth)", "do": [ { "forecast_room": {} } ] },
         { "do": [ { "room_table": {} } ] }
@@ -614,11 +672,21 @@
     // The last room reacts to how loud the trip was.
     "enter_final": [
       { "enter_room": {} },
+      { "set": { "var": "run.at_final", "value": 1 } },
       { "uncast": "late" },
       { "set": { "var": "run.next_hot", "value": 0 } },
       { "set": { "var": "run.boss_fight", "value": 1 } },
       { "no_bleed_tick": {} },
       { "cond": [
+        // The end of a trapped side passage: the crew that shut you in is waiting, and before anything else its leader
+        // names a price (the branch_toll event). Alarm does not matter here: they knew you were coming. Once only: after a
+        // lost fight's retreat the room is entered again and the cases below run as for any boss.
+        { "when": "run.branch_trap && !run.branch_tolled", "do": [
+          { "set": { "var": "run.branch_tolled", "value": 1 } },
+          { "set": { "var": "run.boss_fight", "value": 0 } },
+          { "boss_appears": {} },
+          { "event": "branch_toll" }
+        ] },
         { "when": "run.alarm >= 8", "do": [
           { "boss_appears": {} },
           { "cast": { "as": "guard", "encounters": "fights", "where": "!target.#boss" } },
@@ -718,6 +786,8 @@
     "cover": { "name": "ne_status_cover", "turns": 2, "stats": { "defense": 4, "shot_mod": 1, "in_cover": 1 } },
     "exposed": { "name": "ne_status_cover", "turns": 1, "stats": { "defense": -1 } },
     "braced": { "name": "ne_intent_brace", "turns": 2, "stats": { "armor": 2 } },
-    "lost_move": { "name": "ne_intent_staggered", "intent": "staggered" }
+    "lost_move": { "name": "ne_intent_staggered", "intent": "staggered" },
+    // Everyone met past a side passage is sealed in with you and fights like it (the appeared hook, kit.json).
+    "cornered": { "name": "ne_status_cornered", "stats": { "attack": 1, "defense": 1 } }
   }
 }
