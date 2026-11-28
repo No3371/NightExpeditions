@@ -681,16 +681,16 @@ ne_forecast_locker_name,上锁的储物柜
 ne_forecast_locker_title,一口还没人撬开的储物柜
 ne_forecast_locker_desc,拾荒客们都在传，里头有口柜子至今还挂着好锁。
 ne_forecast_locker_help,建议携带：撬棍或剪线钳
-ne_forecast_keypad_title,储物柜装了密码锁
-ne_forecast_keypad_desc,维修队给那边的旧储物柜铆上了密码键盘。今天流传的密码是 {0}。
-ne_forecast_keypad_help,把密码记下来：进去以后就看不到这张卡了。
-ne_event_locker_keypad_seen,挂锁旁边铆着一个维修用的密码键盘。
+ne_forecast_keypad_title,旧储物柜装上了密码锁
+ne_forecast_keypad_desc,维修队给里头的旧储物柜全铆上了密码键盘。道上传开来的今日密码是 {0}。
+ne_forecast_keypad_help,动身前记牢：进了里头就再也看不到这张卡了。
+ne_event_locker_keypad_seen,挂锁旁边新铆了一块维修用密码键盘，指示灯正幽幽闪着绿光。
 ne_event_locker_keypad,输入密码
-ne_event_locker_keypad_info,今天的维修密码——如果你记下了
-ne_event_locker_keypad_prompt,键盘要求输入四位数字。
-ne_event_locker_keypad_open,锁栓咔哒一声退开，柜门无声地打开了。
-ne_event_locker_keypad_buzz,键盘发出一声刺耳的蜂鸣。再错一次就会锁死。
-ne_event_locker_keypad_dead,键盘的指示灯变红后就再没灭过。今晚它不会再接受任何密码了。
+ne_event_locker_keypad_info,今日维修密码——前提是你记下了
+ne_event_locker_keypad_prompt,输入四位维修密码。
+ne_event_locker_keypad_open,绿灯轻闪，锁栓发出一声干脆的轻响，柜门悄无声息地弹了开来。
+ne_event_locker_keypad_buzz,键盘爆出一声刺耳的蜂鸣，响动传出去老远。再输错一次就会彻底锁死。
+ne_event_locker_keypad_dead,一阵尖锐的蜂鸣过后，红灯死死亮起。今晚这键盘再也不会认任何密码了。
 ne_forecast_patrol_name,巡逻队
 ne_forecast_patrol_title,有巡逻队正在清场
 ne_forecast_patrol_desc,今晚有人花钱雇了保镖巡夜，当心暗处的手电光。
@@ -979,108 +979,108 @@ rumour_ne_foundry_rooms_barricade,有个怪老头拿废铁把铸造厂一条过�
 rumour_ne_foundry_rooms_cooler,暴乱那会儿落下的医用冷藏箱还在铸造厂里搁着。没贴标签的安瓿瓶，你要是爱赌一把可以去看看。
 rumour_ne_foundry_rooms_peddler,今晚有个小贩把推车拉进铸造厂了，觉得里头炉火热，小毛贼不敢往那儿凑。
 rumour_ne_foundry_rooms_vent,铸造厂一条过道正中间爆了根蒸汽管。把我表弟袖子都烧没了，整条胳膊烫满大水泡。
-rumour_ne_sump_keypad_locker,维修队给集水坑那些旧储物柜装了密码键盘。有个管道工说漏了今天的密码，我给你写在地图上了。
-rumour_ne_annex_keypad_locker,九号附楼的储物柜这周装上了密码键盘。我从一个保安那儿便宜买了今天的密码，写在你地图上了。
-rumour_ne_foundry_keypad_locker,铸造厂的班组用每日密码锁储物柜。今天的是我从工头那儿套出来的，写在你地图上了。
+rumour_ne_sump_keypad_locker,维修队给集水坑底下那批旧储物柜装了密码键盘。有个管道工喝高了说漏嘴，我顺手把今天的密码给你记在地图上了。
+rumour_ne_annex_keypad_locker,九号附楼的储物柜这礼拜全换了密码键盘。我从个下班的保安那儿花小钱买来了今天的密码，已经给你写在地图上了。
+rumour_ne_foundry_keypad_locker,铸造厂那帮人把储物柜设成了每天一换的密码。今天这串我是从个老工头嘴里套出来的，给你记在地图上了。
 ne_action_branch,走岔道
-ne_action_branch_info,不解决最深处就无法撤离
-ne_confirm_branch,一旦进去，回头路就断了，不到了结无法撤离。确定要进去吗？
-ne_confirm_branch_ground,一旦进去，回头路就断了，地上的 {0} 件物品也只能丢下。确定要进去吗？
+ne_action_branch_info,摆平最深处之前无法撤离
+ne_confirm_branch,进去后退路就会封死，摆平最深处之前无法撤离。确定要进吗？
+ne_confirm_branch_ground,进去后退路就会封死，摆平最深处之前无法撤离，地上的 {0} 件物品也彻底归别人了。确定要进吗？
 ne_confirm_branch_yes,进去
 ne_confirm_branch_no,留在原地
 ne_panel_title_branched,{0} ({1}/?)
 ne_room_header_branched,第 {0} / ? 个房间
 ne_status_cornered,困兽
-ne_sump_branch_offer,你注意到旁边有条暗渠，闸门半吊在上方。里头水流很急，通往更深处，平常没人走这条路。
-ne_sump_branch_take,你弯腰钻了过去。闸门在身后轰然落下，响声传遍整条坑道，水开始漫上你刚走下来的台阶。回不去了。
-ne_sump_branch_out,最深处安静下来后，你找到了排水闸的绞盘。闸门嘎吱着打开，后面是一条通往街面的上行坑道。
-ne_annex_branch_offer,一道你先前没留意的检修隔离门半掩着，状态灯闪着琥珀色。门后的那片区域，你见过的任何平面图上都没有。
-ne_annex_branch_take,你刚跨进去，一个平静的录音便播报：封锁程序启动。身后的隔离门一道接一道砸下、锁死。唯一的出路只能往前闯。
-ne_annex_branch_out,门边的封锁面板转成了绿色。身后某处，隔离门正一道接一道地解锁。
-ne_foundry_branch_offer,一旁有条浇铸廊道伸进热浪深处，警示灯还在转。这条线已经多年没人干活了，至少没有你想碰见的人。
-ne_foundry_branch_take,你才走出十来步，头顶某处的钢水包就倾了下来。铁水灌满了身后的走廊，由白转橙，最后凝成一堵墙。只能往前走。
-ne_foundry_branch_out,最后一间屋子后面停着一部货运升降机，呼叫按钮还亮着。它是往上走的。
-ne_branch_boss_unknown,街上那些传闻，说的都不是这里的事。
-ne_sump_branch_lure,你注意到旁边有条暗渠，闸门被摇到半高。链条刚上过油，往里不远处还有人留了一盏点着的提灯。
-ne_sump_branch_trap,你弯腰钻了过去。头顶的暗处有人一脚踢开了棘爪，闸门在你身后落下。管道里传来一阵笑声，水开始漫上台阶。
-ne_annex_branch_lure,一道检修隔离门被一只补给箱卡着敞开，状态灯闪着琥珀色。门前的积灰上满是来来回回的靴印。
-ne_annex_branch_trap,你跨了进去。身后有人把箱子拖开，一块私接的面板迸出火花。那个平静的录音应着别人的信号播报：封锁程序启动。隔离门一道接一道砸下。
-ne_foundry_branch_lure,一旁有条浇铸廊道伸进热浪深处。十来步开外显眼的地方摆着一箱铜边角料，明明什么都没开动，头顶钢水包的吊链却在晃。
-ne_foundry_branch_trap,你才走出十来步，栈桥上有人吹了声口哨，钢水包倾了下来。铁水灌满了身后的走廊。上面已经有人在掂量你身上带了多少东西。
-ne_action_toll_pay,照价付钱
-ne_action_toll_hand,让他们从你找到的东西里挑
-ne_action_toll_hand_info,今晚找到的 {1} 件物品里，他们拿走 {0} 件，拿哪几件由他们挑。信用点和你自带的装备留在身上
-ne_action_toll_fight,一样不给，动手
-ne_toll_handed,他们把你的包倒了个底朝天，从今晚找到的东西里留下 {0} 件：{1}。剩下的被一脚踢回给你。
-ne_enemy_wrecker_chief,打劫船头目
-ne_enemy_wrecker_chief_intro,暗渠尽头是一座淹了水的蓄水池。一只油桶扎成的筏子漂在黑水上，上面亮着三盏灯，开口说话的是端着鱼叉枪的那个。
-ne_enemy_wrecker_chief_toll,“闸门是我们的，水也是。把 {0} 信用点放在台沿上，要不就把包倒出来让我们挑，我们就把门绞起来，你走你的。不然你就游出去。”
-ne_enemy_wrecker_chief_paid,头目把灯晃了两下。身后很远的地方，绞盘哐啷响了起来，你钻过的那道闸门开始上升。
-ne_enemy_wrecker_chief_look,打劫船头目在油桶扎成的筏子上站稳，用鱼叉枪跟着你。拴住筏子的只有一根缆绳，被水流拽得吱嘎作响。
-ne_enemy_wrecker_chief_hit_0,{0}的鱼叉扎进你身上，又被绳子拽了回去，打掉 {1} 点生命。
-ne_enemy_wrecker_chief_hit_1,{0}隔着水面甩来一只抓钩，在你身上耙掉 {1} 点生命。
-ne_enemy_wrecker_chief_miss_0,鱼叉在砖墙上擦出火星，嘶嘶地划着水被收了回去。
-ne_enemy_wrecker_chief_miss_1,{0}的抓钩咬住你身旁的台沿，又挣脱了。
-ne_enemy_wrecker_chief_down_0,打劫船头目从筏子边栽了下去，那几盏灯没了主人，自顾自漂走。
-ne_enemy_wrecker_chief_down_1,鱼叉枪从油桶上滑进了黑水。管道那头的同伙早就跑光了。
-ne_weak_wrecker_chief_tell,这里水流很急，他的筏子全靠拴在你这边台沿上的一根缆绳才留在射程内。割断它，他就只顾得上撑篙，顾不上开枪了。
-ne_weak_wrecker_chief_action,用{0}割断缆绳
-ne_weak_wrecker_chief_hit,缆绳一断，水流就把筏子卷走了。头目扔下鱼叉枪去抓篙子，嘴里骂个不停。
-ne_weak_wrecker_chief_lost,打劫船头目正忙着顶着水流把筏子撑回来。
-ne_enemy_ringleader,劫掠团伙头目
-ne_enemy_ringleader_intro,封锁区的尽头是一间档案厅，堆满了有人打包好准备搬走的箱子。箱子后面，一个穿着扒来的防暴背心的劫掠者拨弄着私接的封锁遥控器，像看货一样打量你。
-ne_enemy_ringleader_toll,“是你自己走进来的。{0} 信用点，门就重新打开；要不就把今晚顺走的东西亮出来，我们看上的留下。不然，我们就从你剩下的那点东西里全拿走。”
-ne_enemy_ringleader_paid,头目按下遥控器。那个平静的声音播报：封锁解除。身后的隔离门一道接一道地打开。
-ne_enemy_ringleader_look,头目躲在一堵打包好的箱子墙后面，把卡宾枪架在箱盖上，封锁遥控器用胶带缠在枪托上。
-ne_enemy_ringleader_hit_0,{0}越过箱子开火，这一枪打掉你 {1} 点生命。
-ne_enemy_ringleader_hit_1,{0}朝走廊连开两枪，其中一发打中你，打掉 {1} 点生命。
-ne_enemy_ringleader_miss_0,{0}的子弹打穿了一只文件柜，抽屉哗啦啦滑了出来。
-ne_enemy_ringleader_miss_1,{0}的一串子弹打远了，在你身后的隔离门上崩出一片裂纹。
-ne_enemy_ringleader_down_0,头目顺着箱子滑了下去。卡宾枪上的遥控器还在闪，却再没有手指去按。
-ne_enemy_ringleader_down_1,卡宾枪在箱盖上哐当滚过。这伙人打包了一整夜的货，就这么成了无主之物。
-ne_weak_ringleader_tell,他们私接的只是封锁系统，这片区域的消防系统还在自己运转：整条走廊都是探测器和卷帘轨道。用烟把这里灌满，大楼自己会在他的射界上落下一道防火卷帘。
-ne_weak_ringleader_action,在探测器下面引燃{0}
-ne_weak_ringleader_hit,烟一直涌到天花板。警报呜呜响起，一道钢制防火卷帘砸在你和箱子之间。卷帘后面，头目正冲着他的遥控器咒骂。
-ne_weak_ringleader_lost,头目被挡在防火卷帘后面，狂按一只管不了它的遥控器。
+ne_sump_branch_offer,主水道旁岔出一条暗渠，锈死的闸门半卡在半空。黑水正一股劲地往里倒吸——通向更深处，拾荒者平常绝不往那边走。
+ne_sump_branch_take,你刚猫腰钻过闸门，锈蚀的齿牙突然崩断——铁闸轰然砸落，巨响顺着坑道传出去老远，黑水转眼漫上你刚走下来的台阶。退路彻底断了。
+ne_sump_branch_out,最深处重归死寂后，你摸到了排水闸的绞盘。生锈的齿轮嘎吱咬合，闸门缓缓升起，露出一道通往街面的上行坑道。
+ne_annex_branch_offer,墙角一道先前没留意的检修防爆门半掩着，状态灯正一明一灭地闪着琥珀色。门后那片副翼，你见过的任何平面图上都没有标注。
+ne_annex_branch_take,你刚侧身迈进去，头顶广播便咔哒响起：“封锁程序启动。”平静的女声刚落，身后的隔离门一道接一道轰然闭合、落栓。如今只能硬着头皮往前闯。
+ne_annex_branch_out,门边的封锁控制板跳成绿灯。附楼深处传来一阵沉闷而规律的闷响——身后的隔离门正一道接一道解锁。
+ne_foundry_branch_offer,侧边一条浇铸廊道直扎进热浪深处，警示灯还在空转。自打大罢工后这产线就荒了——至少没留着什么你想撞见的人。
+ne_foundry_branch_take,你刚走出十来步，头顶一只铁水包轰然倾覆。滚烫的铁水瞬间灌满身后通道，由惨白转作暗橙，转眼凝成一堵烫人的铁墙。眼下只有一条路往前。
+ne_foundry_branch_out,最深处屋后停着部重型货运升降机，呼叫按钮还亮着微光。方向只有一个：往上。
+ne_branch_boss_unknown,你在街上打听到的风声，说的显然不是这间屋子。
+ne_sump_branch_lure,主水道旁有条暗渠，闸门整整齐齐地摇到半高。链条上抹着新油泛着亮光，往里十来步的砖墙边，还摆着一盏点着的提灯。
+ne_sump_branch_trap,你刚猫腰钻进去，头顶暗处便有人一脚踹开了棘爪。铁闸轰然砸落，管道深处传出一阵干笑，黑水随之漫上了身后的台阶。
+ne_annex_branch_lure,一道检修防爆门被人拿补给箱硬卡着敞开，状态灯闪着琥珀色。门槛前的积灰上，密密麻麻全是来回踩出的新鲜靴印。
+ne_annex_branch_trap,你刚迈过门槛，身后便有人一把拽开箱子，私接的墙面控制盒迸出蓝火花。“封锁程序启动。”平静的录音应声响起，一道道隔离门顺着别人的算计轰然砸落。
+ne_foundry_branch_lure,侧边一条浇铸廊道伸进热浪里。十步开外摆着一箱齐整得反常的铜边角料，产线明明早已停转，头顶铁水包的吊链却在轻轻晃荡。
+ne_foundry_branch_trap,你刚迈出十来步，上方天车架上便响起一声尖哨，铁水包应声倾倒。滚烫的铁水封死了来路，高处暗影里早已有人在盘算你背包里的货了。
+ne_action_toll_pay,交买路钱
+ne_action_toll_hand,让他们挑今晚的货
+ne_action_toll_hand_info,对方会从你今晚搜出的 {1} 件物品里任挑 {0} 件带走；信用点与你自带的装备不受影响
+ne_action_toll_fight,一件不给，开打
+ne_toll_handed,他们把你的背包抖了个底朝天，从今晚的战利品里挑走了 {0} 件：{1}。剩下的被随脚踢回你靴边。
+ne_enemy_wrecker_chief,水匪头目
+ne_enemy_wrecker_chief_intro,暗渠尽头豁然通向一座淹水蓄水池。黑水上泊着一只油桶扎成的木筏，三盏防风灯明晃晃亮着，端着鱼叉枪的头目开了口。
+ne_enemy_wrecker_chief_toll,“闸门归我们管，这潭水也一样。要么在台沿上摆好 {0} 信用点，要么倒空背包由我们挑货。谈妥了就绞开闸门放你走——不然，你就自己游出去。”
+ne_enemy_wrecker_chief_paid,头目朝暗处晃了两下提灯。身后极远处的绞盘哐啷转起，你钻进来的那道铁闸缓缓升了上去。
+ne_enemy_wrecker_chief_look,水匪头目在晃荡的油桶筏上扎稳马步，鱼叉枪口死死咬着你。拴住木筏的唯一一根缆绳正被急流拽得吱嘎紧绷。
+ne_enemy_wrecker_chief_hit_0,{0} 一枪射出的鱼叉扎进你皮肉，紧接着被缆绳生生拽回，夺走你 {1} 点生命。
+ne_enemy_wrecker_chief_hit_1,{0} 隔水甩来一只锈铁抓钩，锋利的钩齿狠狠耙掉你 {1} 点生命。
+ne_enemy_wrecker_chief_miss_0,鱼叉擦着湿砖迸出一溜火星，嘶嘶划破黑水被拽了回去。
+ne_enemy_wrecker_chief_miss_1,{0} 甩来的抓钩咬在你靴边的水泥沿上，迸出几点火星后滑脱了。
+ne_enemy_wrecker_chief_down_0,水匪头目一头栽出油桶筏坠进黑水，三盏提灯没了主人，顺着暗流自顾自漂远。
+ne_enemy_wrecker_chief_down_1,鱼叉枪从湿滑的油桶上滑进黑水没了踪影，管道暗处那帮同伙早就溜得一干二净。
+ne_weak_wrecker_chief_tell,这里暗流湍急，他的木筏全靠拴在你脚边石沿上的一根缆绳才没被冲走。断掉它，他就只顾得上撑篙保命，腾不出手开枪了。
+ne_weak_wrecker_chief_action,用 {0} 割断缆绳
+ne_weak_wrecker_chief_hit,缆绳崩断如一声脆响，急流瞬间卷着木筏打起转来。头目骂着娘丢下鱼叉枪，手忙脚乱去抄撑篙。
+ne_weak_wrecker_chief_lost,水匪头目正死命撑篙顶着暗流，压根腾不出手来打你。
+ne_enemy_ringleader,劫掠团头目
+ne_enemy_ringleader_intro,封锁区尽头是间档案大厅，齐胸高的木箱早就打好包等着搬空。箱垒后头，一名套着防暴背心的劫掠者正摩挲着私接的封锁遥控器，打量你的眼神像在看一件现货。
+ne_enemy_ringleader_toll,“路是你自己走进来的。掏 {0} 信用点，门立马给你重开；要么把今晚顺出来的货摊开，由我们挑几件顺眼的。不然，我们就直接从你身上全扒走。”
+ne_enemy_ringleader_paid,头目轻按遥控器。“封锁解除。”平静的录音播报响起，身后的隔离门一道接一道滑开。
+ne_enemy_ringleader_look,劫掠团头目缩在打包木箱垒成的掩体后，卡宾枪稳稳架在箱盖上，枪托侧边拿胶带死死缠着那只封锁遥控器。
+ne_enemy_ringleader_hit_0,{0} 探身越过箱垒精准扣动扳机，一枪打掉你 {1} 点生命。
+ne_enemy_ringleader_hit_1,{0} 顺着走廊连点两枪，其中一发结结实实贯入你身上，夺走 {1} 点生命。
+ne_enemy_ringleader_miss_0,{0} 的子弹打穿铁皮文件柜，陈年档案哗啦啦撒了一地。
+ne_enemy_ringleader_miss_1,{0} 打出的一串点射偏高了，在你身后的防爆门上崩出一片蛛网裂纹。
+ne_enemy_ringleader_down_0,头目顺着木箱滑倒在地。缠在枪托上的遥控器绿灯还在闪烁，却再也没有手指去按它了。
+ne_enemy_ringleader_down_1,卡宾枪哐当滚下箱盖。这伙人辛苦打包了一整夜的货，如今彻底成了无主之物。
+ne_weak_ringleader_tell,他们只改了封锁电路，这片副翼的消防系统还在自主运转——走廊顶上排满烟感器和卷帘轨道。往这儿灌满浓烟，大楼自己就会在他的射界前砸下一道钢制防火帘。
+ne_weak_ringleader_action,在烟感器下引爆 {0}
+ne_weak_ringleader_hit,滚滚浓烟直涌天花板。消防警笛凄厉作响，一道厚重的钢制防火帘轰然砸在你与箱垒之间。帘后传来头目气急败坏的咒骂声。
+ne_weak_ringleader_lost,劫掠团头目被挡在防火帘后，正对着一只管不了消防闸的遥控器狂按不止。
 ne_enemy_scrap_boss,拆解帮老大
-ne_enemy_scrap_boss_intro,廊道尽头是大钢水包下面的一片拆解场，半条浇铸线被切碎了码在那里。吹口哨叫人倒铁水的那个拆解工从栈桥上爬下来，身上的甲板就是用这条线的零件拿螺栓拼成的。
-ne_enemy_scrap_boss_toll,“从这条廊道下来的东西，统统要过秤。{0} 信用点，要不就把今晚找到的东西倒出来，好的那一半归我们。完事了，升降机送你上去。”
-ne_enemy_scrap_boss_paid,拆解帮老大吹了两声口哨。拆解场后面，一部货运升降机亮起灯，栅门哗啦啦地打开。
-ne_enemy_scrap_boss_look,拆解帮老大披着一身七拼八凑的机器外壳，拖着一根尖端喷着白焰的热切割枪。
-ne_enemy_scrap_boss_hit_0,{0}的切割枪从你身上划过，烫掉 {1} 点生命。
-ne_enemy_scrap_boss_hit_1,{0}连人带甲用肩膀撞上来，打掉你 {1} 点生命。
-ne_enemy_scrap_boss_miss_0,切割枪在你身旁的废料堆上切出一道淌着铁水的口子。
-ne_enemy_scrap_boss_miss_1,{0}抡空了，甲板的分量带着这一下从你身边甩了过去。
-ne_enemy_scrap_boss_down_0,拆解帮老大哗啦一声倒下，切割枪的火在地上熄了。
-ne_enemy_scrap_boss_down_1,甲板散落在主人四周，不过是又一堆等着过秤的废料。
-ne_weak_scrap_boss_tell,那身甲板本来就不是当盔甲造的：机壳、舱盖，找到什么螺栓就用什么拧上。胸口那一块只靠两颗螺栓挂着，松松垮垮。把撬棍插到边沿底下，就能把它撬下来。
-ne_weak_scrap_boss_action,用{0}撬掉胸口的甲板
-ne_weak_scrap_boss_hit,你把撬棍插到甲板底下猛力一掀。两颗螺栓崩断，甲板挂在一边肩膀上甩开，把它的主人也带得转了半圈。
-ne_weak_scrap_boss_lost,拆解帮老大正跟一块只剩一颗螺栓吊着的甲板较劲。
+ne_enemy_scrap_boss_intro,廊道尽头是大铁水包底下的拆解场，半条浇铸线已被切块码得整整齐齐。刚才在天车架上吹哨放铁水的那个拆解工纵身跳下，身上穿的竟是用产线铁壳拿螺栓硬拼出的重甲。
+ne_enemy_scrap_boss_toll,“凡是进了这条廊道的货，统统得过我的秤。要么交 {0} 信用点，要么把今晚搜刮的东西全倒出来，由我们挑走该得的那份。交清了，升降机立马送你上去。”
+ne_enemy_scrap_boss_paid,拆解帮老大吹了两声脆哨。拆解场后方的货运升降机应声通电，铁栅门哗啦啦滑了开来。
+ne_enemy_scrap_boss_look,拆解帮老大全身披挂着七拼八凑的厚重机壳，手里拖着一根枪尖直喷白焰的热切割枪。
+ne_enemy_scrap_boss_hit_0,{0} 手中的热切割枪吐出白焰擦身划过，瞬间烫掉你 {1} 点生命。
+ne_enemy_scrap_boss_hit_1,{0} 仗着一身厚甲沉肩猛撞过来，硬生生撞掉你 {1} 点生命。
+ne_enemy_scrap_boss_miss_0,白炽的切割焰在身旁的废料堆上划出一道淌着铁水的深口。
+ne_enemy_scrap_boss_miss_1,{0} 抡圆了一记猛砸，却被满身重甲的惯性带着从你身侧甩空。
+ne_enemy_scrap_boss_down_0,拆解帮老大在一阵震耳欲聋的铁皮砸地声中轰然倒下，热切割枪的白焰在地上噗地熄灭。
+ne_enemy_scrap_boss_down_1,一身拼接铁壳随着主人瘫成一地——不过是拆解场里又多出一堆等着过秤的废铁。
+ne_weak_scrap_boss_tell,那身甲板压根不是正经护甲，全拿机壳舱盖凑合拧上去的——胸口那块只挂着两颗松动螺栓。把撬棍塞进铁沿底下一撬，整块板子就能掀下来。
+ne_weak_scrap_boss_action,用 {0} 撬掀胸甲
+ne_weak_scrap_boss_hit,你把撬棍死死卡进铁板边沿猛地一撬。两颗螺栓应声崩断，沉重的胸甲荡在半边肩头，硬生生把拆解帮老大带得转了半圈。
+ne_weak_scrap_boss_lost,拆解帮老大重心失衡，正手忙脚乱地应付那块只剩一颗螺栓吊着的沉重铁板。
 ne_enemy_scav_chief,拾荒者头领
-ne_enemy_scav_chief_intro,岔道尽头是拾荒者睡觉的地方：水面上方一块干燥的平台，铺着铺盖，摆着一口冷锅。其他人四散钻进了管道。他们的头领没跑，两只手里各握着一把土制手枪。
-ne_enemy_scav_chief_look,裹着三层外套也瘦得皮包骨的拾荒者头领，一把土制手枪指着你，另一把也端着。他的眼睛老往你的背包上瞟。
-ne_enemy_scav_chief_down_0,拾荒者头领靠着那口锅坐了下去，再也没站起来。
-ne_enemy_scav_chief_down_1,两把土制手枪都掉进了水里。这块干燥的平台如今不属于任何人了。
-ne_weak_scav_chief_tell,那口锅刮得干干净净，他盯着你的背包比盯着你的枪还紧。他已经好几天没吃东西了。扔点吃的过去，他会先扑向吃的，再来对付你。
-ne_weak_scav_chief_action,把{0}扔给他
-ne_weak_scav_chief_hit,他凌空一把抓住，半背过身去狼吞虎咽，手里的枪早就忘了。
-ne_weak_scav_chief_lost,拾荒者头领吃得像是这辈子最后一顿。
+ne_enemy_scav_chief_intro,暗渠尽头是拾荒者的老巢：水位线上方的干石台上铺着潮湿铺盖，摆着一口早已冷透的铁锅。旁人一哄而散钻进了管道，唯独头领留在原地，左右手各攥着一把土制手枪。
+ne_enemy_scav_chief_look,拾荒者头领裹着三层破外套依然瘦得脱相，一把土制手枪直指你胸口，另一把压在腰际——可那双饿绿的眼睛总忍不住往你的背包上瞟。
+ne_enemy_scav_chief_down_0,拾荒者头领靠着那口冷锅滑坐下去，再没能站起来。
+ne_enemy_scav_chief_down_1,两把土制手枪扑通掉进黑水。这块水位线上的干石台，如今成了无主之地。
+ne_weak_scav_chief_tell,铁锅底都快刮出亮铁皮了，他盯着你背包的眼神比盯你的枪还死。看这模样早已断粮多日——扔点吃食出去，他准顾不上开枪。
+ne_weak_scav_chief_action,把 {0} 扔给他
+ne_weak_scav_chief_hit,他凌空一把捞住食物，背过半边身子便埋头狼吞虎咽，两把土制手枪全扔在了脑后。
+ne_weak_scav_chief_lost,拾荒者头领缩在一旁埋头猛吃，仿佛吃完了这口就没下一顿。
 ne_enemy_sergeant,执法队中士
-ne_enemy_sergeant_intro,这片区域的尽头是一间值班室。一个袖子上还留着中士臂章的叛逃执法者，从一张摆满别人财物的桌子后抬起头，把一根重型电弧警棍推到满功率。
-ne_enemy_sergeant_look,臂章还在袖子上，警徽早就没了。中士提着一根超载的电弧警棍，火花一滴滴落在地砖上。
-ne_enemy_sergeant_down_0,中士倒在值班室的地板上，臂章帮不了他。
-ne_enemy_sergeant_down_1,那根大警棍还在噼啪作响，滚到了桌子底下。它的主人没有去捡。
-ne_weak_sergeant_tell,那根警棍远远超出了额定功率：外壳裂了，缠着胶带，火花在握把上乱爬。往里面灌水，它就会顺着握它的那只手短路。
-ne_weak_sergeant_action,用{0}浇那根警棍
-ne_weak_sergeant_hit,水灌进了裂开的外壳。警棍像枪响一样炸了一声，中士的手臂猛地一抖。电放光了，那只手也没了知觉。
-ne_weak_sergeant_lost,中士甩着一条发麻的手臂和一根哑了火的警棍。
+ne_enemy_sergeant_intro,副翼尽头是一间旧值班室。一名袖口还缝着中士臂章的叛逃执法者从堆满赃物的桌后抬起头，反手把重型电击警棍推到了满档。
+ne_enemy_sergeant_look,胸徽早被撬掉，袖口的臂章却留着。中士拎着一根超载的电击警棍，刺眼的蓝火花正一滴滴溅落在瓷砖上。
+ne_enemy_sergeant_down_0,中士重重摔在值班室地砖上，袖口那道臂章终究护不住他。
+ne_enemy_sergeant_down_1,沉重的电击警棍滋滋作响着滚进桌底，它的主人再没伸手去捡。
+ne_weak_sergeant_tell,这根警棍早已严重超载：外壳崩裂缠着胶带，细碎电弧直往握把上窜。朝裂缝泼点水进去，满格电流立马就能顺着他的手短路回击。
+ne_weak_sergeant_action,拿 {0} 泼向警棍
+ne_weak_sergeant_hit,冷水泼进裂开的外壳，警棍轰然爆出枪响般的脆声，中士整条手臂猛地弹起——电流瞬间放空，连带着那只握棍的手也彻底麻木。
+ne_weak_sergeant_lost,中士咬着牙，徒劳地甩着发麻的手臂和一根冒青烟的哑火警棍。
 ne_enemy_heavy_slag_bot,重型熔渣机器人
-ne_enemy_heavy_slag_bot_intro,廊道尽头是熔渣坑。一台比上面那些搬运机大一倍的机器从热浪里碾出来，罐子满载，喷嘴已经烧得发亮。
-ne_enemy_heavy_slag_bot_look,个头是产线搬运机的两倍，重型熔渣机器人靠双排履带行进，背上的加压熔渣罐冒着热气。
-ne_enemy_heavy_slag_bot_down_0,大搬运机的罐子拖着一声长长的下滑音泄了压，机身沉在履带上。
-ne_enemy_heavy_slag_bot_down_1,重型机器人的警示灯闪了几下就灭了，喷嘴还在往地上滴熔渣。
-ne_weak_heavy_slag_bot_tell,它的机身上竖着一根引导天线，你的扫描仪每扫一次，整台机器就抽动一下。它是靠产线的引导信号行走的。把信号盖掉，它就连地板在哪儿都不知道了。
-ne_weak_heavy_slag_bot_action,用{0}盖掉它的引导信号
-ne_weak_heavy_slag_bot_hit,你的扫描仪在引导频段上尖啸起来。重型机器人猛地停住，接着原地打转，把熔渣喷得满墙都是。
-ne_weak_heavy_slag_bot_lost,重型熔渣机器人在原地打转，寻找它的引导线。
+ne_enemy_heavy_slag_bot_intro,廊道尽头便是熔渣坑。扭曲的热浪里轰隆碾出一台大家伙，个头足有楼上产线搬运机的两倍，背罐满载，喷嘴早已烧得通红。
+ne_enemy_heavy_slag_bot_look,体格足有普通搬运机的两倍，重型熔渣机器人靠双排履带隆隆推进，背上那只加压熔渣罐正不断蒸腾着灼人热浪。
+ne_enemy_heavy_slag_bot_down_0,大家伙背上的高压罐发出一声由高转低的泄压长啸，沉重机身彻底瘫在履带上。
+ne_enemy_heavy_slag_bot_down_1,机身警示灯闪了两下彻底熄灭，垂落的喷嘴却仍在往铁格栅上滴着发亮的熔渣。
+ne_weak_heavy_slag_bot_tell,它机身顶上竖着根引导天线，你的扫描仪每扫一下，整台机器就跟着抽动。它全靠产线引导信号认路——把那频段盖死，它连哪边是前头都分不清。
+ne_weak_heavy_slag_bot_action,用 {0} 干扰引导信号
+ne_weak_heavy_slag_bot_hit,扫描仪在引导频段上爆出刺耳啸叫。重型机器人猛地刹死履带，紧接着开始在原地盲目打转，把滚烫的熔渣喷得满墙都是。
+ne_weak_heavy_slag_bot_lost,丢了引导信号的重型熔渣机器人正轰隆隆原地打转，四处搜寻轨道。
