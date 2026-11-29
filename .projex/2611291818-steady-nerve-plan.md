@@ -1,0 +1,427 @@
+# Nerve: steady yourself before a roll, and the next one keeps the better of two dice
+
+> **Status:** Ready
+> **Author:** Claude Fable 5.2 (plan-projex subagent)
+> **Parent:** 2611291759-nerve-pushes-plan.md
+> **Source:** Supersedes 2611291759-nerve-pushes-plan.md. User (orchestrator relay): "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me."
+> **Related Projex:** 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream: `adv`, odds on the button, `--checks`, `random_never`) | 2611291759-margin-tiers-plan.md (NE, lands after this) | 2611291759-nerve-pushes-plan.md (NE, abandoned: the post-roll version) | 2611291759-check-push-plan.md (ExpeditionFramework, abandoned with it) | 2611291403-tight-rooms-plan.md, 2611291649-per-enemy-distance-plan.md (NE, land first) | 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (follow-ups)
+> **Worktree:** Yes
+
+---
+
+## Summary
+
+The player starts each night with **3 Nerve**. *Steady yourself* spends one, ahead of time: the next of 21 get-away, entry and search checks rolls two dice and keeps the better. The edge waits until such a check is rolled, then it is gone. A pack of smokes, smoked in a quiet room, gives +1 Nerve once a night. Nothing happens after the die: the resource is committed before the roll.
+
+The button of each eligible check shows the steadied odds once the player has steadied ("64% odds, two dice, keep the better"), and with the margin tiers of the sibling plan the same edge raises the clean chance and lowers the bad one.
+
+EF needs nothing beyond 2611291759-check-tiers-advantage-plan.md: `adv` reads a run variable, the pack clears it in the action's `after`.
+
+The named sim players never steady or smoke, so **every existing row keeps its digest** and the Foundry-over-Annex gate cannot move. New `steadier` rows on twin seeds measure what Nerve is worth.
+
+**Scope:** NE repo: `ExpeditionFramework/{rules,combat,events,kit,areas}.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `tools/matched.py`, `docs/{rules,balance,testing,extending}.md`, `README.md`.
+**Estimated Changes:** 5 pack files (1 value, 1 effect, 2 actions, 21 checks × 2 keys, 2 HUD parts, 1 var), 8 text keys × 3 locales, `sim.json` (2 bots, 6 rows, 3 tally names, 2 expected ids, `random_never`, 9 `first_except` lists), `matched.py` (information block), 4 docs + README.
+
+### Form: one action, one armed edge
+
+| Option | Verdict | Why |
+|---|---|---|
+| A second "steadied" button beside each eligible button | Rejected | Up to 21 more buttons across a night, several per event; the actions window already scrolls |
+| A status with a turn or room length | Rejected | Turns count only in fights and a room length would expire unused: the player would pay for nothing. The edge should wait for the roll it was bought for |
+| **One *Steady yourself* action that arms `run.steadied`; the next eligible check reads it (`adv`) and its `after` clears it** | **Chosen** | One button, gone while armed; the HUD says "Steadied"; pack data only |
+
+**Cost in time.** In a fight it takes the turn (the enemies act), as `aim` does. Outside a fight it is an action like a search: no enemy acts, but `after_action` fires, so a bleeding player bleeds once more while they breathe. No further price outside a fight: Nerve is the price, and there is nothing else there to pay with.
+
+**What the turn cost means in a fight (arithmetic, not opinion).** Two dice keep-the-better passes exactly as often as rolling twice: at 40% to flee, steady-then-flee is 64% after two enemy turns, and fleeing twice is also 64% with a chance of being out after one. So for pass odds alone, steadying *inside* a fight is the worse play for a repeatable check. Its uses are: steadying **before** the fight (the edge carries in, and the first `flee` gets it for no turn), and the clean tier (a steadied `flee` is clean about twice as often). This is the user's "ahead of time", and the plan keeps it honest in the docs. See Decisions.
+
+### Which checks take the edge (41 die checks; 6 more `"die": 20` are `roll` effects with no DC)
+
+| Group | Checks | Edge | Why, for a pre-roll edge |
+|---|---|---|---|
+| Getting away | `flee`, `fall_back`, `sneak`, `commissary_hide`, `commissary_bolt`, patrol `wait`, `head_home` | **Yes** | One roll decides whether the night goes on; the player sees it coming and can prepare |
+| Getting in, getting through | locker `pry` `cut` `pick` `force`; barricade `pry` `shove`; door `wire`; vent `dash` `valve`; dark `feel`; sunken `dive`; tainted `wade` | **Yes** | The event shows the odds, then the player chooses to steady or not: the plainest "commit first" there is. Nerve spent here is not there for the way out |
+| Looking | `search`, `read_boss` | **Yes** | The standing temptation to spend a point on loot |
+| Attacks | `shoot`, `melee`, `gun_butt` | No | `aim` is already their commit-before-the-roll (a turn for +3 or +5). A second one would make Nerve a damage resource and put it into the combat maths the gate measures |
+| `aim`, `cover` | | No | They *are* preparation; steadying a preparation is two turns to set up one. 85% and 75% already |
+| Talk and trade | `bribe`, `smokes`, `talk_down`, `bait` | No | Stay as they are (user) |
+| The stranger, slots | `give`, `food`, `rob`; `pull10` `pull25` `pull50` `ticket` | No | Failing still pays, or the gamble is the point; an edge on a slot machine is a money pump |
+| Inline | enemy attack, flashbang resist, nightmare dust, `hazard` | No | Not a button: nothing the player can prepare for by name. (`adv` works inline; this is a design choice, revisit `hazard` later) |
+
+21 take the edge, 20 do not. An armed edge is never spent by a check outside the list.
+
+### Pool and smokes
+
+- Pool 3 a night, flat; not tied to luck (user).
+- *Have a smoke* (`calm`): one `#smokes` item, +1 Nerve, **once a night**, in a quiet room only (not in a fight, a standoff or an event), and it may take the pool to 4. Once a night because smokes are cheap: without the limit Nerve is bought with credits and stops being scarce. Above the starting pool because the user's point is calming down *ahead of time*, not refilling after.
+- What a point is worth: at even odds the edge is +25 pp on one roll (50% → 75%), +9 pp at 90%, +16 pp at 20%. Stronger per point than a flat +1 (5 pp), so three a night is the cap to measure, not to raise.
+
+---
+
+## Objective
+
+### Problem / Gap / Need
+
+The button shows exact odds, the die decides, the log explains: nothing the player does bears on a particular roll except the kit they packed. The first plan put the decision after the die; the user wants it before.
+
+### Success Criteria
+
+- [ ] C1: `run.nerve` starts at the area's `nerve` var (3); HUD shows Nerve, and "Steadied" while armed.
+- [ ] C2: `steady` (night kit; scenes room, event, standoff, combat): `when run.nerve > 0 && !run.steadied`; −1 Nerve, arms `run.steadied`; takes the turn in a fight.
+- [ ] C3: The 21 checks carry `"adv": "val.steady"` and their action's `after` runs `unsteady`; the other 20 carry neither. An armed edge survives any other action, room and fight until one of the 21 is rolled.
+- [ ] C4: `calm` (night kit, room scene): one `#smokes`, +1 Nerve, once a night.
+- [ ] C5: Text in en, ja, zh (8 keys), same line numbers, lint parity clean.
+- [ ] C6: Every pre-existing row: table line and digest byte-identical to the reference (`matched.py` with refs); gate = reference gate G0.
+- [ ] C7: Bots `steadier` / `steadier_p`, 6 appended rows on twin seeds; `steady` and `calm` offered; tally `steadies`, `steadied_used`, `calms` non-zero in those rows and 0 elsewhere.
+- [ ] C8: `docs/balance.md` § Nerve (twin table, `--checks` excerpt, band verdict); `matched.py` prints the steadier Annex/Foundry gaps as information.
+- [ ] C9: ButcherHunt (`run . --with ../NightExpeditions --digest`) identical to base.
+- [ ] C10: Docs: rules.md, testing.md, extending.md, README.
+
+### Out of Scope
+
+- Anything after the roll (dropped with 2611291759-check-push-plan.md).
+- Tiers and the tight-room long gun (2611291759-margin-tiers-plan.md).
+- Folding the hidden luck rule (`night_base.luck`) into Nerve: kept for now; noted in 2611291818-hidden-percent-rolls-as-visible-checks-memo.md.
+- Nerve from perks, wounds or kit; a what-if line ("steadied: N%") on every eligible button before Nerve is spent (see Decisions).
+- The Butcher Hunt adopting Nerve for its own checks.
+
+---
+
+## Context
+
+### Current State (NE `master` 82a5244; re-read at Step 0)
+
+- Die checks: ids and files as in the table (`combat.json`: `flee`, `fall_back`, `read_boss`; `events.json`: `commissary_hide`, `commissary_bolt`, standoff `sneak`, patrol `wait`, locker ×4, barricade ×2, `wire`, `dash`, `valve`, `feel`, `dive`, `wade`; `kit.json`: `search`, `head_home`).
+- Scenes: `room`, `event`, `combat`, and `standoff` (`events.json:162`).
+- `after_action` listeners: the `bleeding` status tick (`rules.json:822`) and `mending` (`rules.json:860`).
+- `night_base` (`areas.json:124+`): `vars` per area (`:322`, `:355`, `:392`, `:415`), HUD rows (`:230+`), `texts`.
+- `#smokes` = `packet_red_cigarette` (`rules.json:10`); one sim kit carries 2 (`sim.json:95`).
+- Sim: 82 rows, 9 bots, every named bot has `first_except` rules (`sim.json:215`…`:441`: "the first offered option not listed"); the `random` bot presses any offered button. `tools/matched.py`: `GATE_PP = 3.0`, ref files.
+- From EF's tiers plan: `adv` on a die check (any expression; only the sign counts), the button's odds and "Two dice, keep the better" line follow `adv` at draw time, `ef-sim` `--checks`, and `sim.json` `random_never`.
+
+### Key Files
+
+| File | Role | Change Summary |
+|---|---|---|
+| `ExpeditionFramework/rules.json` | shared | value `steady`, effect `unsteady` |
+| `ExpeditionFramework/kit.json` | night kit | `steady`, `calm`; `run_start`; `search`, `head_home` |
+| `ExpeditionFramework/combat.json`, `events.json` | checks | `adv` + `after` on 19 checks |
+| `ExpeditionFramework/areas.json` | template | `vars.nerve`, 2 HUD parts |
+| `Localization/{en,ja,zh}.csv` | text | 8 keys |
+| `sim.json` | sim | bots, rows, tally, expect, `random_never`, `first_except` lists |
+| `tools/matched.py` | gate tool | information block |
+| `docs/*.md`, `README.md` | docs | Nerve |
+
+### Dependencies
+
+- **Requires:** 2611291759-check-tiers-advantage-plan.md closed, `ef-sim` rebuilt. NE: 2611291649-per-enemy-distance-plan.md closed; 2611291403-tight-rooms-plan.md closed or explicitly deferred (same files, same balance tables).
+- **Blocks:** 2611291759-margin-tiers-plan.md (ordering: this plan's identity proof is taken before that plan moves every row).
+
+### Constraints
+
+- Pack data only.
+- Identity (C6): in a run where nobody presses `steady` or `calm`, nothing may roll, log or change what a bot is offered first.
+- Gate rules, unchanged: Foundry-over-Annex ≥ +3.0 pp; no pre-existing row moves more than 2.0 pp; if the reference gate G0 is under +3.2, stop and report before any step that could move a row. Here they are satisfied by identity; they bind as written if identity has to be given up for any row (Step 5).
+- `GATE_PP` is never edited. Rationale comments name the rejected alternative. Every key in en, ja, zh.
+
+### Assumptions (re-check in Step 0)
+
+- A1: EF has `adv`, `--checks`, `random_never` (`rg -n "random_never|\"adv\"" ../ExpeditionFramework/docs`).
+- A2: The 21 ids exist with a button-level `die` check and none already has `adv` (after tight-rooms: `shoot` may; it is not in the list).
+- A3: Which of the 21 actions already have `after`: append `unsteady` there, add `after` elsewhere.
+- A4: `after` runs when the outcome started a fight or an event, and is skipped only when the run ended (EF docs/effects.md: a list stops if the run ends). A `leave` in `head_home`'s success ends the run: the uncleared flag is then moot.
+- A5: A kit action offered in `event` and `standoff` scenes does not close the event when pressed (it is not the event's own choice): confirm with one `--runs 1` trace.
+- A6: Row count and twin indexes (3; 6 / 8; 16 / 18); bot names; the list of `first_except` rules.
+- A7: Area `vars` inherit from `night_base`; else set `run.nerve` in `run_start`.
+
+### Impact Analysis
+
+- **Direct:** files above.
+- **Adjacent:** one more button in four scenes while Nerve is left and nothing is armed; add-on areas on `night_base` get Nerve.
+- **Downstream:** ButcherHunt (its bot `hunter` has no `first_except` rule and names neither id, so its digests hold: C9). An add-on with a `random` row needs `random_never` in its own `sim.json` to keep that row's digest.
+
+---
+
+## Implementation
+
+### Overview
+
+Step 0 binds and takes the reference. Step 1 adds Nerve, `steady`, `calm`. Step 2 puts the edge on the 21 checks. Step 3 adds text. Step 4 adds sim players, rows and the identity guards. Step 5 proves identity and measures. Step 6 documents. One commit per step.
+
+### Step 0: Bind and reference run
+
+**Objective:** A1-A7 as facts; reference outputs.
+**Confidence:** High
+**Depends on:** None
+**Files:** none in the repo.
+**Changes:** From the EF repo, `ef-sim` built from the merged upstream: `run ../NightExpeditions --runs 4000 --digest --tally` → `<scratch>/base-run.txt`, split into `ref-table.txt` / `ref-digest.txt`; `matched.py sim.json base-run.txt` → G0; ButcherHunt base run → `base-bh.txt`; `lint ../NightExpeditions` → warning count W0.
+**Rationale:** Same build for reference and measurement.
+**Verification:** V0.
+**If this fails:** Stop and report.
+
+### Step 1: Nerve, *Steady yourself*, *Have a smoke*
+
+**Objective:** C1, C2, C4.
+**Confidence:** High
+**Depends on:** Step 0
+
+**Files:** `ExpeditionFramework/rules.json`, `kit.json`, `areas.json`
+
+**Changes:**
+
+```json
+// rules.json values
+// The edge a steadied player carries into the next roll that takes it: two dice, keep the better (adv on the check).
+"steady": "run.steadied ? 1 : 0",
+
+// rules.json effects
+// Spends the edge. Called from the after of every action whose check reads val.steady, so the edge waits for such a
+// roll through any other action, room or fight. A status with a length was rejected: turns count only in fights, and a
+// room length would run out unused.
+"unsteady": [ { "if": { "when": "run.steadied", "then": [
+  { "set": { "var": "run.steadied", "value": 0 } }, { "add": { "var": "run.steadied_used", "value": 1 } } ] } } ],
+```
+
+```json
+// kit.json, night kit
+// One point of Nerve, spent before the roll. Takes the turn in a fight, as aim does; outside one it is an action like a
+// search (a bleeding player bleeds). One button rather than a steadied twin of each of the 21 buttons.
+{ "id": "steady", "label": "ne_action_steady", "group": "tactics",
+  "in": ["room", "event", "standoff", "combat"],
+  "when": "run.nerve > 0 && !run.steadied",
+  "info": [ { "text": "ne_action_steady_info", "args": ["run.nerve"] } ],
+  "do": [ { "add": { "var": "run.nerve", "value": -1 } }, { "set": { "var": "run.steadied", "value": 1 } },
+          { "add": { "var": "run.steadies", "value": 1 } }, { "say": { "text": "ne_steady_ok", "tone": "good" } } ] },
+// Smokes calm you down ahead of time: +1 Nerve, above the night's three if they are untouched. Once a night: smokes
+// are cheap, and without the limit Nerve would be bought with credits. Quiet rooms only.
+{ "id": "calm", "label": "ne_action_calm", "group": "supplies",
+  "info": [ { "icon": "item" }, { "text": "ne_action_calm_info", "args": ["item.name"] } ],
+  "when": "!run.calms",
+  "uses": { "select": "#smokes", "each": false, "consume": 1 },
+  "do": [ { "add": { "var": "run.calms", "value": 1 } }, { "add": { "var": "run.nerve", "value": 1 } },
+          { "say": { "text": "ne_calm_ok", "args": ["item.name"], "tone": "good" } } ] }
+```
+
+```json
+// areas.json, night_base
+"vars": { …, "nerve": 3 }
+// HUD, alarm row, after ne_status_alarm
+{ "text": "ne_status_nerve", "args": ["run.nerve"] },
+{ "when": "run.steadied", "text": "ne_status_steadied", "tone": "good" }
+```
+
+**Rationale:** See § Form. The HUD parts are always there: a resource the player cannot see is not a decision.
+**Verification:** V1.
+**If this fails:** Revert the step.
+
+### Step 2: The edge on 21 checks
+
+Do-Projex: Encouraged
+
+**Objective:** C3.
+**Confidence:** High
+**Depends on:** Step 1
+
+**Files:** `ExpeditionFramework/combat.json`, `events.json`, `kit.json`
+
+**Changes:** For each of the 21 actions: the `check` gains `"adv": "val.steady"`; the action gains `"after": [ { "unsteady": {} } ]` (appended to an existing `after`).
+
+```json
+// Before (combat.json, flee):
+"check": {
+  "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21,
+  "success": [ … ], "failure": [ … ] }
+// After:
+"check": {
+  "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
+  "success": [ … ], "failure": [ … ] },
+"after": [ { "unsteady": {} } ]
+```
+
+One comment above `flee` and one above the standoff's `bribe` give the table's rule (which checks take the edge, which do not, and that `aim` is the attacks' own preparation). Both actions with id `pry` get the keys.
+
+No button text changes: with `run.steadied` set, EF's own odds line and "Two dice, keep the better" line show on these 21 buttons and nowhere else.
+
+**Rationale:** Per-check keys: the list is the design, and a check outside it can never spend the edge.
+**Verification:** V1, V2.
+**If this fails:** Revert the step.
+
+### Step 3: Text
+
+Do-Projex: Encouraged
+
+**Objective:** C5.
+**Confidence:** High
+**Depends on:** Step 1
+
+**Files:** `Localization/{en,ja,zh}.csv`
+
+**Changes:** Appended at the same line numbers in the three files (ja / zh are drafts; the user reviews them):
+
+| Key | en | ja | zh |
+|---|---|---|---|
+| `ne_status_nerve` | `Nerve {0}` | `胆力 {0}` | `胆气 {0}` |
+| `ne_status_steadied` | `Steadied` | `集中` | `已定神` |
+| `ne_action_steady` | `Steady yourself` | `呼吸を整える` | `定一定神` |
+| `ne_action_steady_info` | `1 of {0} Nerve: your next risky move rolls two dice and keeps the better` | `胆力 {0} のうち 1：次の危険な行動はダイス2個、高い方` | `消耗 1 点胆气（现有 {0}）：下一次冒险掷两次，取高` |
+| `ne_steady_ok` | `You breathe out slowly and let your hands go still.` | `ゆっくり息を吐き、手の震えを止めた。` | `你缓缓吐出一口气，让双手静下来。` |
+| `ne_action_calm` | `Have a smoke` | `一服する` | `抽一根` |
+| `ne_action_calm_info` | `{0}: +1 Nerve, once a night` | `{0}：胆力 +1（一晩に一度）` | `{0}：胆气 +1（每晚一次）` |
+| `ne_calm_ok` | `You burn through a {0} in the dark. The night feels a little further away.` | `暗がりで{0}を一本吸い切った。夜が少し遠のいた気がする。` | `你在暗处抽完一根{0}，夜色仿佛退远了些。` |
+
+**Rationale:** —
+**Verification:** V1, V3.
+**If this fails:** Fix forward.
+
+### Step 4: Sim players, rows, identity guards
+
+**Objective:** C7, and the guards C6 rests on.
+**Confidence:** Medium (bot rules model a player)
+**Depends on:** Steps 2, 3
+
+**Files:** `sim.json`
+
+**Changes:**
+
+1. Guards (these keep old rows identical):
+   - Top level: `"random_never": ["steady", "calm"]`. The `random` bot never presses them, and draws the same numbers as before.
+   - Every `first_except` list gains `"steady", "calm"` (9 rules at planning time, including the final `{ "first_except": [] }`), so "the first option not listed" stays the option it was.
+   - No named bot's `pick` names either id.
+2. Bots `steadier` = the rules below, then every rule of `careful`; `steadier_p` = the same, then every rule of `greedy`:
+
+```json
+{ "when": "val.scene.room", "pick": ["calm"] },
+{ "when": "!val.scene.combat && player.hp * 2 <= player.max_hp", "pick": ["steady"] },
+{ "when": "val.scene.standoff && val.shots_left <= 3", "pick": ["steady"] },
+{ "when": "val.scene.event && run.nerve >= 2", "pick": ["steady"] }
+```
+
+(Smoke at the first quiet moment. Steady ahead when hurt or dry, before the way out is needed; spend a spare point at an event. Never inside a fight: § Form's arithmetic.) A rule that never picks is a `WARN` to explain or remove.
+
+3. Rows appended at the end (no `matched.py` pair): twins of 3, 6, 8 (`steadier`) and 16, 18 (`steadier_p`), same area, kit, runs, seed; one row with smokes: Foundry, new kit `smg-smokes` (`smg-5med` plus 2 `packet_red_cigarette`), `steadier`, seed 1092.
+4. `tally`: `steadies`, `steadied_used`, `calms`. `expect.offered`: `steady`, `calm`.
+
+**Rationale:** Twins on the twin's seed isolate Nerve, as the `doser` rows isolate the drugs. The balance table stays like-for-like because the named players do not use it.
+**Verification:** V1, V4.
+**If this fails:** Bot or key errors are `sim.json` errors (exit 2): fix the rule.
+
+### Step 5: Identity and measurement
+
+Verify-Projex: Encouraged
+
+**Objective:** C6, C8 (numbers), C9.
+**Confidence:** High for identity, Medium for the band
+**Depends on:** Step 4
+
+**Files:** `tools/matched.py`
+
+**Changes:**
+
+1. `run ../NightExpeditions --runs 4000 --digest --tally --checks` → `new-run.txt`; `matched.py sim.json new-run.txt ref-table.txt ref-digest.txt`: every reference row and digest identical; gate = G0.
+2. `matched.py`: `INFO_PAIRS` (the Annex/Foundry steadier rows, careful and greedy) printed as "steadier gap (information)"; never changes the exit code.
+3. Band, per twin pair (steadier KO / twin KO):
+
+| Measured | Action |
+|---|---|
+| Annex and Foundry steadier rows keep 60% to 95% of their twins' knockouts | Keep pool 3 |
+| Below 60% | Set `vars.nerve` to 2, rerun this step once |
+| Above 95% | Keep and report: the bot rules are the first suspect, then the turn cost |
+| Steadier gap (Foundry − Annex) below +3.0 pp | Keep; **report to the user**. The gate is defined on the rows that do not steady and is unchanged |
+
+4. ButcherHunt rerun → identical to base.
+
+**If identity cannot be had for some row** (a bot shape the guards do not cover): that row may move only inside the gate rules (gate ≥ +3.0 pp, ≤ 2.0 pp per row), and not at all if G0 < +3.2: then stop and report.
+
+**Rationale:** The gate has 0.56 pp of headroom or less; identity removes the question. The cost is stated in the docs: players who steady have an easier game than the table shows, by the amount the steadier rows measure.
+**Verification:** V4, V5, V6.
+**If this fails:** A reference row differs → find the first differing digest row, rerun it at `--runs 1` before and after, diff the logs: something is offered first, logged or rolled without a press. No "noise".
+
+### Step 6: Docs
+
+Do-Projex: Encouraged
+
+**Objective:** C8 (text), C10.
+**Confidence:** High
+**Depends on:** Step 5
+
+**Files:** `docs/rules.md` (§ Nerve: the pool, steadying, what takes the edge by group and what never does, the turn cost and the plain statement that inside a fight two tries equal one steadied try so the edge is for steadying ahead and for clean results, smokes), `docs/balance.md` (§ Nerve: twin table at 4000 runs, Nerve spent and used per night, `--checks` lines for `flee`, `sneak`, `head_home`, `search` in twin and steadier rows, band verdict, steadier gap, "Neutrality: rows 0-N and digests unchanged"), `docs/testing.md` (rows, bots, `random_never`, `first_except` lists, EF version), `docs/extending.md` (add-ons: `"adv": "night_expeditions:…"` value name, `unsteady`, `vars.nerve`, `random_never` for their own random rows), `README.md` (one feature line).
+
+**Changes:** As listed, numbers from Step 5.
+**Rationale:** —
+**Verification:** V7.
+**If this fails:** Fix forward.
+
+---
+
+## Verification Plan
+
+### Deterministic Suite
+
+Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output files.
+
+| ID | Covers | Command | Expected | Catches |
+|----|--------|---------|----------|---------|
+| V0 | Step 0 | Step 0's commands | files written; G0, W0 recorded; `matched.py` exit 0 | no reference |
+| V1 | C1-C5 | `dotnet run -c Release --no-build --project tools/EfSim -- lint ../NightExpeditions` | `0 error(s)`; warnings = W0 | syntax, text keys, parity |
+| V2 | C3 | `rg -c '"adv": "val.steady"' ../NightExpeditions/ExpeditionFramework` and `rg -c '"unsteady": \{\}' ../NightExpeditions/ExpeditionFramework` | 21 each (`combat.json` 3, `events.json` 16, `kit.json` 2) | a check missed, added, or left without its clear |
+| V3 | C5 | `python tools/rumour_keys.py`; `python tools/zoh_members.py` (NE root) | pass as at base | text-key side effects |
+| V4 | C6, C7 | `... -- run ../NightExpeditions --runs 4000 --digest --tally --checks` → `new-run.txt`; `python ../NightExpeditions/tools/matched.py ../NightExpeditions/sim.json new-run.txt ref-table.txt ref-digest.txt` | `all checks passed`; exit 0; every reference row and digest identical; gate = G0; tally `steadies` > 0 only in the 6 new rows, `calms` > 0 only in the smokes row | an old row moving; the feature unused |
+| V5 | C8 | `matched.py` output has the "steadier gap (information)" block | present, 2 pairs | tool edit missing |
+| V6 | C9 | ButcherHunt run → `new-bh.txt`; `git diff --no-index --stat base-bh.txt new-bh.txt` | no differences | add-on rows moved |
+| V7 | C10 | `rg -n "Nerve" docs/rules.md docs/balance.md docs/testing.md docs/extending.md README.md` (NE root) | ≥ 1 hit each | missing docs |
+| V8 | C3 (edge waits and is spent) | in `new-run.txt` tally: per steadier row `steadied_used` ≤ `steadies`, and `steadies` − `steadied_used` < 1.0 | holds | an edge spent by nothing, or cleared without a roll |
+| V9 | builds | `dotnet build -c Release -p:InstallDir="<scratch>\\"` (NE root; plain and `-p:SelfTests=true`) | both succeed | packaging break |
+
+### Judgment Checks
+
+| Check | Covers | Why not deterministic |
+|---|---|---|
+| ja / zh lines | C5 | The user reviews them |
+| In the game: one more button reads as a choice, not clutter; the steadied odds on an eligible button are clear | C1-C3 | Needs the running game; not launched by this plan |
+| `balance.md` prose matches its table | C8 | Prose against numbers |
+
+### Acceptance Criteria Validation
+
+| Criterion | Check IDs | Expected Result |
+|---|---|---|
+| C1, C2, C4 | V1 | loads clean |
+| C3 | V2, V8 | 21 and 21; edge spent only by a roll |
+| C5 | V1, V3 | parity clean |
+| C6 | V4 | identical, gate = G0 |
+| C7 | V4 | offered, tallied |
+| C8 | V5, V7 | present |
+| C9 | V6 | identical |
+| C10 | V7 | present |
+
+---
+
+## Rollback Plan
+
+1. Before close: `projex-abandon`.
+2. After merge: revert the squash commit. Nothing is written to saves or memory.
+
+---
+
+## Notes
+
+### Split verdict
+
+`No split — heuristic tripped but steps tightly coupled (rationale: seven short pack-data steps in one scope; the action, its 21 call sites, its text and its sim rows are one deliverable verified by one run).`
+
+### Risks
+
+- **The table understates players who steady:** by design; steadier rows, band and information gap say by how much.
+- **Steadying inside a fight is weak** (§ Form). If playtest reads it as a trap, the fix is one key (`"turn": false`) and a re-measure of the steadier rows only.
+- **`head_home` steadied:** DC 4 goes from 85% to 98%. Intended: a point kept for the way out is the choice. Measured in `--checks`.
+- **A forgotten `after`:** an eligible check without `unsteady` would keep the edge forever. V2 counts both keys; V8 checks spending.
+- **Random and `first_except` bots:** identity rests on the two guards in `sim.json`. An add-on's random rows need the same key.
+
+### Decisions for the user (defaults chosen)
+
+- In a fight, steadying takes the turn (as instructed). Alternative if it plays as a trap: free in fights, Nerve as the only price.
+- Smokes: once a night, quiet rooms only, may take the pool to 4.
+- No what-if line on eligible buttons before Nerve is spent: the steadied odds show once steadied, and the *Steady yourself* button states the rule. Adding "steadied: N%" to 21 buttons would need a small EF addition (the odds one step of advantage up as a label argument) and one more panel line per button.
+- Applied from the user's answers: Nerve pool accepted; no luck scaling; hidden luck rule kept (follow-up in the memo); social checks unchanged.
+
+### Open Questions
+
+- None blocking.
