@@ -1,6 +1,6 @@
 # Commissary guard tweaks
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator piece 2 of 4: weights x10 → **Commissary guard tweaks** → load-aware evasion → per-enemy distance)
