@@ -1,6 +1,6 @@
 # Trade tools are keys: what the shopkeepers carry opens rooms
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291852-trades-after-dark-imagine.md
 > **Source:** Orchestrator, T1 of 2611291852-trades-after-dark-imagine.md ("Trade tools are keys"). Also owns the trade sim kits and their base rows (orchestrator's sim split: T2 owns the `game.start.X` twin rows, T3 the Deal bot rule and its rows).
