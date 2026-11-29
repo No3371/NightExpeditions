@@ -505,7 +505,7 @@ ne_drop_body,You turn {0}'s pockets out.
 ne_drop_carcass,You carve through what's left of {0}.
 ne_drop_wreck,You pry into {0}'s smoking chassis.
 ne_drop_nothing,"  Nothing worth the weight."
-ne_status_haul,Haul +{0}%
+ne_status_deeper,Deeper finds {0}%
 ne_equip,You ready {0} in hand.
 ne_hands_hint,Only weapons placed in the two hand slots beside your pack can be used in a fight. Drag a gun or blade over to swap.
 ne_fists,your bare knuckles

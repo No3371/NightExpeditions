@@ -48,7 +48,16 @@
   },
 
   "values": {
-    "haul": "max(0, run.depth - 1) * 25",
+    // deeper: the percent chance that a search's find rolls the next table up (find_loot), 50 × (depth − 1) / depth.
+    // Floor 1 nothing, then 25, 33, 37, 40 on floor 5, 41, 42, 43, 44, and 45 on floor 10, never reaching half: the
+    // first floors down feel it, and however deep, most finds stay the area's own. The straight 25 a floor it replaces
+    // reached 100% on floor 5, where every Sump find was an Annex find and the Sump's own table never came up.
+    "deeper": "50 * max(0, run.depth - 1) / max(1, run.depth)",
+    // haul: the percent added to credits found (find_credits), 100 × (depth − 1) / (depth + 1). Floor 1 nothing, then
+    // 33, 50, 60, 66 on floor 5, 71, 75, 77, 80, and 81 on floor 10, never doubling. Its own curve rather than deeper's:
+    // credits change no area's character, so they can climb further, and on the known route they stay near the 25 a
+    // floor they had. It has a top where 25 a floor had none (+200% on floor 9 of a side passage).
+    "haul": "100 * max(0, run.depth - 1) / (run.depth + 1)",
     "sick": "player.sick_mod",
     "light": "carried(#light) > 0 ? 2 : 0",
     "search_mod": "val.light + val.sick + player.search_mod",
@@ -149,7 +158,7 @@
         // The Commissary job's shelves have their own table; the tiers and the bay roll are for the three places.
         { "when": "run.commissary", "do": [ { "give_loot": "ne_commissary_shelf" } ] },
         { "do": [
-        { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, arg.tier + (arg.deeper && dice(1, 100) <= val.haul ? 1 : 0))" } },
+        { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, arg.tier + (arg.deeper && dice(1, 100) <= val.deeper ? 1 : 0))" } },
         // About 1 find in 300 also turns up a ship bay (ne_bays); at some six finds a night, that is one bay in about 50
         // nights. It rolls beside the find rather than as an entry in the tier tables: no whole-number weight is 1 in 300
         // of every tier's finds (their totals differ), and the peddler's cart, stocked from those tables, would sell bays

@@ -505,7 +505,7 @@ ne_drop_body,{0}のポケットを漁った。
 ne_drop_carcass,{0}の死骸から使えそうな物を探した。
 ne_drop_wreck,{0}の残骸をこじ開けて部品を漁った。
 ne_drop_nothing,"  めぼしい物は何もなかった。"
-ne_status_haul,戦利品 +{0}%
+ne_status_deeper,奥の掘り出し物 {0}%
 ne_equip,{0}を手に構えた。
 ne_hands_hint,戦闘で使えるのはバックパック横の2つの手持ち枠に入れた武器だけだ。銃や刃物をそこへドラッグして持ち替えよう。
 ne_fists,素手

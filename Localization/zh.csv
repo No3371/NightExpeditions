@@ -505,7 +505,7 @@ ne_drop_body,你掏了掏{0}的口袋。
 ne_drop_carcass,你在{0}的尸骸上翻找了一番。
 ne_drop_wreck,你撬开{0}的残骸翻找可用零件。
 ne_drop_nothing,"  没什么值得带走的。"
-ne_status_haul,战利品加成 +{0}%
+ne_status_deeper,深处好货 {0}%
 ne_equip,你把 {0} 抄在手里。
 ne_hands_hint,只有装在背包两侧手持栏里的武器才能用于战斗，把枪械或刀刃拖过去即可切换。
 ne_fists,双拳

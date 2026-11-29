@@ -84,10 +84,26 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 ## What searches find
 
 - Each area rolls its own table (`ne_tier0` in the Sump, `ne_tier1` in the Annex, `ne_tier2` in the Foundry). Past
-  the first floor a search can turn up a deeper find from the next table up: 25% more likely per floor.
+  the first floor a search can turn up a deeper find from the next table up, at `50 × (floor − 1) / floor` percent:
+  25% on the second floor, 33% on the third, 37% on the fourth and 40% on the fifth, then flattening (45% on the tenth)
+  and never reaching half, so most finds stay the area's own however deep you go. The status line shows the floor's
+  chance ("Deeper finds 33%"). The Foundry's table is the top one, so its finds never go deeper. Credits found are
+  worth more the deeper you are, on a curve of their own (see **Credits** below).
+- **Credits:** a stranger's thanks and what enemies drop pay `100 × (floor − 1) / (floor + 1)` percent more: 33% on
+  the second floor, 50% on the third, 60% on the fourth, 66% on the fifth, flattening toward but never reaching double
+  (81% on the tenth). The boss jackpot is an exact figure, outside the curve.
+
+| Floor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Deeper find (%) | 0 | 25 | 33 | 37 | 40 | 41 | 42 | 43 | 44 | 45 |
+| Credits bonus (%) | 0 | 33 | 50 | 60 | 66 | 71 | 75 | 77 | 80 | 81 |
+
 - **Keycards** (the game's access card table): none in a plain Sump find, 1 in 46 of the Sump's deeper finds, 1 in 22
-  Annex finds, 2 in 11 of the Annex's deeper finds, and 2 in 17 Foundry finds. Looters drop one 1 time in 10, an
-  enforcer's kit about 1 in 10 (sec keycard), and the Annex and Foundry bosses' drops keep their own odds.
+  Annex finds, 2 in 11 of the Annex's deeper finds, and 2 in 17 Foundry finds. Those deeper-find odds hold per deeper
+  find; how many finds are deeper depends on the floor (above), so over all the finds of a floor the Sump turns up 1 in
+  184 on the second floor and 1 in 124 on the fourth, and the Annex 1 in 13 on the second and 1 in 10 on the fifth.
+  Looters drop one 1 time in 10, an enforcer's kit about 1 in 10 (sec keycard), and the Annex and Foundry bosses' drops
+  keep their own odds.
 - **The Sump's water and food:** 3 in 14 Sump finds are water: bottles of ghostwater, a quarter to nine tenths full,
   now and then one of basewater, four tenths to full (each bottle its own amount), or purification supplies (tablets, water filters, hydroreed filters and the odd UV filter). 2 in 14 are cheap food
   (cup noodles, snack bars, processed cheese, or a pick from the game's packed food). The Sump's deeper finds carry

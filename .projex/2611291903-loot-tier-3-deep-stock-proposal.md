@@ -3,7 +3,7 @@
 > **Status:** Draft
 > **Author:** Claude Opus 5.5 (proposer)
 > **Parent:** User
-> **Related Projex:** closed: 2611140112-loot-and-progression-proposal.md (tier 3 behind a clear: rejected 2026-11-14) | 2611291852-trades-after-dark-imagine.md (T4 seams: trade-only finds; hooks left here, nothing duplicated) | 2611290350-melee-purpose-proposal.md (M4 clean kit, M8 blades as tools) | 2611270440-ne-content-expansion-a-imagine.md ("The Breakers" fourth area, payroll) | 2611270430-ne-content-expansion-b-imagine.md (place states that change drops) | 2611291759-margin-tiers-plan.md (changes the search's double-find band; measure after it) | EF: 2611261840-procedural-loot-pool-plan.md, 2611262142-loot-count-size-caliber-plan.md
+> **Related Projex:** closed: 2611140112-loot-and-progression-proposal.md (tier 3 behind a clear: rejected 2026-11-14) | 2611291852-trades-after-dark-imagine.md (T4 seams: trade-only finds; hooks left here, nothing duplicated) | 2611290350-melee-purpose-proposal.md (M4 clean kit, M8 blades as tools) | 2611270440-ne-content-expansion-a-imagine.md ("The Breakers" fourth area, payroll) | 2611270430-ne-content-expansion-b-imagine.md (place states that change drops) | 2611291759-margin-tiers-plan.md (changes the search's double-find band; measure after it) | 2611300216-deeper-finds-curve-patch.md (deeper finds now on a curve, `val.deeper`; credits on `val.haul`'s own curve) | EF: 2611261840-procedural-loot-pool-plan.md, 2611262142-loot-count-size-caliber-plan.md
 
 ---
 
@@ -124,7 +124,7 @@ Everything else (the vanilla tables, `ne_supplies`, `ne_arms`, modules, cards' b
 
 **A cleared night.** The model assumes:
 - 6 tiered room finds and 3 boss finds;
-- the room bump at the floor-average haul (37.5% over 4 floors, 50% over 5);
+- the room bump at the floor-average haul (37.5% over 4 floors, 50% over 5); since 2611300216-deeper-finds-curve-patch.md the bump is `val.deeper`, `50 × (depth − 1) / depth`, whose floor average is 23.75% over 4 floors and 27% over 5, so this model's item and night figures (here and in Part L) need re-deriving before a plan;
 - the jackpot at its 75% mean;
 - "other credits" (tips, drops) from the careful ef-sim rows (4, 6, 8) less clear rate × jackpot mean.
 
@@ -294,7 +294,7 @@ The Annex's deeper finds and the Foundry's finds are now within 1% of each other
 ### T. Tier 3, for areas above the Foundry
 
 **Reaching it.** There is one new area var, `top_tier`, the highest table that area's finds can reach (default 2):
-- `find_loot`: `from: ["ne_tier0", "ne_tier1", "ne_tier2", "ne_tier3"]`, `index: min(max(2, val.top_tier), arg.tier + bump)`. The bump term is kept exactly as written, so its `dice(1, 100)` is drawn as before;
+- `find_loot`: `from: ["ne_tier0", "ne_tier1", "ne_tier2", "ne_tier3"]`, `index: min(max(2, val.top_tier), arg.tier + bump)`. The bump term is kept exactly as written, so its `dice(1, 100)` is drawn as before (it now reads `val.deeper`, not `val.haul`: 2611300216-deeper-finds-curve-patch.md; the cap change is independent of the curve);
 - the Sump, the Annex and the Foundry have no `top_tier`, so they cap at 2 exactly as today and are digest-identical;
 - a future area sets `loot_tier: 3, top_tier: 3, area_no: 5+`. Every find is tier 3, and its deeper bump has nothing above it.
 
@@ -507,7 +507,7 @@ The premium is concentration, not value created: one find holds four to eight it
 - **Rejected:** "Higher level loots should not straight exclude plain guns or lower tier items". Tier 3 is mixed, with the generic cores below nested in it.
 
 #### Option E (optional, probably out): Foundry depth and boss reach tier 3
-- **Description:** the first draft's path: the Foundry's deeper finds (25% a floor) and its boss roll tier 3.
+- **Description:** the first draft's path: the Foundry's deeper finds (25% a floor when written; now `val.deeper`, 25% to 40% over floors 2 to 5) and its boss roll tier 3.
 - **Why it is probably out:**
   - a future area needs a reason to exist, and tier 3 in the Foundry takes that reason away;
   - it also brings tier 3 into the 20-pair matched gate (+3.72 against +3.0), since the Foundry's rows reshuffle and its KO would need re-measuring.
@@ -742,6 +742,7 @@ If accepted:
 
 ## Revision Log
 
+- **2026-11-30:** Noted 2611300216-deeper-finds-curve-patch.md. The deeper-find bump now reads `val.deeper` (`50 × (depth − 1) / depth`: 25 / 33 / 37 / 40% on floors 2–5, under 50% at any depth) and credits read `val.haul` on a curve of their own (`100 × (depth − 1) / (depth + 1)`). Part T stays compatible: the `top_tier` index keeps the bump term and its draw as they are, and only the `min(2, …)` cap changes. The cleared-night model (Current State, Part L) assumed the old floor averages (37.5% / 50%); it is marked for re-deriving and not re-run here.
 - **2026-11-29:** Revised on the user's correction. History now records the user's reason for the 2026-11-14 rejection (the game tops out at tier 2; tier 3 must feel better than tier 2) beside the proposer's reading. Scope moved to future areas only: the Foundry's depth and boss bump became Option E (probably out), and a `top_tier` area var gates tier 3. Added Part L, the smoothed and slightly nerfed ladder: weight edits to `ne_tier0`, `ne_tier1`, `ne_tier2` and `ne_arms`, Annex and Foundry jackpots, before and after numbers, credits a run and the kit's cost, the side content on the curve, and the bribe-rule and gate checks. Added Part F, fitted guns as the premium: the decompile's slot, value and `FitGunMod` findings; the bands; the cap; EF `with.fit` with its tests; the `ef_found_fitted` key. Options and the recommendation were rewritten (L1 + B). The open questions were rewritten, dropping "above the Foundry", the depth bump, in-night usables, the peddler and `ne_status_deep`, which the user has answered or which no longer apply. Kept: the goods, kit and salvage tables (the loose shotgun is now fitted), the trade hooks, and the exclusions.
 - **2026-11-29:** Revised on the user's principle: "Higher level loots should not straight exclude plain guns or lower tier items".
   - Every tier now nests the one below (`loot ne_tier0` in `ne_tier1`, `loot ne_tier1` in `ne_tier2`, `loot ne_tier2` in `ne_tier3`). Current State records what tiers 1 and 2 cut off today (Gap 5).
