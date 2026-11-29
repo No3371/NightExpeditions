@@ -7,6 +7,8 @@
 > **Related Projex:** 2611261916-customer-lists-and-smalltalk-filter-plan.md (ZohFramework, upstream: customer lists, `smalltalk.customers`, `StoryRegistry.SmallTalkCustomers`)
 > **Worktree:** Yes
 > **Log:** 2611261916-locals-only-rumours-log.md
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611261916-locals-only-rumours-walkthrough.md
 
 ---
 

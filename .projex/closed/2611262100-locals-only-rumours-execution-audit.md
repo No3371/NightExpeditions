@@ -4,6 +4,7 @@
 > **Author:** Claude Opus 5.5 (audit-projex subagent)
 > **Parent:** 2611261916-locals-only-rumours-log.md
 > **Related Projex:** 2611261916-locals-only-rumours-plan.md | 2611261916-locals-only-rumours-log.md | 2611262029-customer-check-selftest-only-patch.md | 2611261916-customer-lists-and-smalltalk-filter-plan.md (ZohFramework) | 2611262111-locals-rumours-audit-minor-fixes-patch.md (fixes m1, m2)
+> **Walkthrough:** 2611261916-locals-only-rumours-walkthrough.md (plan closed 2026-11-29; J1 still open, carried there)
 > **Audit Date:** 2026-11-26 | **Auditor:** Claude Opus 5.5 | **Work Period:** 2026-11-26 19:33–20:40
 > **Subject:** branch `projex/2611261916-locals-only-rumours` (head `fe41e06`) vs base `feat/customer-registry` (`b5bee69`), NE worktree `.projexwt/customer-registry`
 
