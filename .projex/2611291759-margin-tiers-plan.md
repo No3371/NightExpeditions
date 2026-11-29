@@ -4,7 +4,7 @@
 > **Author:** Claude Fable 5.2 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief, user: "The dice roll feels like a description, not a mechanic"). NE adoption of directions 1 (margin matters) and 3 (advantage).
-> **Related Projex:** 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream: `strong` / `bad`, `adv`, `run.margin`, `--checks`) | 2611291759-nerve-pushes-plan.md (NE, lands first: its identity proof needs the rows unmoved) | 2611291759-check-push-plan.md (ExpeditionFramework) | 2611291403-tight-rooms-plan.md (NE, lands first: Step 3 rewrites its long-gun term) | 2611291649-per-enemy-distance-plan.md (NE, lands first)
+> **Related Projex:** 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream: `strong` / `bad`, `adv`, `run.margin`, `--checks`) | 2611291818-steady-nerve-plan.md (NE, lands first: its identity proof needs the rows unmoved; its edge shifts these tiers) | 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (the deferred hidden rolls) | 2611291403-tight-rooms-plan.md (NE, lands first: Step 3 rewrites its long-gun term) | 2611291649-per-enemy-distance-plan.md (NE, lands first)
 > **Worktree:** Yes
 
 ---
@@ -17,12 +17,14 @@ Three changes to NE's d20 checks, in rising order of balance weight:
 2. **Five new tiers**, chosen to leave knockouts about where they are: a clean `flee` raises no alarm, a clean `sneak` or Commissary hide lowers it, a clean lock `pick` wakes no owner, a badly forced locker is loud.
 3. **Disadvantage:** in a tight room a long gun rolls two dice and keeps the worse, replacing tight-rooms' flat −2.
 
+With Nerve (2611291818-steady-nerve-plan.md) a steadied roll keeps the better of two dice, so on these checks it also raises the clean chance and lowers the bad one: at DC 10 with no modifier, clean (by 5) goes from 30% to 51% and a `bad: 8` from 10% to 1%. That is the user's "reduce worse outcome", and the button shows all three numbers once steadied.
+
 Unlike the Nerve plan, this one moves rows on purpose. The Foundry-over-Annex gate (≥ +3.0 pp) is protected by design (no change to attack rolls or damage; every new tier is alarm or loot, not health), by an ordered measurement after each step, and by a fixed back-out ladder.
 
 **Scope:** NE repo: `ExpeditionFramework/{rules,combat,events,kit}.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `docs/{rules,melee,balance,testing,extending}.md`.
 **Estimated Changes:** 4 pack files (11 checks edited, 1 value), 6 text keys × 3 locales, `sim.json` (0-1 row), 5 docs.
 
-### Which checks (41 die checks; continues the table in 2611291759-nerve-pushes-plan.md)
+### Which checks (41 die checks; continues the table in 2611291818-steady-nerve-plan.md)
 
 | Check | Change | Kind | Why this one |
 |---|---|---|---|
@@ -62,7 +64,7 @@ NE's margins are hidden `run.natural` tests: the button cannot show them and mod
 
 ### Out of Scope
 
-- Converting the 35 hidden `dice(1, 100)` rolls (loot, tips, offers, `head_home`'s `seen_first`) into visible checks: each removes or moves a die draw and is its own balance change. Candidate for a later memo.
+- Converting the 35 hidden `dice(1, 100)` rolls (loot, tips, offers, `head_home`'s `seen_first`) into visible checks: each removes or moves a die draw and is its own balance change. Recorded in 2611291818-hidden-percent-rolls-as-visible-checks-memo.md.
 - Tiers on attacks; a `bad` tier on `flee` or `sneak` (failure there is already a fight with them on you).
 - Player-side advantage (first shot from an `ambush`, shots at a staggered enemy): moves every combat row in both areas. Candidate once this plan's numbers are in.
 - The bandage's `roll` effect bands (no DC, so no margin).
@@ -106,7 +108,7 @@ NE's margins are hidden `run.natural` tests: the button cannot show them and mod
 
 ### Dependencies
 
-- **Requires:** 2611291759-check-tiers-advantage-plan.md closed, `ef-sim` rebuilt. NE: 2611291759-nerve-pushes-plan.md closed (or deferred by the user: then drop the mentions of pushed checks, nothing else changes); 2611291403-tight-rooms-plan.md closed for Step 3 (else Step 3 is skipped); 2611291649-per-enemy-distance-plan.md closed.
+- **Requires:** 2611291759-check-tiers-advantage-plan.md closed, `ef-sim` rebuilt. NE: 2611291818-steady-nerve-plan.md closed (or deferred by the user: nothing here depends on its content, only on the order); 2611291403-tight-rooms-plan.md closed for Step 3 (else Step 3 is skipped); 2611291649-per-enemy-distance-plan.md closed.
 - **Blocks:** nothing planned. ButcherHunt's balance doc should be refreshed after this lands (its repo); if its retune is still open, land that retune first or re-measure it after.
 
 ### Constraints
@@ -144,7 +146,7 @@ Step 0 binds and takes the reference. Step 1 converts bands (measure: near-ident
 **Confidence:** High
 **Depends on:** None
 **Files:** none in the repo.
-**Changes:** As Step 0 of 2611291759-nerve-pushes-plan.md: `run ../NightExpeditions --runs 4000 --digest --tally --checks` → `<scratch>/base-run.txt`, `ref-table.txt`; `matched.py` → G0; ButcherHunt base run; lint warning count W0. List the rows C2 expects unmoved (A4).
+**Changes:** As Step 0 of 2611291818-steady-nerve-plan.md: `run ../NightExpeditions --runs 4000 --digest --tally --checks` → `<scratch>/base-run.txt`, `ref-table.txt`; `matched.py` → G0; ButcherHunt base run; lint warning count W0. List the rows C2 expects unmoved (A4).
 **Rationale:** Per-row deltas need the same-build reference.
 **Verification:** V0.
 **If this fails:** Stop and report.
@@ -336,6 +338,12 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 
 ---
 
+## Revision Log
+
+- **2026-11-29:** Sibling plan replaced (2611291759-nerve-pushes-plan.md abandoned → 2611291818-steady-nerve-plan.md): header, Summary (what a steadied roll does to the tiers), the table's cross-reference, Dependencies, Step 0, balance strategy (steadier rows re-measured in the final run), Decisions (the user's answers recorded), memo link. No step, threshold or gate rule changed. Trigger: user, relayed by the orchestrator: "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me." and their answers: computed thresholds kept; tight rooms ship flat first and this plan swaps in the long-gun term; write a memo for the hidden rolls.
+
+---
+
 ## Notes
 
 ### Split verdict
@@ -348,7 +356,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 - Step 1 is odds-neutral at base modifiers by arithmetic (table above), checked row by row (V3).
 - Step 2 pays only in alarm and one skipped owner roll; gated by `matched.py` and a 2.0 pp per-row band; ordered back-out ladder that never compensates through enemy stats.
 - Step 3 touches only long guns in tight rooms, where the named players already swing a blade; measured on a pinned `shooter` row; reverts alone.
-- Pushes (sibling plan) are not in the gate rows at all.
+- Nerve (sibling plan) is not in the gate rows at all: the named players never steady. The steadier rows, appended by that plan, move here like any row and are re-measured in Step 4's final run; their band (60% to 95% of the twin's knockouts) is re-checked there.
 
 ### Risks
 
@@ -357,11 +365,12 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 - **Tight-rooms' final shape:** A3; Step 3 is written against its plan, not its code.
 - **ButcherHunt:** shares `search`, `flee`, `aim` through NE's kits; its numbers move. Reported, not fixed here.
 
-### Decisions for the user (defaults chosen)
+### Decisions
 
-- Natural 1s and 20s stay natural (not converted to margins).
-- Converted bands keep computed thresholds (11, 8, `16 - dc`) rather than a uniform "by 5": odds preserved; the button shows the percentage either way. New tiers use 5.
-- Tight rooms: only the long-gun term becomes disadvantage. Order: tight-rooms runs first as written (flat −2), this plan swaps it. The alternative, revising tight-rooms to wait for EF's `adv`, saves one balance pass but holds a Ready plan behind unbuilt framework work.
+- Natural 1s and 20s stay natural (not converted to margins). Default; not yet confirmed by the user.
+- Confirmed by the user: converted bands keep computed thresholds (11, 8, `16 - dc`); new tiers use 5.
+- Confirmed by the user: tight-rooms ships first with flat modifiers; this plan swaps in the long-gun term (Step 3).
+- Confirmed by the user: the hidden `dice(1, 100)` rolls go to a memo, not into this plan.
 
 ### Open Questions
 
