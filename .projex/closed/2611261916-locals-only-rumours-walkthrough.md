@@ -132,7 +132,7 @@ None.
 ## Deviations from Plan
 
 1. **Worktree:** plan said `Worktree: Yes` (new worktree); execution used pre-existing `.projexwt/customer-registry` in checkout mode, start commit landed on `feat/customer-registry` (orchestrator).
-2. **Landing:** branch merged into `master` by plain merge `8c16b14` before this close, not via `projex-*-close`; recorded base `feat/customer-registry` is itself contained in `master`. Close = docs only + stale branch/worktree removal.
+2. **Landing:** branch merged into `master` by plain merge `8c16b14` before this close, not via `projex-*-close`; recorded base `feat/customer-registry` is itself contained in `master`. Close = docs only + removal of worktree `.projexwt/customer-registry`; branches `projex/2611261916-locals-only-rumours` (`90ffc3f`) and `feat/customer-registry` (`b5bee69`) left for the user to delete (a git-safety hook blocks agent branch deletion).
 3. **V8:** prebuilt `ef-sim.dll` run directly instead of `dotnet run --project` (no build inside EF repo).
 4. **Start commit amended once** (same content) to add `Co-Authored-By`.
 5. Step-level naming/helper deviations listed under Steps 3–4.
