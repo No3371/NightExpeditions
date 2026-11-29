@@ -32,8 +32,9 @@
       { "sound": "debris_impact" },
       { "sound": { "sounds": [ { "audio": "night_expeditions:knocked_out" } ], "channel": "knocked_out", "volume": 0.45 } }
     ],
-    // What a knock-out costs on top of the found items: a major wound and a tenth of the kit per cell carried, up to 90%,
-    // with the night-log line naming what went. lose_found and the night's own knocked-out line stay with the caller,
+    // What a knock-out costs on top of the found items: a major wound and a tenth of the kit per cell, up to 90%, kit set
+    // down on the ground included (lose_items covers it, so dropping gear before a fight shelters nothing), with the
+    // night-log line naming what went. lose_found and the night's own knocked-out line stay with the caller,
     // which writes its line before calling this so the log reads "knocked out" then "lost". The night kit's run_end
     // calls it.
     "knockout_cost": [

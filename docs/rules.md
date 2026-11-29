@@ -26,7 +26,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Coming home hurt:** Returning while bleeding or at half health or less (where the health bar turns red) risks a
   minor wound unless a luck roll saves you.
 - **Getting knocked out:** Wipes all loot found during the night (`lose_found`), inflicts a **major wound**, and rolls
-  to lose each carried kit item at 10% per grid cell it takes up, up to 90%.
+  to lose each kit item at 10% per grid cell it takes up, up to 90%. Kit set down on the ground counts as carried
+  (Expedition Framework's `lose_items` covers it), so dropping gear before a fight does not keep it safe.
 - **Boss identity:** No line at the start of a night names the boss. Before setting out, the boss is known only from a
   rumor (the area's map card or a customer who passes it on; see [Customer rumors](rumours.md)). During a run, sparing
   someone or hearing out a friendly stranger right before the final room can also name who is waiting.

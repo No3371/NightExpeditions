@@ -403,10 +403,10 @@ what to pack:
   - `{ "night_expeditions:knocked_out_cue": {} }` from your kit's `knocked_out`: the thud and the knocked-out sound.
     It says nothing; say your own line first (Night Expeditions says `ne_knocked_out`).
   - `{ "night_expeditions:knockout_cost": {} }` in your `run_end` when `run.outcome_knocked_out`: a major wound and a
-    tenth of the kit lost per cell carried, up to 90%, with the night-log line `ne_night_kit_lost` naming what went. It
-    does not take the found items (call `lose_found` yourself) or write a knocked-out line: Night Expeditions writes
-    `ne_night_knocked_out` first and then calls this, so the log reads knocked out, then what was lost. Leave it out
-    for a lighter knock-out.
+    tenth of the kit lost per cell, up to 90%, the player's own things on the ground included, with the night-log line
+    `ne_night_kit_lost` naming what went. It does not take the found items (call `lose_found` yourself) or write a
+    knocked-out line: Night Expeditions writes `ne_night_knocked_out` first and then calls this, so the log reads
+    knocked out, then what was lost. Leave it out for a lighter knock-out.
   - `{ "night_expeditions:night_end_wound": {} }` in your `run_end` on any other ending: a minor wound when the player
     is bleeding or at half health or less, unless `game.roll_luck` holds.
 - **Shared effects** usable by full name: `night_expeditions:find_credits` (`amount`, and `deeper: 0` for an exact
