@@ -4,6 +4,7 @@
 > **Author:** Claude Opus 5.5 (review-projex subagent)
 > **Parent:** 2611300304-trade-eye-first-three-plan.md
 > **Reviewer:** Claude Opus 5.5 (review-projex subagent, pre-execution)
+> **Executed:** phase 1 → 2611300304-trade-eye-first-three-walkthrough.md (M1 and L1–L7 applied); phase 2 (2611300304-trade-eye-other-six-plan.md) not executed yet, so this review stays open
 > **Targets:** 2 | **Related Projex:** 2611300304-trade-eye-first-three-plan.md | 2611300304-trade-eye-other-six-plan.md | 2611291852-trades-after-dark-imagine.md (§ T2, Shared EF infra, Measuring a trade, Challenges, Open Unknowns) | 2611300305-trade-tools-keys-plan.md (T1, executes first) | 2611300320-trade-tools-keys-review.md | 2611300304-trade-deal-plan.md (T3) | 2611300320-trade-deal-review.md | ExpeditionFramework 2611300256-game-start-reads-plan.md, 2611300305-game-start-reads-review.md
 
 ---

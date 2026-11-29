@@ -57,7 +57,12 @@
         { "do": [
           { "say": { "text": "ne_sump_flood", "tone": "bad" } },
           { "sound": { "sounds": [ { "audio": "night_expeditions:splash_1" }, { "audio": "night_expeditions:splash_2" } ] } },
-          { "hazard": { "harder": 1 } }
+          // The water merchant hears a headgate before it goes, so the flood is a plain hazard for him.
+          { "if": { "when": "val.trade_water_merchant", "then": [
+            { "say": { "text": "ne_eye_water_flood", "tone": "hint" } },
+            { "add": { "var": "run.eye_reads", "value": 1 } }
+          ] } },
+          { "hazard": { "harder": "val.trade_water_merchant ? 0 : 1" } }
         ] }
       ] },
       { "floor_tail": {} }

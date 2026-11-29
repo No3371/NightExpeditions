@@ -2,7 +2,8 @@
 # Matched-set comparison of the Foundry against the Annex: every Annex row is paired with one Foundry row of the same
 # config (kit, bot, runs, memory start/carry, days, intel, game; only area, seed and expect blocks may differ), or
 # listed in EXCLUDED with a reason. Prints per-pair cleared/KO and gaps (Foundry - Annex), the matched-set means, the
-# plain-config subset (information) and the appended rows' tally (information).
+# plain-config subset (information), the trade eye twins beside their base rows (information) and the appended
+# rows' tally (information).
 # With ref files: checks the first len(ref) table rows (and digest lines) are byte-identical to the reference.
 # Exit 0: gate met and refs identical | 1: KO gap < 3.0 pp or a ref line differs | 2: structural error.
 import json
@@ -13,6 +14,13 @@ PAIRS = [  # (Annex row, Foundry row)
     (24, 46), (25, 47), (27, 48), (28, 49), (29, 50), (30, 51), (31, 52), (32, 53), (35, 54), (37, 55), (38, 56),
 ]
 EXCLUDED = {59: "pinned side passage night (memory.ne_sim_branch): a coverage row, not a balance row"}  # Annex row -> reason
+# (base row, twin row): a trade kit's row with no trade, and the same kit, area, bot, seed and runs with the trade's
+# start (or its guide book, or its network upgrade) making val.trade_X read 1. Information only: a trade's numbers are a
+# balance reading, not a gate, so they never change the exit code.
+EYE_TWINS = [
+    (82, 99), (83, 100), (84, 101), (87, 102), (88, 103), (89, 104), (92, 105), (93, 106), (94, 107),
+    (97, 108), (98, 109), (97, 110), (83, 111),
+]
 GATE_PP = 3.0
 FIRST_NEW = 42  # rows from here on are the appended Foundry rows
 SAME_EXCEPT = ("area", "seed", "expect")
@@ -126,6 +134,16 @@ ok = round(gap, 2) >= GATE_PP
 print(f"gate: matched Foundry KO - Annex KO = {gap:+.2f} pp, bar +{GATE_PP:.1f}: {'PASS' if ok else 'FAIL'}")
 if not ok:
     ret = max(ret, 1)
+
+if all(b < len(sim) and w < len(sim) for b, w in EYE_TWINS):
+    print()
+    print("trade eye twins (information)")
+    print(f"{'base':10}{'twin':10}{'twin':68}{'B clr':>7}{'B KO':>7}{'T clr':>7}{'T KO':>7}{'d clr':>8}{'d KO':>7}")
+    for b, w in EYE_TWINS:
+        B, T = rows[b], rows[w]
+        why = ",".join(sim[w].get("game", {})) or "kit " + sim[w]["kit"]
+        print(f"{'runs[' + str(b) + ']':10}{'runs[' + str(w) + ']':10}{sim[w]['area'] + ' ' + label(sim[w]) + ' ' + why:68}"
+              f"{B['clr']:7.1f}{B['ko']:7.1f}{T['clr']:7.1f}{T['ko']:7.1f}{T['clr'] - B['clr']:+8.1f}{T['ko'] - B['ko']:+7.1f}")
 
 new = [f for _, f in PAIRS if f >= FIRST_NEW]
 if new and all(f in tally for f in new):

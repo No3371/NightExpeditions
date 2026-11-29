@@ -254,6 +254,19 @@
         { "id": "coffee_bean" },
         { "id": "dream_dust", "count": 2 }
       ]
+    },
+    "chem-guide": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "kitchen_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 45, "kinds": 1, "purposes": 1 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "chem_scanner" },
+        { "id": "bottled_water", "count": 2 },
+        { "id": "coffee_bean" },
+        { "id": "dream_dust", "count": 2 },
+        { "id": "chemistry_guide" }
+      ]
     }
   },
   "bots": {
@@ -268,7 +281,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "decoy", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -295,7 +308,7 @@
       { "when": "val.scene.combat && !val.focus_is_weakest", "pick": ["switch_target"], "target": "weakest" },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -323,7 +336,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -352,7 +365,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "decoy", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -380,7 +393,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -411,7 +424,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -446,7 +459,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -481,7 +494,7 @@
       { "when": "val.scene.combat && target.plating > 0", "pick": ["melee", "gun_butt"] },
       { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee", "gun_butt", "flee"] },
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
-      { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
+      { "when": "val.scene.standoff", "pick": ["feed", "dose", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
@@ -669,9 +682,22 @@
     { "area": "ne_foundry", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 1092 },
     { "area": "ne_foundry", "kit": "farm", "bot": "careful", "runs": 2000, "seed": 1092 },
     { "area": "ne_sump", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 999 },
-    { "area": "ne_foundry", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 1092 }
+    { "area": "ne_foundry", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_sump", "kit": "water", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.water_merchant": 1 } },
+    { "area": "ne_sump", "kit": "ranch", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.rancher": 1 } },
+    { "area": "ne_sump", "kit": "chem", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.chemist": 1 } },
+    { "area": "ne_sump", "kit": "water", "bot": "greedy", "runs": 2000, "seed": 998, "game": { "start.water_merchant": 1 } },
+    { "area": "ne_sump", "kit": "ranch", "bot": "greedy", "runs": 2000, "seed": 998, "game": { "start.rancher": 1 } },
+    { "area": "ne_sump", "kit": "chem", "bot": "greedy", "runs": 2000, "seed": 998, "game": { "start.chemist": 1 } },
+    { "area": "ne_foundry", "kit": "water", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.water_merchant": 1 } },
+    { "area": "ne_foundry", "kit": "ranch", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.rancher": 1 } },
+    { "area": "ne_foundry", "kit": "chem", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.chemist": 1 } },
+    { "area": "ne_sump", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.chemist": 1 } },
+    { "area": "ne_foundry", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.chemist": 1 } },
+    { "area": "ne_sump", "kit": "chem-guide", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "ranch", "bot": "careful", "runs": 2000, "seed": 999, "game": { "save.networkUpgrade.RETIRED_RANCHER": 1 } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
@@ -682,7 +708,7 @@
       "let_pass", "crew_smokes", "shake_down", "watch_talk", "watch_pay", "refuse", "comply",
       "take_stimulant", "take_painkiller", "snort_dream", "inject_adrenal", "crack_salts", "throw_nightmare", "inject_cleanser",
       "inject_immune", "inject_regen",
-      "decoy", "seeds", "med_card", "eng_card", "test_water"
+      "decoy", "seeds", "med_card", "eng_card", "test_water", "dose"
     ],
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },

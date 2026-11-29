@@ -1270,3 +1270,20 @@ ne_action_decoy_info,把 {0} 扔到对面，趁他们看过去时溜过去
 ne_decoy_ok,你把 {0} 远远扔了出去，它落在对面地上，所有人的眼睛和鼻子都转了过去。等有人回过头，你早已溜过去了。
 ne_decoy_fail,{0} 扔近了，落在离你靴子一步远的地方。所有人的目光跟着它——落到了你身上。
 ne_action_home_marked,沿途的记号指着出路
+# Trade eye: what a trade reads in a room ({0} is a number or the item)
+ne_eye_water_tainted,锈水上浮着一层溶剂膜。这种水你见得多了：沾到皮肤会灼伤，可只要别进嘴，就不会中毒。
+ne_eye_chem_tainted,溶剂腐水。你配药时碰过更糟的：毒从嘴里进，不从皮肤进。闭紧嘴，顶多灼伤皮肉。
+ne_eye_tainted_safe,你一路紧闭着嘴。火辣辣地疼，但也仅此而已。
+ne_eye_water_sunken,水冷而死寂，没有暗流。从这种坑里上来时怎么不被坑沿划伤，你心里有数。
+ne_eye_water_vent,那不是烟，是水汽：冷却总管在排干净的蒸汽。会烫伤，但没毒；底下滴着的水够把衣领打湿。
+ne_eye_water_vent_dash,你借滴下的水打湿衣领，冲了过去。蒸汽还是燎到了你，失去 {0} 点生命。
+ne_eye_water_flood,闸门崩开前的声响你听得出来。水还没到，你已经站到了隧道高的那一侧。
+ne_eye_chem_cooler,这些药瓶有一半掺了东西。对着光就看得出来：干净的一直清到瓶颈。
+ne_eye_chem_cooler_sorted,你把药瓶一支支举到光下，浑浊的都留在了泡沫内胆里。
+ne_eye_chem_stim_info,对着光挑一支干净的
+ne_eye_chem_withdrawal,其中一人不停擦鼻子，手一直在抖。药劲过去好几个钟头了。比起动手，他更想来一剂。
+ne_action_dose,递上一剂
+ne_action_dose_info,{0}：手抖的那个会收下，放你过去
+ne_dose_given,你递出 {0}。他一声不吭地接过，其他人看看他，又看看你，退开了。
+ne_eye_ranch_heard,它们还没察觉，你先听见了：爪子刮着水泥，是兽群在进食的动静。
+ne_eye_ranch_animals,动物的事你懂。它们在进食，不是在捕猎：压低身子、走下风处，它们连头都不会抬。

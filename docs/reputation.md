@@ -12,7 +12,7 @@ reputation with them — the same reputation the game's own events, trades, and 
 |---|---|---|
 | Spared, fed, or helped someone (the [Ledger](ledger.md)'s mercy) | Lower level | +0.25 each |
 | Robbed a stranger or shook down the Sump's pump crew, finished off people who gave up, or robbed or finished someone you knocked out | Lower level | -0.25 each |
-| Paid a bribe or handed over smokes in a standoff, or paid off the Foundry's night watch | Black market | +0.25 each |
+| Paid a bribe, handed over smokes or offered a dose (a [chemist](rules.md#trades)) in a standoff, or paid off the Foundry's night watch | Black market | +0.25 each |
 | Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
 | Clear the Annex (beat the boss, or search the empty room when the boss is away) | Security | +0.5 |
 | A loud night in the Annex (noise 12 or more; see [Ledger](ledger.md)) | Security | -0.75 |

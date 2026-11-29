@@ -377,3 +377,48 @@ extracted, %):
 - **The target:** a trade kit in the Sump, played careful, should land near the handmade pistol (47.5% cleared, about
   8% knocked out), and deeper survive like a gun but clear less. After the tools alone no trade kit reaches its
   handmade twin's ceiling, nor that floor; the target is judged once the trade's eye and dealing are in too.
+
+## The trade eye
+
+Rows 99–111 play the [trades](rules.md#trades) that read the room. Each twin is a [trade kit](#trade-kits) row on the
+same seed with the trade's start pinned (`"game": { "start.chemist": 1 }`), so only the trade differs. Row 110 is the
+`chem-guide` kit (`chem-dust` plus a chemistry guide, no start) and row 111 the `ranch` Sump careful row with the
+rancher's network upgrade in place of the start: each matches its start twin exactly (17.4 / 15.5 and 26.9 / 15.1), so
+the book and the upgrade make the same trade as the start. At 4000 runs per row (cleared / knocked out, %):
+
+| Twin (base) | Base | Twin | Difference |
+|---|---:|---:|---:|
+| Sump, water merchant, careful (99, base 82) | 15.6 / 15.7 | 16.1 / 16.0 | +0.5 / +0.3 |
+| Sump, rancher, careful (100, base 83) | 25.7 / 14.9 | 26.9 / 15.1 | +1.2 / +0.2 |
+| Sump, chemist, careful (101, base 84) | 16.3 / 16.2 | 16.4 / 16.1 | +0.1 / -0.1 |
+| Sump, chemist with dust, careful (108, base 97) | 16.3 / 16.2 | 17.4 / 15.5 | +1.1 / -0.7 |
+| Sump, water merchant, greedy (102, base 87) | 35.1 / 43.2 | 33.2 / 44.0 | -1.9 / +0.8 |
+| Sump, rancher, greedy (103, base 88) | 51.4 / 32.2 | 49.6 / 33.3 | -1.8 / +1.1 |
+| Sump, chemist, greedy (104, base 89) | 34.2 / 44.1 | 34.7 / 43.5 | +0.5 / -0.6 |
+| Foundry, water merchant, careful (105, base 92) | 4.8 / 23.3 | 4.8 / 23.3 | 0.0 / 0.0 |
+| Foundry, rancher, careful (106, base 93) | 7.1 / 21.3 | 7.4 / 21.4 | +0.3 / +0.1 |
+| Foundry, chemist, careful (107, base 94) | 4.4 / 24.4 | 4.7 / 23.1 | +0.3 / -1.3 |
+| Foundry, chemist with dust, careful (109, base 98) | 4.4 / 24.4 | 5.4 / 23.7 | +1.0 / -0.7 |
+
+Beside them: Sump careful knife (`runs[10]`) 17.6 / 15.5, handmade (`runs[3]`) 47.4 / 9.1, SMG (`runs[4]`) 89.7 / 2.1;
+Foundry careful `smg-5med` (`runs[8]`) 35.0 / 21.1, handmade (`runs[42]`) 4.4 / 32.8, knife (`runs[43]`) 4.3 / 22.8.
+
+- **Small, and never a cost:** a twin plays its seed's first runs as its base row does, then the first edge changes a
+  draw and every later run is on other dice, so each pair differs by about a point either way from that alone. The
+  rows where the twin is knocked out more (water merchant and rancher greedy, +0.8 and +1.1) were run again on three to
+  nine more seeds at 8000 runs: the twin's KO comes out at or under its base (rancher greedy 33.3 against 33.6, water
+  merchant careful 15.72 against 15.70).
+- **Chemist:** the eye alone is worth little to the `careful` and `greedy` players: the `chem` kit's scanner already
+  tests the cooler's vials (the bots press `test` before `stim`), and they wash with the kit's water before they wade.
+  Dream dust in the bag is what pays: 0.26 doses given a night in the Sump, 0.17 in the Foundry, about +1 pp cleared
+  and -0.7 pp knocked out on both.
+- **Rancher:** the bots feed animals before anything else and `ranch` carries 6 nutrifruit, so the sneak bonus is seldom
+  rolled; the rows mostly measure the first strike that never comes (about 1 eye line a night in the Sump).
+- **Water merchant:** the bots wash with his bottles before they wade, and the hazards he reads hurt rather than kill,
+  so his edges barely show.
+- **The band:** every twin stays under its area's SMG ceiling (Sump twins knocked out at least 15.1%, against 2.1%;
+  Foundry twins at least 21.4%, against 21.1%, and cleared under 8%, against 35.0%), so nothing is held back. The floor
+  is far off: the Sump careful twins clear 16% to 27% with 15% to 16% knocked out, against the handmade pistol's 47.4 /
+  9.1. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
+
+Rows 0–98 and their digests are unchanged by the trade eye.

@@ -135,7 +135,29 @@
     // The die and the hit bonus come from the framework's melee model (the die and the bonus it reads from expedition_framework).
     // Rushing in costs 2 to hit (melee_mod). A weapon with reach 6 or more (crowbar, stun baton, machete) gets 1 of that
     // back, so a long weapon is half as hurt by closing in, not immune.
-    "melee_reach": "run.rushing && item.reach >= 6 ? 1 : 0"
+    "melee_reach": "run.rushing && item.reach >= 6 ? 1 : 0",
+    // A trade is what the save started as, the trade's network upgrade (the one that start is given, bought later by
+    // anyone), or the trade's guide book carried tonight; the game itself counts a regular customer of a trade by start
+    // or upgrade. Content reads only these values, never game.start or the upgrade, so an add-on can widen a trade by
+    // patching one value (night_expeditions:values.trade_X) instead of every event. Named by the game's scenario id,
+    // which a mod's own start uses too: a modded start reads 0 for all nine unless a pack patches one of these. Fence,
+    // apprentice and rock bottom have no upgrade and no book; rancher, aquafarmer and gunsmith have no book.
+    "trade_water_merchant": "game.start.water_merchant || game.save.networkUpgrade.WATER_TRADER || carried(water_guide) > 0",
+    "trade_chemist": "game.start.chemist || game.save.networkUpgrade.RETIRED_CHEMIST || carried(chemistry_guide) > 0",
+    "trade_rancher": "game.start.rancher || game.save.networkUpgrade.RETIRED_RANCHER",
+    "trade_aquafarmer": "game.start.aquafarmer || game.save.networkUpgrade.AQUACULTURE",
+    "trade_hydroponic_farmer": "game.start.hydroponic_farmer || game.save.networkUpgrade.RETIRED_FARMER || carried(hydroponic_guide) > 0",
+    "trade_fence": "game.start.fence",
+    "trade_apprentice": "game.start.apprentice",
+    "trade_rock_bottom": "game.start.rock_bottom",
+    "trade_gunsmith": "game.start.gunsmith || game.save.networkUpgrade.RETIRED_GUNSMITH",
+    // What a trade knows, where two rooms read the same knowledge. eye_tainted: the rot gets in by the mouth, so a
+    // failed wade burns but does not sicken. eye_unjumped: a group that never gets the first strike (meet_fight); a
+    // boss is never in it. eye_sneak: the standoff sneak's bonus against ordinary animals. +3 rather than a second die:
+    // the check's odds on the button show it, and it is the size of one die's edge near DC 10.
+    "eye_tainted": "val.trade_water_merchant || val.trade_chemist",
+    "eye_unjumped": "val.trade_rancher && !any_enemy(target.#boss) && all_enemies(target.#animal)",
+    "eye_sneak": "val.trade_rancher && !any_enemy(target.#boss) && all_enemies(target.#animal) ? 3 : 0"
   },
 
   "effects": {
@@ -317,14 +339,37 @@
         { "if": { "when": "arg.comeback && list_size(fled) > 0 && dice(1, 100) <= 25", "then": [ { "bring_back": {} } ] } },
         { "event": "standoff" },
         { "set": { "var": "run.standoff_over", "value": 0 } },
+        { "if": { "when": "val.trade_chemist", "then": [ { "set": { "var": "run.withdrawal", "value": 0 } } ] } },
         { "if": { "when": "run.stranger_fate && any_enemy(target.#human) && dice(1, 100) <= 25", "then": [ { "stranger_returns": {} } ] } },
         { "if": { "when": "!run.standoff_over", "then": [
           { "describe_foes": {} },
           { "say": "ne_standoff_prompt" },
-          { "if": { "when": "all_enemies(target.#animal)", "then": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ] } }
+          { "if": { "when": "all_enemies(target.#animal)", "then": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ] } },
+          { "trade_eye_standoff": {} }
         ] } }
       ]
     },
+
+    // What a trade reads in the people or animals in front of it, after they are described. The chemist: among ordinary
+    // people half the time one is hours past a dose, and a dose given sends them all off (dose, events.json). Not a
+    // boss, an enforcer or Kade (#rival), who are there for a reason a dose does not answer, and whose meetings feed the
+    // rival memory: a dose ending one would skip rival_outcome. Not the Commissary's guards (run.commissary): on duty,
+    // on a job whose point is not being seen, where a guard taking dust from the intruder is not the people below. The
+    // dice are drawn only for a chemist facing such a group, so nobody else's roll moves. Half, not every time: a
+    // chemist with a pocket of dust would otherwise walk past every person below.
+    "trade_eye_standoff": [
+      { "if": { "when": "val.trade_chemist", "then": [
+        { "set": { "var": "run.withdrawal", "value": "!run.commissary && !any_enemy(target.#boss || target.#enforcer || target.#rival) && all_enemies(target.#human) && dice(1, 100) <= 50" } },
+        { "if": { "when": "run.withdrawal", "then": [
+          { "say": { "text": "ne_eye_chem_withdrawal", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } }
+      ] } },
+      { "if": { "when": "val.trade_rancher && val.eye_sneak > 0", "then": [
+        { "say": { "text": "ne_eye_ranch_animals", "tone": "hint" } },
+        { "add": { "var": "run.eye_reads", "value": 1 } }
+      ] } }
+    ],
 
     // Enemies in a room you walk into: usually a standoff, but the more noise you've made, the likelier they spot you first.
     // 15% on a silent night, not 10: a player who keeps the alarm at 0 and leaves early has few fights, and at 10 nearly
@@ -332,6 +377,10 @@
     "meet_fight": {
       "params": { "comeback": 0 },
       "do": [ { "cond": [
+        // A group met in a room that a trade reads before it reads you never strikes first (val.eye_unjumped). Checked
+        // before the dice, so for everyone else the first-strike roll is drawn exactly as before. A room-table ambush
+        // (a natural 1) and the warren set piece do not come through here and still open on their terms.
+        { "when": "val.eye_unjumped", "do": [ { "trade_eye_unjumped": {} }, { "standoff": { "comeback": "arg.comeback" } } ] },
         { "when": "dice(1, 100) <= 15 + run.alarm * 2", "do": [
           { "say": { "text": "ne_jumped", "tone": "bad" } },
           { "fight_now": { "close": 1, "describe": 1, "act": 1 } }
@@ -339,6 +388,14 @@
         { "do": [ { "standoff": { "comeback": "arg.comeback" } } ] }
       ] } ]
     },
+
+    // The line a trade hears when meet_fight spares it the first strike.
+    "trade_eye_unjumped": [
+      { "if": { "when": "val.trade_rancher", "then": [
+        { "say": { "text": "ne_eye_ranch_heard", "tone": "hint" } },
+        { "add": { "var": "run.eye_reads", "value": 1 } }
+      ] } }
+    ],
 
     // The rival. The first rogue enforcer who walks away from you (runs, is let go, or stands over you as you go down or
     // run) becomes Kade, and memory.rival_* keeps him from night to night: rival_met counts the nights you met him;

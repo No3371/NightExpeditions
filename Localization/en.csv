@@ -1270,3 +1270,20 @@ ne_action_decoy_info,Toss your {0} across the floor and slip past while they loo
 ne_decoy_ok,You toss the {0} wide. It lands across the floor, every head and nose turns to it, and you're past before anyone looks back.
 ne_decoy_fail,The {0} lands short, a step from your boots. Every eye follows it—to you.
 ne_action_home_marked,Your marks show the way out
+# Trade eye: what a trade reads in a room ({0} is a number or the item)
+ne_eye_water_tainted,Rustwater under a solvent sheen. You know the kind: it burns the skin, but if none of it gets in your mouth it won't make you sick.
+ne_eye_chem_tainted,Solvent rot. You've cooked with worse: it gets in by the mouth, not the skin. Keep your mouth shut and it only burns.
+ne_eye_tainted_safe,You keep your mouth shut the whole way. It burns, and that is all it does.
+ne_eye_water_sunken,Still water, cold, no pull to it. You know how to come up out of a pit like this without opening yourself on the edge.
+ne_eye_water_vent,That's water, not smoke: a cooling main venting clean. It scalds, it doesn't poison, and the drip line under it will soak a collar.
+ne_eye_water_vent_dash,You soak your collar in the drip line and go. The steam still catches you: {0} health.
+ne_eye_water_flood,You know the sound a headgate makes before it goes. You're on the high side of the bore before the water comes.
+ne_eye_chem_cooler,Half these ampoules are cut. Against the light you can see which: the clean ones are clear to the neck.
+ne_eye_chem_cooler_sorted,You hold each one to the light and leave the cloudy ones in the foam.
+ne_eye_chem_stim_info,Hold them to the light and take a clean one
+ne_eye_chem_withdrawal,One of them keeps wiping his nose and can't keep his hands still. Hours past his last dose. He'd take one over a fight.
+ne_action_dose,Offer a dose
+ne_action_dose_info,{0}: the shaking one takes it, and they let you by
+ne_dose_given,You hold out the {0}. He takes it without a word; the others look at him, then at you, and step back.
+ne_eye_ranch_heard,You hear them before they hear you: claws on concrete, the sound a pack makes when it's feeding.
+ne_eye_ranch_animals,You know animals. These are feeding, not hunting: keep low and downwind and they won't look up.

@@ -1,11 +1,14 @@
 # The trade eye, phase 1: `val.trade_X` for nine trades; water merchant, chemist, rancher read the room
 
-> **Status:** Ready
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291852-trades-after-dark-imagine.md
 > **Source:** Orchestrator (Track A, T2) from 2611291852-trades-after-dark-imagine.md § T2, Measuring a trade, Open Unknowns; defaults Q1, Q5, Q8
 > **Related Projex:** 2611291852-trades-after-dark-imagine.md (parent) | 2611300304-trade-eye-other-six-plan.md (phase 2; Requires this) | 2611300256-game-start-reads-plan.md (ExpeditionFramework: E1 `game.start.ID`, E3 `game.save.networkUpgrade.KEY`, E5 pins; Requires) | 2611300305-trade-tools-keys-plan.md (T1: tags, trade sim kits incl. `chem-dust`, base rows; Requires) | 2611300320-trade-eye-review.md (review; revised per it) | 2611300304-trade-deal-plan.md (T3 Deal; executes after, reads `val.trade_X`) | 2611291759-margin-tiers-plan.md, 2611291403-tight-rooms-plan.md, ExpeditionFramework 2611291403-room-traits-ahead-plan.md (Ready, not executed: not depended on; plug-in points in Notes)
 > **Worktree:** Yes
+> **Completed:** 2026-11-30
+> **Walkthrough:** 2611300304-trade-eye-first-three-walkthrough.md
+> **Log:** 2611300304-trade-eye-first-three-log.md
 > **Reviewed:** 2026-11-30 — 2611300320-trade-eye-review.md — Verdict: Revise (M1: no chemist kit carries a dose; add `chem-dust` + rows)
 
 ---
@@ -33,16 +36,16 @@ NE cannot tell trades apart: nothing reads the start (imagine doc § What EF can
 
 ### Success Criteria
 
-- [ ] C1 `rules.json` `values` has nine `trade_*` values (ids below), each 0/1, built only from `game.start.ID`, `game.save.networkUpgrade.KEY` (where the trade has one) and `carried(<guide>)` (where the game has one). No content outside `rules.json` reads `game.start.` or `game.save.networkUpgrade.`
-- [ ] C2 Water merchant edges (tainted, sunken, vent, sump_flood) and lines, behind `val.trade_water_merchant` / `val.eye_tainted`.
-- [ ] C3 Chemist edges (cooler, cooler2, tainted, standoff withdrawal + `dose`) and lines, behind `val.trade_chemist`.
-- [ ] C4 Rancher edges (meet_fight, standoff sneak) and lines, behind `val.trade_rancher`.
-- [ ] C5 16 text keys in en, ja, zh at identical line numbers, placeholders identical; lint 0 errors, warnings = W0 (base).
-- [ ] C6 Identity: every pre-existing `sim.json` row's table line and digest byte-identical to base; matched gate value = G0 (base) and PASS; ButcherHunt (`--with` NE) lint and digests identical; EF sample packs identical.
-- [ ] C7 Twin rows: tally `eye_reads` > 0 in every new row and 0 in every pre-existing row; `dose` offered (`expect.offered`); `doses_given` > 0 in the `chem-dust` twins (Sump and Foundry) and the guide row, 0 everywhere else (the plain `chem` twins carry no dose); guide row and upgrade row have the same table line (cleared, KO) as the start-pinned twin on the same kit and seed.
-- [ ] C8 Numbers reported (docs/balance.md): each twin vs its T1 base row, the knife row and handmade/SMG Sump careful; band verdict per Step 7 recorded.
-- [ ] C9 Docs: rules, balance, testing, extending, reputation, ledger, README describe it; README states the EF version needed.
-- [ ] C10 Release builds NE plain and `-p:SelfTests=true` 0 errors; EF builds unaffected (plain, `-p:SelfTests=true`, `-p:DevTools=true`); ZF ScanCheck on each NE build `HARD FLAGS 0`, `PENDING 0`, `CAPABILITIES none`; `rumour_keys.py`, `zoh_members.py` exit 0.
+- [x] C1 `rules.json` `values` has nine `trade_*` values (ids below), each 0/1, built only from `game.start.ID`, `game.save.networkUpgrade.KEY` (where the trade has one) and `carried(<guide>)` (where the game has one). No content outside `rules.json` reads `game.start.` or `game.save.networkUpgrade.`
+- [x] C2 Water merchant edges (tainted, sunken, vent, sump_flood) and lines, behind `val.trade_water_merchant` / `val.eye_tainted`.
+- [x] C3 Chemist edges (cooler, cooler2, tainted, standoff withdrawal + `dose`) and lines, behind `val.trade_chemist`.
+- [x] C4 Rancher edges (meet_fight, standoff sneak) and lines, behind `val.trade_rancher`.
+- [x] C5 16 text keys in en, ja, zh at identical line numbers, placeholders identical; lint 0 errors, warnings = W0 (base).
+- [x] C6 Identity: every pre-existing `sim.json` row's table line and digest byte-identical to base; matched gate value = G0 (base) and PASS; ButcherHunt (`--with` NE) lint and digests identical; EF sample packs identical.
+- [x] C7 Twin rows: tally `eye_reads` > 0 in every new row and 0 in every pre-existing row; `dose` offered (`expect.offered`); `doses_given` > 0 in the `chem-dust` twins (Sump and Foundry) and the guide row, 0 everywhere else (the plain `chem` twins carry no dose); guide row and upgrade row have the same table line (cleared, KO) as the start-pinned twin on the same kit and seed.
+- [x] C8 Numbers reported (docs/balance.md): each twin vs its T1 base row, the knife row and handmade/SMG Sump careful; band verdict per Step 7 recorded.
+- [x] C9 Docs: rules, balance, testing, extending, reputation, ledger, README describe it; README states the EF version needed.
+- [x] C10 Release builds NE plain and `-p:SelfTests=true` 0 errors; EF builds unaffected (plain, `-p:SelfTests=true`, `-p:DevTools=true`); ZF ScanCheck on each NE build `HARD FLAGS 0`, `PENDING 0`, `CAPABILITIES none`; `rumour_keys.py`, `zoh_members.py` exit 0.
 
 ### Out of Scope
 

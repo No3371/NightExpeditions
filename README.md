@@ -54,6 +54,9 @@ which until you are standing in front of them, unless someone tells you first.
   a door somewhere.
 - What your own trade stocks counts too: a chemist's scanner, a fence's keycards, a rancher's rats, a marking pen
   ([Trade tools](docs/rules.md#trade-tools)).
+- What your trade knows counts as well: a water merchant reads the water, a chemist the vials and the one who needs a
+  dose, a rancher the animals. Your start, your network upgrade or the trade's guide book makes it yours
+  ([Trades](docs/rules.md#trades)).
 - Once in a long while a find is a ship's Storage Bay or Machine Bay. It won't go in a bag, so keep a hand free.
 - Getting carried out costs you. The bigger the thing you were hauling, the less likely it made the trip back.
 - Pack light to run light. What is in your hands and the size of your backpack weigh on running, hiding and getting
@@ -65,8 +68,8 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Install
 
-1. Install and enable **Expedition Framework**, a version whose `weight` default is 10 (see its changelog) or later.
-   This mod needs it.
+1. Install and enable **Expedition Framework**, a version that reads `game.start` and the network upgrades (see its
+   changelog) or later. This mod needs it.
 2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
 Optional:

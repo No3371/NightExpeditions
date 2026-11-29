@@ -195,6 +195,41 @@ decides: any start that buys the tool gets the same button.
 Not keys (yet): water purification tablets, the black lamp, green serum, kotton fabric, nutrient tablets. A used test
 strip (spent by day) still counts as a strip.
 
+## Trades
+
+Your trade is what you know, not what you carry. You have a trade when the save began as that start, when you own the
+trade's network upgrade (the one that start is given, which any save can buy), or when you carry the trade's guide
+book tonight.
+
+| Trade | Start | Network upgrade | Guide book |
+|---|---|---|---|
+| Water merchant | `water_merchant` | Water trader | `water_guide` |
+| Chemist | `chemist` | Retired chemist | `chemistry_guide` |
+| Rancher | `rancher` | Retired rancher | none |
+| Aquafarmer | `aquafarmer` | Aquaculture | none |
+| Hydroponic farmer | `hydroponic_farmer` | Retired farmer | `hydroponic_guide` |
+| Gunsmith | `gunsmith` | Retired gunsmith | none |
+| Fence, apprentice, rock bottom | their start | none | none |
+
+A mod's own start is no trade unless a pack says so ([Extending](extending.md#trades)). Three trades read the room: a
+line on entering where the room touches their work, and an edge in the same room.
+
+| Trade | Where | What you see | What it changes |
+|---|---|---|---|
+| Water merchant | Tainted water | Rot that burns but only sickens by the mouth | A failed wade still hurts; you are never sick from it |
+| Water merchant | Sunken pit | Still water, no pull | A failed dive still hurts; it never opens a bleed |
+| Water merchant | Vent (Foundry) | Water, not smoke, and a drip line | A failed dash is the halved scald, with no bottle spent |
+| Water merchant | Rising water (Sump) | A headgate about to go | The flood is the area's plain hazard, not 1 harder |
+| Chemist | Tainted water | Solvent rot that gets in by the mouth | A failed wade still hurts; you are never sick from it |
+| Chemist | Cooler | Which ampoules are cut | A stim never goes wrong: a 1–3 is a clean dose, as with a scanner (the button says so) |
+| Chemist | Standoff | Among ordinary people, half the time one is in withdrawal | **Offer a dose:** a dream dust or a painkiller, no roll; they let you by. Counts as paid (debts, black market) |
+| Rancher | A room's animals | You hear them first | An all-animal group you meet in a room never strikes first. A room ambush (the room roll's 1) and the rat warren still jump you |
+| Rancher | Standoff with animals | They are feeding, not hunting | Sneak and throwing a rat wide are 3 easier |
+
+Nobody in withdrawal among a boss's group, enforcers, Kade, or the Commissary's guards: each is there for a reason a
+dose does not answer, and Kade's meetings carry over from night to night. Smokes still work on them. The other six
+trades have their values but read nothing in a room yet.
+
 ## Gunsmith Expansion
 
 With Gunsmith Expansion installed, its loot joins the tables in `ExpeditionFramework/loot.json`: reload and steel ammo

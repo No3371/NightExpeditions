@@ -35,13 +35,16 @@
 
   "effects": {
     "take_stim": {
-      "params": { "tested": 0, "second": 0 },
+      "params": { "tested": 0, "second": 0, "knows": 0 },
       "do": [ { "roll": { "die": 6, "do": [
-        { "set": { "var": "run.stim", "value": "arg.tested && run.natural <= 3 ? 5 : run.natural" } },
+        { "set": { "var": "run.stim", "value": "(arg.tested || arg.knows) && run.natural <= 3 ? 5 : run.natural" } },
         // tested 1: a scanner read the vials; tested 2: a medical card opened the staff tray, whose doses are labelled.
+        // knows: a chemist sorts the cut ampoules by eye. A param of its own, not a third tested value, because the
+        // tested lines name the item that read the vials and a chemist's eye has no item to name.
         { "if": { "when": "arg.tested && run.natural <= 3", "then": [ { "say": { "cases": [
           { "when": "arg.tested == 2", "text": "ne_event_cooler_card_tested", "args": ["item.name"] },
           { "text": "ne_event_cooler_tested", "args": ["item.name"] } ], "tone": "good" } } ] } },
+        { "if": { "when": "!arg.tested && arg.knows && run.natural <= 3", "then": [ { "say": { "text": "ne_eye_chem_cooler_sorted", "tone": "good" } } ] } },
         { "cond": [
           { "when": "run.stim == 1", "do": [
             { "say": { "text": "ne_event_cooler_bleed", "tone": "bad" } },
@@ -207,7 +210,7 @@
         {
           "id": "sneak", "label": "ne_action_sneak", "group": "tactics",
           "check": {
-            "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
+            "die": 20, "mod": "val.ergo + val.eye_sneak", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_sneak_ok", "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_sneak_fail", "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
           }
@@ -243,6 +246,20 @@
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_smokes_ok", "args": ["item.name"], "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_smokes_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": {} } ]
           }
+        },
+        // A dose to someone in withdrawal (run.withdrawal: only a chemist ever reads it, trade_eye_standoff) is a
+        // payment, counted as smokes are (debts, paid standing). No roll, unlike smokes: the chemist chose the one who
+        // wants it, where smokes are offered to whoever will take them.
+        {
+          "id": "dose", "label": "ne_action_dose", "info": [ { "icon": "item" }, { "text": "ne_action_dose_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "when": "run.withdrawal",
+          "uses": { "select": ["#dream_dust", "#painkiller"], "each": false, "consume": 1 },
+          "do": [
+            { "add": { "var": "run.ledger_debts", "value": 1 } },
+            { "add": { "var": "run.rep_paid", "value": 1 } },
+            { "add": { "var": "run.doses_given", "value": 1 } },
+            { "say": { "text": "ne_dose_given", "args": ["item.name"], "tone": "good" } }
+          ]
         },
         // Security's own deserters hear your name out when the city's security likes you: offered only against a group
         // that is all enforcers and only at a standing of 50 or more, so no balance row ever sees it. Success sends them
@@ -288,7 +305,7 @@
           "when": "all_enemies(target.#human || target.#animal)",
           "uses": { "select": "#decoy", "each": false, "consume": 1 },
           "check": {
-            "die": 20, "mod": "val.ergo + 5", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
+            "die": 20, "mod": "val.ergo + 5 + val.eye_sneak", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_decoy_ok", "args": ["item.name"], "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_decoy_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
           }
@@ -872,7 +889,13 @@
 
     "sunken": {
       "text": "ne_event_sunken_intro",
-      "enter": [ { "hint": { "missing": "#scanner", "text": "ne_hint_scanner" } } ],
+      "enter": [
+        { "hint": { "missing": "#scanner", "text": "ne_hint_scanner" } },
+        { "if": { "when": "val.trade_water_merchant", "then": [
+          { "say": { "text": "ne_eye_water_sunken", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } }
+      ],
       "choices": [
         {
           "id": "scan", "label": "ne_event_sunken_scan", "info": [ { "icon": "item" }, { "text": "ne_event_sunken_scan_info", "args": [ "item.name" ] } ], "group": "explore",
@@ -894,7 +917,7 @@
               { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
               { "say": { "text": "ne_event_sunken_dive_fail", "args": ["run.harm"], "tone": "bad" } },
               { "hurt": "run.harm" },
-              { "if": { "when": "run.natural <= 3 && player.hp > 0", "then": [ { "start_bleeding": {} } ] } }
+              { "if": { "when": "run.natural <= 3 && player.hp > 0 && !val.trade_water_merchant", "then": [ { "start_bleeding": {} } ] } }
             ]
           }
         },
@@ -1043,7 +1066,13 @@
 
     "vent": {
       "text": "ne_event_vent_intro",
-      "enter": [ { "hint": { "missing": ["#cutter", "#eng_card"], "text": "ne_hint_vent" } } ],
+      "enter": [
+        { "hint": { "missing": ["#cutter", "#eng_card"], "text": "ne_hint_vent" } },
+        { "if": { "when": "val.trade_water_merchant", "then": [
+          { "say": { "text": "ne_eye_water_vent", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } }
+      ],
       "choices": [
         {
           "id": "dash", "label": "ne_event_vent_dash", "info": [ { "text": "ne_event_vent_dash_info" } ], "group": "explore",
@@ -1052,15 +1081,24 @@
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_vent_dash_ok", "tone": "good" } } ],
             "failure": [
               { "set": { "var": "run.harm", "value": "dice(1, 6)" } },
-              { "pick_item": {
-                "select": "#water",
-                "do": [
+              // The water merchant soaks a collar in the main's own drip line: the halved scald without a bottle spent.
+              { "cond": [
+                { "when": "val.trade_water_merchant", "do": [
                   { "set": { "var": "run.harm", "value": "(run.harm + 1) / 2" } },
-                  { "say": { "text": "ne_event_vent_dash_wet", "args": ["item.name", "run.harm"], "tone": "bad" } },
-                  { "consume": { "what": "item" } }
-                ],
-                "else": [ { "say": { "text": "ne_event_vent_dash_fail", "args": ["run.harm"], "tone": "bad" } } ]
-              } },
+                  { "say": { "text": "ne_eye_water_vent_dash", "args": ["run.harm"], "tone": "bad" } }
+                ] },
+                { "do": [
+                  { "pick_item": {
+                    "select": "#water",
+                    "do": [
+                      { "set": { "var": "run.harm", "value": "(run.harm + 1) / 2" } },
+                      { "say": { "text": "ne_event_vent_dash_wet", "args": ["item.name", "run.harm"], "tone": "bad" } },
+                      { "consume": { "what": "item" } }
+                    ],
+                    "else": [ { "say": { "text": "ne_event_vent_dash_fail", "args": ["run.harm"], "tone": "bad" } } ]
+                  } }
+                ] }
+              ] },
               { "hurt": "run.harm" }
             ]
           }
@@ -1097,13 +1135,24 @@
 
     "cooler": {
       "text": "ne_event_cooler_intro",
-      "enter": [ { "hint": { "missing": ["#scanner", "#assay", "#med_card"], "text": "ne_hint_cooler" } } ],
+      "enter": [
+        { "hint": { "missing": ["#scanner", "#assay", "#med_card"], "text": "ne_hint_cooler" } },
+        { "if": { "when": "val.trade_chemist", "then": [
+          { "say": { "text": "ne_eye_chem_cooler", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } }
+      ],
       "choices": [
-        { "id": "stim", "label": "ne_event_cooler_stim", "info": [ { "text": "ne_event_cooler_stim_info" } ], "group": "supplies", "do": [ { "take_stim": {} }, { "cooler_again": {} } ] },
+        // A chemist's gamble is no gamble: the "pray" line would mislead, so the button says what the chemist does.
+        {
+          "id": "stim", "label": "ne_event_cooler_stim",
+          "info": [ { "text": "ne_event_cooler_stim_info", "when": "!val.trade_chemist" }, { "text": "ne_eye_chem_stim_info", "tone": "good", "when": "val.trade_chemist" } ],
+          "group": "supplies", "do": [ { "take_stim": { "knows": "val.trade_chemist" } }, { "cooler_again": {} } ]
+        },
         {
           "id": "test", "label": "ne_event_cooler_test", "info": [ { "icon": "item" }, { "text": "ne_event_cooler_test_info", "args": [ "item.name" ] } ], "group": "supplies",
           "uses": { "select": ["#scanner", "#assay"], "each": false },
-          "do": [ { "take_stim": { "tested": 1 } }, { "cooler_again": {} } ]
+          "do": [ { "take_stim": { "tested": 1, "knows": "val.trade_chemist" } }, { "cooler_again": {} } ]
         },
         // A medical card (#med_card) opens the staff tray under the foam: labelled doses, read as a scanner reads them.
         {
@@ -1117,7 +1166,11 @@
 
     "cooler2": {
       "choices": [
-        { "id": "stim", "label": "ne_event_cooler_stim2", "info": [ { "text": "ne_event_cooler_stim2_info", "tone": "bad" } ], "group": "supplies", "do": [ { "take_stim": { "second": 1 } } ] },
+        {
+          "id": "stim", "label": "ne_event_cooler_stim2",
+          "info": [ { "text": "ne_event_cooler_stim2_info", "tone": "bad", "when": "!val.trade_chemist" }, { "text": "ne_eye_chem_stim_info", "tone": "good", "when": "val.trade_chemist" } ],
+          "group": "supplies", "do": [ { "take_stim": { "second": 1, "knows": "val.trade_chemist" } } ]
+        },
         { "use": "move_on" }
       ]
     },
@@ -1126,7 +1179,15 @@
       "text": "ne_event_tainted_intro",
       "enter": [
         { "set": { "var": "run.searches", "value": 2 } },
-        { "hint": { "missing": "#water", "text": "ne_hint_water" } }
+        { "hint": { "missing": "#water", "text": "ne_hint_water" } },
+        { "if": { "when": "val.trade_water_merchant", "then": [
+          { "say": { "text": "ne_eye_water_tainted", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } },
+        { "if": { "when": "val.trade_chemist && !val.trade_water_merchant", "then": [
+          { "say": { "text": "ne_eye_chem_tainted", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } }
       ],
       "choices": [
         {
@@ -1140,6 +1201,7 @@
               { "hurt": "run.harm" },
               { "if": { "when": "player.hp > 0", "then": [ { "cond": [
                 { "when": "player.immune", "do": [ { "say": { "text": "ne_immune_no_sick", "tone": "good" } } ] },
+                { "when": "val.eye_tainted", "do": [ { "say": { "text": "ne_eye_tainted_safe", "tone": "good" } } ] },
                 { "do": [
                   { "status": { "to": "player", "id": "sick" } },
                   { "say": { "text": "ne_event_tainted_sick", "tone": "bad" } }

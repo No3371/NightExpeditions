@@ -307,6 +307,31 @@ salts stop working.
 To add a kit to every area, as in the last patch example above, define the kit in your pack: its actions then appear
 beside Night Expeditions' own in all three areas.
 
+## Trades
+
+A [trade](rules.md#trades) is one value per game start in `rules.json`: `trade_water_merchant`, `trade_chemist`,
+`trade_rancher`, `trade_aquafarmer`, `trade_hydroponic_farmer`, `trade_fence`, `trade_apprentice`,
+`trade_rock_bottom`, `trade_gunsmith`. Each is 1 or 0, built from the start (`game.start.ID`), the trade's network
+upgrade (`game.save.networkUpgrade.KEY`) and its guide book (`carried(...)`). Night Expeditions' own content reads
+only these values, never the start itself.
+
+- **Read one** from your pack as `val.night_expeditions.trade_chemist`, so your room knows a chemist when this pack
+  does.
+- **Widen one** with a patch; write the whole expression, since `replace` drops the old one:
+
+  ```json
+  { "target": "night_expeditions:values.trade_chemist",
+    "replace": "game.start.chemist || game.save.networkUpgrade.RETIRED_CHEMIST || carried(chemistry_guide) > 0 || carried(my_mod_lab_notes) > 0" }
+  ```
+
+- **A mod's own start** reads 0 for all nine (its scenario id is its own). To make it a trade, patch that trade's
+  value with `|| game.start.my_start` (the id as the game knows it).
+- **Hook points:** `eye_tainted` (who is not sickened by tainted water), `eye_unjumped` (a met group that never strikes
+  first) and `eye_sneak` (the standoff sneak bonus against ordinary animals) are values too; the shared effects
+  `trade_eye_standoff` (after a standoff's foes are described) and `trade_eye_unjumped` (when `eye_unjumped` spares the
+  first strike) hold each trade's lines there. A patch that replaces one of them must write back the lines already in
+  it, or those trades go quiet.
+
 ## A new destination
 
 An area in your own pack can build on the shared `night_area` template:
