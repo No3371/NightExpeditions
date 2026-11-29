@@ -13,7 +13,13 @@ PAIRS = [  # (Annex row, Foundry row)
     (1, 2), (5, 42), (6, 8), (7, 9), (11, 43), (15, 44), (16, 18), (17, 19), (21, 45),
     (24, 46), (25, 47), (27, 48), (28, 49), (29, 50), (30, 51), (31, 52), (32, 53), (35, 54), (37, 55), (38, 56),
 ]
-EXCLUDED = {59: "pinned side passage night (memory.ne_sim_branch): a coverage row, not a balance row"}  # Annex row -> reason
+EXCLUDED = {  # Annex row -> reason
+    59: "pinned side passage night (memory.ne_sim_branch): a coverage row, not a balance row",
+    112: "lockdown row: inquiry length or blackout, own checks, not a gate row",
+    113: "lockdown row: inquiry length or blackout, own checks, not a gate row",
+    114: "lockdown row: inquiry length or blackout, own checks, not a gate row",
+    115: "lockdown row: inquiry length or blackout, own checks, not a gate row",
+}
 # (base row, twin row): a trade kit's row with no trade, and the same kit, area, bot, seed and runs with the trade's
 # start (or its guide book, or its network upgrade) making val.trade_X read 1. Information only: a trade's numbers are a
 # balance reading, not a gate, so they never change the exit code.

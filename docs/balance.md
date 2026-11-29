@@ -422,3 +422,40 @@ Foundry careful `smg-5med` (`runs[8]`) 35.0 / 21.1, handmade (`runs[42]`) 4.4 / 
   9.1. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
 
 Rows 0–98 and their digests are unchanged by the trade eye.
+
+## Lockdowns
+
+A [Precinct inquiry](lockdowns.md) starts on a night that kills one of the Precinct's people in Annex Nine or the
+Commissary. Tally `inquiry` is the share of nights that started one, at 4000 runs per row:
+
+| Row | Careful | Pushing |
+|---|---:|---:|
+| Annex, handmade (5, 15) | 13% | 13% |
+| Annex, `smg-5med` (6, 16) | 31% | 32% |
+| Annex, shotgun (7, 17) | 32% | 32% |
+| Annex, knife (11, 21) | 1% | 1% |
+| Annex, `pack_baton` (28, 29) | 0% | 0% |
+| Annex, `pack_baton` finisher (30) | 2% | |
+| Annex, random bot (1) | 1% | |
+| Commissary, `smg` (71, 72) | 11% | 45% |
+| Commissary, `smg-large` (80, 81) | 14% | 51% |
+
+- **How often the Annex is shut:** an armed careful player who kills shuts it on about one Annex night in three, and
+  each inquiry holds it 2 days at standing 0; one who takes the Annex whenever it is open gets it about 3 days in 5
+  (1 / (1 + 0.31 × 2)), a handmade player about 4 in 5. Non-lethal play never starts one (0 of 8000 `pack_baton`
+  careful and pushing nights); a finisher who puts down the people he knocked out does, now and then.
+- **By standing:** rows 112–114 play 300 Annex nights in a row with `smg-5med` careful and the lock carried, from
+  security 80, 0 and -80. At their own count the Annex was shut on 92, 131 and 176 of the 300 nights, so a good name
+  shortens the cost and a bad one lengthens it. Standing drifts down over the rows (loud nights cost security), so the
+  80 row spends its later nights near the middle.
+- **The Commissary:** a pushing job ambushes every guard it meets, so about one in two starts an inquiry; careful, about
+  one in nine. The lock shows only when the thief books a night inside it.
+- **The cordon card:** rows 117 and 118 are the Foundry with `intel` on one seed, with and without a stored Annex
+  inquiry: 36.2 / 21.5 against 40.5 / 20.7 (cleared / knocked out, %). The card is a city card, so on its days it comes
+  before the room tips and, three cards being the most, pushes one out; its peddler doesn't make up for the lost tip.
+  Information only: the card shows only while an inquiry runs.
+- **Neutrality:** the inquiry is written at the end of a night and draws no dice, and no existing row reads a lock in
+  play, so every table row above is unchanged and the matched gate holds at +3.27 pp. Sump and Foundry digests are
+  unchanged; Annex and Commissary rows whose nights kill the Precinct's people move, because their memory gains
+  `lockdown.ne_annex` or `lockdown.ne_commissary` and their night log the inquiry's line. With those two writes taken
+  out, every digest of rows 0–111 is identical.

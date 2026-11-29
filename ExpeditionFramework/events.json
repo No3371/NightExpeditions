@@ -351,6 +351,8 @@
             { "for_each": { "in": "surrendered", "do": [
               { "add": { "var": "run.kills", "value": 1 } },
               { "add": { "var": "run.kills_human", "value": 1 } },
+              // Finishing someone who gave up is a kill the Precinct counts too (combat.json defeated).
+              { "add": { "var": "run.kills_security", "value": "target.#security && target.#human" } },
               { "bind": { "self": "target", "do": [ { "drop": {} } ] } }
             ] } },
             { "list_clear": "surrendered" },
@@ -395,6 +397,7 @@
             { "for_each": { "in": "subdued", "do": [
               { "add": { "var": "run.kills", "value": 1 } },
               { "add": { "var": "run.kills_human", "value": 1 } },
+              { "add": { "var": "run.kills_security", "value": "target.#security && target.#human" } },
               { "bind": { "self": "target", "do": [ { "drop": {} } ] } }
             ] } },
             { "list_clear": "subdued" }

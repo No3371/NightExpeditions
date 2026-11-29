@@ -448,6 +448,12 @@
             { "do": [
               { "add": { "var": "run.kills", "value": 1 } },
               { "add": { "var": "run.kills_human", "value": "self.#human && !self.#rival" } },
+              // The Precinct's dead, for the inquiry that shuts Annex Nine or the Commissary (areas.json lockdowns): a
+              // security person killed outright. A person reaching this branch on a soft hit is a boss knocked out
+              // cold, alive, so does not count, though run.kills still does. Security machines are left out: counting
+              // a wrecked riot frame or Lockdown Unit was rejected because it shut the Annex on a third of its clears
+              // whatever the style, non-lethal included.
+              { "add": { "var": "run.kills_security", "value": "self.#security && self.#human && !hit.soft" } },
               { "say": { "cases": [
                 { "when": "hit.soft && self.#human && self.#boss && self.#own_down_soft", "text": "{self}_down_soft", "args": ["self.name"], "tone": "good" },
                 { "when": "hit.soft && self.#human && self.#boss", "text": "ne_down_soft_boss", "args": ["self.name"], "tone": "good" },

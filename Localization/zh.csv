@@ -992,6 +992,17 @@ ne_event_stranger_hear,听听对方怎么说
 ne_event_stranger_hear_info,对方清楚前头的虚实
 ne_event_stranger_known_room,“前头那间屋里有{0}，给你提个醒。”
 ne_event_stranger_known_boss,“今晚最里头是{0}坐镇，你多加小心。”
+# Lockdowns: why an area is shut on the night map (title, then description; the game adds the days left), the night log line when an inquiry starts, and the cordon card the Annex's inquiry puts on the other areas
+ne_lockdown_investigation,安保立案调查
+ne_lockdown_investigation_desc,九号附楼名义上仍归安保部门管辖。有人在那里打死了一名旧执法者，手续走完之前，防爆门口一直有警员把守。
+ne_lockdown_investigation_commissary_desc,有个夜班警卫没能熬到下班。报告写完之前，后门一直有安保部门的人守着。
+ne_lockdown_blackout,防爆门已落下
+ne_lockdown_blackout_desc,全站停电，旧安保附楼照着设计把自己封死了。等电力恢复，门才会升起来。
+ne_night_lockdown_investigation,你留在九号附楼地上的东西，如今归安保部门处理了。天亮前门口就会拉起警戒线。
+ne_night_lockdown_commissary,配给站有个警卫再也回不了家了。天亮前安保部门的人就会到仓库来。
+ne_forecast_word_cordon_title,九号附楼拉起了警戒线
+ne_forecast_word_cordon_desc,防爆门被安保部门把守着。原先在里头做买卖的夜市小贩收了摊，换地方找生意去了。
+ne_forecast_word_cordon_help,今晚：路上极可能遇到黑市小贩
 # Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,一宿没怎么睡。整栋楼吵吵嚷嚷的。
 rumour_lead_arrive_2,今儿在水站足足排了一个钟头。那帮人嘴是真闲不住啊。
@@ -1010,6 +1021,7 @@ rumour_lead_dismiss_4,行，看得出你忙。临走就说一句。
 rumour_lead_dismiss_5,随你便。出门前白送你个消息。
 rumour_ne_sump_word_black_peddler,有个夜市小贩在打听你呢。今晚推车下集水坑，盼着你过去。
 rumour_ne_sump_word_lower_stranger,下层区有个小子在我们楼梯口指名道姓找你，说今晚在集水坑等你。
+rumour_ne_sump_word_cordon_peddler,九号附楼拉了警戒线，门口站着安保的人。在里头摆摊的那个夜市小贩说今晚改去集水坑。
 rumour_ne_sump_boss_ne_enemy_pump_warden,泵站看守又回集水坑里头了。不过那家伙肺不好——稍微来点烟就能把他呛个半死。
 rumour_ne_sump_boss_ne_enemy_brood_mother,今晚别去集水坑。那头巨型鼠群母体在最里头筑了窝，底下整群耗子都饿疯了。
 rumour_ne_sump_boss_ne_enemy_sluice_boss,水闸头目窝在集水坑最里头，照旧喝得烂醉。他这副德行的时候，拿强光往他眼上一晃就废了。
@@ -1024,6 +1036,7 @@ rumour_ne_sump_rooms_tainted,集水坑的水又泛绿光了，隔着两条街都
 rumour_ne_sump_rooms_peddler,今晚小贩下集水坑了，你要买东西的话。
 rumour_ne_annex_word_security_patrol,在面摊听见两个安保巡警闲聊——他们今晚要大力清查九号附楼。提到你名字了。
 rumour_ne_annex_word_black_peddler,夜市小贩捎来口信，说今晚在九号附楼里支摊子。专门盼着你过去做点不上账的买卖。
+rumour_ne_annex_word_cordon_peddler,九号附楼拉了警戒线。那边的夜市小贩在门外等着撤线呢。
 rumour_ne_annex_boss_ne_enemy_lockdown,那台老旧的封锁机甲就停在九号附楼最里头。以前修过它的人说，它后背那道接缝一直没焊死——来一下狠的就能把壳掀开。
 rumour_ne_annex_boss_ne_enemy_riot_captain,防暴队长守在九号附楼最里头。听说断烟四天了——馋一口烟馋得要死。
 rumour_ne_annex_boss_ne_enemy_drone_swarm,打礼拜一起收音机就全是杂音。九号附楼最里头窝了一大群哨卫无人机，正走公共频道乱发信号呢。
@@ -1037,6 +1050,7 @@ rumour_ne_annex_rooms_cooler,一开枪我就把医用冷藏箱丢在九号附楼
 rumour_ne_annex_rooms_slots,你可别笑啊。九号附楼休息室那台老虎机居然还有电，我认识一人塞了个币进去，真吐出好货来了。
 rumour_ne_annex_rooms_peddler,刚瞧见有个小贩推着车进九号附楼了。谁吃饱了撑的去那种地方摆摊啊？
 rumour_ne_foundry_word_black_peddler,有夜市商贩到处跟人说你做买卖实在，今晚把推车支在铸造厂里头，盼着你路过。
+rumour_ne_foundry_word_cordon_peddler,安保部门把九号附楼封了。在里头卖货的那个夜市小贩今晚要把摊车推去铸造厂。
 rumour_ne_foundry_boss_ne_enemy_foreman,熔炉工头就在铸造厂最里头。身上那套石棉隔热服烧得通红，不先给他降降温根本近不了身。
 rumour_ne_foundry_boss_ne_enemy_crane_operator,天车操作员又把自己反锁在铸造厂半空的驾驶室里了。为了防煤灰把所有通风口都拿胶带封死了——往上头扔颗烟雾弹准能憋死他。
 rumour_ne_foundry_boss_ne_enemy_slag_leader,那帮野生的熔渣猎犬？个头最大的猎犬头领就在铸造厂最里头扎了窝。饿得慌——一闻见肉味脑子就不转了。

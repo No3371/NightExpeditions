@@ -992,6 +992,17 @@ ne_event_stranger_hear,話を聞く
 ne_event_stranger_hear_info,この先の状況を知っているようだ
 ne_event_stranger_known_room,「隣の部屋に{0}がある。耳に入れておこうと思ってな」
 ne_event_stranger_known_boss,「一番奥の部屋は{0}が陣取ってる。気をつけて行きな」
+# Lockdowns: why an area is shut on the night map (title, then description; the game adds the days left), the night log line when an inquiry starts, and the cordon card the Annex's inquiry puts on the other areas
+ne_lockdown_investigation,保安局の現場検証
+ne_lockdown_investigation_desc,第9別館は書類の上ではまだ保安局の管轄だ。そこで元執行官の死体が出たとなれば、調書が仕上がるまで耐爆扉に警官が張りつく。
+ne_lockdown_investigation_commissary_desc,夜警がひとり、勤務明けを迎えられなかった。調書が仕上がるまで、通用口には保安局の人間が立っている。
+ne_lockdown_blackout,耐爆扉が降りている
+ne_lockdown_blackout_desc,ステーション全域の停電で、旧保安局の別館は設計どおり自らを封鎖した。電力が戻れば扉も上がる。
+ne_night_lockdown_investigation,第9別館の床に残してきたものは保安局の案件だ。朝までには扉に規制線が張られるだろう。
+ne_night_lockdown_commissary,売店の警備員がひとり、もう家には帰れない。朝には保安局が倉庫に来ている。
+ne_forecast_word_cordon_title,第9別館に規制線が張られている
+ne_forecast_word_cordon_desc,耐爆扉は保安局が押さえている。中で商売していた闇商人たちは店をたたみ、よそで客を探している。
+ne_forecast_word_cordon_help,今夜の影響：道中で闇商人と遭遇しやすい
 # Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,ほとんど寝てなくてさ。アパートの連中が夜通し喋ってて。
 rumour_lead_arrive_2,給水所の列で1時間だぜ。みんなよくあんなに喋ることがあるよな。
@@ -1010,6 +1021,7 @@ rumour_lead_dismiss_4,はいはい、お忙しいこって。出る前にひと�
 rumour_lead_dismiss_5,好きにしな。タダでいいこと教えてやるよ。
 rumour_ne_sump_word_black_peddler,闇商人があんたを探してたぞ。今夜は集水層に荷台を引いていくってさ、あんたが来るのを待ってるらしい。
 rumour_ne_sump_word_lower_stranger,下層区画のガキがうちの階段であんたを名指しで探してた。今夜、集水層で待ってるって。
+rumour_ne_sump_word_cordon_peddler,第9別館に規制線が張られて、扉には保安局が立ってる。あそこで商売してた闇商人は、今夜は集水層に回るってさ。
 rumour_ne_sump_boss_ne_enemy_pump_warden,ポンプ室の番人がまた集水層の奥にいるぞ。あいつ肺がボロボロでさ、煙をちょっと吸わせるだけでむせ返るらしい。
 rumour_ne_sump_boss_ne_enemy_brood_mother,今夜は集水層はやめとけ。奥に例のデカい母ネズミが巣を作ってて、群れごと腹を空かせてる。
 rumour_ne_sump_boss_ne_enemy_sluice_boss,水門の元締めが集水層の奥でいつも通りベロベロに酔い潰れてる。ああなってる時に強い光を当てりゃ一発だ。
@@ -1024,6 +1036,7 @@ rumour_ne_sump_rooms_tainted,集水層の水がまた緑色に光ってるぞ。
 rumour_ne_sump_rooms_peddler,買う気があるなら、今夜は集水層に闇商人が降りてるぞ。
 rumour_ne_annex_word_security_patrol,麺屋の屋台で保安局の連中が喋ってるのを聞いたんだが――今夜、第9別館を徹底的に洗うらしい。あんたの名前も出てたぞ。
 rumour_ne_annex_word_black_peddler,闇商人から伝言だ。今夜は第9別館の中で店を広げるから、帳簿に残らない商売がしたけりゃ顔を出してくれとさ。
+rumour_ne_annex_word_cordon_peddler,第9別館に規制線が張られてる。あそこの闇商人は、規制が解けるのを扉の外で待ってるらしい。
 rumour_ne_annex_boss_ne_enemy_lockdown,第9別館の奥にあの古い封鎖ユニットが止まってる。昔整備してた奴が言うには、背中の継ぎ目だけは最初から溶接が甘くて、一発デカいのを食らわせりゃ剥がれるそうだ。
 rumour_ne_annex_boss_ne_enemy_riot_captain,第9別館の奥は機動隊長が陣取ってる。4日もタバコが切れてるらしくてな――1本吸いたくて死にそうになってるってさ。
 rumour_ne_annex_boss_ne_enemy_drone_swarm,月曜からラジオが雑音ばっかりでさ。第9別館の奥に警備ドローンの群れが巣を作って、オープン回線で垂れ流してるんだと。
@@ -1037,6 +1050,7 @@ rumour_ne_annex_rooms_cooler,撃ち合いが始まった時に、第9別館に�
 rumour_ne_annex_rooms_slots,笑うなよ？第9別館の休憩室にあるスロットマシン、まだ電気が通ってるんだ。知り合いがコインを入れたら本物の資材が出てきたってさ。
 rumour_ne_annex_rooms_peddler,さっき闇商人が第9別館に手押し車を押して入るのを見たよ。あんな場所で店を開く奴がいるか？
 rumour_ne_foundry_word_black_peddler,あんたは筋を通すって、闇商人がみんなに言いふらしてたよ。あんたが通るのを期待して、今夜は旧鋳造所の中に荷台を置いてるそうだ。
+rumour_ne_foundry_word_cordon_peddler,保安局が第9別館に規制線を張った。あそこで売ってた闇商人は、今夜は旧鋳造所まで荷台を引いていくそうだ。
 rumour_ne_foundry_boss_ne_enemy_foreman,旧鋳造所の奥には高炉の職長がいる。あの耐熱服を真っ赤に焼けるほど熱くしてるから、先に冷やさないと近づくこともできねえぞ。
 rumour_ne_foundry_boss_ne_enemy_crane_operator,クレーン操縦士がまた旧鋳造所の頭上の操縦室に閉じこもってる。煤が入らないように通気口を全部テープで塞いでるから、あそこにスモークでも投げ込めば一発で窒息するぜ。
 rumour_ne_foundry_boss_ne_enemy_slag_leader,あの野生のスラグハウンドどもか？デカい群長が旧鋳造所の奥をねぐらにしてるよ。腹を空かせててな、肉の匂いを嗅ぐと見境がなくなるらしい。

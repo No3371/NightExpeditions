@@ -279,17 +279,18 @@
             { "do": [ { "cast": { "as": "boss", "pool": "bosses" } } ] }
           ] },
           { "schedule": { "intel": "rooms", "depths": "run.rooms - 1" } },
-          // The city's own cards (areas.json word_* slots) show only past a standing of 50 either way, and ef-sim rolls no
-          // intel, so no balance row reaches these. Each card's event goes at a random depth only when nothing is due
-          // there: schedule with intel would overwrite a rooms pick and make that card lie. The sweep sets run.alarm
-          // directly; the alarm effect would also add ledger noise, so the city's own sweep would count toward the
-          // security loss for a loud night.
+          // The city's own cards (areas.json word_* slots) show only past a standing of 50 either way or, for word_cordon,
+          // while Annex Nine's inquiry runs, and only ef-sim's intel rows roll them, so no balance row reaches these. Each
+          // card's event goes at a random depth only when nothing is due there: schedule with intel would overwrite a
+          // rooms pick and make that card lie. The sweep sets run.alarm directly; the alarm effect would also add ledger
+          // noise, so the city's own sweep would count toward the security loss for a loud night.
           { "if": { "when": "intel(word_security) > 0", "then": [
             { "set": { "var": "run.alarm", "value": 2 } },
             { "say": { "text": "ne_forecast_word_security_start", "tone": "bad" } },
             { "schedule": { "pool": "word_security", "at": "dice(1, run.rooms - 1)" } }
           ] } },
           { "if": { "when": "intel(word_black) > 0", "then": [ { "schedule": { "pool": "word_black", "at": "dice(1, run.rooms - 1)" } } ] } },
+          { "if": { "when": "intel(word_cordon) > 0", "then": [ { "schedule": { "pool": "word_black", "at": "dice(1, run.rooms - 1)" } } ] } },
           { "if": { "when": "intel(word_lower) > 0", "then": [ { "schedule": { "pool": "word_lower", "at": "dice(1, run.rooms - 1)" } } ] } },
           // The keypad card's locker goes on the way at a random floor. A floor something is already due at is passed over
           // for the next free one, wrapping round, since schedule would not replace it (and replacing a rooms pick would

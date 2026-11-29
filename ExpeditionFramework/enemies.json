@@ -1,10 +1,11 @@
 {
   "enemies": {
     // The Commissary job's night guard. No enforcer tag: that tag feeds the rival logic, and a night porter is no
-    // enforcer. A low bribe and a surprised opening, because he is staff on a round, not someone hunting you.
+    // enforcer. He is security all the same: the precinct opens an inquiry when one is killed (areas.json lockdowns). A
+    // low bribe and a surprised opening, because he is staff on a round, not someone hunting you.
     "ne_enemy_commissary_guard": {
       "name": "ne_enemy_commissary_guard",
-      "tags": ["melee_style", "human"],
+      "tags": ["melee_style", "human", "security"],
       "stats": { "hp": 10, "defense": 10, "attack": 2, "dice_count": 1, "dice_sides": 6, "armor": 0, "bleeds": 1, "bribe": 60, "drop_chance": 50, "drop_credits": 8 },
       "behavior": "person_melee",
       "attacks": {
@@ -521,11 +522,17 @@
       "drops": "ne_drop_looter",
       "opening": "surprised"
     },
+    // security (here, the enforcers, the sergeant, the Lockdown Unit and the Commissary guard): the Precinct's people
+    // and machines. Killing one of its people in Annex Nine or the Commissary opens an inquiry that shuts that area
+    // (areas.json lockdowns); wrecking this frame or the Lockdown Unit doesn't, since scrap files no report and counting
+    // it would shut the Annex after every clear the Unit guards, however quietly it was won. Drones and the Riot Captain
+    // are not the Precinct's.
     "ne_enemy_riot_frame": {
       "name": "ne_enemy_riot_frame",
       "on": { "appeared": [ { "add": { "var": "run.plated_met", "value": 1 } } ] },
       "tags": [
-        "melee_style"
+        "melee_style",
+        "security"
       ],
       "stats": {
         "hp": 10,
@@ -553,7 +560,8 @@
       "tags": [
         "melee_style",
         "human",
-        "enforcer"
+        "enforcer",
+        "security"
       ],
       "stats": {
         "hp": 16,
@@ -617,7 +625,8 @@
       "name": "ne_enemy_lockdown",
       "tags": [
         "ranged_style",
-        "boss"
+        "boss",
+        "security"
       ],
       "stats": {
         "hp": 32,
@@ -856,7 +865,8 @@
       "tags": [
         "melee_style",
         "human",
-        "boss"
+        "boss",
+        "security"
       ],
       "stats": {
         "hp": 28,

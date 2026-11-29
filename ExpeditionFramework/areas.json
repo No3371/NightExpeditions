@@ -177,14 +177,15 @@
       // changes its intel_max with it.
       "intel_max": 3,
       // Slot order is the order cards survive intel_max: the city's cards, then the boss rumour, then room tips, then the keypad card. The
-      // city's standing, past 50 either way, adds a card of its own, and kit.json schedules that card's event only while
-      // the card shows; below room tips, a day with a tip or two would lose the sweep, peddler or stranger itself, not
-      // just the warning. At most two city cards apply in any area, never more than its intel_max, so a city card is
-      // never dropped.
+      // city's standing, past 50 either way, adds a card of its own; so does the Annex's inquiry on the other areas
+      // (word_cordon). kit.json schedules that card's event only while the card shows; below room tips, a day with a tip
+      // or two would lose the sweep, peddler or stranger itself, not just the warning. At most two city cards apply in
+      // any area (word_cordon stands down on a black-market day), never more than its intel_max, so a city card is never
+      // dropped.
       //
-      // The event a card schedules sits in the area's pool of the same name, left empty in areas the card does not
-      // belong to: an intel slot must name one of its area's pools, and an empty pool never picks, so the card never
-      // shows there.
+      // The event a card schedules sits in the area's pool of the same name, except word_cordon, which borrows
+      // word_black's; a pool is left empty in areas the card does not belong to: an intel slot must name one of its
+      // area's pools, and an empty pool never picks, so the card never shows there.
       //
       // A slot whose when fails rolls no dice, so on a day no city card applies the boss and rooms slots roll as if
       // these three were not there; on a day one applies, its roll comes first and the later slots draw different
@@ -205,6 +206,17 @@
         {
           "id": "word_lower", "pool": "word_lower", "chance": 50, "tone": "good", "told": true, "when": "game.rep.lower_level >= 50",
           "title": "ne_forecast_word_lower_title", "description": "ne_forecast_word_lower_desc", "effect": "ne_forecast_word_lower_help"
+        },
+        // While the Precinct's inquiry keeps Annex Nine shut, the cart-runners who sold in there work the other areas:
+        // a peddler on the way, from word_black's pool, which this slot borrows. A word_cordon pool of its own was
+        // rejected: every area extending night_area, other packs' included, would fail to load until it named one. Not
+        // on a day the black-market card applies, so a night gets one peddler and an area at most two city cards. The
+        // Annex itself never shows it: a shut area rolls and tells no intel. The area is named with its pack because a
+        // template's text is read as the extending area's own.
+        {
+          "id": "word_cordon", "pool": "word_black", "chance": 50, "tone": "good", "told": true,
+          "when": "lockdown(night_expeditions:ne_annex, investigation) > 0 && game.rep.black_market < 50",
+          "title": "ne_forecast_word_cordon_title", "description": "ne_forecast_word_cordon_desc", "effect": "ne_forecast_word_cordon_help"
         },
         {
           "id": "boss", "pool": "bosses", "chance": 50, "tone": "bad", "told": true,
@@ -299,6 +311,15 @@
     }
   },
 
+  // How long an inquiry shuts an area (the lockdown in ne_annex's and ne_commissary's run_end), in days after tonight:
+  // 2, or 1 when security thinks well of you (50 or more) and 3 when it is hunting you (-50 or less), NE's two standing
+  // lines elsewhere. Read at run end after the night kit's settle, so a loud night that costs the standing can lengthen
+  // its own inquiry. Not scaled by the number of dead: the framework keeps the later end of two locks, so a count would
+  // only matter on the first, and every fight in the Annex would push toward the cap.
+  "values": {
+    "lockdown_days": "game.rep.security >= 50 ? 1 : game.rep.security <= -50 ? 3 : 2"
+  },
+
   "areas": {
     // The Commissary job: on the map only on the night the food thief named (memory.commissary_day, written by the
     // story's /ef.remember when the player says yes), so a job not taken lapses by itself the next day. Past the
@@ -325,6 +346,13 @@
       "intel_max": 0,
       "vars": { "floors": 5, "search_dc": 9, "loot_tier": 0, "area_no": 4, "commissary": 1 },
       "pools": { "fights": ["commissary_guard", "commissary_guards"], "bosses": [], "events": [], "word_security": [], "word_black": [], "word_lower": [], "keypad": [] },
+      // A guard killed on the job opens the precinct's inquiry here too (val.lockdown_days). The area shows only on its
+      // booked night, so the lock is seen only when the thief books a night inside it: the card is greyed with the
+      // reason and the job lapses with the day. The story can't read the lock, so it may still offer such a night;
+      // shutting nothing for the guards was rejected, since the inquiry is the precinct's answer to a dead guard.
+      "lockdowns": {
+        "investigation": { "title": "ne_lockdown_investigation", "description": "ne_lockdown_investigation_commissary_desc" }
+      },
       "on": {
         "run_start": [ { "if": { "when": "memory.commissary_day == game.day", "then": [ { "set": { "var": "memory.commissary_day", "value": 0 } } ] } },
           { "set": { "var": "memory.ne_commissary_test", "value": 0 } } ],
@@ -337,7 +365,12 @@
               { "text": "ne_commissary_rep_security", "args": ["run.$rep"] } ] } } },
             { "reputation": { "faction": "lower_level", "value_x100": "run.commissary_fought ? -350 : -300", "night_log": { "cases": [
               { "when": "run.commissary_fought", "text": "ne_commissary_rep_lower_fight", "args": ["run.$rep"] },
-              { "text": "ne_commissary_rep_lower", "args": ["run.$rep"] } ] } } } ] } } ]
+              { "text": "ne_commissary_rep_lower", "args": ["run.$rep"] } ] } } } ] } },
+          { "if": { "when": "run.kills_security > 0", "then": [
+            { "set": { "var": "run.inquiry", "value": 1 } },
+            { "lockdown": { "reason": "investigation", "days": "val.lockdown_days" } },
+            { "night_log": { "text": "ne_night_lockdown_commissary", "color": "9c3738" } }
+          ] } } ]
       }
     },
     "ne_sump": {
@@ -394,6 +427,26 @@
       ],
       "unlocked_by": "ne_sump",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1, "branch_trappers": 50 },
+      // Why Annex Nine can be shut (lockdowns): the map card is greyed with the reason's title and description and the
+      // game's days left. investigation: the Precinct still owns the annex on paper, so its people killed here (the
+      // security count in combat.json) open an inquiry; Foundry deaths don't, the Foundry being someone else's turf.
+      // blackout: with the station's power out the blast doors drop, on each day the game's blackout runs.
+      // stationWideBlackout was picked because it fires in an unmodded game; the precinct's own martial law and patrol
+      // drives never do unless another mod moves the game's dials, and the crackdown already keeps the shop door shut.
+      "lockdowns": {
+        "investigation": { "title": "ne_lockdown_investigation", "description": "ne_lockdown_investigation_desc" },
+        "blackout": { "title": "ne_lockdown_blackout", "description": "ne_lockdown_blackout_desc", "when": "news(stationWideBlackout)" }
+      },
+      "on": {
+        "run_end": [
+          // run.inquiry is for ef-sim's tally only: the share of nights that started one.
+          { "if": { "when": "run.kills_security > 0", "then": [
+            { "set": { "var": "run.inquiry", "value": 1 } },
+            { "lockdown": { "reason": "investigation", "days": "val.lockdown_days" } },
+            { "night_log": { "text": "ne_night_lockdown_investigation", "color": "9c3738" } }
+          ] } }
+        ]
+      },
       "pools": {
         "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter", "riot_frame"],
         "bosses": ["ne_enemy_lockdown", "ne_enemy_riot_captain", "ne_enemy_drone_swarm"],

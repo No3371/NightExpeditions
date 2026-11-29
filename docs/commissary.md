@@ -118,12 +118,20 @@ fight weighs most with security, the precinct the guards answer to; the lower le
 more than the brawl. The game's perks step every 20 points, so a step takes 27 seen or 14 fought jobs at security, and
 7 seen or 6 fought jobs at lower level. A night nobody sees costs nothing extra. The rest of the night (mercy, robbing a stranger) still settles through the ledger as anywhere.
 
+**A guard killed opens the precinct's inquiry.** Kill a Commissary guard (outright, or finish one who gave up or was
+put down soft) and the precinct shuts the stores for 2 days after the night: 1 at security 50 or more, 3 at -50 or
+less. The night log says so. The stores show on the map only on a booked night, so you see it only if the thief books a
+night inside it: the card is greyed with the reason and the job lapses with the day. The thief's story can't see the
+inquiry, so it may still offer such a night. A guard knocked out and left breathing opens nothing. See
+[Lockdowns](lockdowns.md).
+
 ## Save keys
 
 | Key | Holder | What it is |
 |---|---|---|
 | `memory:night_expeditions:commissary_day` | Expedition Framework (`memory.commissary_day`) | The booked night's day. The area's `when` reads it; the job's start sets it back to 0 when it is that night |
 | `memory:night_expeditions:ne_commissary_test` | Expedition Framework (`memory.ne_commissary_test`) | The debug panel's switch (below); 0 in play |
+| `memory:night_expeditions:lockdown.ne_commissary` | Expedition Framework (kept by the framework) | The precinct's inquiry on the stores, as `investigation:LAST_DAY`; absent when none was ever opened ([Lockdowns](lockdowns.md#save-keys)) |
 | `commissary_day` | Zoh Framework story variable | The story's own copy of the booked day, for the one-open-job rule |
 | `commissary_ask_from` | Zoh Framework story variable | The first day the thief asks again after a refusal |
 

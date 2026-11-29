@@ -79,6 +79,13 @@ with Zoh Framework; see [Customer rumors](rumours.md)), so a change in standing 
   way (with the hunting patrol's hide check of DC 12).
 - **Black market at 50 or more (every area):** A peddler waits at a random room on the way.
 - **Lower level at 50 or more (The Sump):** A stranger who knows you waits at a random room on the way.
+- **Annex Nine under a Precinct inquiry (The Sump, the Foundry):** not a standing card, but rolled with them at 50%:
+  the cart-runners who sold in the Annex work elsewhere, so a peddler waits at a random room on the way. It stands
+  down on a day the black-market card applies, so a night has one peddler at most
+  ([Lockdowns](lockdowns.md#the-cordon-card)).
+
+How long an inquiry keeps an area shut follows security standing: 2 days, 1 at 50 or more, 3 at -50 or less
+([Lockdowns](lockdowns.md#the-inquiry)).
 
 A card's room only goes where the street's own room card left space, and like any forecast room it can be picked over
 first. The upper level and the revolution have no card.

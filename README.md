@@ -18,7 +18,8 @@ louder, and nothing you found is yours until you carry it back out.
 - **The Sump.** The drowned underbelly beneath the city: warm black water, rats, and the people desperate enough to
   live there. It is where everyone starts, and the water has its own surprises.
 - **Annex Nine.** An old security annex still running on emergency power. Looters, drones and enforcers who stopped
-  answering to anyone. The armory is still half full, which is why people keep going in.
+  answering to anyone. The armory is still half full, which is why people keep going in. Kill the Precinct's people
+  there and it is taped off for a few days.
 - **The Foundry.** A smelter that never cooled down after the walkout. The workers who stayed, their machines, their
   dogs, and a strongroom nobody has opened.
 
@@ -68,8 +69,8 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Install
 
-1. Install and enable **Expedition Framework**, a version that reads `game.start` and the network upgrades (see its
-   changelog) or later. This mod needs it.
+1. Install and enable **Expedition Framework**, a version that reads `game.start` and the network upgrades and has
+   area lockdowns (`lockdowns`, see its changelog) or later. This mod needs it.
 2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
 Optional:
@@ -97,6 +98,7 @@ If you would rather know the odds than find them out, every rule and number is d
 | [The rival](docs/rival.md) | How a recurring rival forms, returns, and fights, plus save memory |
 | [Set pieces](docs/set-pieces.md) | Special floors in the Sump and how they interact with map cards |
 | [The Commissary job](docs/commissary.md) | The food thief's offer, the booked night, the five rooms, the guards, the stolen loot, and the cost of being seen |
+| [Lockdowns](docs/lockdowns.md) | The Precinct's inquiry and the blackout that shut an area, and the cordon card |
 | [Customer rumors](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumor and lead-in lines |
 
 ## For modders and developers

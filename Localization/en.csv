@@ -992,6 +992,17 @@ ne_event_stranger_hear,Hear what they've got
 ne_event_stranger_hear_info,They've scouted the rooms ahead
 ne_event_stranger_known_room,"""Keep your eyes peeled one door down—there's {0} waiting."""
 ne_event_stranger_known_boss,"""{0} is holding the back room tonight. Watch your step."""
+# Lockdowns: why an area is shut on the night map (title, then description; the game adds the days left), the night log line when an inquiry starts, and the cordon card the Annex's inquiry puts on the other areas
+ne_lockdown_investigation,Precinct inquiry
+ne_lockdown_investigation_desc,Annex Nine is still Precinct ground on paper, and somebody left one of its old officers dead on the floor. Uniforms on the blast doors until the forms are filed.
+ne_lockdown_investigation_commissary_desc,A night guard didn't make it to the end of his shift. The precinct has a man on the service door until it's written up.
+ne_lockdown_blackout,Blast doors down
+ne_lockdown_blackout_desc,With the station dark, Old Security's annex did what it was built to do and sealed itself. The doors lift when the power comes back.
+ne_night_lockdown_investigation,What you left on the floor of Annex Nine is Precinct business. They'll have the doors taped off by morning.
+ne_night_lockdown_commissary,A Commissary guard won't be going home. The precinct will be at the stores by morning.
+ne_forecast_word_cordon_title,Annex Nine is taped off
+ne_forecast_word_cordon_desc,The Precinct has the blast doors. The cart-runners who sold in there packed up and went looking for custom elsewhere.
+ne_forecast_word_cordon_help,Tonight: a friendly peddler is likely waiting along your route
 # Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,Barely slept. Whole building was up talking.
 rumour_lead_arrive_2,"Hour in the water line today. People just don't shut up, you know?"
@@ -1010,6 +1021,7 @@ rumour_lead_dismiss_4,"Yeah, alright, you're busy. One quick thing."
 rumour_lead_dismiss_5,Suit yourself. Free tip on my way out.
 rumour_ne_sump_word_black_peddler,"One of the night-peddlers was asking after you. Taking his cart down the Sump tonight, hoping you show."
 rumour_ne_sump_word_lower_stranger,Some kid from down below was on our stairs asking for you by name. Said he'd wait in the Sump tonight.
+rumour_ne_sump_word_cordon_peddler,Annex Nine's taped off with the Precinct on the doors. The cart-runner who works in there says he's trying the Sump tonight.
 rumour_ne_sump_boss_ne_enemy_pump_warden,"Pump Warden's back in the Sump. Bad lungs on him, though—little bit of smoke and he chokes right up."
 rumour_ne_sump_boss_ne_enemy_brood_mother,"Stay out of the Sump tonight. That giant Brood Mother's nested in the back, and the whole rat pack is starving."
 rumour_ne_sump_boss_ne_enemy_sluice_boss,"Sluice Boss is holed up in the back of the Sump, blind drunk as usual. Shine a bright light in his eyes when he's like that, he's done."
@@ -1024,6 +1036,7 @@ rumour_ne_sump_rooms_tainted,Sump water's glowing green again. Smelled it two st
 rumour_ne_sump_rooms_peddler,"Peddler's down in the Sump tonight, if you're buying."
 rumour_ne_annex_word_security_patrol,Overheard two Precinct guards at the noodle stall—they're sweeping Annex Nine hard tonight. Your name came up.
 rumour_ne_annex_word_black_peddler,"Night-peddler sent word he's setting up inside Annex Nine tonight. Specifically hoping you'd drop by, off the books."
+rumour_ne_annex_word_cordon_peddler,Annex Nine's taped off. The cart-runner who works in there is waiting outside the doors for the tape to come down.
 rumour_ne_annex_boss_ne_enemy_lockdown,"That old Lockdown Unit's parked in the back of Annex Nine. Guy who used to service it says the seam down its spine never welded shut right—one good blast'd peel it open."
 rumour_ne_annex_boss_ne_enemy_riot_captain,"Riot Captain's holding the back of Annex Nine. Out of smokes for four days, apparently—dying for a drag."
 rumour_ne_annex_boss_ne_enemy_drone_swarm,"Radio's all static since Monday. Whole swarm of sentry drones nested in the back of Annex Nine, broadcasting on some open channel."
@@ -1037,6 +1050,7 @@ rumour_ne_annex_rooms_cooler,"Ditched my med-cooler in Annex Nine when the shoot
 rumour_ne_annex_rooms_slots,"Don't laugh, alright? The slot machine in the Annex Nine break room still has power. Guy I know put a token in and got real salvage."
 rumour_ne_annex_rooms_peddler,"Saw a peddler wheeling his cart into Annex Nine earlier. Who sets up shop in a place like that?"
 rumour_ne_foundry_word_black_peddler,Night trader's been telling people you deal straight. Set up his cart inside the Foundry tonight hoping you'll pass through.
+rumour_ne_foundry_word_cordon_peddler,The Precinct's got Annex Nine taped off. The cart-runner who sells in there is hauling up to the Foundry tonight.
 rumour_ne_foundry_boss_ne_enemy_foreman,Furnace Foreman's in the back of the Foundry. Runs that asbestos suit so cherry-hot you can't get near him without cooling him down first.
 rumour_ne_foundry_boss_ne_enemy_crane_operator,Crane Operator locked himself in the overhead cab at the Foundry again. Taped every air vent shut against the soot—one smoke bomb up there and he'd suffocate.
 rumour_ne_foundry_boss_ne_enemy_slag_leader,"Those feral slag-hounds? Big pack leader's denned up in the back of the Foundry. Starving, too—smell of meat and it goes completely stupid."

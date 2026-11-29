@@ -1,6 +1,9 @@
 # Area lockdown content: the Precinct's inquiry, the blackout, the cordon card
 
-> **Status:** Ready
+> **Status:** Complete
+> **Completed:** 2026-11-30
+> **Walkthrough:** 2611300344-area-lockdown-content-walkthrough.md
+> **Log:** 2611300344-area-lockdown-content-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611300313-area-lockdowns-plan.md
 > **Source:** Orchestrator Track B (NE as first consumer of EF area lockdowns); EF plan's § Notes "For the NE consumer"; ground truth in ExpeditionFramework 2611300245-area-lockdown-ground-truth-explore.md, re-verified below

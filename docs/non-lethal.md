@@ -32,6 +32,11 @@ Security standing once at the end of the night (see [The city hears](reputation.
 [Kade](rival.md) (who always gets back up) do not count as human kills for this check. Enforcers rarely carry 10mm
 non-lethal rounds.
 
+A knocked-out enforcer, sergeant or Commissary guard opens no Precinct inquiry; finishing one does, as killing one
+outright does. A human boss put down softly is out cold and opens none either, though it counts as a kill. Wrecking
+the riot frame or the Lockdown Unit opens none, so a night with no one killed never starts one (see
+[Lockdowns](lockdowns.md)).
+
 ## Making an item non-lethal from another pack
 
 Combat reads tags rather than item IDs. Add `"non_lethal"` to your item's `item_stats` tags (along with `"melee"` if

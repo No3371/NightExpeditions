@@ -171,6 +171,12 @@ melee blow loses only `armor`. With `plating` above 0 a shot that lands says it 
 line), and the enemy's status line reads "shot-proof" when it has no `armor` to show. The Sump's snapping turtle, the Annex's riot frame and the Foundry's
 slag scraper use it (`plating` 8, 8 and 9, `armor` 0). Breaking armor (`armor_broken`) strips plating too.
 
+The `security` tag marks the Precinct's people and machines (the enforcer, the sergeant, the Commissary guard, the riot
+frame, the Lockdown Unit). Only a tagged person (`security` and `human`) killed in Annex Nine or the Commissary opens
+the Precinct's inquiry, which shuts that area for a few days; a tagged enemy of yours does the same in those two areas,
+and nowhere else. Another pack reads the inquiry with `lockdown(night_expeditions:ne_annex, investigation)` (see
+[Lockdowns](lockdowns.md)).
+
 Distance is per enemy (Expedition Framework's `close`): `target.close` / `self.close` are 1 when that enemy is on the
 player. A `melee_style` enemy using Night Expeditions' `melee` behaviors charges while `!self.close`; a `ranged_style`
 one never moves. Give an enemy `"close": 1` in `stats` to start close; after a `muster`,
@@ -227,7 +233,7 @@ Each area's pools in `ExpeditionFramework/areas.json`:
 | `bosses` | Enemies | The final room, and the boss rumor on the map |
 | `events` | Events | A room's event, and the room tips on the map |
 | `set_pieces` (Sump only) | Rooms | The night's one set-piece floor; `sump_plain` is the entry for "none" |
-| `word_security`, `word_black`, `word_lower` | Events | The room a [city card](reputation.md) puts on the way |
+| `word_security`, `word_black`, `word_lower` | Events | The room a [city card](reputation.md) puts on the way. The cordon card (`word_cordon`, while Annex Nine's inquiry runs) has no pool of its own: it picks from `word_black` ([Lockdowns](lockdowns.md#the-cordon-card)) |
 | `keypad` | Events | The locker the [keypad card](rules.md#keypad-lockers) puts on the way, the night's one keypad locker (`locker`; empty for no keypads) |
 | `branch_trappers` | Enemies | The leader at the end of a trapped [side passage](side-passages.md); needs the boss keys except `_rumor`, plus `<id>_toll` (`{0}` = price) and `<id>_paid` |
 | `branch_elites` | Enemies | The boss at the end of an untrapped side passage (60%); needs the boss keys except `_rumor` |
@@ -387,6 +393,9 @@ Key details when extending `night_area`:
   name one of this area's pools". With Zoh Framework, a keypad card in your area also needs its customer line
   `rumour_<area>_keypad_<pick>` (`rumour_my_docks_keypad_locker` for a `locker` pick), which must hold `{0}`, the
   area's code (`tools/rumour_keys.py` checks it). Your area gets its own code: the locker code is rolled per area.
+  While Annex Nine's inquiry runs, your area can also show the cordon card (`word_cordon`), which picks from your
+  `word_black` pool, so an empty `word_black` keeps it off; with Zoh Framework it is told by
+  `rumour_<area>_word_cordon_<pick>`.
 - **Side passages (optional):** An area extending `night_area` has no [side passages](side-passages.md) unless it sets
   `"branch": 1` in its `vars` and adds `{area}_branch_offer` (the offer), `{area}_branch_take` (taking it: the way back
   seals) and `{area}_branch_out` (the boss room dealt with: the way home opens). Add pools `branch_trappers` and

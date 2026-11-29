@@ -24,7 +24,9 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
 `normalized_max_volume` range, which fill each of the Sump's bottles of water with its own amount. The pack's weights
 are written for Expedition Framework's default `weight` of 10; with an older one (default 1) the entries without a
 weight, such as the Sump's set pieces, come up ten times less often and every row moves. `bag_space` needs an
-Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `ef-sim` rejects the key.
+Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `ef-sim` rejects the key. The same goes
+for area lockdowns ([Lockdowns](lockdowns.md)): the areas' `lockdowns`, the `lockdown` effect and `lockdown()` read,
+and the rows' `lockdowns` and `expect.locked`.
 
 ## What `sim.json` rows check
 
@@ -44,6 +46,7 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
 | `74–81` | `999`, `1092`, `1091`, `3001`, `3002` | [Carried load](balance.md#carried-load): kits `light` (handmade, satchel 18: −1), `heavy` (shotgun, large backpack 72: +1), `laden` (shotgun, modular backpack with two pouches 102: +2) and `smg-large` (smg, 72: +1), each on its twin's seed (74↔3, 75↔42, 76↔44, 77↔9, 78–79↔19, 80↔71, 81↔72), so only the load differs. Tally `load_cost` shows each row's cost. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
 | `82–98` | `999`, `998`, `1092` | [Trade kits](balance.md#trade-kits) and [trade tools](rules.md#trade-tools): kits `water`, `ranch`, `chem`, `fence`, `farm` in the Sump with `careful` (`82–86`, seed 999) and `greedy` (`87–91`, 998), and in the Foundry with `careful` (`92–96`, 1092); then `chem-dust` (the `chem` kit plus two `dream_dust`) in the Sump (`97`, 999) and the Foundry (`98`, 1092), both `careful`. Each shares its seed with a knife twin (`runs[10]`, `[20]`, `[43]`) and a handmade twin (`[3]`, `[13]`, `[42]`). No `game` pins: rows that pin `game.start.*` are added after these. Sump and Foundry only, so `matched.py` needs no new pair. |
 | `99–111` | `999`, `998`, `1092` | [The trade eye](balance.md#the-trade-eye) and [trades](rules.md#trades): twins of the trade kit rows with the trade's start pinned (`"game": { "start.water_merchant": 1 }`, `start.rancher`, `start.chemist`), each on its base row's kit, area, bot and seed: `99–101` (bases `82–84`, Sump careful), `102–104` (`87–89`, Sump greedy), `105–107` (`92–94`, Foundry careful), `108` and `109` (`chem-dust`, bases `97` and `98`). `110`: kit `chem-guide` (`chem-dust` plus `chemistry_guide`), Sump careful 999, no `game`: the book alone makes the chemist, so it plays as `108` exactly. `111`: `ranch` Sump careful 999 with `"game": { "save.networkUpgrade.RETIRED_RANCHER": 1 }`: the upgrade alone makes the rancher, so it plays as `100` exactly. Tally `eye_reads` is above 0 in each and 0 in rows `0–98`; `doses_given` is above 0 only in `108–110`, the rows that carry dream dust. |
+| `112–120` | `5101–5108` | [Lockdowns](lockdowns.md): `112–114` Annex `smg-5med` careful, 300 nights in a row (`days`, `memory.carry`) at security 80, 0 and -80, `expect.locked` min 50 / 90 / 110 (the inquiry's length follows standing); `115` Annex with `news:stationWideBlackout` pinned and `intel`: locked every night (200), no room, boss or keypad card; `116` Commissary booking row (row `73`'s keys) with a stored inquiry on its first 2 nights: shown once, locked 2, the booked night lapses; `117` / `118` Foundry `smg-5med` careful `intel` on one seed, with and without a stored Annex inquiry: the cordon card shows (`intel.word_cordon` ≥ 1) and not; `119` Foundry at black market 80 with the inquiry: no cordon card, the black-market card instead; `120` Sump `handmade` at lower level 80 with the inquiry: the cordon and the stranger's card together. `112–115` are in `matched.py`'s `EXCLUDED`. Tally `inquiry` is 0.00 on every Sump and Foundry row. |
 
 ### Special row notes
 
@@ -106,7 +109,7 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for twenty `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for twenty-one `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -120,7 +123,9 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
   `commissary_fought` (1 when that night had a fight, which books the higher cost), measured by rows `71–73`, and
   `load_cost` (the load's cost as the night starts; 0 on every row before 74), and two for [trades](rules.md#trades):
   `eye_reads` (trade eye lines shown) and `doses_given` (doses handed to someone in withdrawal), measured by rows
-  `99–111`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
+  `99–111`, and `inquiry` (1 when a night started a [Precinct inquiry](lockdowns.md); the Annex's and the
+  Commissary's `run_end` set it), measured by the baseline Annex and Commissary rows and `112–114`. The drug counters
+  and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
 
@@ -128,8 +133,9 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
 
 Every Annex row is paired with one Foundry row whose config differs only in `area`, `seed`, and `expect` blocks. The 20
 pairs (`runs[Annex]` / `runs[Foundry]`): `1/2`, `5/42`, `6/8`, `7/9`, `11/43`, `15/44`, `16/18`, `17/19`, `21/45`,
-`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`. One Annex row is in
-`EXCLUDED` instead: `59`, the pinned side passage night, a coverage row with no balance meaning.
+`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`. Five Annex rows are
+in `EXCLUDED` instead: `59`, the pinned side passage night, a coverage row with no balance meaning, and `112–115`, the
+[lockdown](lockdowns.md) rows (the inquiry's length by standing, the blackout), which carry their own checks.
 
 From the `ExpeditionFramework` folder (in PowerShell, pipe to `Set-Content -Encoding utf8` rather than using `>` —
 Windows PowerShell 5.1 writes UTF-16LE for `>`, which `matched.py`'s UTF-8 reader will reject):
