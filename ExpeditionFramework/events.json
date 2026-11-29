@@ -134,6 +134,39 @@
       "label": "ne_event_move_on",
       "group": "move",
       "do": [ { "roll": { "die": 20, "do": [ { "say": { "text": "ne_event_leave", "variants": 2 } } ] } } ]
+    },
+
+    // A hired patrol's two ways past: the Annex patrol on every night, and the Sump's and the Foundry's when security
+    // is hunting you (patrol_sump, patrol_foundry). One copy, so the hunting patrol is the same scene in all three areas.
+    "patrol_smoke": {
+      "id": "smoke", "label": "ne_event_patrol_smoke", "info": [ { "icon": "item" }, { "text": "ne_event_patrol_smoke_info", "args": [ "item.name" ] } ], "group": "tactics",
+      "uses": { "select": "#smoke", "each": false, "consume": 1 },
+      "do": [
+        { "say": { "text": "ne_event_patrol_smoked", "args": ["item.name"], "tone": "good" } },
+        { "alarm": -4 }
+      ]
+    },
+    "patrol_wait": {
+      "id": "wait", "label": "ne_event_patrol_wait", "info": [ { "text": "ne_event_patrol_wait_info" } ], "group": "tactics",
+      // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise;
+      // what you carry moves it by val.load, as for every other hide.
+      "check": {
+        "die": 20, "dc": "(game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8) + val.load",
+        "success": [ { "win_cue": {} },
+          { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
+          { "alarm": -4 },
+          { "if": { "when": "dice(1, 100) <= 20", "then": [
+            { "local_person": {} },
+            { "say": { "text": "ne_event_patrol_straggler", "args": ["role.local.name"] } },
+            { "event": "straggler" }
+          ] } }
+        ],
+        "failure": [ { "fail_cue": {} },
+          { "say": { "text": "ne_event_patrol_found", "tone": "bad" } },
+          { "muster": { "pool": "fights" } },
+          { "fight_now": { "describe": 1 } }
+        ]
+      }
     }
   },
 
@@ -643,38 +676,135 @@
         { "if": { "when": "game.rep.security <= -50", "then": [ { "say": { "text": "ne_event_patrol_hunting", "tone": "bad" } } ] } },
         { "if": { "when": "game.rep.security >= 50", "then": [ { "say": { "text": "ne_event_patrol_lax", "tone": "hint" } } ] } }
       ],
+      "choices": [ { "use": "patrol_smoke" }, { "use": "patrol_wait" }, { "use": "move_on" } ]
+    },
+
+    // The Sump's patrol is the night pump crew: city workers doing the gates, who have seen plenty down there and tell
+    // nobody. They walk past; a smoke buys a word about the next room (as the stranger's, at the next depth), and
+    // shaking them down is the only way they turn on you. Keeping the Annex's hired patrol on every Sump night was
+    // rejected: the Sump is the lower level's turf, the people walking it at night work there, and a failed hide there
+    // was a fight with guards who had no reason to be down there. At security -50 or less the hired patrol does come
+    // down, hunting you, in place of the crew: the Annex's scene, with its DC 12 hide.
+    "patrol_sump": {
+      "text": { "cases": [
+        { "when": "game.rep.security <= -50", "text": "ne_event_patrol_intro" },
+        { "text": "ne_event_patrol_sump_intro" }
+      ] },
+      "enter": [
+        { "sound": { "sounds": [ { "audio": "night_expeditions:footsteps" } ], "until": "action", "fade": 0.4, "volume": 0.7 } },
+        { "sound": { "sounds": [ { "audio": "night_expeditions:splash_1" }, { "audio": "night_expeditions:splash_2" } ], "delay": 0.8, "volume": 0.6 } },
+        { "if": { "when": "game.rep.security <= -50", "then": [
+          { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } },
+          { "say": { "text": "ne_event_patrol_sump_hunting", "tone": "bad" } }
+        ] } }
+      ],
       "choices": [
+        { "use": "patrol_smoke", "when": "game.rep.security <= -50" },
+        { "use": "patrol_wait", "when": "game.rep.security <= -50" },
         {
-          "id": "smoke", "label": "ne_event_patrol_smoke", "info": [ { "icon": "item" }, { "text": "ne_event_patrol_smoke_info", "args": [ "item.name" ] } ], "group": "tactics",
-          "uses": { "select": "#smoke", "each": false, "consume": 1 },
-          "do": [
-            { "say": { "text": "ne_event_patrol_smoked", "args": ["item.name"], "tone": "good" } },
-            { "alarm": -4 }
-          ]
+          "id": "let_pass", "label": "ne_event_patrol_sump_pass", "info": [ { "text": "ne_event_patrol_sump_pass_info" } ], "group": "move",
+          "when": "game.rep.security > -50",
+          "do": [ { "say": { "text": "ne_event_patrol_sump_passed", "variants": 3 } } ]
         },
         {
-          "id": "wait", "label": "ne_event_patrol_wait", "info": [ { "text": "ne_event_patrol_wait_info" } ], "group": "tactics",
-          // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise;
-          // what you carry moves it by val.load, as for every other hide.
-          "check": {
-            "die": 20, "dc": "(game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8) + val.load",
-            "success": [ { "win_cue": {} },
-              { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
-              { "alarm": -4 },
-              { "if": { "when": "dice(1, 100) <= 20", "then": [
-                { "local_person": {} },
-                { "say": { "text": "ne_event_patrol_straggler", "args": ["role.local.name"] } },
-                { "event": "straggler" }
+          "id": "crew_smokes", "label": "ne_event_patrol_sump_smokes", "info": [ { "icon": "item" }, { "text": "ne_event_patrol_sump_smokes_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "game.rep.security > -50",
+          "uses": { "select": "#smokes", "each": false, "consume": 1 },
+          "do": [ { "cond": [
+            { "when": "run.depth + 1 >= run.rooms", "do": [ { "say": { "text": "ne_event_patrol_sump_tip_boss", "args": ["role.boss.name"], "tone": "hint" } } ] },
+            { "do": [
+              { "schedule": { "pool": "events", "at": "run.depth + 1", "then": [
+                { "say": { "text": "ne_event_patrol_sump_tip_room", "args": [ { "text": "ne_forecast_{run.$scheduled}_name" } ], "tone": "hint" } }
               ] } }
+            ] }
+          ] } ]
+        },
+        {
+          "id": "shake_down", "label": "ne_event_patrol_sump_shake", "info": [ { "text": "ne_event_patrol_sump_shake_info", "tone": "bad" } ], "group": "attack",
+          "when": "game.rep.security > -50",
+          // Robbing workers on their own turf is what the lower level resents (run.rep_robbed), whatever the roll.
+          "do": [ { "add": { "var": "run.ledger_greed", "value": 1 } }, { "add": { "var": "run.rep_robbed", "value": 1 } } ],
+          "check": {
+            "die": 20, "dc": 10,
+            "success": [ { "win_cue": {} },
+              { "say": { "text": "ne_event_patrol_sump_shake_ok", "tone": "good" } },
+              { "alarm": 2 },
+              { "find_credits": { "amount": "dice(2, run.tip)" } }
             ],
             "failure": [ { "fail_cue": {} },
-              { "say": { "text": "ne_event_patrol_found", "tone": "bad" } },
+              { "say": { "text": "ne_event_patrol_sump_shake_fail", "tone": "bad" } },
+              { "alarm": 2 },
               { "muster": { "pool": "fights" } },
               { "fight_now": { "describe": 1 } }
             ]
           }
         },
-        { "use": "move_on" }
+        { "use": "move_on", "when": "game.rep.security <= -50" }
+      ]
+    },
+
+    // The Foundry's patrol is the works' night watch, paid by the owners to keep the floor empty between shifts. They
+    // have seen you and ask you to leave: walking out ends the night with what you carry (outcome extracted, as heading
+    // home does, but with no home check: they see you to the gate). Not offered past a side passage until head_home
+    // would be (kit.json), so the watch cannot undo that commitment. Talking (once a patrol) or paying run.tip lets you
+    // stay; refusing brings one foundryman at you with his torch. A smoke slips you off as the hired patrol's does. A
+    // hide was rejected here: they have already seen you. At security -50 or less they hunt you without asking, as
+    // the Annex's patrol does; at 50 or more the talk is 3 easier.
+    "patrol_foundry": {
+      "text": { "cases": [
+        { "when": "game.rep.security <= -50", "text": "ne_event_patrol_intro" },
+        { "text": "ne_event_patrol_foundry_intro" }
+      ] },
+      "enter": [
+        { "sound": { "sounds": [ { "audio": "night_expeditions:footsteps" } ], "until": "action", "fade": 0.4, "volume": 0.7 } },
+        { "set": { "var": "run.watch_talked", "value": 0 } },
+        { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } },
+        { "if": { "when": "game.rep.security <= -50", "then": [ { "say": { "text": "ne_event_patrol_foundry_hunting", "tone": "bad" } } ] } },
+        { "if": { "when": "game.rep.security >= 50", "then": [ { "say": { "text": "ne_event_patrol_foundry_lax", "tone": "hint" } } ] } }
+      ],
+      "choices": [
+        { "use": "patrol_smoke" },
+        { "use": "patrol_wait", "when": "game.rep.security <= -50" },
+        {
+          "id": "watch_talk", "label": "ne_event_patrol_foundry_talk", "info": [ { "text": "ne_event_patrol_foundry_talk_info" } ], "group": "tactics",
+          "when": "game.rep.security > -50 && !run.watch_talked",
+          "check": {
+            "die": 20, "dc": "(game.rep.security >= 50 ? 7 : 10) + val.load",
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_patrol_foundry_talk_ok", "tone": "good" } } ],
+            "failure": [ { "fail_cue": {} },
+              { "set": { "var": "run.watch_talked", "value": 1 } },
+              { "say": { "text": "ne_event_patrol_foundry_talk_fail", "tone": "bad" } },
+              { "alarm": 1 },
+              { "stay": {} }
+            ]
+          }
+        },
+        {
+          "id": "watch_pay", "label": "ne_event_patrol_foundry_pay", "info": [ { "text": "ne_event_patrol_foundry_pay_info", "args": [ "run.tip" ] } ], "group": "tactics",
+          "when": "game.rep.security > -50 && run.credits >= run.tip",
+          "do": [
+            { "add": { "var": "run.ledger_debts", "value": 1 } },
+            { "add": { "var": "run.rep_paid", "value": 1 } },
+            { "credits": "-run.tip" },
+            { "say": { "text": "ne_event_patrol_foundry_paid", "args": ["run.tip"], "tone": "good" } }
+          ]
+        },
+        {
+          "id": "refuse", "label": "ne_event_patrol_foundry_refuse", "info": [ { "text": "ne_event_patrol_foundry_refuse_info", "tone": "bad" } ], "group": "attack",
+          "when": "game.rep.security > -50",
+          "do": [
+            { "say": { "text": "ne_event_patrol_foundry_refused", "tone": "bad" } },
+            { "alarm": 2 },
+            { "muster": { "enemy": "ne_enemy_welder" } },
+            { "fight_now": { "describe": 1 } }
+          ]
+        },
+        {
+          "id": "comply", "label": "ne_event_patrol_foundry_comply", "info": [ { "text": "ne_event_patrol_foundry_comply_info" } ], "group": "move",
+          "when": "game.rep.security > -50 && (!run.branched || run.cleared || run.branch_paid)",
+          "do": [ { "say": { "text": "ne_event_patrol_foundry_complied", "tone": "good" } }, { "leave": "extracted" } ]
+        },
+        { "use": "move_on", "when": "game.rep.security <= -50" }
       ]
     },
 

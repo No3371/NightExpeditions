@@ -724,6 +724,14 @@ ne_forecast_patrol_name,hired guards
 ne_forecast_patrol_title,Hired guns are walking the halls
 ne_forecast_patrol_desc,Somebody's paying for private muscle tonight. Watch for flashlight beams in the dark.
 ne_forecast_patrol_help,Bring: a smoke grenade to ghost past them
+ne_forecast_patrol_sump_name,the night pump crew
+ne_forecast_patrol_sump_title,The pump crew is walking the gates
+ne_forecast_patrol_sump_desc,The city still pays a crew to keep the Sump draining. They see a lot and say little—unless Security has your name, and sends its own.
+ne_forecast_patrol_sump_help,Bring: smokes to buy a word about the next stretch
+ne_forecast_patrol_foundry_name,the works' night watch
+ne_forecast_patrol_foundry_title,The works' night watch is on the floor
+ne_forecast_patrol_foundry_desc,The owners pay a watch to keep the Foundry empty between shifts. Mostly they just tell people to leave.
+ne_forecast_patrol_foundry_help,Bring: credits to pay them off, or a smoke grenade to slip away
 ne_forecast_dark_name,a blacked-out wing
 ne_forecast_dark_title,Power's out across a whole wing
 ne_forecast_dark_desc,A main breaker blew, leaving a long stretch of corridor blind black.
@@ -933,6 +941,37 @@ ne_event_peddler_regular,"Know those boots anywhere—and I know your coin's goo
 ne_event_peddler_cold,"Yeah, I know your boots." The peddler leaves the tarp half-lashed and keeps one hand near their belt.
 ne_event_patrol_hunting,Voices echo down the cellblock, passing a single name from squad to squad—yours.
 ne_event_patrol_lax,The guards are walking their beat with their lamps pointed at the floor. Somebody upstairs told them to look the other way tonight.
+ne_event_patrol_sump_intro,Headlamps bob along the catwalk: the night pump crew in waders, doing the gates. The one in front sees you and doesn't break stride.
+ne_event_patrol_sump_hunting,The watchmen slosh down the channel calling one name ahead of them. Yours. Somebody up top is paying for this.
+ne_event_patrol_sump_pass,Let them by
+ne_event_patrol_sump_pass_info,They have gates to check
+ne_event_patrol_sump_passed_0,"Mind the third gate, it sticks." They slosh past without another look.
+ne_event_patrol_sump_passed_1,"Another one." The crew chief spits into the channel and leads them on.
+ne_event_patrol_sump_passed_2,"Water's coming up past the sluice. Don't be down here at two." Then they're gone round the bend.
+ne_event_patrol_sump_smokes,Offer a smoke
+ne_event_patrol_sump_smokes_info,Hand over {0}. They walk this stretch every night
+ne_event_patrol_sump_tip_room,They light up and lean on the rail. "One gate down there's {0}. Thought you'd want to know."
+ne_event_patrol_sump_tip_boss,They light up and lean on the rail. "{0}'s holding the last gate tonight. We don't go past it."
+ne_event_patrol_sump_shake,Shake them down
+ne_event_patrol_sump_shake_info,Take their pay. The pipes carry a shout
+ne_event_patrol_sump_shake_ok,They turn out their pockets and back off down the catwalk, banging a wrench on the pipes as they go.
+ne_event_patrol_sump_shake_fail,The chief swings his lamp at your head and bellows down the pipes. Something down the channel answers.
+ne_event_patrol_foundry_intro,A lamp finds you from the gantry. One of the works' night watch comes down the steps in a scorched apron. "Shift's over. Out you go."
+ne_event_patrol_foundry_hunting,The works' watch has your description from the Precinct. Tonight nobody's asking anyone to leave.
+ne_event_patrol_foundry_lax,He squints at you like he's been told your face, and doesn't look keen to start anything.
+ne_event_patrol_foundry_comply,Walk out
+ne_event_patrol_foundry_comply_info,Leave the Foundry now with what you carry. He sees you to the gate
+ne_event_patrol_foundry_complied,He walks you across the yard and chains the gate behind you. Your bag stays on your back.
+ne_event_patrol_foundry_talk,Talk your way past
+ne_event_patrol_foundry_talk_info,Spin him a story. A full bag is harder to explain
+ne_event_patrol_foundry_talk_ok,"Never saw you." He climbs back up the steps. Nobody pays him enough for this.
+ne_event_patrol_foundry_talk_fail,"Nice story. Gate's that way." He isn't moving, and now he's louder.
+ne_event_patrol_foundry_pay,Pay him off
+ne_event_patrol_foundry_pay_info,{0} cr and he never saw you
+ne_event_patrol_foundry_paid,{0} credits vanish into his apron. "Be gone by the morning shift."
+ne_event_patrol_foundry_refuse,Stand your ground
+ne_event_patrol_foundry_refuse_info,He won't ask twice
+ne_event_patrol_foundry_refused,"Have it your way." He thumbs his torch alight.
 ne_action_talk_down,Drop a name from upstairs
 ne_action_talk_down_info,Mention a friend in Precinct brass and see if they back off
 ne_talk_down_ok,You drop two names from the third floor. The lead guard spits, exchanges a look with his partner, and waves the squad back the way they came.
@@ -976,7 +1015,7 @@ rumour_ne_sump_boss_ne_enemy_brood_mother,"Stay out of the Sump tonight. That gi
 rumour_ne_sump_boss_ne_enemy_sluice_boss,"Sluice Boss is holed up in the back of the Sump, blind drunk as usual. Shine a bright light in his eyes when he's like that, he's done."
 rumour_ne_sump_rooms_stranger,Kid from our block went down the Sump last night and didn't come up. His ma thinks he's still breathing down there.
 rumour_ne_sump_rooms_locker,"Big padlocked locker down in the Sump, still shut tight. Scavs in line were almost throwing punches over who gets first crack at it."
-rumour_ne_sump_rooms_patrol,"Hired watchmen in the Sump tonight. Lamps and clubs, the whole bit."
+rumour_ne_sump_rooms_patrol_sump,My cousin's on the night pump crew. Says there's always somebody down the Sump who shouldn't be, and the crew never tells.
 rumour_ne_sump_rooms_dark,Main breaker blew in the Sump. Whole stretch of tunnel's black as pitch.
 rumour_ne_sump_rooms_sunken,"Old drunk at the bar swears he saw good metal shining at the bottom of a flooded pit in the Sump. He's a drunk, though, so who knows."
 rumour_ne_sump_rooms_barricade,Some crank piled furniture across a tunnel in the Sump and holes up behind it. Screamed his head off when I flashed a light that way.
@@ -1003,7 +1042,7 @@ rumour_ne_foundry_boss_ne_enemy_crane_operator,Crane Operator locked himself in 
 rumour_ne_foundry_boss_ne_enemy_slag_leader,"Those feral slag-hounds? Big pack leader's denned up in the back of the Foundry. Starving, too—smell of meat and it goes completely stupid."
 rumour_ne_foundry_rooms_stranger,Cinder-picker's barrow is still chained outside the Foundry from last night. Boys reckon he's hurt inside.
 rumour_ne_foundry_rooms_locker,Old shift-boss locker in the Foundry. Bent three crowbars already.
-rumour_ne_foundry_rooms_patrol,Hired guards walking the Foundry tonight. Saw 'em buying lantern oil by the gallon at sundown.
+rumour_ne_foundry_rooms_patrol_foundry,The Foundry's got a watch on between shifts now. They don't fight you, they just walk you out. Mostly.
 rumour_ne_foundry_rooms_dark,Breaker's dead in the Foundry. One whole bay is black as coal.
 rumour_ne_foundry_rooms_barricade,Some hermit blocked off a Foundry hall with scrap iron. Chucks bolts at your head if you get close.
 rumour_ne_foundry_rooms_cooler,"Medic's cold-box sitting in the Foundry from the riots. Unlabeled ampoules, if you're the gambling type."

@@ -724,6 +724,14 @@ ne_forecast_patrol_name,巡逻队
 ne_forecast_patrol_title,有巡逻队正在清场
 ne_forecast_patrol_desc,今晚有人花钱雇了保镖巡夜，当心暗处的手电光。
 ne_forecast_patrol_help,建议携带：用来封烟溜走的烟雾弹
+ne_forecast_patrol_sump_name,夜班泵工
+ne_forecast_patrol_sump_title,泵工正在巡查闸门
+ne_forecast_patrol_sump_desc,市里还花钱养着一班人，让集水坑别被淹了。他们看得多，说得少——除非安保局在找你，另派了人下来。
+ne_forecast_patrol_sump_help,建议携带：香烟，跟他们打听前头的情况
+ne_forecast_patrol_foundry_name,厂里的守夜人
+ne_forecast_patrol_foundry_title,厂里的守夜人在巡场
+ne_forecast_patrol_foundry_desc,厂主雇了守夜人，在两班之间把铸造厂清空。多半只是叫人出去。
+ne_forecast_patrol_foundry_help,建议携带：打发他们的信用点，或用来脱身的烟雾弹
 ne_forecast_dark_name,断电暗区
 ne_forecast_dark_title,有一片区域彻底断电了
 ne_forecast_dark_desc,里头的断路器烧了，有一段路黑得伸手不见五指。
@@ -933,6 +941,37 @@ ne_event_peddler_regular,“我认得你这双靴子，知道你是个给钱痛�
 ne_event_peddler_cold,“我认得你这双靴子。”小贩把推车油布半掩着，钱袋子也藏得严严实实。
 ne_event_patrol_hunting,巡逻队正顺着走廊一路点名搜捕——喊的正是你的名字。
 ne_event_patrol_lax,巡逻队走得漫不经心，显然上头有人打过招呼，让他们睁一只眼闭一只眼。
+ne_event_patrol_sump_intro,几盏头灯沿着栈桥一晃一晃地过来——是穿着连靴裤的夜班泵工，在巡查闸门。打头那个看见了你，脚步没停。
+ne_event_patrol_sump_hunting,巡夜的人蹚着水沿渠道过来，一路喊着同一个名字——你的。上头有人花钱办这事。
+ne_event_patrol_sump_pass,让他们过去
+ne_event_patrol_sump_pass_info,他们还有闸门要查
+ne_event_patrol_sump_passed_0,“三号闸门卡，当心点。”他们蹚着水走过去，再没多看你一眼。
+ne_event_patrol_sump_passed_1,“又一个。”班头往渠里啐了一口，领着人走了。
+ne_event_patrol_sump_passed_2,“水快漫过泄水闸了，两点前别待在这儿。”说完他们就拐过弯不见了。
+ne_event_patrol_sump_smokes,递根烟
+ne_event_patrol_sump_smokes_info,递上 {0}。他们每晚都走这一段
+ne_event_patrol_sump_tip_room,他们点上烟，靠在栏杆上。“下一道闸门那边有{0}，跟你说一声。”
+ne_event_patrol_sump_tip_boss,他们点上烟，靠在栏杆上。“今晚最后那道闸门归{0}管。我们也不往那头去。”
+ne_event_patrol_sump_shake,敲他们一笔
+ne_event_patrol_sump_shake_info,抢走他们的工钱。管道会把喊声传出去
+ne_event_patrol_sump_shake_ok,他们把口袋翻了个底朝天，沿着栈桥往后退，一路拿扳手敲着管子。
+ne_event_patrol_sump_shake_fail,班头抡起矿灯砸向你的脑袋，冲着管道大吼。渠道深处，有什么东西应了一声。
+ne_event_patrol_foundry_intro,一道灯光从高处的吊桥上照住了你。厂里的一个守夜人系着烧焦的围裙走下台阶。“下班了，出去吧。”
+ne_event_patrol_foundry_hunting,厂里的守夜人从安保局拿到了你的长相。今晚没人会请你出去。
+ne_event_patrol_foundry_lax,他眯眼打量你，像是听人说过你这张脸，看样子不想惹事。
+ne_event_patrol_foundry_comply,乖乖离开
+ne_event_patrol_foundry_comply_info,带着身上的东西马上离开铸造厂。他会送你到门口
+ne_event_patrol_foundry_complied,他陪你穿过厂院，在你身后锁上了铁门。你的包还背在身上。
+ne_event_patrol_foundry_talk,糊弄过去
+ne_event_patrol_foundry_talk_info,编个说法。包越满越难圆
+ne_event_patrol_foundry_talk_ok,“我什么也没看见。”他又爬上了台阶。这点工钱，犯不着。
+ne_event_patrol_foundry_talk_fail,“编得不错。门在那边。”他一步不让，嗓门也大了。
+ne_event_patrol_foundry_pay,塞钱打发
+ne_event_patrol_foundry_pay_info,{0} 信用点，他就当没看见
+ne_event_patrol_foundry_paid,{0} 信用点落进了他的围裙口袋。“早班来之前给我走人。”
+ne_event_patrol_foundry_refuse,赖着不走
+ne_event_patrol_foundry_refuse_info,他不会再说第二遍
+ne_event_patrol_foundry_refused,“随你。”他用拇指拧着了焊枪。
 ne_action_talk_down,报上后台名号
 ne_action_talk_down_info,提几个安保高层的名字，或许能镇住他们
 ne_talk_down_ok,你报出那几个名字，巡逻队员面面相觑，识趣地收起家伙原路退走了。
@@ -976,7 +1015,7 @@ rumour_ne_sump_boss_ne_enemy_brood_mother,今晚别去集水坑。那头巨型�
 rumour_ne_sump_boss_ne_enemy_sluice_boss,水闸头目窝在集水坑最里头，照旧喝得烂醉。他这副德行的时候，拿强光往他眼上一晃就废了。
 rumour_ne_sump_rooms_stranger,我们街区有个小子昨晚下了集水坑就没上来，他娘觉得他在底下还有口气。
 rumour_ne_sump_rooms_locker,集水坑底下有口挂着大锁的储物柜，锁得好好的。排队那帮拾荒客差点为谁先去撬打起来。
-rumour_ne_sump_rooms_patrol,今晚集水坑里有花钱雇来的巡逻队。提灯、警棍，家伙事儿齐得很。
+rumour_ne_sump_rooms_patrol_sump,我表哥在夜班泵工组。他说集水坑里每晚都有不该待在那儿的人，泵工从来不往外说。
 rumour_ne_sump_rooms_dark,集水坑的总断路器烧了，整段隧道黑得像锅底。
 rumour_ne_sump_rooms_sunken,酒馆里有个老酒鬼赌咒发誓，说在集水坑的淹水深坑底下瞧见有好金属反光。不过是个酒鬼，天知道准不准。
 rumour_ne_sump_rooms_barricade,有个疯子拿破家具把集水坑一条过道堵了，自己缩在后头。我拿手电往那边晃了一下，里头扯着嗓子破口大骂。
@@ -1003,7 +1042,7 @@ rumour_ne_foundry_boss_ne_enemy_crane_operator,天车操作员又把自己反锁
 rumour_ne_foundry_boss_ne_enemy_slag_leader,那帮野生的熔渣猎犬？个头最大的猎犬头领就在铸造厂最里头扎了窝。饿得慌——一闻见肉味脑子就不转了。
 rumour_ne_foundry_rooms_stranger,扒炉灰那工人的推车从昨晚起就一直锁在铸造厂大门外。伙计们猜他是在里头挂了彩。
 rumour_ne_foundry_rooms_locker,铸造厂里那口老工头储物柜，已经撬弯三根撬棍了。
-rumour_ne_foundry_rooms_patrol,今晚有雇来的守卫在铸造厂巡逻。傍晚那会儿我亲眼见他们成桶成桶地买灯油。
+rumour_ne_foundry_rooms_patrol_foundry,铸造厂现在两班之间也派人守夜了。不跟你动手，就是把你请出去。多半是这样。
 rumour_ne_foundry_rooms_dark,铸造厂的断路器坏了，整片车间黑得像煤窑。
 rumour_ne_foundry_rooms_barricade,有个怪老头拿废铁把铸造厂一条过道封了，谁凑近就拿铁螺栓砸谁脑袋。
 rumour_ne_foundry_rooms_cooler,暴乱那会儿落下的医用冷藏箱还在铸造厂里搁着。没贴标签的安瓿瓶，你要是爱赌一把可以去看看。

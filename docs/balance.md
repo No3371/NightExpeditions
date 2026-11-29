@@ -18,13 +18,13 @@ costs nothing (see [Core rules](rules.md#setting-out-and-coming-home)).
 
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, SMG | 1.5 | 90.5 | 2.5 | 97.0 |
-| Sump, handmade | 8.5 | 47.0 | 23.0 | 66.0 |
+| Sump, SMG | 2.0 | 89.5 | 2.0 | 97.0 |
+| Sump, handmade | 9.0 | 47.5 | 21.5 | 67.0 |
 | Annex, SMG | 16.5 | 40.0 | 31.0 | 57.0 |
 | Annex, shotgun | 15.5 | 44.5 | 27.5 | 62.0 |
 | Annex, handmade | 24.0 | 5.0 | 53.0 | 7.0 |
-| Foundry, SMG | 21.0 | 35.0 | 39.5 | 46.0 |
-| Foundry, shotgun | 18.0 | 40.0 | 33.5 | 55.0 |
+| Foundry, SMG | 21.0 | 35.0 | 39.0 | 47.0 |
+| Foundry, shotgun | 18.0 | 40.0 | 33.5 | 55.5 |
 
 With the melee model (see [Melee weapons](melee.md)), the simulated combat knife swings d5 +1 (matching the game). A
 knife-only player in the Sump clears 18% careful, and 38% pushing with 41% knocked out.
@@ -32,14 +32,14 @@ knife-only player in the Sump clears 18% careful, and 38% pushing with 41% knock
 they never punch or use a gun butt, and a lethal knife blow is never soft.
 
 **Side passages, pushing** (rows `58–60`, the pushing player taking a [side passage](side-passages.md) offered in the
-first room of every night): Sump SMG 8.2% knocked out, 90.3% cleared; Annex SMG 62.9% knocked out, 28.9% cleared;
-Foundry SMG 74.3% knocked out, 17.7% cleared. Half of these passages are trappers' lures (tally `branch_trap` 0.50)
+first room of every night): Sump SMG 8.1% knocked out, 90.0% cleared; Annex SMG 62.9% knocked out, 28.9% cleared;
+Foundry SMG 73.7% knocked out, 19.4% cleared. Half of these passages are trappers' lures (tally `branch_trap` 0.50)
 and four in five end at a side-passage boss (`branch_new_boss` 0.80); the trappers are paid off on 2% of Sump
 nights, 11% of Annex nights and 10% of Foundry nights (`branch_paid`; the pushing player pays only at half health
 or less). Sealed in with no way out but the boss room, the deeper areas knock out far more than pushing on the known
-route (31% and 40% above).
+route (31% and 39% above).
 
-**How often a side passage is offered:** at least one offer goes up on **12.3%** of nights, the mean of tally
+**How often a side passage is offered:** at least one offer goes up on **12.2%** of nights, the mean of tally
 `branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (11% to 15% per row; about 12% at the
 default 2000 runs too). The named players never take one, so these rows stay a like-for-like balance table.
 
@@ -96,6 +96,33 @@ noise of two 4000-run samples. The largest moves are the Annex `pack_baton` fini
 62.7%), the Sump plated shooter row (`65`, cleared 57.8% → 59.5%) and the Annex shotgun careful row (`7`, knocked out
 14.1% → 15.5%). The Foundry-over-Annex gap went from +3.72 to **+3.65** points (gate passes).
 
+## Patrols
+
+The Sump's and the Foundry's patrols are no longer hostile by default (see [Patrols](rules.md#patrols)); the Annex's
+is unchanged. Before, all three areas met the same hired patrol and the named players always hid from it (DC 8 plus
+the load): a pass took 4 off the alarm and now and then left a straggler, a failure was a fight with one of the area's
+regular fights. Now:
+
+- **Sump:** the named players let the pump crew by, or hand over smokes for the next room's tip when they carry some.
+  No hide and no fight: the crew costs neither health nor alarm, and no longer takes 4 off it either.
+- **Foundry:** the named players talk first (DC 10 plus the load), pay the 80-credit toll if that fails and they carry
+  it, then stand their ground (a fight with one foundryman) above 60% health, and walk out otherwise. The random
+  player picks among all of them, walking out included.
+- **`sim.json`:** the new choices join the named players' event rules (`crew_smokes`, `watch_talk` and `watch_pay`
+  with the tools; `refuse` with the risky picks above 60% health; `let_pass` and `comply` last) and the `offered`
+  list, so each is checked as offered. Only these two patrols offer them, so no other scene plays differently.
+
+Only Sump and Foundry rows moved (56 of 82 digests; every Annex and Commissary row and digest, and every Butcher Hunt
+row, is identical). The patrol is one of eight or nine room events in an area's pool, so the rows moved within the
+noise of two 4000-run samples: none by more than 2.4 points cleared or knocked out. Over the 22 Sump rows cleared went
+57.2% → 57.4% and knocked out 16.6% → 16.6%; over the 34 Foundry rows 27.4% → 27.1% and 39.3% → 39.1%. The largest
+moves are three Foundry random-player rows (`2`, `54`, `56`: knocked out 2.1 to 2.4 points less), where the random
+player sometimes walks out when asked; a pinned Sump set-piece row (`40`, cleared 57.9% → 60.2%); and the Foundry
+`pack_baton` finisher row (`51`, knocked out 61.5% → 59.3%). The Foundry-over-Annex gap went from +3.65 to **+3.27**
+points (gate passes): the Foundry's patrol used to open a fight with one of the area's regular fights on a failed
+hide, deep-floor ones included; now it opens one only on a refusal, against a single foundryman, and some nights it
+ends early.
+
 ## Foundry against the Annex
 
 Compare the two areas row by row rather than averaging an unbalanced mix. Both areas have 20 matched rows — including
@@ -104,14 +131,15 @@ five with the random player (about 78% knocked out in the Annex) and seven with 
 
 | Matched rows | Annex KO (%) | Foundry KO (%) | Annex clear (%) | Foundry clear (%) |
 |---|---:|---:|---:|---:|
-| All 20 pairs | 42.8 | 46.5 | 23.9 | 20.9 |
-| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 35.6 | 40.5 | 26.5 | 22.7 |
+| All 20 pairs | 42.8 | 46.1 | 23.9 | 20.6 |
+| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 35.6 | 40.3 | 26.5 | 22.9 |
 
-The Foundry knocks out **3.65 percentage points** more (+3.7 in the rounded table) and clears 3.0 points less, passing
+The Foundry knocks out **3.27 percentage points** more (+3.3 in the rounded table) and clears 3.2 points less, passing
 the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Testing](testing.md#matched-annex-vs-foundry-check-toolsmatchedpy)).
-Per pair it knocks out more in 18 of the 20 rows, by 0.6 (random, `[memory,days,game]`) to 8.8 (SMG, pushing). The two
-exceptions, `pack_baton` with `finisher` (62.7 against 61.5) and the random player with `[memory,game]` (78.5 against
-78.4), and the smallest gaps sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.
+Per pair it knocks out more in 15 of the 20 rows, by 1.1 (random, `[memory]`) to 8.6 (handmade, careful). The five
+exceptions are `pack_baton` with `finisher` (59.3 against 62.7) and four of the five random-player rows (0.2 to 1.5
+less), where the random player sometimes walks out when the Foundry's night watch asks it to (see
+[Patrols](#patrols)). They and the smallest gaps sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.
 
 ## Combat consumables
 
@@ -124,19 +152,19 @@ when bleeding or at half health or less, and the pink injector at 65% or less. A
 
 | Row (twin) | Twin KO (%) | Doser KO (%) | Twin clear (%) | Doser clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, handmade, careful (61 vs 3) | 8.3 | 0.6 | 46.8 | 63.0 |
-| Foundry, SMG, careful (62 vs 8) | 21.0 | 4.5 | 35.2 | 62.4 |
-| Foundry, SMG, pushing (63 vs 18) | 39.7 | 11.9 | 45.8 | 80.1 |
+| Sump, handmade, careful (61 vs 3) | 9.1 | 0.6 | 47.4 | 64.0 |
+| Foundry, SMG, careful (62 vs 8) | 21.1 | 4.5 | 35.0 | 62.0 |
+| Foundry, SMG, pushing (63 vs 18) | 39.1 | 12.6 | 46.9 | 79.0 |
 
 The band goal (a full kit keeps 15% to 95% of the twin's knockouts) is for the two Foundry rows, where the price of a
 dose is worth paying. It was 40% to 95% until the healing shots were made to match their prices; it was lowered rather
 than weakening the drugs, because a full kit costs about two Foundry nights' finds and should feel like it. The Sump row is a deliberate extreme, not a target: drugs cost far more than a Sump night pays,
 so nobody carries a full kit there, and the drugs are not tuned to it.
 
-The Foundry rows now keep 21% (careful) and 30% (pushing), inside the band. The healing shots were made to match their
+The Foundry rows now keep 21% (careful) and 32% (pushing), inside the band. The healing shots were made to match their
 game prices (see [What the healing shots are worth](consumables.md#what-the-healing-shots-are-worth)): before, the
 three of them healed about 19 health between them, less than four bandages, at 76 times a bandage's price. Now the
-full kit heals far more, and it costs about 760 credits, roughly two Foundry nights' finds (325 credits a night for
+full kit heals far more, and it costs about 760 credits, roughly two Foundry nights' finds (323 credits a night for
 the careful twin). Synaprest's heal to full is enough on its own to take the careful row to the band's edge: with only
 that change, and the other two shots as before, it keeps 39%. Keeping the old 40% floor would have taken the healing
 shots back down near their old strength, so the floor moved instead. Below 15% a full kit would make a Foundry night
@@ -177,20 +205,20 @@ which takes the knife to them; a knife-only kit is the third row. At 4000 runs p
 
 | Row | Area, kit, player | KO (%) | Clear (%) | Plated met a night | Rounds spent on them | Credits found |
 |---|---|---:|---:|---:|---:|---:|
-| `65` | Sump, SMG, shoots them | 2.5 | 59.5 | 1.61 | 6.28 | 97 |
-| `66` | Sump, SMG, knife on them | 1.1 | 84.0 | 1.43 | 0 | 126 |
-| `67` | Sump, knife only | 16.5 | 20.3 | 0.74 | 0 | 20 |
-| `68` | Foundry, SMG, shoots them | 9.5 | 15.9 | 1.88 | 10.69 | 140 |
-| `69` | Foundry, SMG, knife on them | 9.5 | 40.0 | 1.86 | 0 | 306 |
-| `70` | Foundry, knife only | 20.5 | 7.9 | 0.94 | 0 | 21 |
+| `65` | Sump, SMG, shoots them | 2.0 | 59.2 | 1.63 | 6.38 | 96 |
+| `66` | Sump, SMG, knife on them | 1.4 | 84.0 | 1.43 | 0 | 125 |
+| `67` | Sump, knife only | 16.5 | 20.7 | 0.75 | 0 | 20 |
+| `68` | Foundry, SMG, shoots them | 9.1 | 14.6 | 1.92 | 10.93 | 131 |
+| `69` | Foundry, SMG, knife on them | 10.1 | 39.6 | 1.85 | 0 | 297 |
+| `70` | Foundry, knife only | 19.4 | 8.1 | 0.93 | 0 | 21 |
 
 Shooting them costs about 4 rounds a turtle and 6 a scraper, against the kit's 16: the shooter goes home dry, and
 clears 24 to 25 points less than the same kit with the blade out. With the blade on them, the SMG player clears 84% of
-these Sump nights and 40% of these Foundry nights, close to or above the area's ordinary nights (91% and 35%, rows `4`
-and `8`), and knocks out less than on ordinary nights (1.1% against 1.6%, 9.5% against 21.0%): a plated enemy costs
-time, not health. The Foundry's knife-on-them row knocks out as often as its shooter twin although it goes deeper. A
+these Sump nights and 40% of these Foundry nights, close to or above the area's ordinary nights (90% and 35%, rows `4`
+and `8`), and knocks out less than on ordinary nights (1.4% against 2.1%, 10.1% against 21.1%): a plated enemy costs
+time, not health. The Foundry's knife-on-them row knocks out about as often as its shooter twin although it goes deeper. A
 knife-only kit still clears far less than a gun kit, because the boss and the events' fights are as usual; its
-knockouts on these nights are about those of its ordinary ones (16.5% against 16.4% in the Sump, 20.5% against 23.3%
+knockouts on these nights are about those of its ordinary ones (16.5% against 15.5% in the Sump, 19.4% against 22.8%
 in the Foundry, rows `10` and `43`).
 
 Per hit, an SMG shot (2d6 +3) does about 2.6 to the turtle and the frame and 2.0 to the scraper, and a handmade
@@ -275,12 +303,12 @@ large backpack, 94). At 4000 runs per row:
 
 | Row | Load | Cleared | KO | Extracted | Twin | Twin cleared / KO / extracted |
 |---|---:|---:|---:|---:|---|---|
-| Sump, light, careful (74) | −1 | 47.5% | 8.5% | 91.6% | 3 | 46.8 / 8.3 / 91.7 |
-| Foundry, light, careful (75) | −1 | 4.2% | 30.6% | 69.5% | 42 | 4.2 / 31.9 / 68.2 |
-| Foundry, light, greedy (76) | −1 | 6.2% | 52.4% | 47.6% | 44 | 6.9 / 55.8 / 44.3 |
-| Foundry, heavy, careful (77) | +1 | 39.5% | 19.4% | 80.7% | 9 | 39.8 / 18.0 / 82.0 |
-| Foundry, heavy, greedy (78) | +1 | 55.1% | 35.2% | 64.8% | 19 | 55.0 / 33.3 / 66.8 |
-| Foundry, laden, greedy (79) | +2 | 56.0% | 36.9% | 63.1% | 19 | 55.0 / 33.3 / 66.8 |
+| Sump, light, careful (74) | −1 | 48.5% | 7.9% | 92.1% | 3 | 47.4 / 9.1 / 90.9 |
+| Foundry, light, careful (75) | −1 | 4.3% | 29.8% | 70.2% | 42 | 4.4 / 32.8 / 67.2 |
+| Foundry, light, greedy (76) | −1 | 6.2% | 52.9% | 47.1% | 44 | 6.4 / 57.1 / 42.9 |
+| Foundry, heavy, careful (77) | +1 | 39.4% | 20.4% | 79.6% | 9 | 39.8 / 17.9 / 82.1 |
+| Foundry, heavy, greedy (78) | +1 | 55.5% | 34.6% | 65.4% | 19 | 55.4 / 33.7 / 66.3 |
+| Foundry, laden, greedy (79) | +2 | 55.3% | 37.1% | 62.9% | 19 | 55.4 / 33.7 / 66.3 |
 
 | Commissary row | Load | Cleared | KO | Extracted | Spotted | Fought | Security / run | Lower / run | Twin spotted / fought / security / lower |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -288,15 +316,15 @@ large backpack, 94). At 4000 runs per row:
 | smg-large, greedy (81) | +1 | 99.0% | 0.7% | 99.3% | 0.52 | 0.52 | -0.78 | -1.82 | 72: 0.45 / 0.45 / -0.68 / -1.58 |
 
 - **Per step:** where getting away is often tried (the Foundry with a weak gun, or pushing), a step moves knockouts
-  by about 1 to 3 pp (Foundry handmade pushing 55.8% → 52.4% one step lighter; Foundry shotgun pushing 33.3% →
-  35.2% one step heavier, 36.9% two); in the Sump careful, by under half a point. Clears barely move (under 2 pp),
+  by about 1 to 4 pp (Foundry handmade pushing 57.1% → 52.9% one step lighter; Foundry shotgun pushing 33.7% →
+  34.6% one step heavier, 37.1% two); in the Sump careful, by about a point. Clears barely move (under 2 pp),
   since a clear is won by fighting, not by running. Two 4000-run rows differ by about 2 pp from noise alone, so single
-  rows (the Foundry shotgun careful +1.4 for one step, the handmade careful −1.3) read as direction, not size.
-- **Light helps a weak gun most:** the handmade kit in the Foundry goes from 55.8% to 52.4% knocked out pushing with a
-  satchel (31.9% to 30.6% careful). The sim does not model what fits in a small bag: the light kit carries the
+  rows (the Foundry shotgun careful +2.5 for one step, the handmade careful −3.0) read as direction, not size.
+- **Light helps a weak gun most:** the handmade kit in the Foundry goes from 57.1% to 52.9% knocked out pushing with a
+  satchel (32.8% to 29.8% careful). The sim does not model what fits in a small bag: the light kit carries the
   handmade kit's ammo and bandages, so in the game a satchel also means fewer finds carried home.
-- **Heavy is a cost, not a wall:** the heaviest kit, two steps, pushing the Foundry, is knocked out 36.9% of the time
-  against 33.3% with a medium backpack, and clears as often (56.0% against 55.0%). Smoke, bribes and talk ignore the
+- **Heavy is a cost, not a wall:** the heaviest kit, two steps, pushing the Foundry, is knocked out 37.1% of the time
+  against 33.7% with a medium backpack, and clears as often (55.3% against 55.4%). Smoke, bribes and talk ignore the
   load, so a heavy kit always keeps a way out.
 - **The Commissary:** with a large backpack the job is seen more (spotted 0.25 → 0.32 careful, 0.45 → 0.52 pushing),
   since the guard's hide and the bolt carry the load, and so costs a little more reputation (security and lower level

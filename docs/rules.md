@@ -15,7 +15,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   shotgun 17, a combat knife 5; a satchel 18, the medium backpack 54, the large 72, a modular one with its pouches).
   Under 40 cells running, sneaking, hiding and heading home are 1 easier (5%); 80 to 99 they are 1 harder, 100 or more
   2 harder; a gun and a blade with a medium backpack costs nothing. It counts on fleeing a fight, sneaking past in a
-  standoff, the patrol's and the Commissary guard's hides, the Commissary bolt and heading home; never on a bribe,
+  standoff, the patrol's and the Commissary guard's hides, talking past the Foundry's night watch, the Commissary bolt
+  and heading home; never on a bribe,
   smokes, talking someone down or bait, and not on smoke, which covers any load. The HUD says when your load is light
   or heavy, and the buttons' odds include it.
 - **Heading home:** A d20 check against DC 4 (plus half the alarm while the boss stands, plus 1 with six or more finds
@@ -30,7 +31,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   (Expedition Framework's `lose_items` covers it), so dropping gear before a fight does not keep it safe.
 - **Boss identity:** No line at the start of a night names the boss. Before setting out, the boss is known only from a
   rumor (the area's map card or a customer who passes it on; see [Customer rumors](rumours.md)). During a run, sparing
-  someone or hearing out a friendly stranger right before the final room can also name who is waiting.
+  someone, hearing out a friendly stranger or buying the Sump's pump crew a smoke right before the final room can also
+  name who is waiting.
 - **Boss jackpot:** 200 credits in the Sump, 600 in the Annex, and 1000 in the Foundry, rolled between 50% and 100% of
   that figure, with three finds. Past a side passage it rolls between 75% and 150% of the figure, with four finds.
 
@@ -145,6 +147,33 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Wary:** robbed earlier in the run (when he doesn't refuse to trade outright, half the time) or at black market
   standing -50 or below, he sells at full price, pays 60%, and his purse is halved.
 - **Leaving:** after the first time you close the counter, he packs up 30% of the time.
+
+## Patrols
+
+Each area has its own patrol among its room events. Only the Annex's is hostile by default.
+
+- **Annex Nine (`patrol`):** a hired patrol. Smoke slips you past (alarm -4); hiding is a DC 8 check (12 when security
+  is hunting you, 5 when it looks away, plus or minus your load) that lowers the alarm by 4 and, one time in five,
+  leaves a straggler you can drop from behind. A failed hide is a fight with one of the area's regular fights. Keep
+  moving costs nothing.
+- **The Sump (`patrol_sump`):** the night pump crew, city workers doing the gates. Let them by and they pass with a
+  word or a grumble. Hand over a pack of smokes and they tell you what waits in the next room (as a friendly stranger
+  does), or who holds the last one when the next room is the boss's. Shaking them down (DC 10) is the only thing that
+  turns them: it counts as robbing someone for the lower level and the ledger's greed, raises the alarm by 2, and pays
+  2d(tip) credits (2 to 50), or on a failed roll the shouting brings one of the area's regular fights.
+- **The Foundry (`patrol_foundry`):** the works' night watch has seen you and asks you to leave.
+  - **Walk out:** the night ends at once with what you carry: the same `extracted` outcome as heading home, but with
+    no home check, since the watch sees you to the gate. As with heading home, the night counts as a clear (for
+    `game.clears` and the Foundry's upper-level standing) only if the boss was already dealt with, and it is not
+    offered past a side passage until the boss room is dealt with or the trappers are paid.
+  - **Talk your way past:** DC 10 plus or minus your load (7 at security 50 or more). Pass and you stay; fail and the
+    alarm rises by 1 and the watchman will not hear it again from you, leaving the other choices.
+  - **Pay him off:** the area's tip, 80 credits, when you carry that much: no roll, and it counts as a bribe (black
+    market standing, the ledger's debts).
+  - **Stand your ground:** the alarm rises by 2 and a foundryman fights you.
+  - **Smoke:** slips you off as from the Annex patrol (alarm -4).
+- **When security hunts you** (standing -50 or less), the Sump and the Foundry get the Annex's hunting patrol in place
+  of the crew or the watch: the same smoke, the DC 12 hide, and keep moving.
 
 ## Gunsmith Expansion
 

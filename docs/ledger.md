@@ -12,9 +12,9 @@ roll, DC, loot count, or alarm value ever reads them. (For how this keeps simula
 | Count | Goes up when you |
 |---|---|
 | Mercy (`run.ledger_mercy`) | spare someone who surrendered, give the stranger something or share food with them, feed animals in a standoff, hand back what someone came to claim, or leave someone you knocked out where they fell |
-| Greed (`run.ledger_greed`) | finish someone who surrendered, take the gear of or finish someone you knocked out, rob the stranger or the peddler, pay for a slot pull (the free ticket doesn't count), or search on with six or more finds already in the bag |
+| Greed (`run.ledger_greed`) | finish someone who surrendered, take the gear of or finish someone you knocked out, rob the stranger or the peddler, shake down the Sump's pump crew, pay for a slot pull (the free ticket doesn't count), or search on with six or more finds already in the bag |
 | Noise (`run.ledger_noise`) | raise the alarm, by every point raised. It never goes down, even when the alarm does |
-| Debts (`run.ledger_debts`) | pay a bribe or offer smokes in a standoff, or have someone come for what you took. Handing it back settles one |
+| Debts (`run.ledger_debts`) | pay a bribe or offer smokes in a standoff, pay off the Foundry's night watch, or have someone come for what you took. Handing it back settles one |
 
 ## Where the ledger is read back
 

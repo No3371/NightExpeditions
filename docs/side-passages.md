@@ -126,7 +126,7 @@ fight's retreat the room is entered again as for any boss.
 ## What carries over
 
 - **Map-card rooms** keep their depth and turn up on the new floors when you reach it.
-- **Tips** from someone spared or a friendly stranger read the new route: a room tip lands on the next floor of the
+- **Tips** from someone spared, a friendly stranger or the Sump's pump crew read the new route: a room tip lands on the next floor of the
   passage, and the boss tip comes only on its true last floor and names whoever is actually waiting. A boss tip heard
   before taking the passage named the night's boss and may go stale.
 - **Carried-over rooms:** a blown door's crowd, the peddler's quiet stretch, a late arrival and free searches land on

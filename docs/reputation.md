@@ -11,8 +11,8 @@ reputation with them — the same reputation the game's own events, trades, and 
 | What you did that night | Faction | Amount |
 |---|---|---|
 | Spared, fed, or helped someone (the [Ledger](ledger.md)'s mercy) | Lower level | +0.25 each |
-| Robbed a stranger, finished off people who gave up, or robbed or finished someone you knocked out | Lower level | -0.25 each |
-| Paid a bribe or handed over smokes in a standoff | Black market | +0.25 each |
+| Robbed a stranger or shook down the Sump's pump crew, finished off people who gave up, or robbed or finished someone you knocked out | Lower level | -0.25 each |
+| Paid a bribe or handed over smokes in a standoff, or paid off the Foundry's night watch | Black market | +0.25 each |
 | Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
 | Clear the Annex (beat the boss, or search the empty room when the boss is away) | Security | +0.5 |
 | A loud night in the Annex (noise 12 or more; see [Ledger](ledger.md)) | Security | -0.75 |
@@ -59,8 +59,11 @@ The city's standing colors four scenes, each only past 50 either way:
 - **The peddler:** At black market 50 or more, greets you as a regular (dialogue only; it does not set the friendly
   quiet-room tip); at -50 or less, keeps the cart half shut and is wary (halving the cart's budget). Neither ever refuses
   to trade; a robbery that night still wins over both.
-- **A patrol:** At security -50 or less, is calling your name and the hide check is DC 12; at 50 or more they look away
-  and it is DC 5; otherwise it stays DC 8. Your [load](rules.md#setting-out-and-coming-home) moves each by -1 to +2.
+- **A patrol:** In Annex Nine, at security -50 or less, is calling your name and the hide check is DC 12; at 50 or more
+  they look away and it is DC 5; otherwise it stays DC 8. Your [load](rules.md#setting-out-and-coming-home) moves each
+  by -1 to +2. In the Sump and the Foundry, security at -50 or less sends that hunting patrol (DC 12) in place of the
+  pump crew or the night watch; at 50 or more the Foundry's watch is easier to talk round (DC 7 instead of 10). See
+  [Patrols](rules.md#patrols).
 - **Rogue enforcers:** In a standoff against rogue enforcers only, at security 50 or more, you can talk them down — a
   d20 check against DC 7 that sends them off like a bribe, without paying, or starts the fight.
 - **A stranger:** At lower level 50 or more, knows you and doesn't beg: you can hear them out for what is in the next

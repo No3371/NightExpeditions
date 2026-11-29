@@ -211,7 +211,7 @@
           "title": "ne_forecast_{run.$pick}_title",
           "description": "ne_forecast_{run.$pick}_desc",
           "effect": "ne_forecast_{run.$pick}_help",
-          "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger"]
+          "good": ["locker", "sunken", "peddler", "slots", "cooler", "stranger", "patrol_sump"]
         },
         // Last: intel_max drops it before any other card, and it rolls after them, so they draw the dice they drew
         // without it. kit.json puts the keypad pool's locker on the way. The code is this area's own (events.json). A
@@ -367,7 +367,7 @@
       "pools": {
         "fights": ["rats", "scav", "knifer", "rats_scav", "snapper"],
         "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
-        "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"],
+        "events": ["stranger", "locker", "patrol_sump", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"],
         "word_security": [], "word_black": ["peddler"], "word_lower": ["stranger"], "keypad": ["locker"],
         "set_pieces": ["sump_plain", "sump_ledge", "sump_flood", "sump_warren"],
         // Who can wait at the end of a side passage in place of the night's boss (the side_passage action, kit.json):
@@ -415,7 +415,7 @@
       "pools": {
         "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder", "slag_scraper"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],
-        "events": ["stranger", "locker", "patrol", "dark", "barricade", "cooler", "peddler", "vent"],
+        "events": ["stranger", "locker", "patrol_foundry", "dark", "barricade", "cooler", "peddler", "vent"],
         "word_security": [], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"],
         // Side-passage bosses, as in ne_sump; empty means the night's boss.
         "branch_trappers": ["ne_enemy_scrap_boss"], "branch_elites": ["ne_enemy_heavy_slag_bot"]
