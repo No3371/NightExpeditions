@@ -432,6 +432,9 @@
           // A person put down by a soft hit (hit.soft, carried by land_hit's damage) is out cold, not dead: no kill and no
           // drop yet; combat_end asks what to do with them. Bosses and Kade go down the usual way. run.kills_human counts the
           // people actually killed, for the security settle in run_end; Kade always gets up again, so he never counts.
+          // A boss knocked out cold gets the protection-racket line, written for NE's area bosses. Another pack's boss
+          // tagged own_down_soft says its own <id>_down_soft instead (docs/extending.md), since the racket line would be
+          // wrong about anyone who isn't running one. No NE enemy carries the tag.
           { "cond": [
             { "when": "hit.soft && self.#human && !self.#boss && !self.#rival", "do": [
               { "say": { "text": "ne_down_soft", "variants": 3, "args": ["self.name"], "tone": "good" } },
@@ -441,6 +444,7 @@
               { "add": { "var": "run.kills", "value": 1 } },
               { "add": { "var": "run.kills_human", "value": "self.#human && !self.#rival" } },
               { "say": { "cases": [
+                { "when": "hit.soft && self.#human && self.#boss && self.#own_down_soft", "text": "{self}_down_soft", "args": ["self.name"], "tone": "good" },
                 { "when": "hit.soft && self.#human && self.#boss", "text": "ne_down_soft_boss", "args": ["self.name"], "tone": "good" },
                 { "text": "{self}_down", "variants": 2, "tone": "good" }
               ] } },

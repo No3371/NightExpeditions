@@ -360,10 +360,25 @@ what to pack:
   and reload buttons in your kit.
 - **A fight nobody runs from:** set `run.no_escape` to 1 and the fighting kit's `flee` and `smoke_run` are not offered;
   set it back to 0 after the fight. Night Expeditions never sets it.
+- **Ending the night:** three shared effects are what Night Expeditions' own nights do at the end, and the `night`
+  kit calls them too, so calling them keeps your area in step when Night Expeditions retunes them:
+  - `{ "night_expeditions:knocked_out_cue": {} }` from your kit's `knocked_out`: the thud and the knocked-out sound.
+    It says nothing; say your own line first (Night Expeditions says `ne_knocked_out`).
+  - `{ "night_expeditions:knockout_cost": {} }` in your `run_end` when `run.outcome_knocked_out`: a major wound and a
+    tenth of the kit lost per cell carried, up to 90%, with the night-log line `ne_night_kit_lost` naming what went. It
+    does not take the found items (call `lose_found` yourself) or write a knocked-out line: Night Expeditions writes
+    `ne_night_knocked_out` first and then calls this, so the log reads knocked out, then what was lost. Leave it out
+    for a lighter knock-out.
+  - `{ "night_expeditions:night_end_wound": {} }` in your `run_end` on any other ending: a minor wound when the player
+    is bleeding or at half health or less, unless `game.roll_luck` holds.
 - **Shared effects** usable by full name: `night_expeditions:find_credits` (`amount`, and `deeper: 0` for an exact
-  figure), `night_expeditions:fight_now`, `night_expeditions:alarm`, `night_expeditions:hurt` and
-  `night_expeditions:start_bleeding`. Night Expeditions' values read as `val.night_expeditions.NAME` (`search_mod`,
+  figure), `night_expeditions:fight_now`, `night_expeditions:alarm`, `night_expeditions:hurt`,
+  `night_expeditions:start_bleeding` and `night_expeditions:win_cue` (the success sound Night Expeditions plays when a
+  check or a fight goes your way). Night Expeditions' values read as `val.night_expeditions.NAME` (`search_mod`,
   `flee_dc`, …).
+- **Sounds and lines:** Night Expeditions' sounds play by full name (`{ "audio": "night_expeditions:search_drawer" }`):
+  `search_drawer` and `search_metal` (a search), `knocked_out`, `success` and the others in its `Sounds` folder. Its
+  text keys work the same way (`night_expeditions:ne_night_kit_lost`).
 - **Bosses and rewards:** a fight the fighting kit treats as a boss fight (`run.boss_fight` at 1) pays `night_area`'s
   jackpot through `{area}_jackpot` and `run.jackpot`. An area of your own leaves `run.boss_fight` at 0 and pays its
   winner in the `fight`'s `won` effects.
@@ -374,6 +389,11 @@ what to pack:
 - **Text:** with Expedition Framework 1.2.0 or later, your enemy's keys live in your own `Localization`: its name,
   `<id>_down_0` and `<id>_down_1` (Night Expeditions' line when it falls), `<id>_look`, and its attacks' `hit` and
   `miss` written `my_mod:key`. Older frameworks look these up in Night Expeditions and show the key.
+- **A boss knocked out cold:** when a fist, gun butt or stun weapon drops a `#human` `#boss`, the fighting kit says
+  `ne_down_soft_boss` ("Whatever protection racket they ran down here…"), which is written for Night Expeditions' area
+  bosses. Give your boss the tag `own_down_soft` and it says its own `<id>_down_soft` instead (with its name as `{0}`),
+  from your `Localization` (Expedition Framework 1.2.0, as above). The rest is unchanged: the boss still counts as down and drops, and `hit.soft` still reads
+  1 in its `defeated`.
 - **Framework lines and packing:** `night_base`'s `texts` and `packing` name Night Expeditions' keys in full
   (`night_expeditions:ne_roll`), so your area shows Night Expeditions' lines without copying them. `extends` merges
   top-level fields only: a `texts` or `packing` of your own replaces `night_base`'s whole, and its keys are looked up in

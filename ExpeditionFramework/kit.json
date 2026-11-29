@@ -23,6 +23,28 @@
           ]
         } } ]
       } }
+    ],
+    // The three below are what a Night Expeditions night does when it ends, kept here so the night kit and another
+    // pack's area (docs/extending.md) share one copy: a pack that copied the numbers would drift from NE's when NE
+    // retunes them.
+    // The sound of going down, without the line: each area says its own. The night kit's knocked_out calls it.
+    "knocked_out_cue": [
+      { "sound": "debris_impact" },
+      { "sound": { "sounds": [ { "audio": "night_expeditions:knocked_out" } ], "channel": "knocked_out", "volume": 0.45 } }
+    ],
+    // What a knock-out costs on top of the found items: a major wound and a tenth of the kit per cell carried, up to 90%,
+    // with the night-log line naming what went. lose_found and the night's own knocked-out line stay with the caller,
+    // which writes its line before calling this so the log reads "knocked out" then "lost". The night kit's run_end
+    // calls it.
+    "knockout_cost": [
+      { "wound": "major" },
+      { "lose_items": { "per_cell": 10, "max": 90, "night_log": { "text": "ne_night_kit_lost", "args": ["run.$lost"] }, "color": "9c3738" } }
+    ],
+    // Any other ending: a minor wound when bleeding or at half health or less, unless the player's luck holds
+    // (game.roll_luck rolls once each time it is read). The night kit's run_end calls it when the night did not end in a
+    // knock-out.
+    "night_end_wound": [
+      { "if": { "when": "(player.bleeding || player.hp * 2 <= player.max_hp) && !game.roll_luck", "then": [ { "wound": "minor" } ] } }
     ]
   },
 
@@ -306,8 +328,7 @@
 
         "knocked_out": [
           { "say": { "text": "ne_knocked_out", "tone": "bad" } },
-          { "sound": "debris_impact" },
-          { "sound": { "sounds": [ { "audio": "night_expeditions:knocked_out" } ], "channel": "knocked_out", "volume": 0.45 } },
+          { "knocked_out_cue": {} },
           { "rival_beat_you": {} }
         ],
 
@@ -315,13 +336,10 @@
           { "cond": [
             { "when": "run.outcome_knocked_out", "do": [
               { "lose_found": {} },
-              { "wound": "major" },
               { "night_log": { "text": "ne_night_knocked_out", "args": [ { "text": "{area}_title" } ], "color": "9c3738" } },
-              { "lose_items": { "per_cell": 10, "max": 90, "night_log": { "text": "ne_night_kit_lost", "args": ["run.$lost"] }, "color": "9c3738" } }
+              { "knockout_cost": {} }
             ] },
-            { "do": [
-              { "if": { "when": "(player.bleeding || player.hp * 2 <= player.max_hp) && !game.roll_luck", "then": [ { "wound": "minor" } ] } }
-            ] }
+            { "do": [ { "night_end_wound": {} } ] }
           ] },
           { "ledger_log": {} },
           // The night's ledger adds into the carried totals on every ending. A knocked-out night counts too: the sparing,
