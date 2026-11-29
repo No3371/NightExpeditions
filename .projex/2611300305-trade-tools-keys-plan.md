@@ -6,6 +6,7 @@
 > **Source:** Orchestrator, T1 of 2611291852-trades-after-dark-imagine.md ("Trade tools are keys"). Also owns the trade sim kits and their base rows (orchestrator's sim split: T2 owns the `game.start.X` twin rows, T3 the Deal bot rule and its rows).
 > **Related Projex:** 2611291852-trades-after-dark-imagine.md (T1, Measuring a trade) | T2 trade-eye and T3 Deal NE plans (authored in parallel; execute after this one, serialized: same files) | EF `game.start.ID` plan (T1 needs none of it) | 2611300231-patrol-areas-patch.md (landed on `master` as bf11eac; this plan's anchors are read on `master` a9d2ca3, after it) | 2611290350-melee-purpose-proposal.md (M8 "blades as tools", the pattern applied here)
 > **Worktree:** Yes
+> **Reviewed:** 2026-11-30 — 2611300320-trade-tools-keys-review.md — Verdict: Revise
 
 ---
 
