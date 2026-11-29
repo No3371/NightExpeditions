@@ -11,9 +11,9 @@
 
 ## Summary
 
-The player starts each night with **1 Nerve**. *Steady yourself* spends it, ahead of time and at no cost in time: the next of 21 get-away, entry and search checks rolls two dice and keeps the better. Steadying is a **status on the player**, shown in the status row ("STEELED: next risky roll"); it waits until such a check is rolled, then it is gone. A pack of smokes, smoked in a quiet room, gives +1 Nerve once a night, so the most is 2. Nothing happens after the die: the resource is committed before the roll.
+The player starts each night with **1 Nerve**. *Steel yourself* spends it, ahead of time and at no cost in time: the next of 21 get-away, entry and search checks rolls two dice and keeps the better. Steadying is a **status on the player**, shown in the status row ("STEELED: next risky roll"); it waits until such a check is rolled, then it is gone. A pack of smokes, smoked in a quiet room, gives +1 Nerve once a night, so the most is 2. Nothing happens after the die: the resource is committed before the roll.
 
-Once the status is on, the button of each eligible check shows the steadied odds ("64% odds, two dice, keep the better"), and the log shows both dice and the one kept. Before the point is spent no button shows a what-if: the *Steady yourself* button states the rule and a rule of thumb (30% becomes 51%, 50% becomes 75%, 80% becomes 96%). With the margin tiers of the sibling plan the same edge raises the clean chance and lowers the bad one.
+NE shows dice, not percentages (EF `"odds": "dice"`, turned on by this plan's Step 0b together with the luck line). A button reads "11+ on d20"; once the status is on, each eligible check reads "11+ on either of 2d20", and the log shows both dice and the one kept. Before the point is spent no button shows a what-if: the *Steel yourself* button states the rule in dice terms. With the margin tiers of the sibling plan the same edge raises the clean chance and lowers the bad one.
 
 EF needs nothing beyond 2611291759-check-tiers-advantage-plan.md: `adv` reads a run variable, the pack clears it in the action's `after`.
 
@@ -28,7 +28,7 @@ The named sim players never steady or smoke, so **every existing row keeps its d
 |---|---|---|
 | A second "steadied" button beside each eligible button | Rejected | Up to 21 more buttons across a night, several per event; the actions window already scrolls |
 | A status with a turn or room length | Rejected | Turns count only in fights and a room length would expire unused: the player would pay for nothing. The edge should wait for the roll it was bought for |
-| **One *Steady yourself* action that gives the player the status `steadied` (no length); the next eligible check reads it (`adv`) and its `after` clears it** | **Chosen** | One button, gone while the status is on; the status row names it and says what it is for; pack data only |
+| **One *Steel yourself* action that gives the player the status `steadied` (no length); the next eligible check reads it (`adv`) and its `after` clears it** | **Chosen** | One button, gone while the status is on; the status row names it and says what it is for; pack data only |
 
 **Cost in time: none (user).** `"turn": false`: in a fight the enemies do not act, and outside one `after_action` does not fire (no bleeding tick), as with the kit's other free actions (bandage, pills). Nerve is the whole price.
 
@@ -36,9 +36,9 @@ The named sim players never steady or smoke, so **every existing row keeps its d
 
 **A status, not a run variable (user: the edge is something the player has, not something hidden in 21 buttons).** NE shows every player state the same way: a `statuses` entry whose `stats` set a flag (`shaky`, `steady`, `cover`), and a HUD part with `"when": "player.<flag>"` in the status row. `steadied` follows that pattern exactly, so it sits beside SHAKY and IN COVER, `has_status` works for add-ons, and the default HUD of an add-on area lists it by name with no extra work. A run variable plus a HUD part would look the same on NE's own HUD but be invisible to anything that asks what the player has. No length (`turns` / `rooms` left out = no limit): it ends only when a listed check spends it.
 
-**Names (collision found).** NE already has a status `steady` ("STEADY +2 shots", two rooms, given by an event in `events.json`; stat `player.steady`, text `ne_status_steady`). So the new status id is `steadied`, its text key `ne_status_steadied`, and its English name must not be STEADY: two different STEADY lines in one status row would be a bug to the player. Default: **STEELED**, with the action label kept as *Steady yourself* in ja / zh (their words already differ from the old status: 冷静 / 沉稳 against 集中 / 定神) and changed to ***Steel yourself*** in English so button and status match. See Decisions.
+**Names (collision found; resolved by the user).** NE already has a status `steady` ("STEADY +2 shots", two rooms, given by an event in `events.json`; stat `player.steady`, text `ne_status_steady`). So the new status id is `steadied`, its text key `ne_status_steadied`, and in English the status reads **STEELED** and the button ***Steel yourself*** (user confirmed). ja / zh stay as drafted: their words already differ from the old status (冷静 / 沉稳 against 集中 / 定神). Internal ids keep the working name: action `steady`, value `val.steady`, effect `unsteady`, bots `steadier`.
 
-**Where the player learns the rule.** EF statuses have no info or hover text (fields: `name`, `turns`, `rooms`, `stats`, `intent`, `interactions`, `on`, `extends`), and none is added for this (settled: no EF addition; framework growth follows content that cannot do without it). So the status name itself says what it waits for ("next risky roll"), and the button's two info lines carry the rest: what spends it, and the rule of thumb. The rule of thumb is exact for any odds a button shows: steadied = 1 − (1 − p)², on the displayed percent (30% → 51%, 50% → 75%, 80% → 96%).
+**Where the player learns the rule.** EF statuses have no info or hover text (fields: `name`, `turns`, `rooms`, `stats`, `intent`, `interactions`, `on`, `extends`), and none is added for this (settled: no EF addition; framework growth follows content that cannot do without it). So the status name itself says what it waits for ("next risky roll"), and the button's two info lines carry the rest: what spends it, and what it does, in dice terms ("two dice, either one reaching the number is enough"). The percent rule of thumb (30% becomes 51%…) is dropped: NE no longer shows percentages, and the second line now says in advance exactly what the steadied buttons will read ("on either of 2d20"), so it is the rule, not a duplicate.
 
 **The dice log (checked against 2611291759-check-tiers-advantage-plan.md, no change needed there).** Its C5 and Step 2 item 3 already give an `adv` roll its own note, `ef_roll_vs_adv`: `[d20 15|7 keeps 15+2=17 vs 12]`: both dice, the kept one named, then the usual sum. NE's `ne_roll_vs` override is untouched; the new key falls back to the framework's text until NE overrides it.
 
@@ -78,11 +78,12 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 - [ ] C3: The 21 checks carry `"adv": "val.steady"` and their action's `after` runs `unsteady`; the other 20 carry neither. The status survives any other action, room and fight until one of the 21 is rolled.
 - [ ] C4: `calm` (night kit, room scene): one `#smokes`, +1 Nerve, once a night.
 - [ ] C5: Text in en, ja, zh (9 keys), same line numbers, lint parity clean.
-- [ ] C6: Every pre-existing row: table line and digest byte-identical to the reference (`matched.py` with refs); gate = reference gate G0.
+- [ ] C6: Every pre-existing row: table line byte-identical to the Step 0 reference, digest byte-identical to the Step 0b reference (`matched.py` with refs); gate = reference gate G0.
 - [ ] C7: Bots `steadier` / `steadier_p`, 6 appended rows on twin seeds; `steady` and `calm` offered; tally `steadies`, `steadied_used`, `calms` non-zero in those rows and 0 elsewhere.
 - [ ] C8: `docs/balance.md` § Nerve (twin table, `--checks` excerpt, band verdict); `matched.py` prints the steadier Annex/Foundry gaps as information.
-- [ ] C9: ButcherHunt (`run . --with ../NightExpeditions --digest`) identical to base.
+- [ ] C9: ButcherHunt (`run . --with ../NightExpeditions --digest`): table lines identical to base; digests identical to its Step 0b reference.
 - [ ] C10: Docs: rules.md, testing.md, extending.md, README.
+- [ ] C11: `night_base` has `"odds": "dice"` and `"luck": { …, "show": true }`; no NE text shows a percent for a `die` check; ButcherHunt's area inherits both through `extends`.
 
 ### Out of Scope
 
@@ -153,7 +154,7 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 
 ### Overview
 
-Step 0 binds and takes the reference. Step 1 adds Nerve, `steady`, `calm`. Step 2 puts the edge on the 21 checks. Step 3 adds text. Step 4 adds sim players, rows and the identity guards. Step 5 proves identity and measures. Step 6 documents. One commit per step.
+Step 0 binds and takes the reference. Step 0b turns on the dice display and the luck line and re-takes the digest reference. Step 1 adds Nerve, `steady`, `calm`. Step 2 puts the edge on the 21 checks. Step 3 adds text. Step 4 adds sim players, rows and the identity guards. Step 5 proves identity and measures. Step 6 documents. One commit per step.
 
 ### Step 0: Bind and reference run
 
@@ -166,7 +167,29 @@ Step 0 binds and takes the reference. Step 1 adds Nerve, `steady`, `calm`. Step 
 **Verification:** V0.
 **If this fails:** Stop and report.
 
-### Step 1: Nerve, *Steady yourself*, *Have a smoke*
+### Step 0b: Dice on the buttons, luck in the log
+
+**Objective:** C11; the digest reference the later steps compare against.
+**Confidence:** High for identity, Medium for wording (judged in the game)
+**Depends on:** Step 0
+
+**Files:** `ExpeditionFramework/areas.json`, `Localization/{en,ja,zh}.csv`
+
+**Changes:**
+
+1. `night_base`: `"odds": "dice"`. Run as Step 0 → **table and digests byte-identical** to the base run, NE and ButcherHunt. This is the proof that the display is display only: labels and info lines are drawn without rolling and are not in the log.
+2. The three NE texts with a literal `{n}%` (`rg -n "\{[0-9]\}%" Localization/en.csv`: `ne_event_peddler_haggle`, `ne_status_haul`, `ne_event_peddler_counter_info`): only a label of a `die` check changes, to the `odds` arg (`… ({1} cr)  {0}` with `"args": ["odds", …]`); prices, haul and `chance` checks keep their percent. Lint's new warning (a `die` check's line naming `percent` in a dice area) must be 0.
+3. `night_base`: `"luck": { "value": "game.luck", "low": 5, "high": 16, "show": true }`. Run → **every non-digest line byte-identical** to base (same dice, same outcomes, same tallies); digests differ wherever luck fired (the sim pins luck at 50). Save this run's digests as the new `ref-digest.txt` (and ButcherHunt's as `ref-bh.txt`); Steps 1 to 5 compare digests against these and table lines against Step 0's.
+4. No NE override of the new framework texts: `ef_luck_good` / `ef_luck_bad` and the `ef_need*` lines read well as they are; `ne_roll_vs` stays. An override is one `texts` entry if the user wants NE's own voice.
+5. ButcherHunt: its area `extends` `night_expeditions:night_base` (`hunt.json:38`), so it gets both keys with no change of its own. Confirm no `{n}%` on a die check in its texts.
+
+Commit 1-2 and 3 separately, so the identical-digest proof and the re-reference are two commits.
+
+**Rationale:** The luck line changes the hashed log, so it cannot be byte-identical; splitting it from the display change keeps one exact proof (step 1) and one narrow, explained difference (step 3: digests only).
+**Verification:** V9.
+**If this fails:** Digests differ after change 1 → the display drew a die or wrote a line: an EF defect, stop and report. A table line differs after change 3 → luck changed a result: an EF defect, stop and report.
+
+### Step 1: Nerve, *Steel yourself*, *Have a smoke*
 
 **Objective:** C1, C2, C4.
 **Confidence:** High
@@ -178,7 +201,7 @@ Step 0 binds and takes the reference. Step 1 adds Nerve, `steady`, `calm`. Step 
 
 ```json
 // rules.json statuses
-// What Steady yourself gives. No length: it waits for the next roll that takes it (val.steady) and that action's after
+// What Steel yourself gives. No length: it waits for the next roll that takes it (val.steady) and that action's after
 // clears it. Shown like shaky and cover: the stat is the flag the HUD part and the checks read. Not "steady": that id is
 // the existing +2 shots status.
 "steadied": { "name": "ne_status_steadied", "stats": { "steadied": 1 } },
@@ -255,7 +278,7 @@ Do-Projex: Encouraged
 
 One comment above `flee` and one above the standoff's `bribe` give the table's rule (which checks take the edge, which do not, and that `aim` is the attacks' own preparation). Both actions with id `pry` get the keys.
 
-No button text changes: with the status on, EF's own odds line and "Two dice, keep the better" line show on these 21 buttons and nowhere else. Without the status the buttons are exactly as today: no what-if line (settled with the user).
+No button text changes: with the status on, EF's dice line reads "N+ on either of 2d20" on these 21 buttons and nowhere else. Without the status the buttons are exactly as today: no what-if line (settled with the user).
 
 **Rationale:** Per-check keys: the list is the design, and a check outside it can never spend the edge.
 **Verification:** V1, V2.
@@ -279,7 +302,7 @@ Do-Projex: Encouraged
 | `ne_status_steadied` | `STEELED: next risky roll` | `集中 次の危険な判定` | `定神 下次冒险判定` |
 | `ne_action_steady` | `Steel yourself` | `呼吸を整える` | `定一定神` |
 | `ne_action_steady_info` | `Costs 1 Nerve (you have {0}), takes no time. Lasts until your next risky roll: getting away, getting in or through, searching` | `胆力 1 消費（所持 {0}）、時間はかからない。次の危険な判定まで続く：逃走・侵入・突破・探索` | `消耗 1 点胆气（现有 {0}），不花时间。持续到下一次冒险判定：脱身、闯入、通过、搜索` |
-| `ne_action_steady_rule` | `That roll uses two dice and keeps the better: 30% becomes 51%, 50% becomes 75%, 80% becomes 96%` | `その判定はダイス2個で高い方を採用：30%→51%、50%→75%、80%→96%` | `该次判定掷两次取高：30%→51%，50%→75%，80%→96%` |
+| `ne_action_steady_rule` | `That roll is made with two dice: either one reaching the number is enough` | `その判定はダイス2個：どちらかが目標に届けば成功` | `该次判定掷两个骰子：任意一个达到目标即可` |
 | `ne_steady_ok` | `You breathe out slowly and let your hands go still.` | `ゆっくり息を吐き、手の震えを止めた。` | `你缓缓吐出一口气，让双手静下来。` |
 | `ne_action_calm` | `Have a smoke` | `一服する` | `抽一根` |
 | `ne_action_calm_info` | `{0}: +1 Nerve, once a night` | `{0}：胆力 +1（一晩に一度）` | `{0}：胆气 +1（每晚一次）` |
@@ -389,6 +412,7 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 | V6 | C9 | ButcherHunt run → `new-bh.txt`; `git diff --no-index --stat base-bh.txt new-bh.txt` | no differences | add-on rows moved |
 | V7 | C10 | `rg -n "Nerve" docs/rules.md docs/balance.md docs/testing.md docs/extending.md README.md` (NE root) | ≥ 1 hit each | missing docs |
 | V8 | C3 (edge waits and is spent) | in `new-run.txt` tally: per steadier row `steadied_used` ≤ `steadies`, and `steadies` − `steadied_used` < 1.0 | holds | an edge spent by nothing, or cleared without a roll |
+| V9 | C11, Step 0b | after change 1: `git diff --no-index --stat base-run.txt odds-run.txt` (and ButcherHunt); after change 3: the same on the two files with digest lines removed, then `matched.py … ref-table.txt` | first diff empty; second diff empty with digests removed and non-empty with them; `matched.py` exit 0, gate = G0 | display touching dice or log; luck line changing an outcome |
 | V9 | builds | `dotnet build -c Release -p:InstallDir="<scratch>\\"` (NE root; plain and `-p:SelfTests=true`) | both succeed | packaging break |
 
 ### Judgment Checks
@@ -425,6 +449,7 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 
 - **2026-11-29:** Two user decisions. (1) "Nerve should starts at 1": the pool starts at 1, not 3; a smoke still gives +1 once a night in a quiet room, so the most is 2. (2) Steadying is free: `"turn": false`, no enemy turn and no `after_action`; Nerve is the whole cost. Changed: Summary, § Form (cost in time; the trap paragraph is now the reason it is free), § Pool and smokes, C1, C2, Step 1 (`"nerve": 1`, `"turn": false`, comments), Step 3 (`ne_action_steady_info` wording in en / ja / zh), Step 4 (steadier rules: hold the one point for the way out, steady when hurt in any scene including fights; only a smoke's second point goes to an event), Step 5 (band 70% to 97%; "lower the pool" removed, 1 is fixed; levers are the eligible list, a refill-only smoke, and a second smoke as a user option), Step 6, Risks, Decisions. Unchanged: the 21 eligible checks, the identity strategy, the rows, the open item on showing steadied odds before spending (held).
 - **2026-11-29:** User chose the status form. Steadying gives the player a real status `steadied` (shown as `ne_status_steadied` in the status row) instead of a run variable; `val.steady` and `unsteady` read and clear the status; the button gains a second info line with a rule of thumb; the per-button what-if is resolved as rejected (no EF addition). Found while doing this: NE already has a status `steady` ("STEADY +2 shots"), so the new id is `steadied` and the English texts are STEELED / *Steel yourself* (Decisions). Text keys 8 → 9. Checked the EF tiers plan: its `ef_roll_vs_adv` note already shows both dice and the kept one, so that plan is not revised. Unchanged: pool of 1, free steadying, smoke once a night, the 21 checks, bot rules (they never read the flag), band, rows, identity strategy (named bots never steady, so the status is never given in an old row).
+- **2026-11-29:** Follows the EF plan's two display additions (user: "Can we always show dice rolls?", "luck should be shown in 'it happened' style log"). New Step 0b turns on `"odds": "dice"` (digests proven identical) and `luck.show` (table identical, digests re-referenced), C11, V9; C6 and C9 now name which reference each part is compared with. The button's second info line is restated in dice terms and the percent rule of thumb is dropped. Steadied buttons read "N+ on either of 2d20". The user also confirmed the English name *Steel yourself* / STEELED: the plan's prose now uses it throughout (ids unchanged), and the naming decision is marked resolved. Unchanged: everything else.
 
 ---
 
@@ -447,8 +472,8 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 
 - Resolved (user): steadying is free, in a fight and out of one (`"turn": false`). Nerve is the only price.
 - Smokes: once a night, quiet rooms only, may take the pool to 2.
-- Resolved (user): no "steadied: N%" what-if on the 21 buttons, and no EF addition for it. Rejected in favour of the status form: the rule lives on the status and on the *Steady yourself* button with a rule of thumb; once steadied the buttons show the real odds.
-- English name: the status reads STEELED and the button *Steel yourself*, because NE already shows "STEADY +2 shots" for another status. Alternatives: keep *Steady yourself* and name the status COMPOSED or BRACED (BRACED is an enemy status in NE), or rename the old one. ja / zh do not collide. Ids stay `steady` (action), `steadied` (status).
+- Resolved (user): no "steadied: N%" what-if on the 21 buttons, and no EF addition for it. Rejected in favour of the status form: the rule lives on the status and on the *Steel yourself* button in dice terms; once steadied the buttons read "on either of 2d20".
+- Resolved (user): the English name is *Steel yourself* / STEELED. (Considered: COMPOSED, or renaming the old "STEADY +2 shots".)
 - The status has no info text of its own (EF has none for statuses). If the user wants hover text on statuses, that is an EF feature for a later plan, not this one.
 - Applied from the user's answers: Nerve pool accepted, starting at 1 (user); no luck scaling; hidden luck rule kept (follow-up in the memo); social checks unchanged.
 
