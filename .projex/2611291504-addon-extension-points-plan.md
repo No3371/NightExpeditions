@@ -1,6 +1,6 @@
 # Add-on extension points: no-escape fights, night_base, ready_up
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (projex plan subagent, Butcher Hunt planner)
 > **Parent:** 2611291440-butcher-blocker-reads-and-end-plan.md
 > **Source:** Direct request (Butcher Hunt add-on re-scope: "gaps in NE's contract … fix in NE as a small, documented extension point")
