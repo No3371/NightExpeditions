@@ -187,7 +187,7 @@ Verify-Projex: Encouraged
 
 If `search_dc` can exceed 15 (A2: read how it rises), `16 - run.search_dc` drops below 1: write `max(1, 16 - run.search_dc)`.
 
-**Rationale:** Threshold-only tiers keep each outcome list single (no duplicated tails). Thresholds are computed, not the round "5", because the button shows the percentage and these bands are already balanced.
+**Rationale:** Threshold-only tiers keep each outcome list single (no duplicated tails). Thresholds are computed, not the round "5", because the button shows the range ("16+ clean" in NE's dice display, set up by the Nerve plan's Step 0b) and these bands are already balanced.
 **Verification:** V1, V2, V3.
 **If this fails:** A row that C2 expects unmoved moves → a threshold is off by one: check that row's `--checks` strong % against the reference rate of the old band (`search` double finds via tally `found_items`). Revert the site, not the step.
 
@@ -315,7 +315,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 |---|---|---|
 | ja / zh lines read as native game text | C3 | Phrasing |
 | The `balance.md` prose matches its refreshed tables | C6 | Prose against numbers |
-| In the game, "30% clean" beside "85% odds" reads as intended on `aim` and `search` | C1 | Needs the running game; not launched by this plan |
+| In the game, "15+ clean" beside "4+ on d20" reads as intended on `aim` and `search` | C1 | Needs the running game; not launched by this plan |
 
 ### Acceptance Criteria Validation
 
@@ -342,6 +342,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 
 - **2026-11-29:** Sibling plan replaced (2611291759-nerve-pushes-plan.md abandoned → 2611291818-steady-nerve-plan.md): header, Summary (what a steadied roll does to the tiers), the table's cross-reference, Dependencies, Step 0, balance strategy (steadier rows re-measured in the final run), Decisions (the user's answers recorded), memo link. No step, threshold or gate rule changed. Trigger: user, relayed by the orchestrator: "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me." and their answers: computed thresholds kept; tight rooms ship flat first and this plan swaps in the long-gun term; write a memo for the hidden rolls.
 - **2026-11-29:** Sibling plan revised (Nerve starts at 1, steadying is free): the steadier band quoted in Notes is now 70% to 97%. Nothing else here depends on the pool size.
+- **2026-11-29:** NE shows dice, not percentages (EF `"odds": "dice"`; turned on in the Nerve plan's Step 0b, with the luck line). Tiers appear on buttons as ranges ("16+ clean", "3 or less badly"); the judgment check and one rationale are reworded. Thresholds, steps and measurements are unchanged: this plan's reference run is taken after that step, so the re-referenced digests are already its base.
 
 ---
 
