@@ -1,6 +1,6 @@
 # commissary-job-area
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (user brief: the food thief invites the player on a Commissary job)
