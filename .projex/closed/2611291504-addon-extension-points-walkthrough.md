@@ -7,6 +7,7 @@
 > **Parent:** 2611291504-addon-extension-points-plan.md
 > **Duration:** ~16 min (15:17 → 15:33), plus close
 > **Result:** Success
+> **Follow-up:** `night_base` `texts`/`packing` keys unprefixed → resolved in the extending pack (`missing text <pack>:ne_*` for add-on areas). Fixed via 2611291604-night-base-pack-texts-patch.md
 
 ---
 
