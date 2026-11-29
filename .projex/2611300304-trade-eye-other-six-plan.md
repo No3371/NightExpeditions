@@ -4,8 +4,9 @@
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291852-trades-after-dark-imagine.md
 > **Source:** Orchestrator (Track A, T2, Q5: "then the rest") from 2611291852-trades-after-dark-imagine.md § T2
-> **Related Projex:** 2611300304-trade-eye-first-three-plan.md (phase 1; Requires: values, hooks, tally, `EYE_TWINS`) | 2611300256-game-start-reads-plan.md (ExpeditionFramework E1/E3/E5; Requires) | 2611300305-trade-tools-keys-plan.md (fence kit and its base rows) | 2611300304-trade-deal-plan.md (T3; independent of this plan, may execute before or after) | 2611291403-room-traits-ahead-plan.md (EF), 2611291403-tight-rooms-plan.md, 2611291759-margin-tiers-plan.md (Ready, not executed: not depended on)
+> **Related Projex:** 2611300304-trade-eye-first-three-plan.md (phase 1; Requires: values, hooks, tally, `EYE_TWINS`) | 2611300256-game-start-reads-plan.md (ExpeditionFramework E1/E3/E5; Requires) | 2611300305-trade-tools-keys-plan.md (T1: `fence` and `farm` kits and their base rows, stranger `seeds`) | 2611300304-trade-deal-plan.md (T3; executes after this plan: its `start.fence` rows read the fence's eye) | 2611300320-trade-eye-review.md (review; revised per it) | 2611291403-room-traits-ahead-plan.md (EF), 2611291403-tight-rooms-plan.md, 2611291759-margin-tiers-plan.md (Ready, not executed: not depended on)
 > **Worktree:** Yes
+> **Reviewed:** 2026-11-30 — 2611300320-trade-eye-review.md — Verdict: Revise (M1: must execute before T3, whose `start.fence` rows it moves)
 
 ---
 
@@ -18,7 +19,7 @@ Phase 1 defined all nine `val.trade_X` and gave three trades an eye. This gives 
 | Aquafarmer (`trade_aquafarmer`) | `sunken`; the snapper (a water animal) | Dive +3; never jumped by a snapper group; sneak +3 against it |
 | Hydroponic farmer (`trade_hydroponic_farmer`) | `vent`; the Foundry's hazard; `tainted` | Dash +2; Foundry hazard +2 (lines say "you smelled it coming") |
 | Fence (`trade_fence`) | lockers (whose mark), the peddler | Locker owner shows up half as often; peddler pays her 84% (not 80%) |
-| Apprentice (`trade_apprentice`) | customers: the stranger, security deserters | Stranger *give* / *food* and `talk_down` 2 easier |
+| Apprentice (`trade_apprentice`) | customers: the stranger, security deserters | Stranger *give* / *food* / T1's *seeds* and `talk_down` 2 easier |
 | Rock bottom (`trade_rock_bottom`) | Sump people | Never jumped by an all-human Sump group |
 | Gunsmith (`trade_gunsmith`) | guns | Standoff line: how many of them carry, and which guns are neglected. Information only |
 
@@ -77,7 +78,7 @@ After phase 1 six vanilla starts still read nothing at night. T2's point is that
 ### Dependencies
 
 - **Requires:** 2611300304-trade-eye-first-three-plan.md squash-closed on NE `master`; E1 on EF `main` (ef-sim from it).
-- **Blocks:** nothing.
+- **Blocks:** 2611300304-trade-deal-plan.md (its `start.fence` rows read the fence's eye: `locker_owner` halved, the locker and peddler lines). Order: phase 1 → this plan → T3, as the deal plan's Requires already says. If T3 ever had to land first, C3 would have to exempt its `start.fence` rows and V2's reference would have to be cut before them.
 
 ### Constraints
 
@@ -86,7 +87,7 @@ Phase 1's: identity, no reflection, text rules, hygiene, Sump/Foundry rows only.
 ### Assumptions (check in Step 0)
 
 - A1 Phase 1's hook names exist as written there.
-- A2 T1's fence kit and its Sump/Foundry base rows exist (else the fence twins use `handmade` on seeds 999/1092, and the log says so).
+- A2 T1's `fence` and `farm` kits and their Sump careful 999 / Foundry careful 1092 base rows exist (else the fence twins use `handmade` and the farmer twins `knife` on the same seeds, and the log says so). T1's stranger `seeds` choice exists with `"dc": 8`.
 - A3 Adding a tag to an enemy changes no log line or draw (tags are read only by `#` conditions; `aquatic` is read by nothing else).
 
 ### Impact Analysis
@@ -99,7 +100,7 @@ Phase 1's: identity, no reflection, text rules, hygiene, Sump/Foundry rows only.
 
 ### Step 0: Bind and reference run
 
-Phase 1's Step 0, items 1, 2, 5 (worktree `projex/2611300304-trade-eye-other-six`), plus: record A1, A2 and the T1 fence rows. Scratch only in `.../scratchpad/trades-lockdown/ne-trade-eye/phase2/`.
+Phase 1's Step 0, items 1, 2, 5 (worktree `projex/2611300304-trade-eye-other-six`), plus: record A1, A2 and the T1 `fence` and `farm` row indices; confirm 2611300304-trade-deal-plan.md has not executed (no `"id": "deal"` in `events.json`); if it has, stop (Blocked). Scratch only in `.../scratchpad/trades-lockdown/ne-trade-eye/phase2/`.
 **Verification:** V0. **If this fails:** phase 1 not on `master` → Blocked.
 
 ### Step 1: Shared values and the snapper tag
@@ -170,7 +171,7 @@ The standoff line for the snapper is `ne_eye_fish_snapper` only (no second line)
 **Objective:** C1. **Confidence:** High. **Depends on:** Step 1.
 **Files:** `events.json` (`stranger`, `standoff` `talk_down`), `rules.json` (`trade_eye_unjumped`)
 
-1. `stranger` `give` `"dc": 8` → `"dc": "8 - 2 * val.trade_apprentice"`; `food` `"dc": 10` → `"dc": "10 - 2 * val.trade_apprentice"`; `stranger.enter` append `{ "if": { "when": "val.trade_apprentice && game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [ EYE(ne_eye_shop_stranger) ] } }`.
+1. `stranger` `give` `"dc": 8` → `"dc": "8 - 2 * val.trade_apprentice"`; `food` `"dc": 10` → `"dc": "10 - 2 * val.trade_apprentice"`; T1's `seeds` `"dc": 8` → `"dc": "8 - 2 * val.trade_apprentice"` (seeds are a gift across the counter too: next month's food, and he has sold them); `stranger.enter` append `{ "if": { "when": "val.trade_apprentice && game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [ EYE(ne_eye_shop_stranger) ] } }`.
 2. `talk_down` `"dc": 7` → `"dc": "7 - 2 * val.trade_apprentice"`.
 3. `trade_eye_unjumped` append `{ "if": { "when": "val.trade_rock_bottom && run.area_no == 1 && all_enemies(target.#human)", "then": [ EYE(ne_eye_bottom_known) ] } }`.
 
@@ -227,8 +228,8 @@ Append (same area/kit/bot/runs/seed as the base row, plus the pin), and add each
 | `runs[10]` Sump `knife` careful 999 | `start.aquafarmer` |
 | `runs[10]` | `start.apprentice` |
 | `runs[10]` | `start.rock_bottom` |
-| `runs[10]` | `start.hydroponic_farmer` |
-| `runs[43]` Foundry `knife` careful 1092 | `start.hydroponic_farmer` |
+| T1's `farm` Sump careful 999 row (else `runs[10]`) | `start.hydroponic_farmer` |
+| T1's `farm` Foundry careful 1092 row (else `runs[43]`) | `start.hydroponic_farmer` |
 | T1's fence Sump careful row (else `runs[3]`) | `start.fence` |
 | T1's fence Foundry careful row (else `runs[42]`) | `start.fence` |
 | `runs[3]` Sump `handmade` careful 999 | `start.gunsmith` |
@@ -279,7 +280,7 @@ Do-Projex: Encouraged
 | V6 | C4 | tally `eye_reads` per row; gunsmith twins' table lines vs `runs[3]`/`runs[8]` | > 0 in every new row; 0 in rows present before phase 1; phase 1 twin values unchanged; gunsmith cleared/KO identical to base | edge not firing; info line moving dice |
 | V7 | C3 | ButcherHunt and EF samples, phase 1 V8 | identical | add-on moved |
 | V8 | C5, C6 | `git -C <work-root> grep -n -e "trade_aquafarmer" -e "trade_gunsmith" -- docs/rules.md docs/extending.md docs/balance.md` | ≥ 1 each file | docs missing |
-| V9 | C6 | phase 1 V11 | as there | builds, capability |
+| V9 | C6 | phase 1 V11 (EF `tests/Sim` included) | as there | builds, capability |
 
 ### Judgment Checks
 
@@ -333,3 +334,14 @@ Do-Projex: Encouraged
 ### Open Questions
 
 - [ ] none
+
+---
+
+## Revision Log
+
+- **2026-11-30: revised per 2611300320-trade-eye-review.md (Revise), with orchestrator decisions.**
+  - M1: Dependencies now say this plan blocks 2611300304-trade-deal-plan.md, whose `start.fence` rows read the fence's eye. Related Projex no longer calls T3 independent. The order is phase 1 → phase 2 → T3. Step 0 stops if T3's `deal` choice is already on `master`.
+  - L1: the hydroponic farmer twins now pin `start.hydroponic_farmer` on T1's `farm` rows (Sump careful 999, Foundry careful 1092) instead of `knife` rows 10/43. The knife rows are kept only as a fallback.
+  - L2: the apprentice's −2 also applies to T1's stranger `seeds` DC (8 → 8 − 2). The Summary row is updated to match.
+  - L3: V9 now includes EF `tests/Sim`.
+  - T1 is named by its filename, 2611300305-trade-tools-keys-plan.md. A2 now covers the `farm` kit and `seeds`.
