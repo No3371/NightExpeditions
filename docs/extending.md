@@ -182,6 +182,36 @@ and other `blunt`/`cut` attacks whoosh; anything else plays a thud on a hit and 
 `sound`, `hit_sound`, or `miss_sound` overrides those rules. An enemy without `attacks` falls back to `{id}_hit_0`,
 `{id}_hit_1`, `{id}_miss_0`, and `{id}_miss_1`. See Expedition Framework's Combat documentation (`Attacks`).
 
+A move Night Expeditions has no intent for (two blows in one turn, a blow after a feint) is an intent in your own pack
+that makes Night Expeditions' attack roll with `{ "night_expeditions:enemy_attack": {} }` in its `do`, once per blow.
+Each call is one attack by the enemy in `self` with the attack its intent picked: the d20 plus its `attack` against
+the player's defense (cover included), its `dice_count` d `dice_sides` on a hit (doubled on a natural 20), the
+attack's `hit` or `miss` line and sound, a chance to start bleeding when it `bleeds`, and the knock-out. `kind` is `0`
+for a plain blow (the default), `1` for a heavy one (+2 to hit, double damage, bleeds more often) and `2` for an aimed
+shot (+5 to hit, +2 damage). A `melee_style` enemy that is not on the player yet spends the call closing in instead,
+as Night Expeditions' own attack does. Once a call knocks the player out nothing after it in the `do` runs, so a
+second blow needs no guard. Mix the intent into Night Expeditions' behaviors by nesting one, so its other moves stay
+Night Expeditions' as they change (`run.close`, which `melee_boss` reads too, is 1 once the enemy is on the player):
+
+```json
+"intents": {
+  "my_two_blows": {
+    "label": "my_intent_two_blows", "tone": "bad", "interruptible": true, "attack": true,
+    "tell": { "text": "my_tell_two_blows", "args": ["self.name"], "tone": "bad" },
+    "do": [ { "night_expeditions:enemy_attack": {} }, { "night_expeditions:enemy_attack": {} } ]
+  }
+},
+"behaviors": {
+  "my_brute": [
+    { "behavior": "night_expeditions:melee_boss", "weight": 800 },
+    { "intent": "my_two_blows", "weight": 200, "when": "run.close" }
+  ]
+}
+```
+
+`interruptible` lets Night Expeditions' hits break it (a hit of 3 or more staggers an interruptible intent), and an
+action of yours can break any move with `{ "intent": { "who": "target", "id": "night_expeditions:staggered" } }`.
+
 Each area's pools in `ExpeditionFramework/areas.json`:
 
 | Pool | Holds | Picked for |
@@ -373,8 +403,9 @@ what to pack:
     is bleeding or at half health or less, unless `game.roll_luck` holds.
 - **Shared effects** usable by full name: `night_expeditions:find_credits` (`amount`, and `deeper: 0` for an exact
   figure), `night_expeditions:fight_now`, `night_expeditions:alarm`, `night_expeditions:hurt`,
-  `night_expeditions:start_bleeding` and `night_expeditions:win_cue` (the success sound Night Expeditions plays when a
-  check or a fight goes your way). Night Expeditions' values read as `val.night_expeditions.NAME` (`search_mod`,
+  `night_expeditions:start_bleeding`, `night_expeditions:win_cue` (the success sound Night Expeditions plays when a
+  check or a fight goes your way) and, from an intent of your own, `night_expeditions:enemy_attack`
+  ([above](#adding-an-enemy-or-a-fight)). Night Expeditions' values read as `val.night_expeditions.NAME` (`search_mod`,
   `flee_dc`, …).
 - **Sounds and lines:** Night Expeditions' sounds play by full name (`{ "audio": "night_expeditions:search_drawer" }`):
   `search_drawer` and `search_metal` (a search), `knocked_out`, `success` and the others in its `Sounds` folder. Its
