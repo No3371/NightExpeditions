@@ -22,9 +22,15 @@ The thief asks at the goodbye after a deal, or when you send them away after one
 thief talks there, one talk in six stays an ordinary rumor, so about **one deal visit in four** brings the offer
 (30% × 5/6). They do not ask:
 
+- a player who started with the **Maimed** perk: no night area shows for Maimed, so the job could never be taken (they
+  say nothing, and the talk passes on its rumor instead);
 - while a job is booked and its night has not passed;
 - within 4 days of a refusal;
 - while your lower-level standing is below 0 (the lower levels' word is how the thief picks a partner).
+
+The Maimed check needs a Zoh Framework with `/ps.perk`. With an older one the story still loads: the check is skipped
+(the log shows `unknown_verb: No driver registered for /ps.perk; the call is skipped` each time the thief gets that
+far) and the thief asks a Maimed player as before, for a job that never shows on the map.
 
 No other customer ever offers. The thief is a vanilla customer the game sends on its own schedule, so the offer can be
 rare; the story's `/rand 1, 7` roll and the moment percents are the knobs.
@@ -127,7 +133,9 @@ more than the brawl. The game's perks step every 20 points, so a step takes 27 s
   the job shows on its night only.
 - **In-game self-test build** (`-p:SelfTests=true`): the **Night Expeditions: send the food thief tomorrow** button
   queues the thief for the next day (see [In-game self-tests](self-tests.md)). To see the offer more often, raise
-  `done_after_deal` / `dismiss_after_deal` in the installed `ZohFramework/main.zoh`.
+  `done_after_deal` / `dismiss_after_deal` in the installed `ZohFramework/main.zoh`. On a run started with the Maimed
+  perk the thief should never ask: each talk after a deal is a rumor or nothing. Zoh Framework's own self-test check 25
+  compares `/ps.perk` with the game's perk test.
 - **DevTools build of Expedition Framework:** the `debug_memory` button **Expeditions: put the Commissary job on the
   night map (night_expeditions)** sets `memory.ne_commissary_test` to 1, which puts the job on the map whatever the day;
   the job's start sets it back to 0, so each press gives one job (see [In-game tools](testing.md#in-game-tools)).

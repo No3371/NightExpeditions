@@ -75,8 +75,11 @@ required_verbs: ["ps.entry", "ef.rumour"];
 :: The food thief's Commissary job. The thief has just said they hit the Commissary today, so the goodbye after a
 :: deal is where they ask the player along: one talk in six of theirs stays a rumour (so the thief is not only ever
 :: this), which at the moments' 30% makes about one deal visit in four. Not asked, in this order: any other customer;
-:: a job already booked and not yet past; within 4 days of a refusal; a lower-level standing below 0, since the
-:: lower levels' word is how the thief vets a partner, and being spotted on a job costs that same standing.
+:: a player who started maimed, since night_base hides every night area for the Maimed perk and a booked job would
+:: never show on the map; a job already booked and not yet past; within 4 days of a refusal; a lower-level standing
+:: below 0, since the lower levels' word is how the thief vets a partner, and being spotted on a job costs that same
+:: standing. /ps.perk is not in required_verbs: a Zoh Framework without it skips that line with a warning and *maimed
+:: stays false, so the offer comes as before rather than the whole story failing to load.
 :: /ef.remember is tried before a word is said, so a game whose Expedition Framework cannot book the night never
 :: hears the offer. Writing 0 is harmless here: no job is booked from today on. The answer is a choice in the talk.
 :: Yes books a night 1 to 3 days out (/rand leaves its max out) and names it: "tomorrow", or the weekday, since the
@@ -88,6 +91,9 @@ required_verbs: ["ps.entry", "ef.rumour"];
 /ps.customer; -> *who;
 /if *who, is: "foodThief", /set *thief, true;;
 /if *thief, is: false, /exit false;;
+/set *maimed, false;
+/ps.perk "maimed"; -> *maimed;
+/if *maimed, is: true, /exit false;;
 /ps.today; -> *today;
 /read default: 0, *commissary_day;
 /if `*commissary_day >= *today`, /exit false;;
