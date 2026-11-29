@@ -74,7 +74,7 @@
         { "do": [
           { "say": { "text": "ne_sump_warren", "tone": "bad" } },
           { "muster": { "from": ["rats", "rats_scav"] } },
-          { "set": { "var": "run.close", "value": 1 } },
+          { "close_all": {} },
           { "engage": { "won": [
             { "say": { "text": "ne_sump_warren_hoard", "tone": "good" } },
             { "set": { "var": "run.searches", "value": 2 } }
@@ -248,8 +248,6 @@
           ] },
           { "parts": [
             { "when": { "scene": "combat" }, "text": "ne_status_round", "args": ["run.turn"] },
-            { "when": { "all": [ { "scene": "combat" }, "run.close" ] }, "text": "ne_status_close", "tone": "bad" },
-            { "when": { "all": [ { "scene": "combat" }, "!run.close" ] }, "text": "ne_status_far" },
             { "when": "player.in_cover", "text": "ne_status_cover", "tone": "good" },
             { "when": "run.aim > 0", "text": "ne_status_aim", "args": ["run.aim"], "tone": "good" },
             { "when": "player.bleeding", "text": "ne_status_bleeding", "tone": "bad" },
@@ -285,7 +283,8 @@
           "line": { "text": "ne_status_enemy", "args": [
             "target.name", { "bar": ["target.hp", "target.max_hp"] }, "target.hp", "target.max_hp",
             { "if": "target.armor > 0 && !target.armor_broken", "then": { "text": "ne_status_armor", "args": ["target.armor"] },
-              "else": { "if": "target.plating > 0 && !target.armor_broken", "then": { "text": "ne_status_plating" } } }
+              "else": { "if": "target.plating > 0 && !target.armor_broken", "then": { "text": "ne_status_plating" } } },
+            { "if": "target.close", "then": { "text": "ne_status_close" }, "else": { "text": "ne_status_far" } }
           ] },
           "pending": { "text": "ne_status_pending", "args": ["target.name", "target.hp"] },
           "none": "ne_status_clear",

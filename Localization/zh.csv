@@ -7,8 +7,8 @@ ne_need_ammo,配枪弹药
 ne_status_line,房间 {0}/{1}     警戒 {2} {3}/{4}
 ne_status_health,生命 {0} {1}/{2}
 ne_status_round,第 {0} 回合
-ne_status_far,距离：远
-ne_status_close,距离：近
+ne_status_far,  远距离
+ne_status_close,  近距离
 ne_status_cover,掩体后
 ne_status_aim,瞄准 +{0}
 ne_status_bleeding,流血
@@ -20,7 +20,7 @@ ne_status_supplies,备用弹匣 {0}    医疗品 {1}    战利品：{2} 信用�
 ne_status_kit,随身工具：{0}
 ne_status_load_light,轻装上阵：手上和背上共 {0} 格。逃跑、躲藏和悄悄回家都更容易。
 ne_status_load_heavy,负重累累：手上和背上共 {0} 格。逃跑、躲藏和悄悄回家都更难。
-ne_status_enemy,{0} {1} {2}/{3}{4}
+ne_status_enemy,{0} {1} {2}/{3}{4}{5}
 ne_status_armor,  护甲 {0}
 ne_status_plating,  防弹
 ne_status_pending,{0}  ({1} 生命) 正盯着你

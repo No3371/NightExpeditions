@@ -1,6 +1,9 @@
 # Per-enemy distance: each enemy close or at range, `run.close` retired
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611291649-per-enemy-distance-walkthrough.md
+> **Log:** 2611291649-per-enemy-distance-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611290350-melee-purpose-proposal.md
 > **Source:** Direct request (orchestrator piece 4 of 4). User: "Also patch for per-enemy distance". Implements Option C of `2611290350-melee-purpose-proposal.md`, core only.

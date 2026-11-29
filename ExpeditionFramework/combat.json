@@ -26,7 +26,7 @@
     },
 
     "shot_hit": [
-      { "set": { "var": "run.dmg", "value": "val.gun_damage + (val.heavy_gun && run.close ? 2 : 0)" } },
+      { "set": { "var": "run.dmg", "value": "val.gun_damage + (val.heavy_gun && target.close ? 2 : 0)" } },
       { "set": { "var": "run.stun", "value": 0 } },
       { "if": { "when": "run.natural + player.crit >= 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
       // An armor-piercing round goes through plating as it does armor: the gun's answer to a plated enemy, at a price.
@@ -46,10 +46,12 @@
       { "land_hit": { "soft": "item.round_soft" } }
     ],
 
+    // A swing at an enemy at range is a rush at that one: the others keep their distance. Closing on everyone, as one
+    // fight-wide flag did, let a single rush strip every shooter of their range.
     "start_swing": [
-      { "set": { "var": "run.rushing", "value": "!run.close" } },
+      { "set": { "var": "run.rushing", "value": "!target.close" } },
       { "if": { "when": "run.rushing", "then": [
-        { "set": { "var": "run.close", "value": 1 } },
+        { "set": { "var": "target.close", "value": 1 } },
         { "say": { "text": "ne_melee_rush", "args": ["target.name"] } }
       ] } },
       { "status": { "to": "player", "id": "exposed" } }
@@ -105,8 +107,8 @@
     "enemy_attack": {
       "params": { "kind": 0 },
       "do": [ { "cond": [
-        { "when": "self.#melee_style && !run.close", "do": [
-          { "set": { "var": "run.close", "value": 1 } },
+        { "when": "self.#melee_style && !self.close", "do": [
+          { "set": { "var": "self.close", "value": 1 } },
           { "say": { "text": "ne_do_charge", "args": ["self.name"], "tone": "enemy" } }
         ] },
         { "do": [ { "check": {
@@ -254,7 +256,7 @@
         { "use": "shoot", "when": "item.loaded > 0 && item.suppressed == 1" },
         {
           "id": "melee",
-          "label": { "cases": [ { "when": "run.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },
+          "label": { "cases": [ { "when": "target.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },
           "info": [
             { "icon": "item" },
             { "text": "ne_action_melee_info", "args": [ "item.name" ] }
@@ -273,7 +275,7 @@
         },
         {
           "id": "gun_butt",
-          "label": { "cases": [ { "when": "run.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },
+          "label": { "cases": [ { "when": "target.close", "text": "ne_action_melee" }, { "text": "ne_action_melee_rush" } ] },
           "info": [
             { "cases": [ { "when": "carried(#firearm+in_hand) > 0", "text": "ne_action_melee_info", "args": [ { "text": "ne_gun_butt" } ] }, { "text": "ne_action_melee_info", "args": [ { "text": "ne_fists" } ] } ] }
           ],
@@ -328,11 +330,14 @@
           "id": "fall_back",
           "label": "ne_action_fall_back",
           "group": "tactics", "in": "combat",
-          "when": "run.close",
+          // Backs off from everyone close, not the focused enemy alone: one step back leaves the whole scrum. Per
+          // enemy, each brute would charge straight back and falling back would cost a turn per brute, never worth it.
+          // fall_back_dc counts the melee-style enemies on you.
+          "when": "any_enemy(target.close)",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.fall_back_dc", "fail_at": 1, "pass_at": 21,
             "success": [ { "win_cue": {} },
-              { "set": { "var": "run.close", "value": 0 } },
+              { "for_each": { "do": [ { "set": { "var": "target.close", "value": 0 } } ] } },
               { "say": { "text": "ne_fall_back_ok", "tone": "good" } }
             ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_fall_back_fail", "tone": "bad" } } ]
@@ -464,7 +469,6 @@
 
         "combat_end": [
           { "set": { "var": "run.aim", "value": 0 } },
-          { "set": { "var": "run.close", "value": 0 } },
           { "clear_status": { "to": "player", "id": "cover" } },
           { "clear_status": { "to": "player", "id": "exposed" } },
           { "cond": [
@@ -543,7 +547,7 @@
     "charge": {
       "label": "ne_intent_charge", "tone": "enemy",
       "do": [
-        { "set": { "var": "run.close", "value": 1 } },
+        { "set": { "var": "self.close", "value": 1 } },
         { "say": { "text": "ne_do_charge", "args": ["self.name"], "tone": "enemy" } }
       ]
     },
@@ -585,14 +589,14 @@
 
   "behaviors": {
     "melee": [
-      { "intent": "charge", "weight": 1000, "when": "!run.close" },
-      { "intent": "heavy", "weight": 250, "when": "run.close" },
-      { "intent": "attack", "weight": 750, "when": "run.close" }
+      { "intent": "charge", "weight": 1000, "when": "!self.close" },
+      { "intent": "heavy", "weight": 250, "when": "self.close" },
+      { "intent": "attack", "weight": 750, "when": "self.close" }
     ],
     "melee_boss": [
-      { "intent": "charge", "weight": 1000, "when": "!run.close" },
-      { "intent": "heavy", "weight": 300, "when": "run.close" },
-      { "intent": "attack", "weight": 700, "when": "run.close" }
+      { "intent": "charge", "weight": 1000, "when": "!self.close" },
+      { "intent": "heavy", "weight": 300, "when": "self.close" },
+      { "intent": "attack", "weight": 700, "when": "self.close" }
     ],
     "ranged": [
       { "intent": "take_aim", "weight": 200 },

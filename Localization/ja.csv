@@ -7,8 +7,8 @@ ne_need_ammo,銃の弾薬
 ne_status_line,部屋 {0}/{1}     警戒 {2} {3}/{4}
 ne_status_health,体力 {0} {1}/{2}
 ne_status_round,ラウンド {0}
-ne_status_far,距離：遠
-ne_status_close,距離：近
+ne_status_far,  遠距離
+ne_status_close,  近距離
 ne_status_cover,遮蔽物あり
 ne_status_aim,狙い +{0}
 ne_status_bleeding,出血中
@@ -20,7 +20,7 @@ ne_status_supplies,予備マガジン {0}    医療品 {1}    戦利品：{2} cr
 ne_status_kit,携行ツール：{0}
 ne_status_load_light,身軽だ：手と背中で{0}マス。逃げるのも隠れるのも、こっそり帰るのも楽になる。
 ne_status_load_heavy,荷が重い：手と背中で{0}マス。逃げるのも隠れるのも、こっそり帰るのも難しくなる。
-ne_status_enemy,{0} {1} {2}/{3}{4}
+ne_status_enemy,{0} {1} {2}/{3}{4}{5}
 ne_status_armor,  装甲 {0}
 ne_status_plating,  防弾
 ne_status_pending,{0}  (HP {1}) がこちらを窺っている

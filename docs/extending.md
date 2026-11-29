@@ -171,6 +171,13 @@ melee blow loses only `armor`. With `plating` above 0 a shot that lands says it 
 line), and the enemy's status line reads "shot-proof" when it has no `armor` to show. The Sump's snapping turtle, the Annex's riot frame and the Foundry's
 slag scraper use it (`plating` 8, 8 and 9, `armor` 0). Breaking armor (`armor_broken`) strips plating too.
 
+Distance is per enemy (Expedition Framework's `close`): `target.close` / `self.close` are 1 when that enemy is on the
+player. A `melee_style` enemy using Night Expeditions' `melee` behaviors charges while `!self.close`; a `ranged_style`
+one never moves. Give an enemy `"close": 1` in `stats` to start close; after a `muster`,
+`{ "night_expeditions:close_all": {} }` puts everyone present close. Night Expeditions no longer has `run.close`;
+Expedition Framework from its per-enemy distance release on answers it as 1 while any enemy is close, so an add-on that
+read it keeps working.
+
 Night Expeditions' intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot
 prefers one tagged `single_shot`, and when none has the tag any attack will do. The combat log shows the attack's `hit`
 or `miss` key — except a heavy blow or aimed shot that lands, and any miss into cover, use Night Expeditions' own line
@@ -191,7 +198,7 @@ for a plain blow (the default), `1` for a heavy one (+2 to hit, double damage, b
 shot (+5 to hit, +2 damage). A `melee_style` enemy that is not on the player yet spends the call closing in instead,
 as Night Expeditions' own attack does. Once a call knocks the player out nothing after it in the `do` runs, so a
 second blow needs no guard. Mix the intent into Night Expeditions' behaviors by nesting one, so its other moves stay
-Night Expeditions' as they change (`run.close`, which `melee_boss` reads too, is 1 once the enemy is on the player):
+Night Expeditions' as they change (`self.close`, which `melee_boss` reads too, is 1 once the enemy is on the player):
 
 ```json
 "intents": {
@@ -204,7 +211,7 @@ Night Expeditions' as they change (`run.close`, which `melee_boss` reads too, is
 "behaviors": {
   "my_brute": [
     { "behavior": "night_expeditions:melee_boss", "weight": 800 },
-    { "intent": "my_two_blows", "weight": 200, "when": "run.close" }
+    { "intent": "my_two_blows", "weight": 200, "when": "self.close" }
   ]
 }
 ```
@@ -279,7 +286,7 @@ Where the numbers live:
 
 | To change | Patch |
 |---|---|
-| A check or formula: `sneak_dc`, `home_dc`, `flee_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach`, the load's cells and cost `load_cells` and `load` (a patch replacing `sneak_dc`, `home_dc` or `flee_dc` drops `+ val.load` unless it writes it back) | `values.NAME` (`rules.json`) |
+| A check or formula: `sneak_dc`, `home_dc`, `flee_dc`, `fall_back_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach`, the load's cells and cost `load_cells` and `load` (a patch replacing `sneak_dc`, `home_dc` or `flee_dc` drops `+ val.load` unless it writes it back) | `values.NAME` (`rules.json`) |
 | The melee die and hit bonus, for every pack | `expedition_framework:values.melee_sides` and `melee_bonus` |
 | An area's length, hazard, search difficulty, loot tier, or jackpot | `areas.ne_sump`, `areas.ne_annex`, `areas.ne_foundry`, under `vars` |
 | An enemy's health, defense, damage, bribe, or drops | `enemies.ne_enemy_NAME` |
@@ -293,8 +300,9 @@ An area that changes its `floors` should update its `intel_max` to match: half t
 (`floor((floors + 1) / 2)`, counting the final room).
 
 A patch that replaces `values.shot_mod`, `values.melee_mod` or `effects.hurt` must keep what the drugs rely on:
-`player.hit_mod` in both values, and in `hurt` the `blow` param with the Numb soak and the Alert knockout save.
-Without them the drugs' to-hit, painkiller and smelling salts stop working.
+`player.hit_mod` in both values and their `target.close` terms (the heavy gun's range and the rush), and in `hurt` the
+`blow` param with the Numb soak and the Alert knockout save. Without them the drugs' to-hit, painkiller and smelling
+salts stop working.
 
 To add a kit to every area, as in the last patch example above, define the kit in your pack: its actions then appear
 beside Night Expeditions' own in all three areas.

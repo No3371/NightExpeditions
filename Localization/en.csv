@@ -7,8 +7,8 @@ ne_need_ammo,matching ammo
 ne_status_line,Room {0}/{1}     Alarm {2} {3}/{4}
 ne_status_health,Health {0} {1}/{2}
 ne_status_round,Round {0}
-ne_status_far,Range: FAR
-ne_status_close,Range: CLOSE
+ne_status_far,  at range
+ne_status_close,  close
 ne_status_cover,IN COVER
 ne_status_aim,AIM +{0}
 ne_status_bleeding,BLEEDING
@@ -20,7 +20,7 @@ ne_status_supplies,Spare mags {0}    Meds {1}    Haul: {2} cr + {3} items
 ne_status_kit,Kit: {0}
 ne_status_load_light,Travelling light: {0} cells in hand and on your back. Running, hiding and slipping home come easier.
 ne_status_load_heavy,Weighed down: {0} cells in hand and on your back. Running, hiding and slipping home come harder.
-ne_status_enemy,{0} {1} {2}/{3}{4}
+ne_status_enemy,{0} {1} {2}/{3}{4}{5}
 ne_status_armor,  armor {0}
 ne_status_plating,  shot-proof
 ne_status_pending,{0}  ({1} HP) sizing you up

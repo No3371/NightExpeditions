@@ -11,9 +11,9 @@ hit, non-lethal (knocks people out without killing them).
 
 ## The rush refund
 
-Rushing into close range costs **-2** to hit (`melee_mod`). Long weapons with a reach of 6 or more — the crowbar, stun
-baton, and combat machete — get **+1** of that penalty back, so a long weapon is half as hurt by closing in rather than
-immune.
+Swinging at an enemy at range rushes it: you close on that enemy only, at **-2** to hit (`melee_mod`). Long weapons
+with a reach of 6 or more — the crowbar, stun baton, and combat machete — get **+1** of that penalty back, so a long
+weapon is half as hurt by closing in rather than immune.
 
 ## Plated enemies
 
