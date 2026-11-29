@@ -187,6 +187,73 @@
         { "id": "bandage_item", "count": 4 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
       ]
+    },
+    "water": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "kitchen_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 45, "kinds": 1, "purposes": 1 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "bottled_water", "count": 3 },
+        { "id": "water_test_strip", "count": 10 }
+      ]
+    },
+    "ranch": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "kitchen_cleaver", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 6, "reach": 5, "breadth": 2, "price": 60, "kinds": 1, "purposes": 1, "sides": 6, "bonus": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "nutrifruit", "count": 6 },
+        { "id": "marking_pen" },
+        { "id": "rat", "count": 2 }
+      ]
+    },
+    "chem": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "kitchen_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 45, "kinds": 1, "purposes": 1 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "chem_scanner" },
+        { "id": "bottled_water", "count": 2 },
+        { "id": "coffee_bean" }
+      ]
+    },
+    "fence": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "heavy_handmade_pistol", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 30, "accuracy": 40, "recoil": 30, "ergonomics": 40, "reliability": 34, "capacity": 4, "cells": 10, "reach": 4, "breadth": 3 } },
+        { "id": "heavy_pistol_ammo", "count": 2, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "sec_keycard" },
+        { "id": "med_keycard" },
+        { "id": "eng_keycard" }
+      ]
+    },
+    "farm": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "kitchen_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 45, "kinds": 1, "purposes": 1 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "water_ration_small", "count": 2 },
+        { "id": "nutrifruit_seed", "count": 2 },
+        { "id": "fillerweed_seed", "count": 2 }
+      ]
+    },
+    "chem-dust": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "kitchen_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 45, "kinds": 1, "purposes": 1 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "chem_scanner" },
+        { "id": "bottled_water", "count": 2 },
+        { "id": "coffee_bean" },
+        { "id": "dream_dust", "count": 2 }
+      ]
     }
   },
   "bots": {
@@ -203,13 +270,13 @@
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
       { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
-      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "decoy", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
       { "when": "val.scene.event", "pick": ["spare", "search"] },
       { "when": "val.scene.event", "pick": ["leave_be"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6 && run.boss_fight == 0 && run.depth == run.rooms", "pick": ["wait"] },
-      { "when": "val.scene.event", "pick": ["card", "scan", "light", "cut", "pry", "food", "wire", "clean", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel", "crew_smokes", "watch_talk", "watch_pay"] },
+      { "when": "val.scene.event", "pick": ["card", "med_card", "eng_card", "scan", "light", "cut", "pry", "food", "seeds", "wire", "clean", "test_water", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel", "crew_smokes", "watch_talk", "watch_pay"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["rob", "dive", "shove", "wade", "dash", "refuse"] },
       { "when": "val.scene.event", "pick": ["wait", "move_on", "back", "let_pass", "comply"] },
       { "when": "val.scene.event", "first_except": ["counter"] },
@@ -287,13 +354,13 @@
       { "when": "val.scene.standoff && val.loaded == 0", "pick": ["reload"] },
       { "when": "val.scene.standoff", "pick": ["feed", "smokes"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
-      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "sneak"] },
+      { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "decoy", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
       { "when": "val.scene.event", "pick": ["spare", "search"] },
       { "when": "val.scene.event", "pick": ["strip"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6 && run.boss_fight == 0 && run.depth == run.rooms", "pick": ["wait"] },
-      { "when": "val.scene.event", "pick": ["card", "scan", "light", "cut", "pry", "food", "wire", "clean", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel", "crew_smokes", "watch_talk", "watch_pay"] },
+      { "when": "val.scene.event", "pick": ["card", "med_card", "eng_card", "scan", "light", "cut", "pry", "food", "seeds", "wire", "clean", "test_water", "test", "smokes", "stim", "pull10", "ticket", "valve", "pick", "wait", "feel", "crew_smokes", "watch_talk", "watch_pay"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["rob", "dive", "shove", "wade", "dash", "refuse"] },
       { "when": "val.scene.event", "pick": ["wait", "move_on", "back", "let_pass", "comply"] },
       { "when": "val.scene.event", "first_except": ["counter"] },
@@ -585,7 +652,24 @@
     { "area": "ne_foundry", "kit": "heavy", "bot": "greedy", "runs": 2000, "seed": 1091 },
     { "area": "ne_foundry", "kit": "laden", "bot": "greedy", "runs": 2000, "seed": 1091 },
     { "area": "ne_commissary", "kit": "smg-large", "bot": "lifter", "runs": 2000, "seed": 3001 },
-    { "area": "ne_commissary", "kit": "smg-large", "bot": "greedy", "runs": 2000, "seed": 3002 }
+    { "area": "ne_commissary", "kit": "smg-large", "bot": "greedy", "runs": 2000, "seed": 3002 },
+    { "area": "ne_sump", "kit": "water", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "ranch", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "chem", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "farm", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_sump", "kit": "water", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_sump", "kit": "ranch", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_sump", "kit": "chem", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_sump", "kit": "fence", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_sump", "kit": "farm", "bot": "greedy", "runs": 2000, "seed": 998 },
+    { "area": "ne_foundry", "kit": "water", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "ranch", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "chem", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "farm", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_sump", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_foundry", "kit": "chem-dust", "bot": "careful", "runs": 2000, "seed": 1092 }
   ],
   "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost"],
   "expect": {
@@ -597,7 +681,8 @@
       "toll_pay", "toll_hand", "toll_fight",
       "let_pass", "crew_smokes", "shake_down", "watch_talk", "watch_pay", "refuse", "comply",
       "take_stimulant", "take_painkiller", "snort_dream", "inject_adrenal", "crack_salts", "throw_nightmare", "inject_cleanser",
-      "inject_immune", "inject_regen"
+      "inject_immune", "inject_regen",
+      "decoy", "seeds", "med_card", "eng_card", "test_water"
     ],
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },

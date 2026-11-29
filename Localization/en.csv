@@ -1250,3 +1250,23 @@ ne_commissary_when_day_3,Wednesday night, then. Service door round the back. Don
 ne_commissary_when_day_4,Thursday night, then. Service door round the back. Don't be late.
 ne_commissary_when_day_5,Friday night, then. Service door round the back. Don't be late.
 ne_commissary_when_day_6,Saturday night, then. Service door round the back. Don't be late.
+# Trade tools: what the shopkeepers' own kit opens ({0} is the item)
+ne_event_cooler_card,Card the staff tray
+ne_event_cooler_card_info,Run {0} through the tray's lock
+ne_event_cooler_carded,{0} clicks home. Under the foam a staff tray slides out, every vial labelled in a nurse's hand.
+ne_event_cooler_card_tested,The tray {0} opened has the bad batches crossed out in red. You leave them and take a clean one.
+ne_event_tainted_test,Read the water
+ne_event_tainted_test_info,Test the mire with {0}
+ne_event_tainted_tested,{0} gives you the line: the left edge runs shallow and the rot thins along it. You cross ankle-deep and dry off on the stone.
+ne_event_vent_card,Shut it from the panel
+ne_event_vent_card_info,Swipe {0} at the maintenance box
+ne_event_vent_carded,The maintenance box takes {0} with a tired beep. Behind the wall the feed valve closes and the jet dies to a hiss—revealing a scorched pack in the corner beyond.
+ne_event_stranger_seeds,Give them seed
+ne_event_stranger_seeds_info,Hand over your {0}
+ne_event_stranger_seeds_tip,They turn the {0} over in their palm like money. "Know what this is down here? Next month." They point you to a stash behind the pipes, and it's still there.
+ne_event_stranger_seeds_thanks,They tuck the {0} inside their shirt, against the skin, and press a few warm credits into your hand.
+ne_action_decoy,Throw one wide
+ne_action_decoy_info,Toss your {0} across the floor and slip past while they look
+ne_decoy_ok,You toss the {0} wide. It lands across the floor, every head and nose turns to it, and you're past before anyone looks back.
+ne_decoy_fail,The {0} lands short, a step from your boots. Every eye follows it—to you.
+ne_action_home_marked,Your marks show the way out

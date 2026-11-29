@@ -38,7 +38,10 @@
       "params": { "tested": 0, "second": 0 },
       "do": [ { "roll": { "die": 6, "do": [
         { "set": { "var": "run.stim", "value": "arg.tested && run.natural <= 3 ? 5 : run.natural" } },
-        { "if": { "when": "arg.tested && run.natural <= 3", "then": [ { "say": { "text": "ne_event_cooler_tested", "args": ["item.name"], "tone": "good" } } ] } },
+        // tested 1: a scanner read the vials; tested 2: a medical card opened the staff tray, whose doses are labelled.
+        { "if": { "when": "arg.tested && run.natural <= 3", "then": [ { "say": { "cases": [
+          { "when": "arg.tested == 2", "text": "ne_event_cooler_card_tested", "args": ["item.name"] },
+          { "text": "ne_event_cooler_tested", "args": ["item.name"] } ], "tone": "good" } } ] } },
         { "cond": [
           { "when": "run.stim == 1", "do": [
             { "say": { "text": "ne_event_cooler_bleed", "tone": "bad" } },
@@ -275,6 +278,20 @@
           "id": "smoke_slip", "label": "ne_action_smoke_slip", "info": [ { "icon": "item" }, { "text": "ne_action_smoke_slip_info", "args": [ "item.name" ] } ], "group": "tactics",
           "uses": { "select": "#smoke", "each": false, "consume": 1 },
           "do": [ { "say": { "text": "ne_smoke_slip", "args": ["item.name"], "tone": "good" } } ]
+        },
+        // A rat thrown wide (#decoy, the rancher's rats): every head and nose follows it, so the sneak past is 5 easier
+        // (25 in 100). Not against machines, which have no reason to look. The rat is gone either way. A dead rat keeps
+        // the id `rat` and no filter tells it apart, so the text throws it rather than lets it run: a live-animal text
+        // would show "it bolts" for a carcass.
+        {
+          "id": "decoy", "label": "ne_action_decoy", "info": [ { "icon": "item" }, { "text": "ne_action_decoy_info", "args": [ "item.name" ] } ], "group": "tactics",
+          "when": "all_enemies(target.#human || target.#animal)",
+          "uses": { "select": "#decoy", "each": false, "consume": 1 },
+          "check": {
+            "die": 20, "mod": "val.ergo + 5", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21,
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_decoy_ok", "args": ["item.name"], "tone": "good" } } ],
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_decoy_fail", "args": ["item.name"], "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
+          }
         },
         {
           "id": "hand_back", "label": "ne_action_hand_back", "info": [ { "text": "ne_action_hand_back_info" } ], "group": "tactics",
@@ -521,6 +538,19 @@
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_food_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
+          }
+        },
+        // Seeds (#seeds) are next month's food, not tonight's: DC 8 as medicine, where food is 10. Same tip and thanks.
+        {
+          "id": "seeds", "label": "ne_event_stranger_seeds", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_seeds_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50",
+          "uses": { "select": "#seeds", "each": false, "consume": 1 },
+          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
+          "check": {
+            "die": 20, "dc": 8,
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_seeds_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
+              { "branch_offer": { "percent": 25, "lure": 0 } } ],
+            "failure": [ { "say": { "text": "ne_event_stranger_seeds_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
         {
@@ -1013,7 +1043,7 @@
 
     "vent": {
       "text": "ne_event_vent_intro",
-      "enter": [ { "hint": { "missing": "#cutter", "text": "ne_hint_vent" } } ],
+      "enter": [ { "hint": { "missing": ["#cutter", "#eng_card"], "text": "ne_hint_vent" } } ],
       "choices": [
         {
           "id": "dash", "label": "ne_event_vent_dash", "info": [ { "text": "ne_event_vent_dash_info" } ], "group": "explore",
@@ -1047,6 +1077,17 @@
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_event_vent_valve_fail", "args": ["item.name"], "tone": "bad" } }, { "alarm": 1 } ]
           }
         },
+        // An engineering card (#eng_card) opens the main's maintenance panel and shuts the feed from there: no check, no
+        // noise, the same find as the wrenched valve.
+        {
+          "id": "eng_card", "label": "ne_event_vent_card",
+          "info": [ { "icon": "item" }, { "text": "ne_event_vent_card_info", "args": [ "item.name" ] }, { "text": "ne_info_quiet", "tone": "good" } ], "group": "explore",
+          "uses": { "select": "#eng_card", "each": false },
+          "do": [
+            { "say": { "text": "ne_event_vent_carded", "args": ["item.name"], "tone": "good" } },
+            { "find_loot": {} }
+          ]
+        },
         {
           "id": "wait", "label": "ne_event_vent_wait", "group": "move",
           "do": [ { "roll": { "die": 20, "do": [ { "say": "ne_event_vent_waited" }, { "alarm": 2 } ] } } ]
@@ -1056,13 +1097,19 @@
 
     "cooler": {
       "text": "ne_event_cooler_intro",
-      "enter": [ { "hint": { "missing": "#scanner", "text": "ne_hint_cooler" } } ],
+      "enter": [ { "hint": { "missing": ["#scanner", "#assay", "#med_card"], "text": "ne_hint_cooler" } } ],
       "choices": [
         { "id": "stim", "label": "ne_event_cooler_stim", "info": [ { "text": "ne_event_cooler_stim_info" } ], "group": "supplies", "do": [ { "take_stim": {} }, { "cooler_again": {} } ] },
         {
           "id": "test", "label": "ne_event_cooler_test", "info": [ { "icon": "item" }, { "text": "ne_event_cooler_test_info", "args": [ "item.name" ] } ], "group": "supplies",
-          "uses": { "select": "#scanner", "each": false },
+          "uses": { "select": ["#scanner", "#assay"], "each": false },
           "do": [ { "take_stim": { "tested": 1 } }, { "cooler_again": {} } ]
+        },
+        // A medical card (#med_card) opens the staff tray under the foam: labelled doses, read as a scanner reads them.
+        {
+          "id": "med_card", "label": "ne_event_cooler_card", "info": [ { "icon": "item" }, { "text": "ne_event_cooler_card_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "uses": { "select": "#med_card", "each": false },
+          "do": [ { "say": { "text": "ne_event_cooler_carded", "args": ["item.name"] } }, { "take_stim": { "tested": 2 } }, { "cooler_again": {} } ]
         },
         { "use": "move_on" }
       ]
@@ -1107,6 +1154,16 @@
           "do": [
             { "say": { "text": "ne_event_tainted_clean_ok", "args": ["item.name"], "tone": "good" } },
             { "add": { "var": "run.free_searches", "value": 1 } }
+          ]
+        },
+        // Reading the water (#assay, #water_test) finds the shallow, least foul line across: no check, no harm, but no
+        // free search either, which only washing gives. A scanner is tried first, so no strip is spent while it is carried.
+        {
+          "id": "test_water", "label": "ne_event_tainted_test", "info": [ { "icon": "item" }, { "text": "ne_event_tainted_test_info", "args": [ "item.name" ] } ], "group": "explore",
+          "uses": { "select": ["#assay", "#water_test"], "each": false, "order": "item.#water_test" },
+          "do": [
+            { "say": { "text": "ne_event_tainted_tested", "args": ["item.name"], "tone": "good" } },
+            { "if": { "when": "item.#water_test", "then": [ { "consume": 1 } ] } }
           ]
         },
         {

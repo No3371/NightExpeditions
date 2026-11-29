@@ -1250,3 +1250,23 @@ ne_commissary_when_day_3,那就星期三晚上。后面的员工通道。别迟�
 ne_commissary_when_day_4,那就星期四晚上。后面的员工通道。别迟到。
 ne_commissary_when_day_5,那就星期五晚上。后面的员工通道。别迟到。
 ne_commissary_when_day_6,那就星期六晚上。后面的员工通道。别迟到。
+# Trade tools: what the shopkeepers' own kit opens ({0} is the item)
+ne_event_cooler_card,刷开员工托盘
+ne_event_cooler_card_info,用 {0} 刷开托盘的锁
+ne_event_cooler_carded,{0} 咔哒一声刷过，泡沫垫下滑出一个员工托盘，每支药瓶上都贴着护士手写的标签。
+ne_event_cooler_card_tested,{0} 打开的托盘里，坏批次的标签都被红笔划掉了。你避开它们，拿了一支能用的。
+ne_event_tainted_test,检测水质
+ne_event_tainted_test_info,用 {0} 测一测这片泥水
+ne_event_tainted_tested,{0} 给你指了条路：左边沿水浅，腐水也淡。你蹚着没过脚踝的水走过去，在石头上擦干了脚。
+ne_event_vent_card,从检修箱关掉
+ne_event_vent_card_info,在检修箱上刷 {0}
+ne_event_vent_carded,检修箱有气无力地嘀了一声，认下了 {0}。墙后的供气阀合上，喷流缩成一声嘶响；走过去一看，角落里还丢着个烧焦的背包。
+ne_event_stranger_seeds,分点种子
+ne_event_stranger_seeds_info,把 {0} 交给对方
+ne_event_stranger_seeds_tip,对方把 {0} 捧在手心里翻看，像在数钱：“知道这玩意儿在底下是什么吗？是下个月的饭。”你照着指点去管道后头摸，藏的货果然还在。
+ne_event_stranger_seeds_thanks,对方把 {0} 贴身塞进衬衫里，往你手里塞了点还带着体温的信用点。
+ne_action_decoy,扔远点
+ne_action_decoy_info,把 {0} 扔到对面，趁他们看过去时溜过去
+ne_decoy_ok,你把 {0} 远远扔了出去，它落在对面地上，所有人的眼睛和鼻子都转了过去。等有人回过头，你早已溜过去了。
+ne_decoy_fail,{0} 扔近了，落在离你靴子一步远的地方。所有人的目光跟着它——落到了你身上。
+ne_action_home_marked,沿途的记号指着出路

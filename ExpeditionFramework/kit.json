@@ -230,6 +230,7 @@
         {
           "id": "head_home",
           "label": "ne_action_home",
+          "info": [ { "when": "val.marked > 0", "text": "ne_action_home_marked", "tone": "good" } ],
           "group": "move",
           // No way home from past a side passage until the boss room is dealt with. A knock-out still ends the night, and a
           // lost boss fight still backs out of the room (combat_end): neither goes through here. Trappers who were paid

@@ -332,3 +332,48 @@ large backpack, 94). At 4000 runs per row:
 - **Neutrality:** every existing kit plays the free band, so the load changed none of rows 0–73 or their digests when
   it came in ([Testing](testing.md), `matched.py`: 74/74 rows and digests identical). The rows' numbers here are the
   current run's; distance moved them by up to 2.0 pp ([Per-enemy distance](#per-enemy-distance)).
+
+## Trade kits
+
+Rows 82–98 play the game's other starts with their [trade tools](rules.md#trade-tools) (kits and their facts in
+[Testing](testing.md)): `water` (kitchen knife, 3 bottled water, 10 test strips), `ranch` (kitchen cleaver, 6
+nutrifruit, a marking pen, 2 rats), `chem` (kitchen knife, chem scanner, 2 bottled water, a coffee bean), `fence`
+(heavy handmade pistol with 2 rounds, the security, medical and engineering cards), `farm` (kitchen knife, 2 small
+water rations, 2 of each seed) and `chem-dust` (`chem` plus 2 dream dust). Each also carries 3 bandages and a medium
+backpack, and shares its seed with a knife row and a handmade row. At 4000 runs per row (cleared / knocked out /
+extracted, %):
+
+| Row | Cleared | KO | Extracted | Knife twin | Handmade twin |
+|---|---:|---:|---:|---|---|
+| Sump, water, careful (82) | 15.6 | 15.7 | 84.3 | 10: 17.6 / 15.5 | 3: 47.4 / 9.1 |
+| Sump, ranch, careful (83) | 25.7 | 14.9 | 85.2 | 10 | 3 |
+| Sump, chem, careful (84) | 16.3 | 16.2 | 83.8 | 10 | 3 |
+| Sump, fence, careful (85) | 13.0 | 2.2 | 97.8 | 10 | 3 |
+| Sump, farm, careful (86) | 16.3 | 15.2 | 84.8 | 10 | 3 |
+| Sump, chem-dust, careful (97) | 16.3 | 16.2 | 83.8 | 10 | 3 |
+| Sump, water, greedy (87) | 35.1 | 43.2 | 56.8 | 20: 38.2 / 41.1 | 13: 67.2 / 21.6 |
+| Sump, ranch, greedy (88) | 51.4 | 32.2 | 67.8 | 20 | 13 |
+| Sump, chem, greedy (89) | 34.2 | 44.1 | 56.0 | 20 | 13 |
+| Sump, fence, greedy (90) | 59.1 | 24.5 | 75.5 | 20 | 13 |
+| Sump, farm, greedy (91) | 33.5 | 45.2 | 54.8 | 20 | 13 |
+| Foundry, water, careful (92) | 4.8 | 23.3 | 76.7 | 43: 4.3 / 22.8 | 42: 4.4 / 32.8 |
+| Foundry, ranch, careful (93) | 7.1 | 21.3 | 78.7 | 43 | 42 |
+| Foundry, chem, careful (94) | 4.4 | 24.4 | 75.7 | 43 | 42 |
+| Foundry, fence, careful (95) | 3.3 | 21.0 | 79.0 | 43 | 42 |
+| Foundry, farm, careful (96) | 4.2 | 23.1 | 76.9 | 43 | 42 |
+| Foundry, chem-dust, careful (98) | 4.4 | 24.4 | 75.7 | 43 | 42 |
+
+- **The tools alone leave a knife a knife:** in the Sump the knife-armed trades clear 15.6% to 25.7% careful with
+  about 15% knocked out, against the handmade pistol's 47.4% / 9.1%. The keys open rooms (a quiet vent, a labelled
+  vial, a gift for a stranger) but do not win fights.
+- **The rancher gains most** (25.7% careful clear against the knife's 17.6%), and not from one tool: the cleaver
+  (its facts estimated, see [Testing](testing.md)) gives about +4 pp alone, and nutrifruit as food and the rats as
+  decoys about +2 to 4 each, overlapping (Sump careful isolation runs, seed 999).
+- **The fence stays out of trouble:** 2 rounds and no blade keep it out of fights it cannot finish (2.2% knocked out
+  careful) and out of the boss room (13.0% cleared).
+- **The Foundry:** all five survive like the knife (21% to 24% knocked out careful) and clear under 8%.
+- **Dream dust:** the `careful` player never takes a dose, so `chem-dust` plays exactly as `chem` (rows 97 and 98 equal
+  84 and 94: the same outcomes and tallies; only the digests differ). It is the base for rows that read the dose.
+- **The target:** a trade kit in the Sump, played careful, should land near the handmade pistol (47.5% cleared, about
+  8% knocked out), and deeper survive like a gun but clear less. After the tools alone no trade kit reaches its
+  handmade twin's ceiling, nor that floor; the target is judged once the trade's eye and dealing are in too.

@@ -1,6 +1,9 @@
 # Trade tools are keys: what the shopkeepers carry opens rooms
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-11-30
+> **Walkthrough:** 2611300305-trade-tools-keys-walkthrough.md
+> **Log:** 2611300305-trade-tools-keys-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291852-trades-after-dark-imagine.md
 > **Source:** Orchestrator, T1 of 2611291852-trades-after-dark-imagine.md ("Trade tools are keys"). Also owns the trade sim kits and their base rows (orchestrator's sim split: T2 owns the `game.start.X` twin rows, T3 the Deal bot rule and its rows).
@@ -20,8 +23,9 @@ the way home 1 easier; the rancher's `nutrifruit` becomes food; seeds are a gift
 decoy in a standoff. Five new sim kits (`water`, `ranch`, `chem`, `fence`, `farm`) and 15 base rows measure them.
 
 **Scope:** NE pack data only (`rules.json`, `events.json`, `kit.json`, 3 CSVs, `sim.json`) + docs. No EF, no C#.
-**Estimated Changes:** 9 files (5 data, 3 locales, 4 docs counted below); 8 new item tags, 2 widened; 5 new choices,
-1 widened `uses`, 1 value; 19 text keys × 3; 5 kits, 15 rows, 2 bot rules widened in 2 bots.
+**Estimated Changes:** 11 files (4 data, 3 locales, 4 docs); 7 new item tags, 2 widened; 5 new choices,
+1 widened `uses`, 1 value; 19 text keys × 3; 5 kits, 15 rows, 2 bot rules widened in 2 bots (`careful`, `greedy`).
+Executed with 6 kits and 17 rows: `chem-dust` and its 2 rows added (see the log's Deviations).
 **Gate (probed in planning, see Appendix A):** rows `0–81` byte-identical (table, digest, tally); lint unchanged
 (0 errors, 30 warnings); matched gate +3.27 pp PASS; ButcherHunt 25 digests identical.
 
@@ -161,6 +165,9 @@ The probe's run output differs from base only by the 15 new rows and by two run-
   does not model.
 - A4 `nutrifruit` from `CreateNutrifruitSmall` keeps the id `nutrifruit` (decompile: `DirectoryMaster.Item("nutrifruit")`
   then sized), so the tag reaches it.
+- A5 (added at execution, review) A dead `rat` (`HusbandryHelper.OnAnimalDead` sets only `ANIMAL_IS_DEAD_TAG`) keeps
+  the id `rat` and still reads as `#decoy`; EF cannot filter it. Decided: the decoy text is written for a rat thrown
+  wide, which holds live or dead (label, info, ok, fail in en/ja/zh); the dead rat works the same.
 
 ### Impact Analysis
 
@@ -692,7 +699,7 @@ and EF sample-pack digests are not re-run (nothing they read moved); ef-sim is E
 |---|---|---|
 | J1 Text reads as NE's voice in each locale (terse, grounded, people not monsters); ja/zh natural, not translated word for word | C3 | quality of prose |
 | J2 Comments: Source Hygiene (no projex ids/labels; each rationale names the rejected alternative) | C1, C2 | reading |
-| J3 In game (optional, not this executor: no game launch): a chemist's scanner shows "Read the water" in the Sump's tainted room; a strip is spent from its box (A1) | C2 | needs the game |
+| J3 In game (optional, not this executor: no game launch): a chemist's scanner shows "Read the water" in the Sump's tainted room; a strip is spent from its box (A1); the `kitchen_cleaver` passes `packing.needs` (EF tags it `melee`, so it reads as `#weapon`; not yet played) | C2 | needs the game |
 
 ### Acceptance Criteria Validation
 
@@ -751,8 +758,10 @@ not tuned here: the target is judged after T2 and T3.
 - An edit reaching an existing kit (e.g. a tag added to an item `random2` carries) would move rows: V5/V5b catch it;
   fix the edit.
 - `nutrifruit` as food reaches real saves (a Commissary find feeds rats next night): intended; documented.
-- The rancher's decoy is the strongest single key (+8 pp Sump careful clear over the knife). Within the ceiling; T2's
-  rancher eye stacks on it, so T2 should report the rancher row first.
+- The rancher row gains most (+8 pp Sump careful clear over the knife), but not from the decoy alone: the review's
+  isolation rows split it into the cleaver ≈ +4 (A2's estimated facts) and nutrifruit as food and the decoy ≈ +2–4
+  each, overlapping. Within the ceiling; T2's rancher eye stacks on it, so T2 should report the rancher row first and
+  not credit the decoy with the whole gain.
 
 ### Open Questions
 

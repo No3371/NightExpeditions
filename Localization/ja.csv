@@ -1250,3 +1250,23 @@ ne_commissary_when_day_3,じゃあ、水曜日の夜に。裏手の通用口で�
 ne_commissary_when_day_4,じゃあ、木曜日の夜に。裏手の通用口です。遅れないでくださいね。
 ne_commissary_when_day_5,じゃあ、金曜日の夜に。裏手の通用口です。遅れないでくださいね。
 ne_commissary_when_day_6,じゃあ、土曜日の夜に。裏手の通用口です。遅れないでくださいね。
+# Trade tools: what the shopkeepers' own kit opens ({0} is the item)
+ne_event_cooler_card,職員用トレイを開ける
+ne_event_cooler_card_info,{0}をトレイの錠に通す
+ne_event_cooler_carded,{0}を通すとカチリと鳴り、フォームの下から職員用のトレイが滑り出た。小瓶にはどれも看護師の手書きのラベルが貼ってある。
+ne_event_cooler_card_tested,{0}で開けたトレイでは、危ないロットのラベルに赤で線が引いてある。それを避けて、まともな1本を取った。
+ne_event_tainted_test,水を読む
+ne_event_tainted_test_info,{0}で水を調べる
+ne_event_tainted_tested,{0}が道筋を教えてくれた。左の縁は浅く、腐れも薄い。足首まで浸かって渡り、石の上で足を拭った。
+ne_event_vent_card,保守盤から止める
+ne_event_vent_card_info,保守盤に{0}を通す
+ne_event_vent_carded,保守盤が疲れた電子音を立てて{0}を受け付けた。壁の向こうで給気弁が閉じ、噴流はシューという音にしぼんだ。その先の隅に、焦げたバックパックが落ちている。
+ne_event_stranger_seeds,種を分ける
+ne_event_stranger_seeds_info,{0}を手渡す
+ne_event_stranger_seeds_tip,相手は{0}を金でも扱うように手のひらで転がした。「ここでこいつが何だかわかるか？来月の飯だ」――教えられた配管の裏を探ると、隠し物資はまだそこにあった。
+ne_event_stranger_seeds_thanks,相手は{0}をシャツの内側、肌にじかに押し込むと、礼代わりにいくらかのクレジットを握らせてきた。
+ne_action_decoy,遠くへ放る
+ne_action_decoy_info,{0}を床の向こうへ放り、その隙に抜ける
+ne_decoy_ok,{0}を遠くへ放ると、床の向こうに落ちた。連中の目も鼻もそっちを向く。誰かが振り返る頃には、もう脇を抜けていた。
+ne_decoy_fail,{0}は手前に落ち、足元から一歩のところに転がった。連中の目がそれを追い――こちらで止まった。
+ne_action_home_marked,印が帰り道を教えてくれる

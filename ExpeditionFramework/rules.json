@@ -5,8 +5,23 @@
     "pry": ["crowbar"],
     "cutter": ["wire_cutter", "screwdriver"],
     "scanner": ["metal_scanner", "xray_scanner"],
-    "keycard": ["sec_keycard"],
-    "food": ["cup_noodle", "cat_bar", "li_eat_snackbar", "processed_meat", "processed_cheese", "ribwich", "raw_meat", "small_raw_meat", "fat_meat", "meat_scrap", "morsel", "small_morsel"],
+    // The command card opens what every other card opens: the Annex door here, and the cooler and the vent below.
+    "keycard": ["sec_keycard", "cmd_keycard"],
+    // nutrifruit is the rancher's start food: it baits, feeds and is shared like any other.
+    "food": ["cup_noodle", "cat_bar", "li_eat_snackbar", "processed_meat", "processed_cheese", "ribwich", "raw_meat", "small_raw_meat", "fat_meat", "meat_scrap", "morsel", "small_morsel", "nutrifruit"],
+    // Trade tools: what the game's starts other than the gunsmith carry, read by the bag alone, so a player who buys one
+    // gets the same door. assay tells the cooler's medicine from its poison and reads the Sump's rot water (the
+    // chemist's scanner is not a #scanner: it finds no metal in a sunken pit); water_test reads the rot water too, one
+    // strip a try. med_card opens the cooler's staff tray, eng_card the vent's maintenance panel. marker marks the
+    // turns on the way in (home_dc). seeds are a gift a stranger can plant. decoy is a rat thrown wide in a standoff;
+    // the game keeps a dead rat's id and nothing here can tell it from a live one, so the text holds for either.
+    "assay": ["chem_scanner"],
+    "water_test": ["water_test_strip"],
+    "med_card": ["med_keycard", "cmd_keycard"],
+    "eng_card": ["eng_keycard", "cmd_keycard"],
+    "marker": ["marking_pen", "labeler_blue"],
+    "seeds": ["nutrifruit_seed", "fillerweed_seed", "coffee_bean"],
+    "decoy": ["rat"],
     "smokes": ["packet_red_cigarette"],
     "flashbang": ["flashbang_grenade"],
     "smoke": ["smoke_grenade"],
@@ -18,7 +33,9 @@
       "flashlight", "crowbar", "wire_cutter", "screwdriver", "metal_scanner", "xray_scanner", "sec_keycard",
       "cup_noodle", "cat_bar", "li_eat_snackbar", "processed_meat", "processed_cheese", "ribwich", "raw_meat", "small_raw_meat", "fat_meat", "meat_scrap", "morsel", "small_morsel",
       "packet_red_cigarette", "flashbang_grenade", "smoke_grenade", "c4", "c4_set",
-      "small_bottled_water", "bottled_water", "large_bottled_water", "water_ration_small", "water_ration", "green_injector", "lottery_ticket"
+      "small_bottled_water", "bottled_water", "large_bottled_water", "water_ration_small", "water_ration", "green_injector", "lottery_ticket",
+      "cmd_keycard", "nutrifruit", "chem_scanner", "water_test_strip", "med_keycard", "eng_keycard", "marking_pen", "labeler_blue",
+      "nutrifruit_seed", "fillerweed_seed", "coffee_bean", "rat"
     ]
   },
 
@@ -77,9 +94,13 @@
     // the cloud covers any load, which keeps the heaviest kit a way out. 0 cells is an Expedition Framework without
     // run.hands_cells and run.bag_space: no cost either way, where -1 would call everyone light.
     "load": "val.load_cells <= 0 ? 0 : val.load_cells < 40 ? -1 : val.load_cells < 80 ? 0 : val.load_cells < 100 ? 1 : 2",
+    // A marking pen or a labeler (#marker) marks the turns on the way in: 1 easier on the way out, every try of the night,
+    // the Commissary bolt included. A choice to mark the way at the entrance was rejected: a marker carried is always
+    // used, so the button would be pressed every night and only cost a click.
+    "marked": "carried(#marker) > 0 ? 1 : 0",
     // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night with a usual load, three rolls in twenty.
     // At 3 an early exit fails one time in ten, which makes turning back with a full bag after a few rooms close to free.
-    "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag + val.load",
+    "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag + val.load - val.marked",
     // A side passage can be offered: the area has them (run.branch), none was taken tonight, the boss room is neither
     // cleared nor the room you are in. The boss room is ruled out because after a lost boss fight the retreat puts that
     // room ahead again, and a reroute from there would lay a second boss room over the one you are standing in.

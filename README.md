@@ -52,6 +52,8 @@ which until you are standing in front of them, unless someone tells you first.
   aside but not a blade, so carry one even with a gun.
 - Medicine, a light, something to pry with, something to eat or smoke: none of it is required, and all of it opens
   a door somewhere.
+- What your own trade stocks counts too: a chemist's scanner, a fence's keycards, a rancher's rats, a marking pen
+  ([Trade tools](docs/rules.md#trade-tools)).
 - Once in a long while a find is a ship's Storage Bay or Machine Bay. It won't go in a bag, so keep a hand free.
 - Getting carried out costs you. The bigger the thing you were hauling, the less likely it made the trip back.
 - Pack light to run light. What is in your hands and the size of your backpack weigh on running, hiding and getting

@@ -175,6 +175,26 @@ Each area has its own patrol among its room events. Only the Annex's is hostile 
 - **When security hunts you** (standing -50 or less), the Sump and the Foundry get the Annex's hunting patrol in place
   of the crew or the watch: the same smoke, the DC 12 hide, and keep moving.
 
+## Trade tools
+
+The game's starts other than the gunsmith carry tools of their trade, and some of them open rooms. Only the bag
+decides: any start that buys the tool gets the same button.
+
+| Tool (`#tag`) | Items (start) | Where | What it does |
+|---|---|---|---|
+| `#assay` | `chem_scanner` (chemist) | Cooler; tainted water (Sump) | Tests the vials as a scanner does; reads the water: cross with no check, not used up |
+| `#water_test` | `water_test_strip` (water merchant) | Tainted water | Cross with no check, one strip a try; a carried chem scanner is used first |
+| `#med_card` | `med_keycard`, `cmd_keycard` (fence) | Cooler | Opens the staff tray: labelled doses, as a scanner's test |
+| `#eng_card` | `eng_keycard`, `cmd_keycard` (fence) | Vent (Foundry) | Shuts the main from its panel: no check, silent, one find |
+| `#keycard` | `sec_keycard`, now `cmd_keycard` | Door (Annex) | As before |
+| `#marker` | `marking_pen`, `labeler_blue` (rancher, aquafarmer) | Heading home | Home DC 1 lower (5%), the Commissary bolt too; shown on the button |
+| `#seeds` | `nutrifruit_seed`, `fillerweed_seed` (farmer), `coffee_bean` (chemist) | Stranger | A gift: DC 8 (food 10), same tip and thanks, counts as mercy |
+| `#decoy` | `rat` (rancher) | Standoff, people or animals | Throw it wide: sneak 5 easier; the rat is gone. A dead rat works the same: the game keeps its id, so the text is written for a thrown rat, live or not |
+| `#food` | now `nutrifruit` (rancher) | Feed, bait, stranger | As any food |
+
+Not keys (yet): water purification tablets, the black lamp, green serum, kotton fabric, nutrient tablets. A used test
+strip (spent by day) still counts as a strip.
+
 ## Gunsmith Expansion
 
 With Gunsmith Expansion installed, its loot joins the tables in `ExpeditionFramework/loot.json`: reload and steel ammo

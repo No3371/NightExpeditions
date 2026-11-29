@@ -42,6 +42,7 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
 | `65–70` | `2042` (Sump), `2043` (Foundry) | [Plated enemies](melee.md#plated-enemies): `memory.ne_sim_foe` set to `1`, so every room fight is the area's plated enemy. Per area, on one seed: the gun kit with `shooter` (shoots them), the same kit with `careful` (swings at them), and `knife` with `careful`. Measured by tally `plated_met` and `plated_shots` for [Balance](balance.md#plated-enemies). Sump and Foundry only, so `matched.py` needs no new pair. |
 | `71–73` | `3001–3003` | [The Commissary job](commissary.md), kit `smg`: `71` bot `lifter` (careful for this job), `72` bot `greedy` (pushes all five rooms); both feed [Balance](balance.md#the-commissary-job). `73` is the booking row: bot `lifter`, `days`, `game.day` 2, `memory.start` `commissary_day` 3 with `carry`, and `expect` `shown 1`. Day 2 is not shown, day 3 is shown and its run clears the booking, day 4 is not shown, so the area shows exactly once: "that night only" and the guarded clear in one row. Not Annex rows, so `matched.py` needs no new pair. |
 | `74–81` | `999`, `1092`, `1091`, `3001`, `3002` | [Carried load](balance.md#carried-load): kits `light` (handmade, satchel 18: −1), `heavy` (shotgun, large backpack 72: +1), `laden` (shotgun, modular backpack with two pouches 102: +2) and `smg-large` (smg, 72: +1), each on its twin's seed (74↔3, 75↔42, 76↔44, 77↔9, 78–79↔19, 80↔71, 81↔72), so only the load differs. Tally `load_cost` shows each row's cost. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
+| `82–98` | `999`, `998`, `1092` | [Trade kits](balance.md#trade-kits) and [trade tools](rules.md#trade-tools): kits `water`, `ranch`, `chem`, `fence`, `farm` in the Sump with `careful` (`82–86`, seed 999) and `greedy` (`87–91`, 998), and in the Foundry with `careful` (`92–96`, 1092); then `chem-dust` (the `chem` kit plus two `dream_dust`) in the Sump (`97`, 999) and the Foundry (`98`, 1092), both `careful`. Each shares its seed with a knife twin (`runs[10]`, `[20]`, `[43]`) and a handmade twin (`[3]`, `[13]`, `[42]`). No `game` pins: rows that pin `game.start.*` are added after these. Sump and Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -78,6 +79,19 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
   the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night. `ef-sim` seeds it in
   rows `58–60`, and in the game a DevTools build's debug panel button sets it for the next night (see
   [In-game tools](#in-game-tools)).
+- **Trade kits (rows `82–98`):** Each kit is the knife row's 3 bandages and medium backpack (54) plus a start's weapon
+  and trade tools, so it differs from its twin only by those. The kitchen knife carries Expedition Framework's own
+  sample facts (5 cells, reach 5, breadth 1, d5 +0). The rancher's `kitchen_cleaver` has no game facts in any data:
+  the `ranch` kit pins `sides` 6 and `bonus` 0 (the framework's documented d6 +0) and estimates 6 cells, reach 5,
+  breadth 2 (the load stays 0 either way). The `fence` kit's `heavy_handmade_pistol` uses the game's numbers for that
+  gun (firepower 30, reliability 34, recoil 30, ergonomics 40, accuracy 40) at Good, where the start's is Fair, which
+  `ef-sim` does not model; its 2 `heavy_pistol_ammo` are 2 rounds. No Annex rows: each would need a `matched.py` pair,
+  and a new pair moves the gate's mean. Only `careful` and `greedy` know the new choice ids (`decoy` in the standoff
+  rule beside `smoke_slip`; `med_card`, `eng_card`, `seeds`, `test_water` in the event pick list); the other bots
+  never press them. Those two bots pick `clean` before `test_water`, and the `water`, `chem`, `chem-dust` and `farm`
+  kits carry water, so the bots rarely spend a test strip or read the water with a scanner at the tainted room: with
+  the water taken out of the `water` kit, its Sump careful row barely moves (15.7% against 15.6% cleared). The order is
+  left as it is, so a carried bottle is still washed with first.
 - **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
   (given its own scene name) at lower-level standing 80, -80, and 0.
 - **Set-piece pin (`memory.ne_sim_set_piece`):** Exists for `ef-sim` only; in play it is always 0. `run_end` resets it
