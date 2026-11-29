@@ -8,6 +8,7 @@
 > **Duration:** ~16 min (15:17 → 15:33), plus close
 > **Result:** Success
 > **Follow-up:** `night_base` `texts`/`packing` keys unprefixed → resolved in the extending pack (`missing text <pack>:ne_*` for add-on areas). Fixed via 2611291604-night-base-pack-texts-patch.md
+> **Follow-up:** night kit's knock-out cue, knock-out cost and end-of-night wound copied by the add-on; soft-boss racket line unoverridable. Shared as `knocked_out_cue` / `knockout_cost` / `night_end_wound` + tag `own_down_soft` via 2611291643-ne-knockout-extension-points-patch.md
 
 ---
 
