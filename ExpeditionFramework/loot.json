@@ -492,6 +492,47 @@
         }
       ]
     },
+    // The plated regulars carry less than the area's others: no modules, no credits, and a lower drop chance.
+    "ne_drop_snapper": {
+      "items": [
+        {
+          "item": "small_raw_meat",
+          "weight": 3
+        },
+        {
+          "item": "raw_meat",
+          "weight": 1
+        }
+      ]
+    },
+    "ne_drop_frame": {
+      "items": [
+        {
+          "item": "scrap_metal",
+          "weight": 3
+        },
+        {
+          "table": "materialTable",
+          "weight": 2
+        }
+      ]
+    },
+    "ne_drop_scraper": {
+      "items": [
+        {
+          "item": "scrap_metal",
+          "weight": 3
+        },
+        {
+          "item": "metal_ingot",
+          "weight": 1
+        },
+        {
+          "table": "materialTable",
+          "weight": 2
+        }
+      ]
+    },
     "ne_drop_foreman": {
       "items": [
         {

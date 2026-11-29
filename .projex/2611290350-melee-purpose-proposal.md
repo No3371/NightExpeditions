@@ -3,7 +3,7 @@
 > **Status:** Draft
 > **Author:** Claude Fable 5.2 (proposer)
 > **Parent:** User
-> **Related Projex:** 2611142022-night-set-pieces-proposal.md (set-piece vehicle for tight rooms) | 2611140132-ef-ner-capability-boundaries-explore.md (EF/NE boundary) | 2611270440-ne-content-expansion-a-imagine.md, 2611270430-ne-content-expansion-b-imagine.md (content direction) | closed: 2611251512-ne-uses-ef-melee-model-plan.md (current melee numbers)
+> **Related Projex:** 2611142022-night-set-pieces-proposal.md (set-piece vehicle for tight rooms) | 2611140132-ef-ner-capability-boundaries-explore.md (EF/NE boundary) | 2611270440-ne-content-expansion-a-imagine.md, 2611270430-ne-content-expansion-b-imagine.md (content direction) | closed: 2611251512-ne-uses-ef-melee-model-plan.md (current melee numbers) | closed: 2611290931-melee-weak-sturdy-foes-patch.md (M9 variant shipped)
 
 ---
 
@@ -204,6 +204,8 @@ Two non-lethal moves that need arm's reach.
 ### Wave 3: bigger content and EF
 
 #### M9. Shield-bearer and heat suit (NE content, L)
+
+> Partial Execution: a non-human variant of M9 (plated turtle, riot frame, slag scraper; one per area, `plating` stat, AP ignores it) completed via 2611290931-melee-weak-sturdy-foes-patch.md. The human shield-bearer and heat suit below remain open.
 
 Two regulars whose kit stops rounds, not a blanket armor rework.
 

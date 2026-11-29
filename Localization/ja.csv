@@ -20,6 +20,7 @@ ne_status_supplies,予備マガジン {0}    医療品 {1}    戦利品：{2} cr
 ne_status_kit,携行ツール：{0}
 ne_status_enemy,{0} {1} {2}/{3}{4}
 ne_status_armor,  装甲 {0}
+ne_status_plating,  防弾
 ne_status_pending,{0}  (HP {1}) がこちらを窺っている
 ne_status_clear,動くものの気配はない。
 # Intents shown under each enemy
@@ -261,6 +262,7 @@ ne_shot_miss_0,銃弾が{0}のすぐ脇を掠め飛んだ。
 ne_shot_miss_1,銃弾が{0}の横の壁を弾き、火花を散らした。
 ne_shot_miss_2,寸前で{0}に身をかがめられ、弾は空を切った。
 ne_shot_hit_light,{0}をかすめ、{1} ダメージを与えた。
+ne_shot_hit_glance,弾は{0}に弾かれ、{1} ダメージしか通らなかった。
 ne_shot_hit_solid,{0}の胴を正確に撃ち抜き、{1} ダメージを与えた。
 ne_shot_hit_heavy,銃弾が{0}に深く食い込み、{1} ダメージを与えた！
 ne_shot_hit_crit,クリティカル！{0}の急所をど真ん中に撃ち抜き、{1} ダメージを与えた！
@@ -372,6 +374,14 @@ ne_enemy_knifer_miss_0,{0}のナイフが喉元すれすれを風を切って掠
 ne_enemy_knifer_miss_1,{0}が突き出してきたナイフの腕を横から叩き落とした。
 ne_enemy_knifer_down_0,ナイフ使いはくの字に折れ曲がって倒れ、二度と起き上がらなかった。
 ne_enemy_knifer_down_1,ナイフがカランと床を滑り、持ち主はその場に沈んだ。
+ne_enemy_snapper,カミツキガメ
+ne_enemy_snapper_look,マンホールの蓋ほどもあるカミツキガメが、黒い水から這い上がってきた。あの甲羅では弾が滑る。首なら刃が通る。
+ne_enemy_snapper_hit_0,{0}がブーツに食らいつき、ねじ上げてきた。体力を {1} 失った。
+ne_enemy_snapper_hit_1,{0}が首を伸ばしてふくらはぎを噛んだ。体力を {1} 失った。
+ne_enemy_snapper_miss_0,{0}の顎が、すねのすぐ手前で空を噛んだ。
+ne_enemy_snapper_miss_1,{0}は鈍く首を突き出したが届かず、泥の中に沈み直した。
+ne_enemy_snapper_down_0,カメは首を甲羅に引っ込め、それきり出してこなかった。
+ne_enemy_snapper_down_1,カメは腹を泥につけて崩れ、顎を半開きにしたまま動かなくなった。
 ne_enemy_pump_warden,ポンプ室の番人
 ne_enemy_pump_warden_look,継ぎ接ぎだらけのつなぎを着た巨漢が、人の脚ほどもある巨大なパイプレンチを引きずっている。
 ne_enemy_pump_warden_hit_0,巨大なレンチにまともに殴りつけられ、体力を {1} 失った。
@@ -396,6 +406,14 @@ ne_enemy_looter_miss_0,{0}の銃弾が顔のすぐ横のドア枠を削り飛ば
 ne_enemy_looter_miss_1,{0}の銃口が跳ね上がり、弾は頭上へ外れた。
 ne_enemy_looter_down_0,略奪者は盗品の装備をガチャつかせながらその場に崩れ落ちた。
 ne_enemy_looter_down_1,略奪者は数歩よろめき、仰向けに倒れて動かなくなった。
+ne_enemy_riot_frame,暴徒鎮圧フレーム
+ne_enemy_riot_frame_look,車体に暴徒鎮圧盾をボルト留めした、背の低い警備フレームが出てきた。電撃棒はとうに死んでいる。正面に撃っても火花が散るだけだが、盾の裏では配線がむき出しだ。
+ne_enemy_riot_frame_hit_0,{0}が盾ごとぶつかってきた。体力を {1} 失った。
+ne_enemy_riot_frame_hit_1,{0}が電気の切れた警棒で突いてきた。痺れはないが痣になる。体力を {1} 失った。
+ne_enemy_riot_frame_miss_0,{0}の盾は、さっきまで立っていた場所を押しただけだった。
+ne_enemy_riot_frame_miss_1,{0}が警棒を突き出す。カチリと鳴っただけで、何も起きない。
+ne_enemy_riot_frame_down_0,配線を断たれたフレームは盾の陰でうなだれ、動かなくなった。
+ne_enemy_riot_frame_down_1,フレームは盾ごと前に倒れ込み、ガシャンと鳴って駆動音が止んだ。
 ne_enemy_enforcer,はぐれ執行官
 ne_enemy_enforcer_look,古い制服を着たままのはぐれ執行官が、バチバチと火花を散らすスタンバトンを構えている。
 ne_enemy_enforcer_hit_0,{0}のバトンが肋骨を強打し、体力を {1} 失った。
@@ -631,6 +649,14 @@ ne_enemy_scarred_hound_miss_0,{0}の牙が手のひらからわずか数セン�
 ne_enemy_scarred_hound_miss_1,{0}はスラグの上で足を滑らせ、体勢を崩した。
 ne_enemy_scarred_hound_down_0,傷だらけの猟犬はその場にどうと倒れた。
 ne_enemy_scarred_hound_down_1,傷だらけの猟犬は最後に小さくクゥンと鳴き、動かなくなった。
+ne_enemy_slag_scraper,スラグ掻きロボ
+ne_enemy_slag_scraper_look,鋳型のスラグを掻き落とすロボが、ラインから這い出してきた。冷えたスラグが手のひらほどの厚さでこびりつき、弾では殻が欠けるだけだ。だが腹の下の油圧ホースは、刃の届くところに垂れている。
+ne_enemy_slag_scraper_hit_0,{0}の掻き刃がすねを擦った。体力を {1} 失った。
+ne_enemy_slag_scraper_hit_1,{0}が腕を振り回し、体をかすめた。体力を {1} 失った。
+ne_enemy_slag_scraper_miss_0,{0}の刃が床板を削り、火花を散らした。
+ne_enemy_slag_scraper_miss_1,{0}の腕は大きく空を切った。関節の動きが鈍い。
+ne_enemy_slag_scraper_down_0,ホースを断たれたロボは黒い油を垂れ流し、履帯の上に沈み込んだ。
+ne_enemy_slag_scraper_down_1,ロボは身震いして腕を下ろし、スラグの殻が一枚まるごと剥がれ落ちた。
 ne_enemy_foreman,高炉の職長
 ne_enemy_foreman_intro,大高炉の扉が重苦しい音を立てて開き、耐熱服を着込んだ巨漢が大槌を携えて炎の照り返しの中から現れた。工場が止まったあの日から、一度も持ち場を離れていない。
 ne_enemy_foreman_look,煤だらけの耐熱服に身を包んだ巨漢が肩に大槌を担いでいる。装甲板からは絶えず蒸気が立ち昇っている。

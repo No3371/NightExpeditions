@@ -72,24 +72,31 @@
   },
 
   "encounters": {
-    "rats": { "enemies": ["ne_enemy_rats"] },
-    "scav": { "enemies": ["ne_enemy_scav"] },
-    "knifer": { "enemies": ["ne_enemy_knifer"], "when": "run.depth >= 2" },
-    "rats_scav": { "enemies": ["ne_enemy_rats", "ne_enemy_scav"], "when": "run.depth >= 3" },
+    // Weight 2 for every regular fight and 1 for each area's plated one (snapper, riot_frame, slag_scraper): one fight in
+    // 5 on the first floor, falling as the deeper fights open up to one in 9 in the Sump, 11 in the Annex and 15 in the
+    // Foundry. run.area_no in their when matters only to muster_room's ef-sim pin (rules.json), which names all three;
+    // the pools already keep each to its area in play.
+    "rats": { "weight": 2, "enemies": ["ne_enemy_rats"] },
+    "scav": { "weight": 2, "enemies": ["ne_enemy_scav"] },
+    "knifer": { "weight": 2, "enemies": ["ne_enemy_knifer"], "when": "run.depth >= 2" },
+    "rats_scav": { "weight": 2, "enemies": ["ne_enemy_rats", "ne_enemy_scav"], "when": "run.depth >= 3" },
+    "snapper": { "weight": 1, "enemies": ["ne_enemy_snapper"], "when": "run.area_no == 1" },
 
-    "drone": { "enemies": ["ne_enemy_drone"] },
-    "looter": { "enemies": ["ne_enemy_looter"] },
-    "enforcer_annex": { "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 3" },
-    "looter_drone": { "enemies": ["ne_enemy_looter", "ne_enemy_drone"], "when": "run.depth >= 4" },
-    "enforcer_looter": { "enemies": ["ne_enemy_enforcer", "ne_enemy_looter"], "when": "run.depth >= 5" },
+    "drone": { "weight": 2, "enemies": ["ne_enemy_drone"] },
+    "looter": { "weight": 2, "enemies": ["ne_enemy_looter"] },
+    "enforcer_annex": { "weight": 2, "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 3" },
+    "looter_drone": { "weight": 2, "enemies": ["ne_enemy_looter", "ne_enemy_drone"], "when": "run.depth >= 4" },
+    "enforcer_looter": { "weight": 2, "enemies": ["ne_enemy_enforcer", "ne_enemy_looter"], "when": "run.depth >= 5" },
+    "riot_frame": { "weight": 1, "enemies": ["ne_enemy_riot_frame"], "when": "run.area_no == 2" },
 
-    "welder": { "enemies": ["ne_enemy_welder"] },
-    "slag_bot": { "enemies": ["ne_enemy_slag_bot"] },
-    "hounds": { "enemies": ["ne_enemy_scrap_hound", "ne_enemy_scarred_hound"], "when": "run.depth >= 2" },
-    "enforcer_foundry": { "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 4" },
-    "looter_bot": { "enemies": ["ne_enemy_looter", "ne_enemy_slag_bot"], "when": "run.depth >= 4" },
-    "welder_bot": { "enemies": ["ne_enemy_welder", "ne_enemy_slag_bot"], "when": "run.depth >= 5" },
-    "enforcer_welder": { "enemies": ["ne_enemy_enforcer", "ne_enemy_welder"], "when": "run.depth >= 5" }
+    "welder": { "weight": 2, "enemies": ["ne_enemy_welder"] },
+    "slag_bot": { "weight": 2, "enemies": ["ne_enemy_slag_bot"] },
+    "hounds": { "weight": 2, "enemies": ["ne_enemy_scrap_hound", "ne_enemy_scarred_hound"], "when": "run.depth >= 2" },
+    "enforcer_foundry": { "weight": 2, "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 4" },
+    "looter_bot": { "weight": 2, "enemies": ["ne_enemy_looter", "ne_enemy_slag_bot"], "when": "run.depth >= 4" },
+    "welder_bot": { "weight": 2, "enemies": ["ne_enemy_welder", "ne_enemy_slag_bot"], "when": "run.depth >= 5" },
+    "enforcer_welder": { "weight": 2, "enemies": ["ne_enemy_enforcer", "ne_enemy_welder"], "when": "run.depth >= 5" },
+    "slag_scraper": { "weight": 1, "enemies": ["ne_enemy_slag_scraper"], "when": "run.area_no == 3" }
   },
 
   "templates": {
@@ -246,7 +253,8 @@
         "enemies": {
           "line": { "text": "ne_status_enemy", "args": [
             "target.name", { "bar": ["target.hp", "target.max_hp"] }, "target.hp", "target.max_hp",
-            { "if": "target.armor > 0 && !target.armor_broken", "then": { "text": "ne_status_armor", "args": ["target.armor"] } }
+            { "if": "target.armor > 0 && !target.armor_broken", "then": { "text": "ne_status_armor", "args": ["target.armor"] },
+              "else": { "if": "target.plating > 0 && !target.armor_broken", "then": { "text": "ne_status_plating" } } }
           ] },
           "pending": { "text": "ne_status_pending", "args": ["target.name", "target.hp"] },
           "none": "ne_status_clear",
@@ -287,7 +295,7 @@
         { "room": "final" }
       ],
       "pools": {
-        "fights": ["rats", "scav", "knifer", "rats_scav"],
+        "fights": ["rats", "scav", "knifer", "rats_scav", "snapper"],
         "bosses": ["ne_enemy_pump_warden", "ne_enemy_brood_mother", "ne_enemy_sluice_boss"],
         "events": ["stranger", "locker", "patrol", "dark", "sunken", "barricade", "cooler", "tainted", "peddler"],
         "word_security": [], "word_black": ["peddler"], "word_lower": ["stranger"], "keypad": ["locker"],
@@ -312,7 +320,7 @@
       "unlocked_by": "ne_sump",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1, "branch_trappers": 50 },
       "pools": {
-        "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter"],
+        "fights": ["drone", "looter", "enforcer_annex", "looter_drone", "enforcer_looter", "riot_frame"],
         "bosses": ["ne_enemy_lockdown", "ne_enemy_riot_captain", "ne_enemy_drone_swarm"],
         "events": ["stranger", "locker", "patrol", "dark", "door", "barricade", "cooler", "slots", "peddler"],
         "word_security": ["patrol"], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"],
@@ -335,7 +343,7 @@
       "unlocked_by": "ne_annex",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1, "branch_trappers": 50 },
       "pools": {
-        "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder"],
+        "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder", "slag_scraper"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],
         "events": ["stranger", "locker", "patrol", "dark", "barricade", "cooler", "peddler", "vent"],
         "word_security": [], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"],

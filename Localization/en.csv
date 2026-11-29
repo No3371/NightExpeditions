@@ -20,6 +20,7 @@ ne_status_supplies,Spare mags {0}    Meds {1}    Haul: {2} cr + {3} items
 ne_status_kit,Kit: {0}
 ne_status_enemy,{0} {1} {2}/{3}{4}
 ne_status_armor,  armor {0}
+ne_status_plating,  shot-proof
 ne_status_pending,{0}  ({1} HP) sizing you up
 ne_status_clear,Dead quiet. Nothing stirs.
 # Intents shown under each enemy
@@ -261,6 +262,7 @@ ne_shot_miss_0,Your round cracks past {0}'s ear.
 ne_shot_miss_1,Lead sparks off the masonry an inch from {0}.
 ne_shot_miss_2,{0} flinches low just as the shot screams overhead.
 ne_shot_hit_light,Your shot creases {0} for {1} damage.
+ne_shot_hit_glance,Your round glances off {0} for {1} damage.
 ne_shot_hit_solid,Center mass—your shot punches {0} for {1} damage.
 ne_shot_hit_heavy,The round rips deep into {0} for {1} damage!
 ne_shot_hit_crit,DEAD CENTER! Your shot drills {0} through a vital gap for {1} damage!
@@ -372,6 +374,14 @@ ne_enemy_knifer_miss_0,Cold steel whispers a hair's breadth past your windpipe.
 ne_enemy_knifer_miss_1,You slap {0}'s wrist aside before the point can find home.
 ne_enemy_knifer_down_0,The knifer doubles over, clutches their gut, and collapses.
 ne_enemy_knifer_down_1,The blade skitters across the concrete as its owner hits the deck.
+ne_enemy_snapper,Snapping turtle
+ne_enemy_snapper_look,A snapping turtle as wide as a manhole cover hauls itself out of the black water. A round would skip off that shell; the neck would not.
+ne_enemy_snapper_hit_0,{0} clamps onto your boot and wrenches, for {1} health.
+ne_enemy_snapper_hit_1,{0} lunges and nips your calf for {1} health.
+ne_enemy_snapper_miss_0,{0}'s jaws snap shut an inch from your shin.
+ne_enemy_snapper_miss_1,{0} lunges, slow and short, and settles back into the muck.
+ne_enemy_snapper_down_0,The turtle pulls its head in and doesn't push it out again.
+ne_enemy_snapper_down_1,The snapper slumps onto its belly, jaw still half open.
 ne_enemy_pump_warden,The Pump Warden
 ne_enemy_pump_warden_look,A slab-shouldered brute in oil-blackened coveralls, dragging a four-foot cast-iron pipe wrench behind them.
 ne_enemy_pump_warden_hit_0,The iron wrench catches you with a wet crunch for {1} health.
@@ -396,6 +406,14 @@ ne_enemy_looter_miss_0,{0}'s shot splinters the doorframe an inch from your temp
 ne_enemy_looter_miss_1,Muzzle climb pulls {0}'s shot high into the ceiling pipes.
 ne_enemy_looter_down_0,The looter goes down in a clatter of boosted Kevlar and brass.
 ne_enemy_looter_down_1,The looter staggers back a step, then drops like a stone.
+ne_enemy_riot_frame,Riot frame
+ne_enemy_riot_frame_look,A squat security frame trundles out behind a riot shield bolted to its chassis, its shock prod long dead. Rounds would only spark off the front; behind the shield, the cabling hangs bare.
+ne_enemy_riot_frame_hit_0,{0} rams its shield into you for {1} health.
+ne_enemy_riot_frame_hit_1,{0} jabs with its dead prod, all bruise and no charge, for {1} health.
+ne_enemy_riot_frame_miss_0,{0}'s shield shoves the air where you were standing.
+ne_enemy_riot_frame_miss_1,{0} jabs its prod. It clicks, and nothing comes.
+ne_enemy_riot_frame_down_0,Cables cut, the frame sags behind its shield and goes still.
+ne_enemy_riot_frame_down_1,The frame tips onto its shield with a clang and stops whirring.
 ne_enemy_enforcer,Rogue enforcer
 ne_enemy_enforcer_look,Badge pried off their lapel, a turncoat Precinct enforcer taps a spitting arc-baton against their palm.
 ne_enemy_enforcer_hit_0,{0}'s arc-baton cracks across your floating ribs for {1} health.
@@ -631,6 +649,14 @@ ne_enemy_scarred_hound_miss_0,Froth flies as {0}'s jaws snap shut a finger's bre
 ne_enemy_scarred_hound_miss_1,{0}'s hind legs slip on loose clinker, spoiling its lunge.
 ne_enemy_scarred_hound_down_0,The scarred hound drops in its tracks and goes limp.
 ne_enemy_scarred_hound_down_1,Letting out a low whine, the old hound stretches out on the iron floor.
+ne_enemy_slag_scraper,Slag scraper
+ne_enemy_slag_scraper_look,A mould-scraping rig crawls off the line, crusted a hand thick in its own cooled slag. Rounds would only chip the crust. Underneath, its hoses hang within reach of a blade.
+ne_enemy_slag_scraper_hit_0,{0}'s scraper blade drags across your shin for {1} health.
+ne_enemy_slag_scraper_hit_1,{0} swings its arm round and clips you for {1} health.
+ne_enemy_slag_scraper_miss_0,{0}'s blade grinds across the floor plates, throwing sparks.
+ne_enemy_slag_scraper_miss_1,{0} swings wide. The arm is too slow on its joint.
+ne_enemy_slag_scraper_down_0,Hoses cut, the scraper bleeds black fluid and settles on its tracks.
+ne_enemy_slag_scraper_down_1,The rig shudders, lowers its arm, and the slag crust cracks off in a sheet.
 ne_enemy_foreman,Furnace Foreman
 ne_enemy_foreman_intro,The main blast-doors grind apart, and out of the orange glare steps a titan in an asbestos suit, twenty-pound sledge over one shoulder—still working a shift that ended years ago.
 ne_enemy_foreman_look,Towering in soot-caked thermal armor, the Furnace Foreman hefts a glowing sledgehammer while heat-haze ripples off his breastplate.

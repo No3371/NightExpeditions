@@ -46,7 +46,8 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Before you go
 
-- Bring a weapon. A blade will do; a gun is no use without rounds that fit it.
+- Bring a weapon. A blade will do; a gun is no use without rounds that fit it. Some things down there turn rounds
+  aside but not a blade, so carry one even with a gun.
 - Medicine, a light, something to pry with, something to eat or smoke: none of it is required, and all of it opens
   a door somewhere.
 - Once in a long while a find is a ship's Storage Bay or Machine Bay. It won't go in a bag, so keep a hand free.

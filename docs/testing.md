@@ -33,6 +33,7 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
 | `58–60` | `2031–2033` | Pinned [side passages](side-passages.md): Sump `smg`, Annex `smg-5med`, Foundry `smg-5med`, bot `delver`, `memory.ne_sim_branch` set to `1` (the passage is offered in room 1 of every night); the passage is taken on every night (tally `branched` 1.00). |
 | `61–63` | `999`, `1092`, `1091` | Drugs and injectors: kits `hm-dose` / `smg-dose` (the `handmade` / `smg-5med` kits plus one or two of each dose) with bots `doser` (`careful` behind seven drug rules) and `doser_p` (`greedy` behind the same rules). Each shares its seed with a twin without drugs (`runs[3]`, `[8]`, `[18]`) for [Combat consumables](balance.md#combat-consumables). They check that every drug button is offered and pressed, that a crash follows a surge, and that the knockout save fires at most once a night (each kit carries one smelling salts, so the once-a-night guard itself is not yet put to the test). Sump and Foundry only, so `matched.py` needs no new pair. |
 | `64` | `2041` | Keypad lockers in the Foundry: row `57`'s keys with kit `smg-5med` and `codes.locker` pinned to `5308` for the Foundry, so a second area's code and keypad floor are played. Appended after the Annex pairs, so `matched.py` needs no new pair. |
+| `65–70` | `2042` (Sump), `2043` (Foundry) | [Plated enemies](melee.md#plated-enemies): `memory.ne_sim_foe` set to `1`, so every room fight is the area's plated enemy. Per area, on one seed: the gun kit with `shooter` (shoots them), the same kit with `careful` (swings at them), and `knife` with `careful`. Measured by tally `plated_met` and `plated_shots` for [Balance](balance.md#plated-enemies). Sump and Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -41,14 +42,24 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
 - **`coder` (rows `57` and `64`):** A copy of `careful` with one rule more, `keypad` on any event, placed before `careful`'s
   `spare`/`search` rule. The other named bots never press `keypad`, and nights without intel have no keypad, so no other
   row meets it except the `random` bot on intel rows. Copied rules that never fire in these two rows print
-  `WARN sim.json: bots.coder[i] never picked an option`; only `bots.coder[13]` (the `keypad` rule) has to fire.
+  `WARN sim.json: bots.coder[i] never picked an option`; only `bots.coder[14]` (the `keypad` rule) has to fire.
 - **`delver` (rows `58–60`):** A copy of `greedy` with three rules more: `side_passage`, placed before `greedy`'s plain
   `search` rule, so it takes any side passage offered; and before `greedy`'s first event rule the trappers' price,
   paid (`toll_pay`, else `toll_hand`) at half health or less and refused (`toll_fight`) otherwise. The other named bots
   never press `side_passage`, so the baseline rows only see offers go up (tally `branch_offered`) and stay a
   like-for-like balance table; the `random` bot takes one now and then. Copied rules that never fire in these three rows
-  print `WARN sim.json: bots.delver[i] never picked an option`; only `bots.delver[13]` and `[14]` (the toll rules) and
-  `bots.delver[24]` (the `side_passage` rule) have to fire.
+  print `WARN sim.json: bots.delver[i] never picked an option`; only `bots.delver[14]` and `[15]` (the toll rules) and
+  `bots.delver[25]` (the `side_passage` rule) have to fire.
+- **Plated enemies and the named bots:** Every named bot but `shooter` has one rule just before its shoot rule: in a
+  fight whose focused enemy has `plating`, `melee` (else `gun_butt`). They play as someone who reads the "shot-proof"
+  mark and closes in; the rule picks what their shoot rule would for a knife or baton kit, which has no gun.
+- **`shooter` (rows `65` and `68`):** A copy of `careful` without that rule: it shoots plated enemies like any other,
+  for the gun-against-blade comparison in [Balance](balance.md#plated-enemies). Its rules that never fire in these
+  two rows print `WARN sim.json: bots.shooter[i] never picked an option`.
+- **Plated pin (`memory.ne_sim_foe`):** Exists for `ef-sim` only; in play it is always 0. At `1` every room fight
+  (`muster_room`: the room roll's fight and ambush, and a blown door's hot room) is the area's plated enemy; fights
+  from events and side passages still come from the pool, and the boss is the night's boss. `run_end` resets it to 0
+  after each night.
 - **Side passage pin (`memory.ne_sim_branch`):** A test pin; in ordinary play it is always 0. At `1` the first room of
   the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night. `ef-sim` seeds it in
   rows `58–60`, and in the game a DevTools build's debug panel button sets it for the next night (see

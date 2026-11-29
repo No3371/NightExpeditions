@@ -144,8 +144,8 @@ definitions with your pack ID.
     }
   },
   "encounters": {
-    "smuggler":        { "enemies": ["my_enemy_smuggler"] },
-    "smuggler_looter": { "enemies": ["my_enemy_smuggler", "night_expeditions:ne_enemy_looter"],
+    "smuggler":        { "weight": 2, "enemies": ["my_enemy_smuggler"] },
+    "smuggler_looter": { "weight": 2, "enemies": ["my_enemy_smuggler", "night_expeditions:ne_enemy_looter"],
                          "when": "run.depth >= 3" }
   },
   "patch": [
@@ -159,6 +159,14 @@ That enemy is Night Expeditions' looter with different numbers (`ne_enemy_looter
 Night Expeditions enemy and modify it. Night Expeditions' behaviors (`melee`, `ranged`, their `_boss` and `hurt_` forms,
 `person_melee`, `person_ranged`, `rival`, and `rival_hurt`) and intents live in `ExpeditionFramework/combat.json`. Your
 name key (`my_enemy_smuggler`) and any other text keys go in your own `Localization/*.csv`.
+
+Night Expeditions' regular fights have `weight` 2 and each area's plated one has 1, so an encounter left at the default
+weight of 1 turns up half as often as a regular one. Give it 2 to match.
+
+`plating` is armor against shots only: a shot loses `armor` plus `plating` (an armor-piercing round ignores both), a
+melee blow loses only `armor`. With `plating` above 0 a shot that lands says it glanced (a critical hit keeps its own
+line), and the enemy's status line reads "shot-proof" when it has no `armor` to show. The Sump's snapping turtle, the Annex's riot frame and the Foundry's
+slag scraper use it (`plating` 8, 8 and 9, `armor` 0). Breaking armor (`armor_broken`) strips plating too.
 
 Night Expeditions' intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot
 prefers one tagged `single_shot`, and when none has the tag any attack will do. The combat log shows the attack's `hit`

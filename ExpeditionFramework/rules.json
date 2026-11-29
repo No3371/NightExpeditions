@@ -76,6 +76,10 @@
     "read_mod": "(carried(#scanner) > 0 || carried(#light) > 0 ? 2 : 0) + val.sick",
     "defense": "target.defense - (target.weakened ? 2 : 0)",
     "armor": "target.armor_broken ? 0 : target.armor",
+    // Armor against shots only: shot_hit takes it off with armor, swing_hit never does. A stat of its own rather than
+    // armor raised and refunded on a swing, so the HUD's armor figure and weak_hit's armor_broken keep meaning what
+    // they did for every other enemy; armor_broken strips this too.
+    "plating": "target.armor_broken ? 0 : target.plating",
     "jam": "item.reliability >= 50 ? 1 : item.reliability >= 25 ? 2 : 3",
     "heavy_gun": "item.firepower > 70 ? 1 : 0",
     "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + player.hit_mod + val.sick - (val.heavy_gun && !run.close ? 1 : 0)",
@@ -549,10 +553,18 @@
     ],
 
     // A blown door brings everyone near to see. It takes the next floor, before its roll or its set piece.
+    // Who a room's fight brings: the area's fights pool. memory.ne_sim_foe is for ef-sim only and is 0 in play: 1 makes
+    // every room fight the area's plated enemy (the pinned rows at the end of sim.json). Fights from events and from
+    // the side passage still draw on the pool.
+    "muster_room": [ { "cond": [
+      { "when": "memory.ne_sim_foe", "do": [ { "muster": { "from": ["snapper", "riot_frame", "slag_scraper"] } } ] },
+      { "do": [ { "muster": { "pool": "fights" } } ] }
+    ] } ],
+
     "hot_room": [
       { "set": { "var": "run.next_hot", "value": 0 } },
       { "say": { "text": "ne_hot_room", "tone": "bad" } },
-      { "muster": { "pool": "fights" } },
+      { "muster_room": {} },
       { "room_fight": {} }
     ],
 
@@ -577,7 +589,7 @@
           ] },
           { "when": "run.natural == 1", "do": [
             { "say": { "text": "ne_room_ambush", "tone": "bad" } },
-            { "muster": { "pool": "fights" } },
+            { "muster_room": {} },
             { "fight_now": { "close": 1, "describe": 1, "act": 1 } }
           ] },
           { "when": "run.natural == 20", "do": [
@@ -599,7 +611,7 @@
           ] },
           { "do": [
             { "say": { "text": "{area}_room_fight", "variants": 5, "tone": "bad" } },
-            { "muster": { "pool": "fights" } },
+            { "muster_room": {} },
             { "room_fight": {} }
           ] }
         ] } ] } }

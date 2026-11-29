@@ -157,6 +157,39 @@
       "drops": "ne_drop_knifer",
       "opening": "surprised"
     },
+    // The plated regulars (snapper, riot frame, slag scraper): plating comes off a shot's damage on top of armor and
+    // never off a blow (shot_hit, combat.json), so rounds glance and a blade does the work. They hit weakly and seldom
+    // draw blood, so meeting one costs rounds and time rather than health, and they carry little. Not human: no
+    // surrender, bribe or knockout, so a fight with one ends only when it is down or you leave. run.plated_met counts
+    // them for the ef-sim's tally only.
+    "ne_enemy_snapper": {
+      "name": "ne_enemy_snapper",
+      "on": { "appeared": [ { "add": { "var": "run.plated_met", "value": 1 } } ] },
+      "tags": [
+        "melee_style",
+        "animal"
+      ],
+      "stats": {
+        "hp": 8,
+        "defense": 8,
+        "attack": 0,
+        "dice_count": 1,
+        "dice_sides": 2,
+        "armor": 0,
+        "plating": 8,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 40,
+        "drop_credits": 0
+      },
+      "behavior": "melee",
+      "attacks": {
+        "clamp": { "tags": ["natural", "pierce"], "hit": "ne_enemy_snapper_hit_0", "miss": "ne_enemy_snapper_miss_0" },
+        "lunge": { "tags": ["natural", "pierce"], "hit": "ne_enemy_snapper_hit_1", "miss": "ne_enemy_snapper_miss_1" }
+      },
+      "drops": "ne_drop_snapper",
+      "opening": "surprised"
+    },
     "ne_enemy_pump_warden": {
       "name": "ne_enemy_pump_warden",
       "tags": [
@@ -472,6 +505,33 @@
         "carbine": { "tags": ["projectile", "kinetic", "semi_auto", "loud"], "hit": "ne_enemy_looter_hit_1", "miss": "ne_enemy_looter_miss_1" }
       },
       "drops": "ne_drop_looter",
+      "opening": "surprised"
+    },
+    "ne_enemy_riot_frame": {
+      "name": "ne_enemy_riot_frame",
+      "on": { "appeared": [ { "add": { "var": "run.plated_met", "value": 1 } } ] },
+      "tags": [
+        "melee_style"
+      ],
+      "stats": {
+        "hp": 10,
+        "defense": 9,
+        "attack": 0,
+        "dice_count": 1,
+        "dice_sides": 2,
+        "armor": 0,
+        "plating": 8,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 50,
+        "drop_credits": 0
+      },
+      "behavior": "melee",
+      "attacks": {
+        "shield": { "tags": ["blunt"], "hit": "ne_enemy_riot_frame_hit_0", "miss": "ne_enemy_riot_frame_miss_0" },
+        "prod": { "tags": ["blunt"], "hit": "ne_enemy_riot_frame_hit_1", "miss": "ne_enemy_riot_frame_miss_1" }
+      },
+      "drops": "ne_drop_frame",
       "opening": "surprised"
     },
     "ne_enemy_enforcer": {
@@ -936,6 +996,33 @@
         "rake": { "tags": ["natural", "cut"], "hit": "ne_enemy_scarred_hound_hit_1", "miss": "ne_enemy_scarred_hound_miss_1" }
       },
       "drops": "ne_drop_hound",
+      "opening": "surprised"
+    },
+    "ne_enemy_slag_scraper": {
+      "name": "ne_enemy_slag_scraper",
+      "on": { "appeared": [ { "add": { "var": "run.plated_met", "value": 1 } } ] },
+      "tags": [
+        "melee_style"
+      ],
+      "stats": {
+        "hp": 10,
+        "defense": 9,
+        "attack": 2,
+        "dice_count": 1,
+        "dice_sides": 2,
+        "armor": 0,
+        "plating": 9,
+        "bleeds": 0,
+        "bribe": 0,
+        "drop_chance": 50,
+        "drop_credits": 0
+      },
+      "behavior": "melee",
+      "attacks": {
+        "scrape": { "tags": ["cut"], "hit": "ne_enemy_slag_scraper_hit_0", "miss": "ne_enemy_slag_scraper_miss_0" },
+        "swing": { "tags": ["blunt"], "hit": "ne_enemy_slag_scraper_hit_1", "miss": "ne_enemy_slag_scraper_miss_1" }
+      },
+      "drops": "ne_drop_scraper",
       "opening": "surprised"
     },
     "ne_enemy_foreman": {

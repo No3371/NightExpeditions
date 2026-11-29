@@ -20,6 +20,7 @@ ne_status_supplies,备用弹匣 {0}    医疗品 {1}    战利品：{2} 信用�
 ne_status_kit,随身工具：{0}
 ne_status_enemy,{0} {1} {2}/{3}{4}
 ne_status_armor,  护甲 {0}
+ne_status_plating,  防弹
 ne_status_pending,{0}  ({1} 生命) 正盯着你
 ne_status_clear,四周毫无动静。
 # Intents shown under each enemy
@@ -261,6 +262,7 @@ ne_shot_miss_0,子弹呼啸着从 {0} 耳畔擦过。
 ne_shot_miss_1,子弹打在 {0} 身旁的墙上，迸出一溜火星。
 ne_shot_miss_2,{0} 猛地一缩脖子，险险避开了这一枪。
 ne_shot_hit_light,子弹擦伤了 {0}，造成 {1} 点伤害。
+ne_shot_hit_glance,子弹被 {0} 弹开，只造成 {1} 点伤害。
 ne_shot_hit_solid,你一枪正中 {0} 躯干，造成 {1} 点伤害。
 ne_shot_hit_heavy,子弹狠狠贯入 {0} 体内，造成 {1} 点伤害！
 ne_shot_hit_crit,暴击！你一枪打穿 {0} 要害，造成 {1} 点高额伤害！
@@ -372,6 +374,14 @@ ne_enemy_knifer_miss_0,{0} 的刀锋贴着你的喉结险险掠过。
 ne_enemy_knifer_miss_1,你抬手一格，拍开了 {0} 刺来的刀子。
 ne_enemy_knifer_down_0,刀客捂着伤口栽倒在地，再也没能站起来。
 ne_enemy_knifer_down_1,短刀哐当一声脱手滑出老远，刀客倒地不起。
+ne_enemy_snapper,鳄龟
+ne_enemy_snapper_look,一只井盖大小的鳄龟从黑水里慢慢爬了上来。子弹打在那副龟壳上只会弹开，脖子却是软的。
+ne_enemy_snapper_hit_0,{0} 一口咬住你的靴子使劲拧，夺走你 {1} 点生命。
+ne_enemy_snapper_hit_1,{0} 猛地伸长脖子，在你小腿上咬了一口，夺走你 {1} 点生命。
+ne_enemy_snapper_miss_0,{0} 的嘴在离你小腿一寸的地方合上，咬了个空。
+ne_enemy_snapper_miss_1,{0} 慢吞吞地扑了一下，没够着，又缩回烂泥里。
+ne_enemy_snapper_down_0,鳄龟把头缩回壳里，再也没伸出来。
+ne_enemy_snapper_down_1,鳄龟瘫趴在泥里，嘴还半张着。
 ne_enemy_pump_warden,泵站看守
 ne_enemy_pump_warden_look,泵站看守是个身穿补丁工装裤的巨汉，手里拖着一把足有大腿长的巨型管钳。
 ne_enemy_pump_warden_hit_0,沉重的管钳结结实实砸在你身上，夺走 {1} 点生命。
@@ -396,6 +406,14 @@ ne_enemy_looter_miss_0,{0} 的子弹贴着你的太阳穴飞过，把门框打�
 ne_enemy_looter_miss_1,{0} 枪口上跳，这一枪打高了。
 ne_enemy_looter_down_0,劫掠者连同满身偷来的装备一块儿瘫倒在地。
 ne_enemy_looter_down_1,劫掠者踉跄后退几步，仰面栽倒再没爬起来。
+ne_enemy_riot_frame,防暴机架
+ne_enemy_riot_frame_look,一台矮墩墩的警备机架推着焊在机身上的防暴盾滚了出来，电击棍早就没电了。子弹打在正面只会溅出火花，可盾牌后面的线缆全露在外头。
+ne_enemy_riot_frame_hit_0,{0} 用盾牌狠狠撞了你一下，夺走你 {1} 点生命。
+ne_enemy_riot_frame_hit_1,{0} 拿没电的电击棍捅了你一下，不麻，只是疼，夺走你 {1} 点生命。
+ne_enemy_riot_frame_miss_0,{0} 的盾牌推了个空，你刚才还站在那儿。
+ne_enemy_riot_frame_miss_1,{0} 捅出电击棍，咔哒一声，什么也没发生。
+ne_enemy_riot_frame_down_0,线缆一断，机架在盾牌后面一沉，不动了。
+ne_enemy_riot_frame_down_1,机架连盾带身往前一栽，哐当一声，马达不转了。
 ne_enemy_enforcer,叛逃执法者
 ne_enemy_enforcer_look,一名叛逃执法者身上还穿着旧制服，手里的电击警棍噼啪冒着蓝光。
 ne_enemy_enforcer_hit_0,{0} 一棍狠狠抽在你的肋骨上，令你失去 {1} 点生命。
@@ -631,6 +649,14 @@ ne_enemy_scarred_hound_miss_0,{0} 恶臭的犬牙在离你手背一寸处咔哒�
 ne_enemy_scarred_hound_miss_1,{0} 踩中地上的碎矿渣，脚下一滑摔了个趔趄。
 ne_enemy_scarred_hound_down_0,刀疤猎犬当场毙命。
 ne_enemy_scarred_hound_down_1,刀疤猎犬发出最后一声呜咽，断了气。
+ne_enemy_slag_scraper,刮渣机器人
+ne_enemy_slag_scraper_look,一台刮模具的刮渣机器人从产线上爬了下来，身上结着一掌厚的冷渣。子弹只能崩掉点渣壳，可它底下的液压管就耷拉在刀够得着的地方。
+ne_enemy_slag_scraper_hit_0,{0} 的刮刀从你小腿上刮过，夺走你 {1} 点生命。
+ne_enemy_slag_scraper_hit_1,{0} 抡过机械臂，蹭了你一下，夺走你 {1} 点生命。
+ne_enemy_slag_scraper_miss_0,{0} 的刮刀磨过地板，溅起一串火星。
+ne_enemy_slag_scraper_miss_1,{0} 的机械臂抡空了，关节转得太慢。
+ne_enemy_slag_scraper_down_0,液压管一断，刮渣机器人淌着黑油，瘫在履带上。
+ne_enemy_slag_scraper_down_1,刮渣机器人一阵抖动，放下机械臂，身上的渣壳整片裂落。
 ne_enemy_foreman,熔炉工头
 ne_enemy_foreman_intro,厚重的高炉大门嘎吱敞开，一个身穿隔热服的铁塔巨汉扛着大锤从火光中迈步而出——打从停工那天起，他就再没离开过这条产线。
 ne_enemy_foreman_look,熔炉工头裹在一身熏黑的重型隔热服里，肩扛开山大锤，滚烫的护甲板上热气蒸腾。

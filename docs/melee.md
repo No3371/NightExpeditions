@@ -15,6 +15,23 @@ Rushing into close range costs **-2** to hit (`melee_mod`). Long weapons with a 
 baton, and combat machete — get **+1** of that penalty back, so a long weapon is half as hurt by closing in rather than
 immune.
 
+## Plated enemies
+
+Each area has one regular that rounds glance off and a blade does not:
+
+| Enemy | Area | Health | Defense | Plating | Its blows | Drops |
+|---|---|---:|---:|---:|---|---|
+| Snapping turtle | Sump | 8 | 8 | 8 | +0, d2 | 40%: raw meat |
+| Riot frame | Annex | 10 | 9 | 8 | +0, d2 | 50%: scrap |
+| Slag scraper | Foundry | 10 | 9 | 9 | +2, d2 | 50%: scrap, an ingot |
+
+None has armor or bleeds you (only a natural 20 does), none carries credits, and none is a person: no bribe, surrender
+or knockout. A shot loses the plating as well as any armor, at least 1 getting through, so an SMG hit (2d6 +3) does
+about 2.6 to the turtle and the frame and 2.0 to the scraper, and a handmade pistol 1; an armor-piercing round ignores
+plating. A combat knife (d5) loses nothing. The turtle is a fight in 5 on a night's first floor and about 1 in 9 once
+the deeper fights open up; the frame 1 in 11 and the scraper 1 in 15 at depth. The status line marks them
+"shot-proof", and a landed shot says it glanced. See [Balance](balance.md#plated-enemies) for what they cost a gun.
+
 ## Stun weapons
 
 The tazer, stun baton, and stun gun carry the framework's `stun` tag and Night Expeditions' `non_lethal` tag. Their

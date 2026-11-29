@@ -29,7 +29,8 @@
       { "set": { "var": "run.dmg", "value": "val.gun_damage + (val.heavy_gun && run.close ? 2 : 0)" } },
       { "set": { "var": "run.stun", "value": 0 } },
       { "if": { "when": "run.natural + player.crit >= 20", "then": [ { "set": { "var": "run.dmg", "value": "run.dmg * 2" } } ] } },
-      { "set": { "var": "run.dmg", "value": "max(1, run.dmg - (item.round_ap ? 0 : val.armor))" } },
+      // An armor-piercing round goes through plating as it does armor: the gun's answer to a plated enemy, at a price.
+      { "set": { "var": "run.dmg", "value": "max(1, run.dmg - (item.round_ap ? 0 : val.armor + val.plating))" } },
       // A soft round loses half of what gets through armor, so it lands at about half a normal hit.
       { "if": { "when": "item.round_soft", "then": [
         { "set": { "var": "run.dmg", "value": "max(1, run.dmg / 2)" } },
@@ -37,6 +38,7 @@
       ] } },
       { "say": { "cases": [
         { "when": "run.natural + player.crit >= 20", "text": "ne_shot_hit_crit", "args": ["target.name", "run.dmg"], "tone": "good" },
+        { "when": "val.plating > 0 && !item.round_ap", "text": "ne_shot_hit_glance", "args": ["target.name", "run.dmg"], "tone": "bad" },
         { "when": "run.dmg * 2 >= target.max_hp", "text": "ne_shot_hit_heavy", "args": ["target.name", "run.dmg"] },
         { "when": "run.dmg * 4 >= target.max_hp", "text": "ne_shot_hit_solid", "args": ["target.name", "run.dmg"] },
         { "text": "ne_shot_hit_light", "args": ["target.name", "run.dmg"] }
@@ -211,6 +213,8 @@
       "do": [
         { "add": { "var": "item.loaded", "value": -1 } },
         { "alarm": "item.suppressed ? 0 : 1" },
+        // Rounds spent on a plated enemy. run.plated_shots is read only by the ef-sim's tally.
+        { "if": { "when": "val.plating > 0", "then": [ { "add": { "var": "run.plated_shots", "value": 1 } } ] } },
         // A suppressed gun's shot, as its button has no sound of its own: a gun tagged burst_fire (item_stats) gets the
         // silenced burst, one tagged auto_fire the silenced full-auto, any other one the silenced shot. No gun here is
         // auto_fire; the tag is for other packs' guns.

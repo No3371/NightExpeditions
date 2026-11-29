@@ -33,6 +33,9 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
   or less (5% per step). The percentage shown on the button already includes this penalty.
 - **Melee rushing:** Rushing in costs 2 to hit, or 1 with a long weapon (see [Melee weapons](melee.md)).
+- **Plated enemies:** One regular in each area turns rounds: the Sump's snapping turtle, the Annex's riot frame and the
+  Foundry's slag scraper. A shot loses their plating (8, 8 and 9) as well as any armor, so most land for 1 to 3; a melee
+  blow loses nothing. They hit weakly and carry little. See [Melee weapons](melee.md#plated-enemies).
 - **Non-lethal guns and soft rounds:** Soft rounds strip armor first and halve what remains, and `non_lethal` guns
   accept only non-lethal ammo unless also tagged `soft_shells` (as Gunsmith Expansion's riot gun is before conversion).
   See [Non-lethal takedowns](non-lethal.md).
