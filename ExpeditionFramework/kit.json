@@ -1,5 +1,31 @@
 // What the player can always do, and what happens at the edges of a trip.
 {
+  "effects": {
+    // Getting ready at the start of a night: draw a weapon if nothing is in hand, the hands hint, and load the guns in
+    // hand from carried ammo. The night kit's run_start calls it; another pack's area calls night_expeditions:ready_up
+    // from its own run_start (docs/extending.md) so its guns start loaded as NE's do. A copy there would drift.
+    "ready_up": [
+      { "if": { "when": "carried(#weapon+in_hand) == 0", "then": [
+        { "equip": {
+          "select": { "all": ["#weapon", { "not": "#in_hand" }] },
+          "order": "item.#firearm ? (item.#has_rounds ? 0 : 1000) - item.firepower : 10000 - val.expedition_framework.melee_sides - val.expedition_framework.melee_bonus",
+          "then": [ { "say": { "text": "ne_equip", "args": ["item.name"] } } ]
+        } }
+      ] } },
+      { "say": { "text": "ne_hands_hint", "tone": "hint" } },
+      { "for_items": {
+        "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2,
+        "do": [ { "pick_item": {
+          "as": "with", "select": "#ammo", "where": [ { "fits": true }, "!item.#non_lethal || item.#soft_shells || with.#non_lethal" ], "order": "with.kind != 0",
+          "do": [
+            { "load_gun": {} },
+            { "say": { "text": "ne_mag_start", "args": ["item.name", "item.loaded", "with.name"] } }
+          ]
+        } } ]
+      } }
+    ]
+  },
+
   "interactions": {
     "reload": {
       "id": "reload",
@@ -257,24 +283,7 @@
           { "if": { "when": "run.scheduled > 0", "then": [
             { "say": { "text": "ne_forecast_recall", "args": [ { "scheduled": "ne_forecast_{run.$pick}_name" } ], "tone": "hint" } }
           ] } },
-          { "if": { "when": "carried(#weapon+in_hand) == 0", "then": [
-            { "equip": {
-              "select": { "all": ["#weapon", { "not": "#in_hand" }] },
-              "order": "item.#firearm ? (item.#has_rounds ? 0 : 1000) - item.firepower : 10000 - val.expedition_framework.melee_sides - val.expedition_framework.melee_bonus",
-              "then": [ { "say": { "text": "ne_equip", "args": ["item.name"] } } ]
-            } }
-          ] } },
-          { "say": { "text": "ne_hands_hint", "tone": "hint" } },
-          { "for_items": {
-            "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2,
-            "do": [ { "pick_item": {
-              "as": "with", "select": "#ammo", "where": [ { "fits": true }, "!item.#non_lethal || item.#soft_shells || with.#non_lethal" ], "order": "with.kind != 0",
-              "do": [
-                { "load_gun": {} },
-                { "say": { "text": "ne_mag_start", "args": ["item.name", "item.loaded", "with.name"] } }
-              ]
-            } } ]
-          } }
+          { "ready_up": {} }
         ],
 
         "damaged": [

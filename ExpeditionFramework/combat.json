@@ -372,6 +372,10 @@
           "id": "smoke_run",
           "label": "ne_action_smoke_run", "info": [ { "icon": "item" }, { "text": "ne_action_smoke_run_info", "args": [ "item.name" ] } ],
           "group": "move", "in": "combat",
+          // run.no_escape: a fight nobody runs from, here and in flee below. Another pack's area sets it (the Butcher Hunt
+          // does, for its one fight); NE never sets it. A var rather than a status (cornered-style): a status cannot take a
+          // kit's action away, only a when can, and a var lets an area switch it on and off around one fight.
+          "when": "!run.no_escape",
           "uses": { "select": "#smoke", "each": false, "consume": 1 },
           "do": [
             { "say": { "text": "ne_smoke_run", "args": ["item.name"], "tone": "good" } },
@@ -384,6 +388,7 @@
           "id": "flee",
           "label": "ne_action_flee",
           "group": "move", "in": "combat",
+          "when": "!run.no_escape",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21,
             "success": [ { "win_cue": {} },

@@ -120,23 +120,16 @@
   },
 
   "templates": {
-    "night_area": {
+    // What makes an area look and play like a Night Expeditions night, without night_area's rooms, intel and pools: the
+    // player, luck, button groups, NE's framework lines and what to pack. night_area builds on it; another pack's own
+    // area can too (docs/extending.md). Kept out of night_area itself because extending that drags in its floor and final
+    // rooms, five pools and {area}_* keys.
+    "night_base": {
       "hidden_when": "game.maimed",
       "ambience": "dumping_ground",
       "player": { "hp": "max(10, 30 - game.wounds * 2)", "defense": 12, "search_mod": 0, "shot_mod": 0, "sick_mod": 0 },
-      "entrance": "entrance",
-      "kits": ["night", "fighting", "consumables"],
       "groups": ["explore", "attack", "tactics", "supplies", "move"],
       "luck": { "value": "game.luck", "low": 5, "high": 16 },
-      "layout": [
-        { "room": "floor", "count": "run.floors", "unique": false },
-        { "room": "final" }
-      ],
-      // At most half the rooms in map cards a day, rounded down: floor(rooms / 2), where rooms = floors + the final room.
-      // Sump 4 + 1 = 5 → 2 (set on ne_sump), Annex and Foundry 5 + 1 = 6 → 3. The cards are rolled on the map before a run
-      // lays out its rooms, where run.floors reads 0, so the number is written out: an area that changes its floors
-      // changes its intel_max with it.
-      "intel_max": 3,
       "texts": {
         "ef_found": "ne_found_item",
         "ef_roll_vs": "ne_roll_vs",
@@ -161,7 +154,21 @@
           { "items": "#weapon", "missing": "ne_need_weapon" },
           { "items": ["#melee", "#has_rounds"], "missing": "ne_need_ammo" }
         ]
-      },
+      }
+    },
+    "night_area": {
+      "extends": "night_base",
+      "entrance": "entrance",
+      "kits": ["night", "fighting", "consumables"],
+      "layout": [
+        { "room": "floor", "count": "run.floors", "unique": false },
+        { "room": "final" }
+      ],
+      // At most half the rooms in map cards a day, rounded down: floor(rooms / 2), where rooms = floors + the final room.
+      // Sump 4 + 1 = 5 → 2 (set on ne_sump), Annex and Foundry 5 + 1 = 6 → 3. The cards are rolled on the map before a run
+      // lays out its rooms, where run.floors reads 0, so the number is written out: an area that changes its floors
+      // changes its intel_max with it.
+      "intel_max": 3,
       // Slot order is the order cards survive intel_max: the city's cards, then the boss rumour, then room tips, then the keypad card. The
       // city's standing, past 50 either way, adds a card of its own, and kit.json schedules that card's event only while
       // the card shows; below room tips, a day with a tip or two would lose the sweep, peddler or stranger itself, not

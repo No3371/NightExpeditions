@@ -20,6 +20,7 @@ for example `night_expeditions:ne_enemy_looter`.
 | Retune a number, an enemy, or a check | A `patch` with `set` or `replace` |
 | Take something out | A `patch` with `remove` |
 | Add a fourth destination that plays like these | An area that extends Night Expeditions' `night_area` template |
+| Add a place of your own with its own rooms, fought NE's way | Your own area on the `night_base` template. [Below](#an-area-of-your-own) |
 
 ## A pack beside Night Expeditions
 
@@ -174,7 +175,8 @@ Night Expeditions' intents pick one of the enemy's `attacks`: a heavy blow prefe
 prefers one tagged `single_shot`, and when none has the tag any attack will do. The combat log shows the attack's `hit`
 or `miss` key — except a heavy blow or aimed shot that lands, and any miss into cover, use Night Expeditions' own line
 instead. Because Night Expeditions resolves unqualified keys in its own pack, qualify yours as
-`"my_mod:my_smuggler_hit"`. Attack sounds follow tags: `full_auto` plays a burst; `projectile`, `beam`, or `spray`
+`"my_mod:my_smuggler_hit"` (Expedition Framework 1.2.0 or later looks such a key up in your pack; older versions show
+the key). Attack sounds follow tags: `full_auto` plays a burst; `projectile`, `beam`, or `spray`
 plays a shot; then on a hit `cut` slashes and `blunt` punches, while on a miss `heavy` + `blunt` plays a hammer smash
 and other `blunt`/`cut` attacks whoosh; anything else plays a thud on a hit and stays silent on a miss. An attack's own
 `sound`, `hit_sound`, or `miss_sound` overrides those rules. An enemy without `attacks` falls back to `{id}_hit_0`,
@@ -298,7 +300,7 @@ work through lint's reports.
 Key details when extending `night_area`:
 
 - **Required `{area}_*` localization keys:** The template's rooms, HUD, and combat hooks construct keys from the area
-  ID (`{area}`):
+  ID (`{area}`); with Expedition Framework 1.2.0 or later they are looked up in your pack's `Localization`:
   - `{area}_title` (area title and HUD header)
   - `{area}_intro` (run start)
   - `{area}_jackpot` (boss cleared)
@@ -330,6 +332,59 @@ Key details when extending `night_area`:
   `{area}_branch_lure`, `{area}_branch_trap` and a non-empty `pools.branch_trappers`, whose leaders each need
   `<id>_toll` and `<id>_paid` lines.
 
+## An area of your own
+
+A place that is not one of these nights (a short job, a hunt with no way out) can still look and fight like Night
+Expeditions without taking on `night_area`'s floors, boss room, intel and pools. Build it on the smaller `night_base`
+template, which holds only the player (health, defense), luck, the button groups, Night Expeditions' framework lines and
+what to pack:
+
+```json
+"areas": {
+  "my_hunt": {
+    "extends": "night_expeditions:night_base",
+    "title": "my_hunt_title",
+    "kits": ["night_expeditions:fighting", "night_expeditions:consumables", "my_mod:my_kit"],
+    "layout": [ { "room": "my_mod:hunt_room", "count": 3, "unique": false } ]
+  }
+}
+```
+
+- **Kits:** list `night_expeditions:fighting` (attacks, tactics, the fight's hooks) and
+  `night_expeditions:consumables` (the drug buttons), then your own. Leave out `night_expeditions:night`: its press-on,
+  side passage, searches, head-home, boss jackpot and `{area}_*` keys belong to `night_area`'s rooms. Your kit moves the
+  player on and ends the night.
+- **Getting ready:** call `{ "night_expeditions:ready_up": {} }` from your kit's `run_start`. It draws a weapon when
+  nothing is in hand, shows the hands hint, and loads the guns in hand from carried ammo, as a Night Expeditions night
+  does. `{ "use": "night_expeditions:heal" }` and `{ "use": "night_expeditions:reload" }` place Night Expeditions' heal
+  and reload buttons in your kit.
+- **A fight nobody runs from:** set `run.no_escape` to 1 and the fighting kit's `flee` and `smoke_run` are not offered;
+  set it back to 0 after the fight. Night Expeditions never sets it.
+- **Shared effects** usable by full name: `night_expeditions:find_credits` (`amount`, and `deeper: 0` for an exact
+  figure), `night_expeditions:fight_now`, `night_expeditions:alarm`, `night_expeditions:hurt` and
+  `night_expeditions:start_bleeding`. Night Expeditions' values read as `val.night_expeditions.NAME` (`search_mod`,
+  `flee_dc`, …).
+- **Bosses and rewards:** a fight the fighting kit treats as a boss fight (`run.boss_fight` at 1) pays `night_area`'s
+  jackpot through `{area}_jackpot` and `run.jackpot`. An area of your own leaves `run.boss_fight` at 0 and pays its
+  winner in the `fight`'s `won` effects.
+- **Hidden when:** `night_base` hides the area while the player is maimed (`game.maimed`). An area that sets its own
+  `hidden_when` replaces that, so keep `game.maimed` in it.
+- **HUD:** `night_base` has none, because `night_area`'s reads its floor count and `{area}_title`. Without a `hud` the
+  framework's default info window shows; give your area its own `hud` to change that.
+- **Text:** with Expedition Framework 1.2.0 or later, your enemy's keys live in your own `Localization`: its name,
+  `<id>_down_0` and `<id>_down_1` (Night Expeditions' line when it falls), `<id>_look`, and its attacks' `hit` and
+  `miss` written `my_mod:key`. Older frameworks look these up in Night Expeditions and show the key.
+- **Night Expeditions required:** an area on `night_base` cannot load without Night Expeditions, so put it in a file
+  included with `"requires": ["night_expeditions"]` ([above](#a-pack-beside-night-expeditions)) and list Night
+  Expeditions as your mod's prerequisite.
+
+Check it with Night Expeditions loaded beside your pack (Expedition Framework 1.2.0):
+
+```powershell
+dotnet run -c Release --project tools/EfSim -- lint ../MyMod --strict --with ../NightExpeditions
+dotnet run -c Release --project tools/EfSim -- run ../MyMod --with ../NightExpeditions
+```
+
 ## Text
 
 Your pack's text keys are looked up in your mod's `Localization/*.csv`; Night Expeditions' keys are written
@@ -352,12 +407,12 @@ Expeditions is not installed.
 From the Expedition Framework source folder:
 
 ```powershell
-dotnet run -c Release --project tools/EfSim -- lint ../MyMod --strict --mod night_expeditions
+dotnet run -c Release --project tools/EfSim -- lint ../MyMod --strict --with ../NightExpeditions
 ```
 
-Lint loads only the framework and your pack. `--mod night_expeditions` enables files with
-`"requires": ["night_expeditions"]`, checking your own definitions (not your patches against Night Expeditions). Patches
-are validated when the game loads them, and validation is all-or-nothing: if any patch of yours leaves a problem
+Lint with `--with ../NightExpeditions` (Expedition Framework 1.2.0) to load Night Expeditions beside your pack, so
+references to its ids, kits and text are checked; `--mod night_expeditions` only counts it as installed, without
+loading it. Patches are validated when the game loads them, and validation is all-or-nothing: if any patch of yours leaves a problem
 anywhere, all of your patches are dropped and your pack adds no areas while Night Expeditions loads unchanged.
 
 After enabling your mod, check Unity's `Player.log` for the framework's report before testing in play:

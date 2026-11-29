@@ -1,11 +1,14 @@
 # Add-on extension points: no-escape fights, night_base, ready_up
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (projex plan subagent, Butcher Hunt planner)
 > **Parent:** 2611291440-butcher-blocker-reads-and-end-plan.md
 > **Source:** Direct request (Butcher Hunt add-on re-scope: "gaps in NE's contract … fix in NE as a small, documented extension point")
 > **Related Projex:** 2611291504-butcher-hunt-addon-plan.md (ButcherHunt repo; consumer, blocked by this) | 2611291504-addon-pack-text-and-sim-with-plan.md (EF repo; cross-pack key templates and `ef-sim --with`, cited in docs here) | 2611291436-commissary-guard-tweaks-plan.md, 2611291403-tight-rooms-plan.md (concurrent NE work: rebase, keep theirs)
 > **Worktree:** Yes
+> **Log:** 2611291504-addon-extension-points-log.md
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611291504-addon-extension-points-walkthrough.md
 
 ---
 
@@ -36,12 +39,12 @@ Evidence (NE `master` at `a7fa205`):
 
 ### Success Criteria
 
-- [ ] SC1 `flee` and `smoke_run` are offered only while `run.no_escape` is 0; NE never sets it.
-- [ ] SC2 `templates.night_base` holds `hidden_when`, `ambience`, `player`, `luck`, `groups`, `texts`, `packing` (values unchanged); `night_area` is `"extends": "night_base"` plus the rest, unchanged.
-- [ ] SC3 `effects.ready_up` (in `kit.json`) holds the readying block verbatim; `night` kit `run_start` calls `{ "ready_up": {} }` in its place.
-- [ ] SC4 NE digests and lint unchanged: `ef-sim run . --runs 4000 --digest --tally` digest lines byte-identical to the pre-change baseline; `lint` output identical; `matched.py` PASS; `rumour_keys.py`, `zoh_members.py` pass.
-- [ ] SC5 `docs/extending.md` gains "An area of your own" (kits to list, `night_base`, `ready_up`, `run.no_escape`, usable shared effects, text and checking with EF 1.2.0), and its stale cross-pack text claims are corrected.
-- [ ] SC6 Release build succeeds (`dotnet build -c Release` with scratch `InstallDir`).
+- [x] SC1 `flee` and `smoke_run` are offered only while `run.no_escape` is 0; NE never sets it.
+- [x] SC2 `templates.night_base` holds `hidden_when`, `ambience`, `player`, `luck`, `groups`, `texts`, `packing` (values unchanged); `night_area` is `"extends": "night_base"` plus the rest, unchanged.
+- [x] SC3 `effects.ready_up` (in `kit.json`) holds the readying block verbatim; `night` kit `run_start` calls `{ "ready_up": {} }` in its place.
+- [x] SC4 NE digests and lint unchanged: `ef-sim run . --runs 4000 --digest --tally` digest lines byte-identical to the pre-change baseline; `lint` output identical; `matched.py` PASS; `rumour_keys.py`, `zoh_members.py` pass.
+- [x] SC5 `docs/extending.md` gains "An area of your own" (kits to list, `night_base`, `ready_up`, `run.no_escape`, usable shared effects, text and checking with EF 1.2.0), and its stale cross-pack text claims are corrected.
+- [x] SC6 Release build succeeds (`dotnet build -c Release` with scratch `InstallDir`).
 
 ### Out of Scope
 
