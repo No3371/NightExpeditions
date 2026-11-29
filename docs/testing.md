@@ -13,15 +13,18 @@ player combinations to run. It loads the pack through the real loader, fails on 
 and verifies that each listed option gets offered, plus the packing, Gunsmith loot, and ship bay loot cases, and the
 Commissary loot case (every shelf and guard-drop item rolls, each `with stolen=25`). Because a
 simulated kit item has no in-game shape or price, each kit's combat knife carries the game's reported facts as props
-(5 cells, reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at
-least the default 2000 runs — with fewer runs, a rare option can go unoffered by chance. The simulator rolls luck at
+(5 cells, reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Each gun
+carries the game's size facts too (a pistol-class gun 10 cells, reach 4, breadth 3; the SMG and shotgun 17, 7, 3) and
+every kit a medium backpack (`bag_space` 54), so `run.hands_cells` and `run.bag_space` read what a usual kit would. Use
+at least the default 2000 runs — with fewer runs, a rare option can go unoffered by chance. The simulator rolls luck at
 50%; in the game it is usually 0% to 15%. The pack uses day codes and the `code_entry` keypad, so `ef-sim` must come
 from an Expedition Framework that has them ([keypad lockers](rules.md#keypad-lockers)); an older one fails to load the
 pack. The same goes for the `reroute` effect and `lose_found` with `percent`, which [side passages](side-passages.md)
 use, and for loot entries' `with` with its `liquid` modifier and its `normalized_min_volume` and
 `normalized_max_volume` range, which fill each of the Sump's bottles of water with its own amount. The pack's weights
 are written for Expedition Framework's default `weight` of 10; with an older one (default 1) the entries without a
-weight, such as the Sump's set pieces, come up ten times less often and every row moves.
+weight, such as the Sump's set pieces, come up ten times less often and every row moves. `bag_space` needs an
+Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `ef-sim` rejects the key.
 
 ## What `sim.json` rows check
 
@@ -38,6 +41,7 @@ weight, such as the Sump's set pieces, come up ten times less often and every ro
 | `64` | `2041` | Keypad lockers in the Foundry: row `57`'s keys with kit `smg-5med` and `codes.locker` pinned to `5308` for the Foundry, so a second area's code and keypad floor are played. Appended after the Annex pairs, so `matched.py` needs no new pair. |
 | `65–70` | `2042` (Sump), `2043` (Foundry) | [Plated enemies](melee.md#plated-enemies): `memory.ne_sim_foe` set to `1`, so every room fight is the area's plated enemy. Per area, on one seed: the gun kit with `shooter` (shoots them), the same kit with `careful` (swings at them), and `knife` with `careful`. Measured by tally `plated_met` and `plated_shots` for [Balance](balance.md#plated-enemies). Sump and Foundry only, so `matched.py` needs no new pair. |
 | `71–73` | `3001–3003` | [The Commissary job](commissary.md), kit `smg`: `71` bot `lifter` (careful for this job), `72` bot `greedy` (pushes all five rooms); both feed [Balance](balance.md#the-commissary-job). `73` is the booking row: bot `lifter`, `days`, `game.day` 2, `memory.start` `commissary_day` 3 with `carry`, and `expect` `shown 1`. Day 2 is not shown, day 3 is shown and its run clears the booking, day 4 is not shown, so the area shows exactly once: "that night only" and the guarded clear in one row. Not Annex rows, so `matched.py` needs no new pair. |
+| `74–81` | `999`, `1092`, `1091`, `3001`, `3002` | [Carried load](balance.md#carried-load): kits `light` (handmade, satchel 18: −1), `heavy` (shotgun, large backpack 72: +1), `laden` (shotgun, modular backpack with two pouches 102: +2) and `smg-large` (smg, 72: +1), each on its twin's seed (74↔3, 75↔42, 76↔44, 77↔9, 78–79↔19, 80↔71, 81↔72), so only the load differs. Tally `load_cost` shows each row's cost. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -81,7 +85,7 @@ weight, such as the Sump's set pieces, come up ten times less often and every ro
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for seventeen `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for eighteen `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -90,9 +94,10 @@ weight, such as the Sump's set pieces, come up ten times less often and every ro
   [Balance](balance.md)), and three for [drugs and injectors](consumables.md): `surges` (white stims injected),
   `crashes` (crashes that followed), and `ko_saves` (knockouts the smelling salts turned into 1 health), measured by
   rows `61–63`, two for [plated enemies](melee.md#plated-enemies), `plated_met` and `plated_shots`, measured by rows
-  `65–70`, and two for the [Commissary job](commissary.md): `commissary_spotted` (1 when a night was seen: a fight,
+  `65–70`, two for the [Commissary job](commissary.md): `commissary_spotted` (1 when a night was seen: a fight,
   caught going home, or found by a guard or the alarm; the area's `run_end` sets it and books the cost from it) and
-  `commissary_fought` (1 when that night had a fight, which books the higher cost), measured by rows `71–73`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
+  `commissary_fought` (1 when that night had a fight, which books the higher cost), measured by rows `71–73`, and
+  `load_cost` (the load's cost as the night starts; 0 on every row before 74). The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
 

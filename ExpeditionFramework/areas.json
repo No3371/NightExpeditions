@@ -277,6 +277,8 @@
           { "when": "carried(#firearm+in_hand) == 0", "parts": [ { "text": "ne_status_no_gun", "tone": "bad" } ] },
           { "parts": [ { "text": "ne_status_supplies", "args": ["carried(#ammo)", "carried(#medicine)", "run.credits_found", "run.found_items"] } ] },
           { "when": "carried(#tool) > 0", "parts": [ { "text": "ne_status_kit", "args": [ { "items": "#tool" } ], "tone": "dim" } ] },
+          { "when": "val.load < 0", "parts": [ { "text": "ne_status_load_light", "args": ["val.load_cells"], "tone": "good" } ] },
+          { "when": "val.load > 0", "parts": [ { "text": "ne_status_load_heavy", "args": ["val.load_cells"], "tone": "bad" } ] },
           { "separator": true }
         ],
         "enemies": {

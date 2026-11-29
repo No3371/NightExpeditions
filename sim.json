@@ -3,8 +3,9 @@
   "kits": {
     "handmade": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4, "cells": 10, "reach": 4, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 3 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -12,8 +13,9 @@
     },
     "smg": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8, "cells": 17, "reach": 7, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 4 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -21,8 +23,9 @@
     },
     "smg-5med": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8, "cells": 17, "reach": 7, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 5 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -30,8 +33,9 @@
     },
     "smg-nomed": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8, "cells": 17, "reach": 7, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 0 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -39,8 +43,9 @@
     },
     "shotgun": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 85, "accuracy": 50, "recoil": 30, "ergonomics": 50, "reliability": 75, "capacity": 4 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 85, "accuracy": 50, "recoil": 30, "ergonomics": 50, "reliability": 75, "capacity": 4, "cells": 17, "reach": 7, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 5 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -48,6 +53,7 @@
     },
     "knife": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
         { "id": "bandage_item", "count": 3 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -55,16 +61,18 @@
     },
     "random0": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7, "cells": 10, "reach": 4, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 2, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 2 }
       ]
     },
     "random1": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7, "cells": 10, "reach": 4, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 3 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
@@ -72,8 +80,9 @@
     },
     "random2": {
       "credits": 500,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 40, "accuracy": 40, "recoil": 40, "ergonomics": 50, "reliability": 40, "capacity": 7, "cells": 10, "reach": 4, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 4 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } },
@@ -95,6 +104,7 @@
     },
     "pack_baton": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
         { "id": "bandage_item", "count": 3 },
         { "id": "pack_baton", "tags": ["melee", "weapon", "in_hand", "non_lethal"], "props": { "cells": 6, "reach": 5, "breadth": 2, "price": 300, "kinds": 0, "purposes": 0 } }
@@ -102,8 +112,9 @@
     },
     "hm-dose": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4, "cells": 10, "reach": 4, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 3 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } },
@@ -120,8 +131,9 @@
     },
     "smg-dose": {
       "credits": 60,
+      "bag_space": 54,
       "items": [
-        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8 } },
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8, "cells": 17, "reach": 7, "breadth": 3 } },
         { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
         { "id": "bandage_item", "count": 5 },
         { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } },
@@ -134,6 +146,46 @@
         { "id": "black_injector" },
         { "id": "large_purple_injector" },
         { "id": "pink_injector", "count": 2 }
+      ]
+    },
+    "light": {
+      "credits": 60,
+      "bag_space": 18,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 20, "accuracy": 30, "recoil": 65, "ergonomics": 50, "reliability": 30, "capacity": 4, "cells": 10, "reach": 4, "breadth": 3 } },
+        { "id": "small_pistol_ammo", "count": 3, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
+      ]
+    },
+    "heavy": {
+      "credits": 60,
+      "bag_space": 72,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 85, "accuracy": 50, "recoil": 30, "ergonomics": 50, "reliability": 75, "capacity": 4, "cells": 17, "reach": 7, "breadth": 3 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 5 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
+      ]
+    },
+    "laden": {
+      "credits": 60,
+      "bag_space": 102,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 85, "accuracy": 50, "recoil": 30, "ergonomics": 50, "reliability": 75, "capacity": 4, "cells": 17, "reach": 7, "breadth": 3 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 5 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
+      ]
+    },
+    "smg-large": {
+      "credits": 60,
+      "bag_space": 72,
+      "items": [
+        { "id": "gun", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 65, "accuracy": 50, "recoil": 25, "ergonomics": 50, "reliability": 65, "capacity": 8, "cells": 17, "reach": 7, "breadth": 3 } },
+        { "id": "small_pistol_ammo", "count": 4, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 4 },
+        { "id": "combat_knife", "tags": ["melee", "weapon", "in_hand"], "props": { "cells": 5, "reach": 5, "breadth": 1, "price": 75, "kinds": 0, "purposes": 0 } }
       ]
     }
   },
@@ -525,9 +577,17 @@
     { "area": "ne_commissary", "kit": "smg", "bot": "lifter", "runs": 2000, "seed": 3001 },
     { "area": "ne_commissary", "kit": "smg", "bot": "greedy", "runs": 2000, "seed": 3002 },
     { "area": "ne_commissary", "kit": "smg", "bot": "lifter", "runs": 3, "seed": 3003, "days": true, "game": { "day": 2 },
-      "memory": { "start": { "commissary_day": 3 }, "carry": true }, "expect": { "shown": 1 } }
+      "memory": { "start": { "commissary_day": 3 }, "carry": true }, "expect": { "shown": 1 } },
+    { "area": "ne_sump", "kit": "light", "bot": "careful", "runs": 2000, "seed": 999 },
+    { "area": "ne_foundry", "kit": "light", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "light", "bot": "greedy", "runs": 2000, "seed": 1091 },
+    { "area": "ne_foundry", "kit": "heavy", "bot": "careful", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "heavy", "bot": "greedy", "runs": 2000, "seed": 1091 },
+    { "area": "ne_foundry", "kit": "laden", "bot": "greedy", "runs": 2000, "seed": 1091 },
+    { "area": "ne_commissary", "kit": "smg-large", "bot": "lifter", "runs": 2000, "seed": 3001 },
+    { "area": "ne_commissary", "kit": "smg-large", "bot": "greedy", "runs": 2000, "seed": 3002 }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",

@@ -54,9 +54,23 @@
     "search_mod": "val.light + val.sick + player.search_mod",
     "ergo": "best_item(#firearm+in_hand, (item.ergonomics - 40) / 10, 0) + val.sick",
     "heavy_bag": "run.found_items >= 6 ? 1 : 0",
-    // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night, three rolls in twenty. At 3 an early
-    // exit fails one time in ten, which makes turning back with a full bag after a few rooms close to free.
-    "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag",
+    // What you carry, in grid cells: whatever is in the two hand slots (attachments count) plus the backpack's size,
+    // however full it is. A pistol is 10, the SMG and the shotgun 17, a combat knife 5; a satchel 18, the medium backpack
+    // 54, the large 72. The bag counts by size, not by what is in it: its bulk is the same empty or full, and a full one
+    // already costs on the way home (heavy_bag), so counting its contents too would make every find cost twice.
+    "load_cells": "run.hands_cells + run.bag_space",
+    // The load's cost on getting away: added to flee_dc, sneak_dc (the standoff sneak, the Commissary hide), home_dc
+    // (heading home, the Commissary bolt) and the patrol's hide. Under 40 cells -1, 40 to 79 nothing, 80 to 99 +1, 100
+    // or more +2. A gun and a blade with a medium backpack (69 to 76) is the load the balance rows play and costs
+    // nothing; a pistol, a knife and a satchel (33) travel light; a long gun with a large backpack (94) pays 1, two long
+    // guns with it, or a modular pack with pouches, 2. Steps rather than a slope, as for flee_hurt, so a few cells never
+    // move the odds. Not on bribes, smokes, talk or bait: paying and talking don't care what you carry. Not on smoke:
+    // the cloud covers any load, which keeps the heaviest kit a way out. 0 cells is an Expedition Framework without
+    // run.hands_cells and run.bag_space: no cost either way, where -1 would call everyone light.
+    "load": "val.load_cells <= 0 ? 0 : val.load_cells < 40 ? -1 : val.load_cells < 80 ? 0 : val.load_cells < 100 ? 1 : 2",
+    // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night with a usual load, three rolls in twenty.
+    // At 3 an early exit fails one time in ten, which makes turning back with a full bag after a few rooms close to free.
+    "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag + val.load",
     // A side passage can be offered: the area has them (run.branch), none was taken tonight, the boss room is neither
     // cleared nor the room you are in. The boss room is ruled out because after a lost boss fight the retreat puts that
     // room ahead again, and a reroute from there would lay a second boss room over the one you are standing in.
@@ -64,14 +78,15 @@
     // What a trappers' leader asks to raise the seal again: three tenths of the area's jackpot figure. Less than the
     // room pays if you win it, more than any bribe on the way down.
     "branch_toll": "run.jackpot * 3 / 10",
-    "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0)",
+    "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0) + val.load",
     "bait_dc": "10 + run.alarm / 2",
     "bribe": "all_enemies(target.bribe > 0) ? sum_enemies(target.bribe) : 0",
     // Running is harder hurt: 1 at half health or less, where the health bar turns red, and 2 at a quarter or less.
     // Two steps of 5% each rather than a slope on every point lost, so a scratch costs nothing and the odds on the
     // button drop only once the bar already reads as trouble.
     "flee_hurt": "player.hp * 4 <= player.max_hp ? 2 : player.hp * 2 <= player.max_hp ? 1 : 0",
-    "flee_dc": "8 + count_enemies() + (run.boss_fight ? 3 : 0) + (run.close ? 2 : 0) + val.flee_hurt",
+    // A heavy load slows the run, a light one speeds it (val.load).
+    "flee_dc": "8 + count_enemies() + (run.boss_fight ? 3 : 0) + (run.close ? 2 : 0) + val.flee_hurt + val.load",
     "fall_back_dc": "9 + count_enemies(target.#melee_style)",
     "read_mod": "(carried(#scanner) > 0 || carried(#light) > 0 ? 2 : 0) + val.sick",
     "defense": "target.defense - (target.weakened ? 2 : 0)",

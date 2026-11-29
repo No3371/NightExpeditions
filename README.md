@@ -54,6 +54,9 @@ which until you are standing in front of them, unless someone tells you first.
   a door somewhere.
 - Once in a long while a find is a ship's Storage Bay or Machine Bay. It won't go in a bag, so keep a hand free.
 - Getting carried out costs you. The bigger the thing you were hauling, the less likely it made the trip back.
+- Pack light to run light. What is in your hands and the size of your backpack weigh on running, hiding and getting
+  home: a pistol and a satchel slip away more easily, two long guns and a big pack don't. A smoke grenade covers any
+  load.
 - Noise adds up. The louder the night, the less likely anyone is surprised to see you, and the harder it is to leave
   quietly.
 - Limping home hurt can leave a mark that lasts past morning.

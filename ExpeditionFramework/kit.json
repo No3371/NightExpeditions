@@ -283,7 +283,10 @@
           { "if": { "when": "run.scheduled > 0", "then": [
             { "say": { "text": "ne_forecast_recall", "args": [ { "scheduled": "ne_forecast_{run.$pick}_name" } ], "tone": "hint" } }
           ] } },
-          { "ready_up": {} }
+          { "ready_up": {} },
+          // ef-sim's tally only (load_cost): the load's cost as the night starts, once a weapon is drawn and the guns are
+          // loaded. Nothing in play reads it.
+          { "set": { "var": "run.load_cost", "value": "val.load" } }
         ],
 
         "damaged": [

@@ -13,6 +13,9 @@ Each simulated kit carries 12 to 16 rounds (4 rounds per ammo item) plus bandage
 - **Shotgun:** 4 ammo items (16 rounds), 5 bandages
 - **Knife-only:** 3 bandages
 
+Every kit also carries a medium backpack (54 cells), so with its gun and knife in hand it plays a usual load, which
+costs nothing (see [Core rules](rules.md#setting-out-and-coming-home)).
+
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
 | Sump, SMG | 2.0 | 90.0 | 2.5 | 97.0 |
@@ -172,3 +175,41 @@ this job (hide from the guard, both searches, home after the third room or once 
 - **Neutrality:** the job's shared edits (`find_loot`, `search`) only branch on `run.commissary`, so every row above
   this section, and every digest of rows 0–70, is unchanged ([Testing](testing.md), `matched.py`: 71/71 rows and
   digests identical); rows 71–73 moved with the room-2 guard.
+
+## Carried load
+
+What the player carries moves every get-away check by one step (5%) per tier: −1 under 40 cells, 0 from 40 to 79, +1
+from 80 to 99, +2 at 100 or more (see [Core rules](rules.md#setting-out-and-coming-home)). Every kit above plays the
+free band (a gun and a blade with a medium backpack, 69 to 76 cells). Rows 74–81 change only the load: each reuses its
+twin's seed and items with another backpack (`light`: handmade kit, satchel 18, 33 cells; `heavy`: shotgun kit, large
+backpack 72, 94; `laden`: shotgun kit, modular backpack with two first-aid pouches 102, 124; `smg-large`: SMG kit,
+large backpack, 94). At 4000 runs per row:
+
+| Row | Load | Cleared | KO | Extracted | Twin | Twin cleared / KO / extracted |
+|---|---:|---:|---:|---:|---|---|
+| Sump, light, careful (74) | −1 | 48.1% | 7.4% | 92.6% | 3 | 47.7 / 7.6 / 92.4 |
+| Foundry, light, careful (75) | −1 | 4.6% | 29.2% | 70.8% | 42 | 4.3 / 32.7 / 67.4 |
+| Foundry, light, greedy (76) | −1 | 7.4% | 53.7% | 46.3% | 44 | 6.4 / 56.5 / 43.5 |
+| Foundry, heavy, careful (77) | +1 | 39.5% | 19.4% | 80.6% | 9 | 39.5 / 19.1 / 80.9 |
+| Foundry, heavy, greedy (78) | +1 | 55.6% | 34.9% | 65.1% | 19 | 55.6 / 32.4 / 67.6 |
+| Foundry, laden, greedy (79) | +2 | 56.9% | 35.6% | 64.4% | 19 | 55.6 / 32.4 / 67.6 |
+
+| Commissary row | Load | Cleared | KO | Extracted | Spotted | Fought | Security / run | Lower / run | Twin spotted / fought / security / lower |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| smg-large, lifter (80) | +1 | 0.0% | 0.0% | 100% | 0.31 | 0.14 | -0.34 | -1.00 | 71: 0.25 / 0.11 / -0.27 / -0.81 |
+| smg-large, greedy (81) | +1 | 99.1% | 0.6% | 99.4% | 0.52 | 0.52 | -0.78 | -1.82 | 72: 0.46 / 0.46 / -0.69 / -1.61 |
+
+- **Per step:** where getting away is often tried (the Foundry with a weak gun, or pushing), a step moves knockouts
+  by 2.5 to 3.5 pp; where it rarely is (Sump careful, Foundry shotgun careful), by under half a point. Clears barely
+  move (under 1.5 pp), since a clear is won by fighting, not by running.
+- **Light helps a weak gun most:** the handmade kit in the Foundry, careful, goes from 32.7% to 29.2% knocked out
+  with a satchel. The sim does not model what fits in a small bag: the light kit carries the handmade kit's ammo and
+  bandages, so in the game a satchel also means fewer finds carried home.
+- **Heavy is a cost, not a wall:** the heaviest kit, two steps, pushing the Foundry, is knocked out 35.6% of the time
+  against 32.4% with a medium backpack, and clears as often (56.9% against 55.6%). Smoke, bribes and talk ignore the
+  load, so a heavy kit always keeps a way out.
+- **The Commissary:** with a large backpack the job is seen more (spotted 0.25 → 0.31 careful, 0.46 → 0.52 pushing),
+  since the guard's hide and the bolt carry the load, and so costs a little more reputation (security and lower level
+  per run worked out from spotted and fought as in [The Commissary job](#the-commissary-job)).
+- **Neutrality:** every existing kit plays the free band, so rows 0–73 and their digests are unchanged
+  ([Testing](testing.md), `matched.py`: 74/74 rows and digests identical).

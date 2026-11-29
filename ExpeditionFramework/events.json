@@ -142,7 +142,8 @@
     // failed hide or a slow bolt, opens the usual standoff (bribe, smokes, sneak, fight). A fight-only reveal was
     // rejected: these are tired night staff, people who can be paid or slipped past, not something that must be beaten.
     // In the stockroom the hide is 2 easier (run.commissary_cover). The bolt is not eased there: it already succeeds
-    // about 17 times in 20 and ends the job, so an easier bolt would only make quitting easier, not evading.
+    // about 17 times in 20 with a usual load and ends the job, so an easier bolt would only make quitting easier, not
+    // evading. Both carry the load's cost through sneak_dc and home_dc (val.load, rules.json).
     "commissary_watch": {
       "text": "ne_commissary_watch_intro",
       "choices": [
@@ -653,9 +654,10 @@
         },
         {
           "id": "wait", "label": "ne_event_patrol_wait", "info": [ { "text": "ne_event_patrol_wait_info" } ], "group": "tactics",
-          // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise.
+          // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise;
+          // what you carry moves it by val.load, as for every other hide.
           "check": {
-            "die": 20, "dc": "game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8",
+            "die": 20, "dc": "(game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8) + val.load",
             "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
               { "alarm": -4 },

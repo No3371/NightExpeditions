@@ -18,6 +18,8 @@ ne_status_steady,沉稳 射击+{0}
 ne_status_gun,{0} [{1}/{2}]
 ne_status_supplies,备用弹匣 {0}    医疗品 {1}    战利品：{2} 信用点 + {3} 件物品
 ne_status_kit,随身工具：{0}
+ne_status_load_light,轻装上阵：手上和背上共 {0} 格。逃跑、躲藏和悄悄回家都更容易。
+ne_status_load_heavy,负重累累：手上和背上共 {0} 格。逃跑、躲藏和悄悄回家都更难。
 ne_status_enemy,{0} {1} {2}/{3}{4}
 ne_status_armor,  护甲 {0}
 ne_status_plating,  防弹

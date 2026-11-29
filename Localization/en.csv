@@ -18,6 +18,8 @@ ne_status_steady,STEADY +{0} shots
 ne_status_gun,{0} [{1}/{2}]
 ne_status_supplies,Spare mags {0}    Meds {1}    Haul: {2} cr + {3} items
 ne_status_kit,Kit: {0}
+ne_status_load_light,Travelling light: {0} cells in hand and on your back. Running, hiding and slipping home come easier.
+ne_status_load_heavy,Weighed down: {0} cells in hand and on your back. Running, hiding and slipping home come harder.
 ne_status_enemy,{0} {1} {2}/{3}{4}
 ne_status_armor,  armor {0}
 ne_status_plating,  shot-proof

@@ -60,7 +60,7 @@ The city's standing colors four scenes, each only past 50 either way:
   quiet-room tip); at -50 or less, keeps the cart half shut and is wary (halving the cart's budget). Neither ever refuses
   to trade; a robbery that night still wins over both.
 - **A patrol:** At security -50 or less, is calling your name and the hide check is DC 12; at 50 or more they look away
-  and it is DC 5; otherwise it stays DC 8.
+  and it is DC 5; otherwise it stays DC 8. Your [load](rules.md#setting-out-and-coming-home) moves each by -1 to +2.
 - **Rogue enforcers:** In a standoff against rogue enforcers only, at security 50 or more, you can talk them down — a
   d20 check against DC 7 that sends them off like a bribe, without paying, or starts the fight.
 - **A stranger:** At lower level 50 or more, knows you and doesn't beg: you can hear them out for what is in the next

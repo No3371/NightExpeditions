@@ -1,6 +1,9 @@
 # Load-aware evasion: what you carry makes running and hiding harder
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611291536-load-aware-evasion-walkthrough.md
+> **Log:** 2611291536-load-aware-evasion-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator piece 3 of 4: weights x10 → Commissary guard tweaks → **load-aware evasion** → per-enemy distance). User: "We should factor in total hand slot item sizes and backpack sides for combat evasio"

@@ -11,8 +11,15 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 
 - **Minimum kit:** Only a weapon is needed to set out — a blade, or a gun with ammo that fits it. Medicine is optional,
   like any other tool.
+- **Load:** What is in your two hand slots and the size of your backpack add up in grid cells (a pistol 10, the SMG or
+  shotgun 17, a combat knife 5; a satchel 18, the medium backpack 54, the large 72, a modular one with its pouches).
+  Under 40 cells running, sneaking, hiding and heading home are 1 easier (5%); 80 to 99 they are 1 harder, 100 or more
+  2 harder; a gun and a blade with a medium backpack costs nothing. It counts on fleeing a fight, sneaking past in a
+  standoff, the patrol's and the Commissary guard's hides, the Commissary bolt and heading home; never on a bribe,
+  smokes, talking someone down or bait, and not on smoke, which covers any load. The HUD says when your load is light
+  or heavy, and the buttons' odds include it.
 - **Heading home:** A d20 check against DC 4 (plus half the alarm while the boss stands, plus 1 with six or more finds
-  in the bag), so a quiet exit fails 15% of the time. On a failed exit, 40% of the time you spot them first and open in
+  in the bag, plus or minus your load), so a quiet exit fails 15% of the time. On a failed exit, 40% of the time you spot them first and open in
   a standoff rather than a close fight; retrying `head_home` after being caught drops the DC to `min(home_dc, 2)`.
   Past a side passage heading home is not offered until the boss room is dealt with or the trappers are paid (see
   [Side passages](side-passages.md)).
@@ -31,7 +38,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **First strikes:** Enemies in a room can spot you first and attack before you act: 15% chance, plus 2% per point of
   alarm.
 - **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
-  or less (5% per step). The percentage shown on the button already includes this penalty.
+  or less (5% per step). The percentage shown on the button already includes this penalty. Your load moves it too (see
+  **Load** above).
 - **Melee rushing:** Rushing in costs 2 to hit, or 1 with a long weapon (see [Melee weapons](melee.md)).
 - **Plated enemies:** One regular in each area turns rounds: the Sump's snapping turtle, the Annex's riot frame and the
   Foundry's slag scraper. A shot loses their plating (8, 8 and 9) as well as any armor, so most land for 1 to 3; a melee

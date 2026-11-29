@@ -55,8 +55,8 @@ per point of alarm. He is a tired night guard, and you choose:
 
 | Choice | Check | Success | Failure |
 |---|---|---|---|
-| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC, 2 lower in the stockroom (the stock is stacked high) | He passes; alarm -2 | Found: alarm +2, then a standoff with the guards |
-| Make for the door (`commissary_bolt`) | d20 vs. the head-home DC | Out the service door: you get home with what you carry | Found: a standoff with the guards |
+| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC, 2 lower in the stockroom (the stock is stacked high), plus your [load](rules.md#setting-out-and-coming-home) | He passes; alarm -2 | Found: alarm +2, then a standoff with the guards |
+| Make for the door (`commissary_bolt`) | d20 vs. the head-home DC (your load counts) | Out the service door: you get home with what you carry | Found: a standoff with the guards |
 
 **The alarm.** At alarm 6 or more, a shop floor room opens with whistles and torches: the guards are waiting, and it is
 a standoff at once. Failed searches raise the alarm by 1. A search that rolls a natural 1 knocks over a tower of tins:

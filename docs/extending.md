@@ -249,7 +249,7 @@ Where the numbers live:
 
 | To change | Patch |
 |---|---|
-| A check or formula: `sneak_dc`, `home_dc`, `flee_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach` | `values.NAME` (`rules.json`) |
+| A check or formula: `sneak_dc`, `home_dc`, `flee_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach`, the load's cells and cost `load_cells` and `load` (a patch replacing `sneak_dc`, `home_dc` or `flee_dc` drops `+ val.load` unless it writes it back) | `values.NAME` (`rules.json`) |
 | The melee die and hit bonus, for every pack | `expedition_framework:values.melee_sides` and `melee_bonus` |
 | An area's length, hazard, search difficulty, loot tier, or jackpot | `areas.ne_sump`, `areas.ne_annex`, `areas.ne_foundry`, under `vars` |
 | An enemy's health, defense, damage, bribe, or drops | `enemies.ne_enemy_NAME` |
