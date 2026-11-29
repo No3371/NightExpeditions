@@ -11,19 +11,33 @@
 
 The game's own loot tops out at tier 2 (`t2moduleTable`; no vanilla table sits above it), and so does NE's: every search, boss room and side passage ends at `ne_tier2`. A tier 3 has to be **a new tier that feels better than tier 2**, and it is for **future areas above the Foundry**, not for the Foundry itself.
 
-**The user's principle (2026-11-29):** "Higher level loots should not straight exclude plain guns or lower tier items." Every tier holds the tier below it as a nested entry, at a smaller share, with its own premium on top. Plain guns stay at every tier.
+**The user's two rules (2026-11-29):**
+- "Higher level loots should not straight exclude plain guns or lower tier items."
+- "I want to keep each area's characteristics."
+
+So every tier is split into two parts:
+- a **generic core** (`ne_coreN`: the game's tables, `ne_supplies`, `ne_arms`, modules, cards, medical, plain guns), which holds the core of the tier below at a smaller share;
+- the **area's themed slices**, gated by `run.area_no`, which never ride up into another area's finds.
+
+Plain guns stay at every tier.
 
 Two parts, independent but planned together:
 
-1. **Smooth the existing curve, nest the tiers, and nerf a little.**
-   - Today a find steps ×1.84 from the Sump to the Annex but only ×1.29 from the Annex to the Foundry. An Annex deeper find (75) is worth more than a Foundry find (55) because the Foundry's table is padded with scrap.
-   - Tiers 1 and 2 cut lower stock off. Tier 1 has no junk, household goods or food. Tier 2 has no tier-1 tables and no supplies.
-   - After the edits, `ne_tier1` holds `ne_tier0` (18% of its finds), `ne_tier2` holds `ne_tier1` (18.5% in the Annex, 12% in the Foundry), and `ne_tier3` holds `ne_tier2` (55%).
-   - Weight edits, plus two jackpots, give a ladder of **22 / 38 / 65 / 121** credits a find (×1.73 / ×1.73 / ×1.83).
-   - A cleared night goes **467 / 1100 / 1319** → **444 / 884 / 1374**, with about **2450** for a tier-3 area. With the Annex jackpot at 450 instead of 400, the Annex is 921.
-   - Shares of in-night items (supplies, arms, cards, Sump water) that a table already had stay within half a point. Nesting adds small new shares: food and water in tier 1, and supplies at 2–4% in tier 2. That is the one mechanism change, measured against the gate.
+1. **Smooth the existing curve, nest the generic cores, and nerf a little.**
+   - Today a find steps ×1.84 from the Sump to the Annex but only ×1.29 from the Annex to the Foundry. An Annex deeper find (75) is worth more than a Foundry find (55), because the Foundry's slice is mostly scrap and junk.
+   - Tiers 1 and 2 cut lower generic stock off. Tier 1 has no junk or household goods. Tier 2 has no tier-1 tables and no supplies.
+   - After the edits, each core holds the core below it: the core-0 share in a tier-1 find is 18–19%; the core-1 share in a tier-2 find is 18.5% (Annex) and 12% (Foundry); the core-2 share in a tier-3 find is 55%.
+   - The themed slices keep exactly today's shares:
+     - Sump water and food: 35.7% of a Sump find;
+     - Sump water in the Sump's deeper finds: 6.5%;
+     - the Annex's extra keycards;
+     - the Foundry's slice: 35.3%.
+   - None of them reaches another area.
+   - Weight edits, plus two jackpots, give a ladder of **22 / 39 / 65 / 121** credits a find (×1.76 / ×1.69 / ×1.85).
+   - A cleared night goes **467 / 1100 / 1319** → **445 / 887 / 1375**, with about **2450** for a tier-3 area. With the Annex jackpot at 450 instead of 400, the Annex is 924.
+   - In-night shares (supplies, arms, cards, Sump water) stay as they are in every tier-0 and tier-1 table. The only new in-night item is supplies in tier 2 (Annex 3.9%, Foundry 2.5%), carried up by the generic core. That is the one mechanism change, measured against the gate.
 2. **`ne_tier3` with fitted guns as the premium.**
-   - A tier-3 find mixes sellable goods, usable kit, salvage and plain guns with the whole tier-2 table.
+   - A tier-3 find mixes sellable goods, usable kit and plain guns with tier 2's generic core, plus the tier-3 area's own themed slice (a template the area's author fills).
    - About 1 find in 24 is a **gun with attachments already fitted**. That is an addition, never a replacement: plain Glocks, SMGs and shotguns also drop.
    - The game prices a gun as its own value plus every fitted part's value, so a fitted SMG is worth 430 on average and up to 870 (×3.1 its 280). A tier-3 boss gives one well-fitted gun (mean 560).
    - EF has no way to fit attachments to a dropped item yet. The game's own `PreBuiltItemHelper.FitGunMod(gun, modId)` does it, so the EF addition is one compiled `with` field: `fit`.
@@ -93,6 +107,17 @@ All references are NE `ExpeditionFramework/*.json` as read on `master` on 2026-1
 | `ne_tier1` | `materialTable`, `toolTable`, `medicalTable`, `ne_supplies`; `ne_sump_water` in the Sump only | `junkTable`, `householdTable`, `ne_sump_food`; water outside the Sump |
 | `ne_tier2` | `medicalTable`, `accessCardTable`, `ne_arms`; `junkTable` in the Foundry | `materialTable`, `toolTable`, `makeshiftWeaponTable`, `t1moduleTable`, **`ne_supplies`**, water, food |
 
+- **What is area-themed today.** These are the `run.area_no` gates, plus the one table only one area rolls:
+
+| Table | Entry | Gate | Whose feel |
+|---|---|---|---|
+| `ne_tier0` | `ne_sump_water` 30, `ne_sump_food` 20 (50 of 140: 35.7%) | none; only the Sump rolls tier 0 as its own table | **The Sump:** water, filters, cheap food |
+| `ne_tier1` | `ne_sump_water` 30 (6.5%) | `run.area_no == 1` | The Sump's deeper and boss finds |
+| `ne_tier1` | `accessCardTable` 20 against 10 (4.5% against 2.2%) | `!= 1` / `== 1` | **The Annex:** twice the Sump's keycards, for its card doors |
+| `ne_tier2` | `scrap_metal` 60, `metal_ingot` 30, `junkTable` 30 (120 of 340: 35.3%) | `run.area_no == 3` | **The Foundry:** "dead machinery" |
+
+Everything else (the vanilla tables, `ne_supplies`, `ne_arms`, modules, cards' base share, medical) is generic, and every area draws it.
+
 - The vanilla tables, mean worth a find:
   - `t2moduleTable` 90, `allModuleTable` 80, `accessCardTable` 75, `t1moduleTable` 70, `toolTable` 59;
   - `medicalTable` 35, `householdTable` 25, `makeshiftWeaponTable` 24, `materialTable` 21, `packedFoodTable` 20, `junkTable` 5.
@@ -117,11 +142,15 @@ Careful credits a run (ef-sim, 2000 runs, `--tally`) are Sump 154, Annex 258 and
 2. **The curve bends.** The night total steps ×2.35 and then ×1.20, and the find value steps ×1.84 and then ×1.29. The Annex is the outlier: its jackpot is 3× the Sump's, and its deeper finds outvalue the Foundry's.
 3. **The Foundry's finds are padded.** 35% of its finds are scrap, ingots and junk (worth 5 to 50), so the Foundry finds less per find than the area below it.
 4. **Nothing in any table is "premium".** The most valuable item a search can drop is a 280 SMG (1 in 290 of `ne_arms`). The game's high-value goods (luxuries at 100–500, salvage at 100–350) and its fitted guns never drop.
-5. **Higher tiers cut lower stock off** (the table above), against the user's principle. A tier-2 find can never be a plain tool, material or bandage, and a tier-1 find can never be food.
+5. **Higher tiers cut lower generic stock off** (the table above), against the user's principle. A tier-2 find can never be a plain tool, material or bandage. Nesting whole tiers would fix that but break the second rule: the Sump's water and food would ride into the Annex. So the generic part and the themed part must be split.
 
 ### Why Now
 
-- The user has asked for it three times: "we don't have good loot table for areas above the Foundry"; "a new tier that feels better than tier 2 … for future areas. … existing rewards can be nerfed a bit, with the curve smoothed. … modded guns can be dropped as premium rewards"; and "Higher level loots should not straight exclude plain guns or lower tier items".
+- The user has asked for it four times:
+  - "we don't have good loot table for areas above the Foundry";
+  - "a new tier that feels better than tier 2 … for future areas. … existing rewards can be nerfed a bit, with the curve smoothed. … modded guns can be dropped as premium rewards";
+  - "Higher level loots should not straight exclude plain guns or lower tier items";
+  - "Are we mixing loots from different areas? I want to keep each area's characteristics".
 - A future area (NE's own "The Breakers" or a neighbour's add-on) needs a table to point at before it is written. `docs/extending.md` currently tells authors to use `loot_tier: 2`.
 - EF's `pool` filters and the count, size and caliber filters landed on 2026-11-26.
 
@@ -133,22 +162,33 @@ Careful credits a run (ef-sim, 2000 runs, `--tally`) are Sump 154, Annex 258 and
 
 | Part | What | Moves existing rows? |
 |---|---|---|
-| **L. Ladder** | Each tier nests the one below; weight edits to `ne_tier0`, `ne_tier1`, `ne_tier2` and `ne_arms`; Annex and Foundry jackpots | Yes: loot dice reshuffle; credit tallies; existing in-night shares within half a point, plus small new ones from nesting |
+| **L. Ladder** | Each tier split into a generic core (`ne_coreN`, nesting the core below) and area-gated themed slices; weight edits; Annex and Foundry jackpots | Yes: loot dice reshuffle; credit tallies; tier-0 and tier-1 in-night shares as today; supplies new in tier 2 |
 | **T. Tier 3** | `ne_tier3` and its slices; a `top_tier` area var; the boss's fitted gun | No: no existing area reaches it (digest-identical) |
 | **F. Fitted guns** | NE tables `ne_fitted_guns`, `ne_fitted_guns_boss` and `ne_fit_*`; EF `with.fit` | No (tier 3 only) |
 
 ### L. The smoothed ladder
 
-**The rule: a tier holds the tier below it.** Each table gets one `{ "loot": "<the tier below>" }` entry, so the lower stock arrives with its own odds and its own area gates. The chain runs down: a tier-2 find can be a tier-1 find, which can be a tier-0 find. The tier's own stock is the premium on top. Direct weights are then retuned to keep each table's worth on the curve and its existing in-night shares where they were.
+**The rule: a generic core, nested, under area slices.** Each tier N becomes two tables:
+- **`ne_coreN`, the generic core.** It holds what every area may draw: the game's tables, `ne_supplies`, `ne_arms`, modules, the base share of cards, medical and plain guns. It also holds one `{ "loot": "ne_core<N-1>" }` entry, so lower generic stock arrives at a smaller share. The chain runs down core to core, and never through a tier table.
+- **`ne_tierN`, what `find_loot` rolls.** It is `{ "loot": "ne_coreN" }` plus the themed slices, each gated by `when: run.area_no == …`, as the Foundry slice is today.
+
+Another area's themed slice can never ride up: the cores hold no slice, and the slices sit only in the tier tables.
+
+**The same area's deeper finds keep their own slice.** A deeper find rolls the next tier's table in the area the player is in, so that tier's gates read the current `run.area_no`:
+- the Sump's deeper finds roll `ne_tier1` in area 1, so the `== 1` Sump water fires and the Annex's `!= 1` extra cards do not (as today);
+- the Annex's deeper finds roll `ne_tier2` in area 2, so the `== 3` Foundry slice stays out (as today);
+- a tier-3 area's finds get its own `== N` slice.
 
 **Edits:**
 
 | Table | Before | After |
 |---|---|---|
-| `ne_tier0` (140) | `toolTable` 10, `materialTable` 20 | `toolTable` 6, `materialTable` 24 |
-| `ne_tier1` (Annex 440, Sump 460 → 540, 543) | `materialTable` 60, `toolTable` 60, `medicalTable` 60, `makeshiftWeaponTable` 60, `t1moduleTable` 60, cards 20 (Sump 10), Sump water 30, `ne_supplies` 90, `ne_arms` 30 | 75, 45, 60, 60, 60, cards 24 (Sump 12), Sump water 15, `ne_supplies` 89, `ne_arms` 37, **`loot ne_tier0` 100** |
-| `ne_tier2` (Annex 220 → 270) | `t2moduleTable` 30, cards 40, `medicalTable` 60, `ne_arms` 90 | 19, 47, 47, 107, **`loot ne_tier1` 50** |
-| `ne_tier2`, the Foundry slice (`when: run.area_no == 3`; 120 of 340 → 147 of 417) | `scrap_metal` 60, `metal_ingot` 30, `junkTable` 30 | `scrap_metal` 22, `metal_ingot` 50, `system_module_overclock` 45, `common_electronic` 20, `furnace_module_blast` 10. `junkTable` moves out of the slice: junk still reaches the Foundry through the nested tiers |
+| `ne_core0` (new, 90) | — | `junkTable` 10, `materialTable` 24, `householdTable` 10, `toolTable` 6, `medicalTable` 10, `ne_supplies` 30 (today's generic part of `ne_tier0`, with `toolTable` 10 → 6 and `materialTable` 20 → 24) |
+| `ne_tier0` (140) | the same entries in one table | `loot ne_core0` 90; **Sump slice:** `ne_sump_water` 30, `ne_sump_food` 20, `when: run.area_no == 1` |
+| `ne_core1` (new, 521) | — | `materialTable` 71, `toolTable` 45, `medicalTable` 60, `makeshiftWeaponTable` 60, `t1moduleTable` 60, `accessCardTable` 12, `ne_supplies` 76, `ne_arms` 37, **`loot ne_core0` 100** |
+| `ne_tier1` (Annex 440 → 533, Sump 460 → 557) | material, tool, medical, makeshift, t1 modules 60 each; cards 20 / Sump 10; Sump water 30; `ne_supplies` 90; `ne_arms` 30 | `loot ne_core1` 521; **Annex card slice:** `accessCardTable` 12, `when: run.area_no != 1` (the existing gate); **Sump slice:** `ne_sump_water` 36, `when: run.area_no == 1` |
+| `ne_core2` (new, 270) | — | `t2moduleTable` 19, `accessCardTable` 48, `medicalTable` 46, `ne_arms` 107, **`loot ne_core1` 50** |
+| `ne_tier2` (Annex 220 → 270, Foundry 340 → 417) | `t2moduleTable` 30, cards 40, `medicalTable` 60, `ne_arms` 90; Foundry slice `scrap_metal` 60, `metal_ingot` 30, `junkTable` 30 | `loot ne_core2` 270; **Foundry slice** (`== 3`, 147): `scrap_metal` 22, `metal_ingot` 50, `system_module_overclock` 45, `common_electronic` 20, `furnace_module_blast` 10 |
 | `ne_arms` (290) | `printed_gun` 60, `heavy_handmade_pistol` 40, `glock_receiver` 20, `smg` 10 | 85, 25, 10, **`smg` 10 (kept)**. Every plain gun stays; only the mid-priced pistols thin out |
 | Jackpots (`areas.json` vars) | Sump 200, Annex 600, Foundry 1000 | 200, **400** (L1b: **450**), **950** |
 
@@ -157,14 +197,29 @@ These do not change:
 - tips, `drop_credits`, `haul`, `find_credits`;
 - the boss's tier ask, the peddler, slots and door.
 
-**Lower-stock shares, after.** "Lower stock" is the nested entry's share of finds. The second column follows it all the way down.
+**Each area's characteristics, before and after** (share of that area's finds):
 
-| Table | Holds | Share of finds | Of which tier 0 |
+| Area, find | What makes it feel like that place | Before | After |
 |---|---|---:|---:|
-| `ne_tier1` (Sump, Annex) | `ne_tier0` | 18.1%, 18.2% | 18% |
-| `ne_tier2` (Annex) | `ne_tier1` | 18.5% | 3.4% |
-| `ne_tier2` (Foundry) | `ne_tier1` | 12.0% | 2.2% |
-| `ne_tier3` | `ne_tier2` | 54.7% | 1.9% |
+| Sump, home (tier 0) | Water, filters, cheap food (`ne_sump_water`, `ne_sump_food`) | 35.7% | 35.7% |
+| Sump, deeper and boss (tier 1) | Water | 6.5% | 6.5% |
+| Annex, home (tier 1) | Keycards for its card doors, twice the Sump's (2.2%) | 4.5% | 4.5% |
+| Annex, deeper and boss (tier 2) | Keycards | 18.2% | 18.2% |
+| Foundry (tier 2) | "Dead machinery" slice | 35.3%: scrap 17.6, ingots 8.8, junk 8.8 | 35.3%: scrap 5.3, ingots 12.0, overclock modules 10.8, electronics 4.8, furnace modules 2.4 |
+| Any area | Another area's slice | 0 | 0 |
+
+- Every slice keeps its share.
+- The Foundry's slice is deliberately repriced, from junk prices to salvage prices, so it is no longer worth less than the Annex's deeper finds. Its junk falls from 8.8% to 0.3%, which now arrives only through the generic core.
+- The earlier draft's leak (Sump water 3.9% and food 2.6% in Annex finds) is gone.
+
+**Lower generic stock, after.** This is the nested core's share of a tier's finds; the last column follows it down to core 0.
+
+| Table | Holds | Share of finds | Of which core 0 |
+|---|---|---:|---:|
+| `ne_tier1` (Sump, Annex) | `ne_core0` | 18.0%, 18.8% | — |
+| `ne_tier2` (Annex) | `ne_core1` | 18.5% | 3.6% |
+| `ne_tier2` (Foundry) | `ne_core1` | 12.0% | 2.3% |
+| `ne_tier3` | `ne_core2` | 54.7% | 1.9% |
 
 Tier 3's share is the largest because its own stock averages about 2.6× tier 2's worth. About half the finds have to be lower stock to keep a find near ×1.8.
 
@@ -172,34 +227,35 @@ Tier 3's share is the largest because its own stock averages about 2.6× tier 2'
 
 | Share | `ne_tier1` Sump / Annex | `ne_tier2` Annex / Foundry |
 |---|---|---|
-| `ne_supplies` (ammo, bandages) | 0.196 / 0.205 → 0.200 / 0.201 | 0 / 0 → **0.037 / 0.024 (new)** |
-| `ne_arms` | 0.065 / 0.068 → 0.067 / 0.067 | 0.409 / 0.265 → 0.409 / 0.265 |
-| `heavy_pistol_ammo_p` | 0.025 / 0.026 → 0.026 / 0.026 | 0.085 / 0.055 → 0.087 / 0.056 |
-| Cards | 0.022 / 0.045 → 0.022 / 0.044 | 0.182 / 0.118 → 0.182 / 0.118 |
-| Sump water | 0.065 / 0 → 0.066 / **0.039 (new)** | 0 → 0.007 / 0.005 (new) |
-| Food (`#food`, used by events) | 0 → **0.026 / 0.026 (new)** | 0 → 0.005 / 0.003 (new) |
+| `ne_supplies` (ammo, bandages) | 0.196 / 0.205 → 0.196 / 0.205 | 0 / 0 → **0.039 / 0.025 (new)** |
+| `ne_arms` | 0.065 / 0.068 → 0.066 / 0.069 | 0.409 / 0.265 → 0.409 / 0.265 |
+| `heavy_pistol_ammo_p` | 0.025 / 0.026 → 0.025 / 0.026 | 0.085 / 0.055 → 0.087 / 0.056 |
+| Cards | 0.022 / 0.045 → 0.022 / 0.045 | 0.182 / 0.118 → 0.182 / 0.118 |
+| Sump water | 0.065 / 0 → 0.065 / 0 | 0 → 0 |
+| Food (`#food`, used by events) | 0 → 0 | 0 → 0 |
 
-- Nesting cannot keep a share that a lower tier carries at exactly 0 in the tier above, so the new shares are the cost of the principle.
-- The largest is supplies in tier 2: about 1 in 27 of the Annex's deeper finds and 1 in 42 of the Foundry's finds become ammo or bandages. That should lower KO a little in both, and more in the Foundry, where every find is tier 2.
-- It is measured as its own step (see Balance). The dial is the `loot ne_tier1` weight in `ne_tier2`: at 25 instead of 50 the new supplies halve, and `t2moduleTable` is retuned to hold the worth.
+- **The only new in-night share is supplies in tier 2:** about 1 in 26 of the Annex's deeper finds and 1 in 40 of the Foundry's finds become ammo or bandages. It is generic stock riding up, as the first rule asks.
+- That should lower KO a little in both areas, and more in the Foundry, where every find is tier 2.
+- It is measured as its own step (see Balance). The dial is the `loot ne_core1` weight in `ne_core2`: at 25 instead of 50 the new supplies halve, and `t2moduleTable` is retuned to hold the worth.
+- The core also brings junk and household goods (vanilla, inert in ef-sim) into tier 1 at 2% each.
 
 **Worth a find, before and after:**
 
 | Table (where) | Before | After | Change |
 |---|---:|---:|---:|
 | `ne_tier0` (Sump) | 23.0 | 21.9 | −5% |
-| `ne_tier1` (Sump deeper, boss) | 40.3 | 36.5 | −9% |
-| `ne_tier1` (Annex) | 42.4 | 37.8 | −11% |
-| `ne_tier2` (Annex deeper, boss) | 74.7 | 65.9 | −12% |
-| `ne_tier2` (Foundry) | 54.9 | 65.1 | +19% |
-| `ne_tier3` (tier-3 area) | — | 120.7 (126.7 with Gunsmith) | new |
+| `ne_tier1` (Sump deeper, boss) | 40.3 | 36.7 | −9% |
+| `ne_tier1` (Annex) | 42.4 | 38.6 | −9% |
+| `ne_tier2` (Annex deeper, boss) | 74.7 | 66.0 | −12% |
+| `ne_tier2` (Foundry) | 54.9 | 65.2 | +19% |
+| `ne_tier3` (tier-3 area) | — | 120.8 (126.7 with Gunsmith) | new |
 | `ne_arms` | 96.4 (108) | 84.7 (97.4) | −12% |
 
 The steps between the areas' own finds:
 - before: ×1.84, ×1.29;
-- after: ×1.73 (Sump to Annex), ×1.72 (Annex to Foundry), ×1.85 (Foundry to a tier-3 area).
+- after: ×1.76 (Sump to Annex), ×1.69 (Annex to Foundry), ×1.85 (Foundry to a tier-3 area).
 
-The Annex's deeper finds and the Foundry's finds are now within 1% of each other (65.9 and 65.1).
+The Annex's deeper finds and the Foundry's finds are now within 1% of each other (66.0 and 65.2).
 
 **Why these levers.**
 - Vanilla tables are inert stand-ins in ef-sim, and the bots read no item worth. Shifting weight between vanilla tables therefore changes worth without changing any in-night supply.
@@ -210,14 +266,14 @@ The Annex's deeper finds and the Foundry's finds are now within 1% of each other
 
 | Area | Before | L1 (Annex 400) | L1b (Annex 450) | Step before | Steps L1 | Steps L1b |
 |---|---:|---:|---:|---:|---:|---:|
-| Sump | 467 | 444 (−5%) | 444 (−5%) | — | — | — |
-| Annex | 1100 | 884 (−20%) | 921 (−16%) | ×2.35 | ×1.99 | ×2.08 |
-| Foundry | 1319 | 1374 (+4%) | 1374 (+4%) | ×1.20 | ×1.55 | ×1.49 |
+| Sump | 467 | 445 (−5%) | 445 (−5%) | — | — | — |
+| Annex | 1100 | 887 (−20%) | 924 (−16%) | ×2.35 | ×2.00 | ×2.08 |
+| Foundry | 1319 | 1375 (+4%) | 1375 (+4%) | ×1.20 | ×1.55 | ×1.49 |
 | Tier-3 area (model, below) | — | ~2450 | ~2450 | | ×1.78 | ×1.78 |
 
 - Overall this is a nerf: the Annex, where mid-game nights are spent, loses a sixth to a fifth. The Sump loses 5%, and the Foundry gains 4% because its padding is gone.
 - **L1b (Annex jackpot 450)** is the softer Annex nerf. It keeps careful Annex credits at 213 a run, against 198, at the cost of a ×2.08 first step and a ×1.49 second. Both are listed for the user. The coordinator recommended L1b to the user.
-- **The first step stays near ×2.0.** The Sump jackpot is a quarter of a cleared Sump night. Reaching ×1.84 needs the Sump jackpot at 250 (variant L2: Sump 481). That is a buff, it moves the Sump side passage's bribe rule (see Balance), and it brings careful Sump credits (188 a run) level with the Annex's.
+- **The first step stays near ×2.0.** The Sump jackpot is a quarter of a cleared Sump night. Reaching ×1.84 needs the Sump jackpot at 250 (variant L2: Sump 482). That is a buff, it moves the Sump side passage's bribe rule (see Balance), and it brings careful Sump credits (188 a run) level with the Annex's.
 - **Variant L3 (items only, no jackpot change)** leaves the first step at about ×2.3 and the second at about ×1.35. The bend is mostly the jackpots, so item edits alone cannot smooth it.
 
 **What players feel.**
@@ -226,14 +282,14 @@ The Annex's deeper finds and the Foundry's finds are now within 1% of each other
 |---|---:|---:|---:|
 | Careful credits a run, before → after | 154 → 154 | 258 → 198 / 213 | 338 → 325 |
 | Careful runs to the 760 drug kit (credits only) | 4.9 → 4.9 | 2.9 → 3.8 / 3.6 | 2.2 → 2.3 |
-| Items on a cleared night, before → after | 297 → 274 | 575 → 509 | 494 → 586 |
+| Items on a cleared night, before → after | 297 → 275 | 575 → 512 | 494 → 588 |
 
 - `docs/balance.md`'s "about two Foundry nights" becomes "two to three".
 - In credits, the Annex leads the Sump by +29% (L1) or +38% (L1b) on a careful run. Its edge is in items (×1.86) and in clearing. This is the main cost of the Annex nerf, and it goes to the user (open question).
 
 **Where the side content sits on the new curve.**
-- **Commissary job.** About 107 credits of food careful, or about 197 for a full job with the guards' drops, at under 1% KO. It is paid in reputation. That is below a cleared Sump night (444), about a careful Sump run's credits, and untouched by L (its shelf branches before any tier).
-- **Butcher Hunt.** About 300 credits a win plus about 620 of goods (its `docs/balance.md`), so about 920. That was 0.84× an Annex night. After L it is 1.04× (L1) or 1.00× (L1b), between the Annex (884 or 921) and the Foundry (1374). Nothing in it reads a tier, so nothing changes in its pack. Whether to trim it to stay under the Annex is a question for Butcher Hunt, not for this proposal.
+- **Commissary job.** About 107 credits of food careful, or about 197 for a full job with the guards' drops, at under 1% KO. It is paid in reputation. That is below a cleared Sump night (445), about a careful Sump run's credits, and untouched by L (its shelf branches before any tier).
+- **Butcher Hunt.** About 300 credits a win plus about 620 of goods (its `docs/balance.md`), so about 920. That was 0.84× an Annex night. After L it is 1.04× (L1) or 1.00× (L1b), between the Annex (887 or 924) and the Foundry (1375). Nothing in it reads a tier, so nothing changes in its pack. Whether to trim it to stay under the Annex is a question for Butcher Hunt, not for this proposal.
 
 ### T. Tier 3, for areas above the Foundry
 
@@ -248,10 +304,16 @@ The Annex's deeper finds and the Foundry's finds are now within 1% of each other
 
 **The peddler, the slots and the door** are unchanged. EF clamps the cart's index to its three-table list, so a tier-3 area's cart sells tier 2. Deep stock is found, never bought.
 
-**Contents.** The goods, kit and salvage tables are kept from the first draft.
-- Plain guns are their own direct entries in `ne_tier3`: Glock, SMG and shotgun at 3 each. Through the nested `ne_tier2`, its `ne_arms` adds all of NE's plain guns.
-- So the loose shotgun moves from the kit slice to those entries.
-- The whole tier-2 table, and through it tiers 1 and 0, is the lower stock.
+**Contents.** Tier 3 uses the same split as the other tiers.
+- **`ne_core3`, shared by every tier-3 area:**
+  - the deep goods and kit (kept from the first draft);
+  - the fitted guns;
+  - plain Glock, SMG and shotgun entries at 3 each (the loose shotgun moves out of the kit slice to here);
+  - `loot ne_core2`, tier 2's generic core with tiers 1 and 0 inside it. No Sump water and no Foundry salvage.
+- **The area's themed slice, a template its author fills:**
+  - `ne_deep_<area>` at weight 25, `when: run.area_no == N`.
+  - `ne_deep_salvage` below is a worked example for a machine-themed area (the "Breakers" fit).
+  - A slice worth about 120 a find keeps a tier-3 find at about 121. Without a slice the core alone is also about 121, so an area can ship before its slice is written.
 
 ```json
 "ne_deep_goods":   [ skincare_cream 5, pheromone_perfume 10, neuroactive_perfume 15, bottled_water_premium 10,
@@ -259,31 +321,33 @@ The Annex's deeper finds and the Foundry's finds are now within 1% of each other
 "ne_deep_kit":     [ revolver 15, stun_gun 10, stun_baton 10, combat_machete 15, silencer2 10, laser2 10,
                      match_barrel 10, mag_10mm_smg_box 10, armor_lining 10, large_purple_injector 5, black_injector 3,
                      gsx_crate_parts 10*, gsx_crate_weapon 10*, gsx_crate_collector 2* ]                      // 153 (182 with *)
-"ne_deep_salvage": [ metal_ingot 30, common_electronic 20, advanced_flux_agent 10, rare_electronic 8,
+"ne_core3":        [ loot ne_deep_goods 25, loot ne_deep_kit 20, loot ne_fitted_guns 8,
+                     item glock_receiver 3, item smg 3, item shotgun 3, loot ne_core2 105 ]       // 120.9 (167)
+"ne_tier3":        [ loot ne_core3 167,
+                     loot ne_deep_<area> 25 (when run.area_no == N) ]                               // 120.8 (126.7 with *)
+"ne_deep_salvage": [ metal_ingot 30, common_electronic 20, advanced_flux_agent 10, rare_electronic 8,    // example slice
                      system_module_overclock 10, furnace_module_blast 5, system_capped_neural_core 2 ]         // 120
-"ne_tier3":        [ loot ne_deep_goods 25, loot ne_deep_kit 20, loot ne_deep_salvage 25, loot ne_fitted_guns 8,
-                     item glock_receiver 3, item smg 3, item shotgun 3, loot ne_tier2 105 ]       // 120.7 (126.7 with *)
 * when: mod(gunsmith_expansion)
 ```
 
-What each slice contributes (192 weight; a tier-3 area's `area_no` keeps the Foundry slice of `ne_tier2` out, so `ne_tier2` there is worth 65.9):
+What each part contributes (192 weight with the example slice; `ne_core2` there is worth 66.0):
 
-| Slice | Share of finds | Worth | Share of the find's worth |
+| Part | Share of finds | Worth | Share of the find's worth |
 |---|---:|---:|---:|
-| Goods | 13.0% | 188 | 20% |
-| Kit | 10.4% | 153 | 13% |
-| Salvage | 13.0% | 120 | 13% |
-| Fitted guns | 4.2% (1 in 24) | 392 | 14% |
-| Plain guns (direct) | 4.7% | 263 | 10% |
-| Lower stock (`ne_tier2`, and through it tiers 1 and 0) | 54.7% | 65.9 | 30% |
+| Goods (core) | 13.0% | 188 | 20% |
+| Kit (core) | 10.4% | 153 | 13% |
+| Fitted guns (core) | 4.2% (1 in 24) | 392 | 14% |
+| Plain guns, direct (core) | 4.7% | 263 | 10% |
+| Lower generic stock (`ne_core2`, and through it cores 1 and 0) | 54.7% | 66.0 | 30% |
+| **The area's own slice** (example: salvage) | 13.0% | 120 | 13% |
 
 Plain guns in all, including those through the nested `ne_arms`: an SMG is 2.3% of tier-3 finds, a Glock 2.3%, a shotgun 1.6%, and the printed and handmade pistols about 11% between them.
 
-A future area adds its own slice as an entry with `when: run.area_no == N` (the pattern the Foundry slice uses), and trades add theirs with `when: val.trade_X`. A `when`-false entry sits out of the roll, so one area's slice changes no other area's odds.
+A second tier-3 area adds its own `== N` slice beside the first, and trades add theirs with `when: val.trade_X`. A `when`-false entry sits out of the roll, so one area's slice changes no other area's odds and never reaches another area's finds.
 
 **A tier-3 cleared night (model, starting values for that area's own plan):**
-- 6 room finds × 120.7 = 724;
-- 2 boss finds × 120.7 + 1 well-fitted gun (559) = 800;
+- 6 room finds × 120.8 = 725;
+- 2 boss finds × 120.8 + 1 well-fitted gun (559) = 801;
 - jackpot 1100 at mean 825;
 - about 100 in other credits;
 - about **2450** in total, ×1.78 the Foundry.
@@ -406,10 +470,10 @@ The premium is concentration, not value created: one find holds four to eight it
 
 | Variant | Jackpots (Sump / Annex / Foundry) | Cleared nights | Steps | Careful runs to 760 |
 |---|---|---|---|---|
-| L1 (default) | 200 / 400 / 950 | 444 / 884 / 1374 | ×1.99, ×1.55 | 4.9 / 3.8 / 2.3 |
-| **L1b** (the coordinator's recommendation to the user) | 200 / 450 / 950 | 444 / 921 / 1374 | ×2.08, ×1.49 | 4.9 / 3.6 / 2.3 |
-| L2 | 250 / 400 / 950 | 481 / 884 / 1374 | ×1.84, ×1.55 | 4.0 / 3.8 / 2.3 |
-| L3 | 200 / 600 / 1000 (unchanged) | 444 / 1034 / 1411 | ×2.33, ×1.36 | 4.9 / 2.9 / 2.2 |
+| L1 (default) | 200 / 400 / 950 | 445 / 887 / 1375 | ×2.00, ×1.55 | 4.9 / 3.8 / 2.3 |
+| **L1b** (the coordinator's recommendation to the user) | 200 / 450 / 950 | 445 / 924 / 1375 | ×2.08, ×1.49 | 4.9 / 3.6 / 2.3 |
+| L2 | 250 / 400 / 950 | 482 / 887 / 1375 | ×1.84, ×1.55 | 4.0 / 3.8 / 2.3 |
+| L3 | 200 / 600 / 1000 (unchanged) | 445 / 1037 / 1413 | ×2.33, ×1.36 | 4.9 / 2.9 / 2.2 |
 
 - L1 and L1b differ only in the Annex jackpot.
 - L1b is the gentler nerf: the Annex loses 16% instead of 20%, and keeps +38% careful credits over the Sump instead of +29%. Its second step dips just under ×1.5.
@@ -440,7 +504,7 @@ The premium is concentration, not value created: one find holds four to eight it
 
 #### Option D: Pure deep stock, fewer finds (rejected by the user, 2026-11-29)
 - **Description:** `ne_tier3` without lower stock: goods, kit, salvage and fitted guns only, about 190 a find.
-- **Rejected:** "Higher level loots should not straight exclude plain guns or lower tier items". Tier 3 is mixed, with the tiers below nested in it.
+- **Rejected:** "Higher level loots should not straight exclude plain guns or lower tier items". Tier 3 is mixed, with the generic cores below nested in it.
 
 #### Option E (optional, probably out): Foundry depth and boss reach tier 3
 - **Description:** the first draft's path: the Foundry's deeper finds (25% a floor) and its boss roll tier 3.
@@ -452,9 +516,9 @@ The premium is concentration, not value created: one find holds four to eight it
 ### Recommended Approach
 
 **L1 (or L1b) + B.**
-- L nests every tier in the one above, as the user's principle asks. It nerfs a little overall (Annex −20% or −16%, Sump −5%, Foundry +4%) and smooths both curves:
-  - per find, ×1.84 / ×1.29 becomes ×1.73 / ×1.72 / ×1.85;
-  - per cleared night, ×2.35 / ×1.20 becomes ×1.99 / ×1.55 (L1) or ×2.08 / ×1.49 (L1b).
+- L nests each generic core in the one above and keeps every area's themed slices in that area, as the user's two rules ask. It nerfs a little overall (Annex −20% or −16%, Sump −5%, Foundry +4%) and smooths both curves:
+  - per find, ×1.84 / ×1.29 becomes ×1.76 / ×1.69 / ×1.85;
+  - per cleared night, ×2.35 / ×1.20 becomes ×2.00 / ×1.55 (L1) or ×2.08 / ×1.49 (L1b).
 - The choice between L1 and L1b is the user's. L1 smooths more; L1b nerfs the Annex less.
 - B gives tier 3 content that tier 2 cannot give, with the user's premium on top of plain guns and lower stock. Its cost is one EF field that calls the game's own helper.
 - T keeps every existing area digest-identical, so L can be measured on its own.
@@ -472,10 +536,10 @@ The premium is concentration, not value created: one find holds four to eight it
 ### What a player needs to use it
 - **Goods** (13% of finds, 20% of the worth): a counter, so any start, including the five that cannot set out without buying a weapon. Four fill upper-level requests, and the water goods suit the water merchant and the farmer.
 - **Kit** (10%): non-lethal and melee play (stun gun, baton, machete), anyone carrying drugs (Immunivax, Synaprest), gunsmiths (attachments, crates).
-- **Salvage** (13%): machine builders (furnace, modules, the salvage and refurbishing loops).
+- **The area's own slice** (13%; the salvage example suits machine builders: furnace, modules, the salvage and refurbishing loops). This is what makes a tier-3 find feel like that place.
 - **Plain guns** (4.7% direct, plus those in the nested `ne_arms`): fighters and gunsmiths, as in every tier.
 - **Fitted guns** (1 in 24, plus the boss's): sold whole at the summed price by any start, stripped by a gunsmith, or handed in for a client's gun order, where the current stats and the premium of up to 50% of market price count. They are contraband (gun factories `InitContrabandItem`), so a non-fence start carries the usual search risk home.
-- **Lower stock** (55%): the whole tier-2 table, with tiers 1 and 0 inside it. A deep find can still be plain, down to a bandage or a cup noodle.
+- **Lower generic stock** (55%): tier 2's generic core, with cores 1 and 0 inside it. A deep find can still be plain, down to a bandage or a tool. It is never another area's water, food or salvage.
 
 ### Other mods
 - **Gunsmith Expansion.**
@@ -514,15 +578,13 @@ The Plan lands this in four measured steps:
    - The worth lands between today's and the final ladder's.
    - Every row that searches the Sump, the Annex or the Foundry moves: all but the Commissary rows (71–73, 80–81). KO moves by noise only, about ±0.35 pp on the 20-pair mean at 4000 runs.
    - Check first: if any bot equips a found gun, thinning the 160 and 200 pistols is a mechanism change for that row. The Plan greps `sim.json` for a pick on a firearm.
-4. **The nesting: a mechanism change.**
-   - The `loot ne_tier0` entry in `ne_tier1`, the `loot ne_tier1` entry in `ne_tier2`, the retuned direct weights and totals, and the Foundry slice at 147.
-   - Existing in-night shares stay within half a point. The new shares are small but real:
-     - supplies in tier 2 (Annex 3.7%, Foundry 2.4%);
-     - food in tier 1 (2.6%) and in tier 2 (0.3–0.5%);
-     - water in the Annex (3.9% of tier 1).
+4. **The core split and nesting: a mechanism change.**
+   - This step adds the `ne_core0`, `ne_core1` and `ne_core2` tables, the `loot ne_core0` entry in `ne_core1` and the `loot ne_core1` entry in `ne_core2`, the tier tables rebuilt as core plus gated slices, the retuned weights and totals, and the Foundry slice at 147.
+   - The tier-0 and tier-1 in-night shares stay as they are (arms moves 0.065 / 0.068 → 0.066 / 0.069). Sump water and food stay in the Sump.
+   - The one new share is **supplies in tier 2: Annex 3.9%, Foundry 2.5%.**
    - Expected: KO falls a little in the Annex and a little more in the Foundry. The Foundry gets supplies on every find, the Annex only on deeper and boss finds, so the matched gap can shrink.
    - **The gate:** `tools/matched.py` stands at +3.72 against +3.0. Rerun at 4000 runs after step 3 and after step 4, so the nesting's own effect is visible. If step 4 lands under 3.0:
-     - first halve the nested share in `ne_tier2` (50 → 25) and retune `t2moduleTable` to hold the worth;
+     - first halve the nested share in `ne_core2` (50 → 25) and retune `t2moduleTable` to hold the worth;
      - then go back to the user.
      - Never weaken fights for loot, and never drop the lower stock again.
 
@@ -533,8 +595,11 @@ The Plan lands this in four measured steps:
 **Loot `expect` cases** (`sim.json` `expect.loot`):
 1. `["ne_tier3"]`, 2000 rolls: `must_roll` every explicit non-Gunsmith id and the fitted ids (needs the ef-sim log), with `never_prefix: "gsx_"`;
 2. the same with `"mods": ["gunsmith_expansion"]`: `must_roll` the three crates;
-3. `ne_foundry`, `["ne_tier2"]`: `must_roll` `system_module_overclock`, `common_electronic`, `furnace_module_blast`, and one tier-1 and one tier-0 id (for example `bandage_item` and `cup_noodle`), proving the nesting reaches down;
-4. `ne_annex`, `["ne_tier2"]`: the Foundry slice never rolls (`never_roll` if ef-sim has it, otherwise left to the digest check).
+3. `ne_foundry`, `["ne_tier2"]`: `must_roll` `system_module_overclock`, `common_electronic`, `furnace_module_blast`, and `bandage_item` (generic stock through the cores), proving the nesting reaches down;
+4. **Each area keeps its own slices.** Use `never_roll` if ef-sim has it, otherwise the digest and tally checks:
+   - `ne_annex`, `["ne_tier1", "ne_tier2"]`: no Sump water or food ids (`small_bottled_water`, `water_tablet`, `cup_noodle`, `cat_bar`, …) and no Foundry slice ids;
+   - `ne_foundry`, `["ne_tier2"]`: no Sump water or food ids;
+   - `ne_sump`, `["ne_tier1"]`: `must_roll` `small_bottled_water` (the Sump's own deeper slice).
 
 **Docs.**
 - `docs/balance.md`:
@@ -543,7 +608,8 @@ The Plan lands this in four measured steps:
   - "two Foundry nights" for the kit becomes "two to three".
 - `docs/rules.md` § What searches find: the new weights, tier 3 and `top_tier`, the tier-3 boss's gun. § The peddler: it never stocks tier 3.
 - `docs/extending.md`:
-  - a table row for `ne_tier3`, its slices and `top_tier`;
+  - table rows for `ne_core0`–`ne_core3`, `ne_tier3`, its slice template and `top_tier`;
+  - § Adding to loot: the core-and-slice rule. Generic items go in `ne_coreN` and reach every area and the tiers above. An area's own items go in `ne_tierN` behind `when: run.area_no == N` and stay in that area;
   - the "A new destination" example with `area_no: 5`, `loot_tier: 3` and `top_tier: 3`.
 - README: a Differences bullet.
 
@@ -569,8 +635,8 @@ The Plan lands this in four measured steps:
 
 ### Affected Areas
 - **NE `loot.json`:**
-  - weights in `ne_tier0`, `ne_tier1`, `ne_tier2` (and its Foundry slice) and `ne_arms`;
-  - new tables `ne_deep_goods`, `ne_deep_kit`, `ne_deep_salvage`, `ne_fitted_guns`, `ne_fitted_guns_boss`, the `ne_fit_*` tables and `ne_tier3`.
+  - `ne_tier0`, `ne_tier1` and `ne_tier2` rebuilt as core plus gated slices; weights in the Foundry slice and `ne_arms`;
+  - new tables `ne_core0`, `ne_core1`, `ne_core2`, `ne_core3`, `ne_deep_goods`, `ne_deep_kit`, `ne_deep_salvage`, `ne_fitted_guns`, `ne_fitted_guns_boss`, the `ne_fit_*` tables and `ne_tier3`.
 - **NE `rules.json`** `find_loot`: the `from` list, the `top_tier` index, the `run.deep_found` add.
 - **NE `combat.json:496`**: the boss's count and the tier-3 `if`.
 - **NE `areas.json`**: the Annex and Foundry `jackpot`.
@@ -587,10 +653,11 @@ The Plan lands this in four measured steps:
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Annex players feel the −20% | Med | Med | It is the outlier being fixed; the loss is mostly the jackpot; L1b (Annex 450: night 921, −16%) is the dial |
+| Annex players feel the −20% | Med | Med | It is the outlier being fixed; the loss is mostly the jackpot; L1b (Annex 450: night 924, −16%) is the dial |
 | Careful Annex credits a run (198, or 213 in L1b) sit close to the Sump's (154) | Med | Med | The items gap stays ×1.86; open question |
 | The matched gate dips under +3.0 by reshuffle | Low–Med | Med | Rerun at 4000; re-weight; never touch fights |
 | The nesting's new supplies in tier 2 lower Foundry KO more than the Annex's and shrink the gap | Med | Med | Measured as its own step; halve the nested share first; the lower stock stays |
+| A patch or add-on puts a themed item in a core table, and it leaks into other areas | Low | Med | `docs/extending.md` states the rule: area items go in an `ne_tierN` entry gated by `run.area_no`, generic items in `ne_coreN`; the `never_roll` cases catch NE's own |
 | A misspelled id rolls nothing | Med | Low | Ids copied from the decompile's `Add("id", …)`; `must_roll`; the DevTools samples |
 | A fitted mod doesn't fit its gun | Low | Low | Per-gun slot tables built from `AllowOnlyWeapon`; the game destroys a misfit and EF notes it; the samples check every table |
 | Fitted guns inflate the economy | Low | Med | Additive price (no value created); vanilla mods only, each 100 or less; top roll ~840; 1 in 24 tier-3 finds plus one a boss; tier-3 areas only |
@@ -600,16 +667,21 @@ The Plan lands this in four measured steps:
 ### Breaking Changes
 - None for saves.
 - Patches that replace `find_loot`'s `give_loot` must add `ne_tier3` and the `top_tier` index, or their areas stay capped at 2.
-- Add-ons that `add` to `ne_tier1`, `ne_tier2` or `ne_arms` keep working, but their entries' shares fall a little where the nesting raised the totals (`ne_tier1` 440 → 540, `ne_tier2` 220 → 270, the Foundry's 340 → 417). An entry added to `ne_tier0` or `ne_tier1` now also reaches the tiers above it.
+- Add-ons that `add` to `ne_tier0`, `ne_tier1`, `ne_tier2` or `ne_arms` keep working.
+  - Their entries' shares fall a little where the totals rose (`ne_tier1` 440 → 533 Annex and 460 → 557 Sump, `ne_tier2` 220 → 270, the Foundry's 340 → 417).
+  - An entry added to a tier table stays at that tier: it acts like an ungated slice, so it reaches every area at that tier but not the tiers above.
+  - To ride up, an entry goes in `ne_coreN`.
 - An add-on area at `loot_tier: 2` keeps today's behaviour. It reaches tier 3 only by setting `top_tier: 3`.
 
 ---
 
 ## Open Questions
 
-- [ ] **The Annex jackpot: L1 (400) or L1b (450).** L1: Annex night 884 (−20%), steps ×1.99 / ×1.55, 3.8 careful runs to 760. L1b, the coordinator's recommendation: 921 (−16%), ×2.08 / ×1.49, 3.6 runs. L2's Sump 250 remains an add-on for a ×1.84 first step; it is a small buff and moves the Sump side passage.
+- [ ] **The Annex jackpot: L1 (400) or L1b (450).** L1: Annex night 887 (−20%), steps ×2.00 / ×1.55, 3.8 careful runs to 760. L1b, the coordinator's recommendation: 924 (−16%), ×2.08 / ×1.49, 3.6 runs. L2's Sump 250 remains an add-on for a ×1.84 first step; it is a small buff and moves the Sump side passage.
 - [ ] **Credits against items.** A careful Annex run earns 198 (L1) or 213 (L1b) credits against the Sump's 154, and the Annex's lead is in items. Is that acceptable, or should the tip or the drops carry some of the Annex's edge? Either would move KO through the bribe rule.
-- [ ] **The nested shares.** Tier 1 holds tier 0 at 18%, tier 2 holds tier 1 at 18.5% (Annex) and 12% (Foundry), and tier 3 holds tier 2 at 55%. Are those the "smaller share" the principle means? Tier 3's share is near half because its own stock is worth about 2.6× tier 2's.
+- [ ] **The nested shares.** Core 0 is 18–19% of a tier-1 find, core 1 is 18.5% (Annex) and 12% (Foundry) of a tier-2 find, and core 2 is 55% of a tier-3 find. Are those the "smaller share" the principle means? Tier 3's share is near half because its own stock is worth about 2.6× tier 2's.
+- [ ] **The Annex's character.** Its only themed entry today is the extra keycards (4.5% against the Sump's 2.2%). Should the Annex get a slice of its own (offices, security lockers) the way the Sump and the Foundry have? That would be a separate content proposal.
+- [ ] **The Sump's deeper finds** draw Sump water (6.5%) but not Sump food, as today. Keep it so, or add food to the Sump's tier-1 slice?
 - [ ] **Fitted guns: rolled (B) or fixed named sets (C)**, and the bands: 40% / good for finds, 80% / excellent for the boss?
 - [ ] **Stolen mark.** Should deep goods or fitted guns carry `with.stolen`? That rewards the fence trade and hurts other starts' resale. The default is no.
 - [ ] **The tier-3 boss.** Is one well-fitted gun in place of one find, with a jackpot of about 1100, the right starting point for the first tier-3 area?
@@ -678,3 +750,11 @@ If accepted:
   - The SMG stays in `ne_arms` (only the mid-priced pistols thin out). Tier 3 adds plain Glock, SMG and shotgun entries, and fitted guns are now 1 in 24 tier-3 finds.
   - The night, credit and kit numbers were re-run for L1 (Annex 400) and L1b (Annex 450, the coordinator's recommendation), now listed side by side.
   - Option D is marked rejected. The open questions on the SMG and on pure or mixed tier 3 are removed as answered. A question on the nested shares is added.
+- **2026-11-29:** Revised on the user's question "Are we mixing loots from different areas? I want to keep each area's characteristics". The previous revision nested whole tiers, which carried the Sump's water (3.9%) and food (2.6%) into Annex finds.
+  - Every tier is now a generic core (`ne_core0`–`ne_core3`, each nesting the core below) plus that area's themed slices in `ne_tierN`, gated by `run.area_no`.
+  - Added the map of today's area gates, and a before-and-after table of each area's characteristics. Every slice keeps its share: Sump 35.7% and 6.5% deeper, Annex keycards 4.5%, Foundry 35.3% (repriced to salvage). No slice reaches another area.
+  - Explained how the same area's deeper finds keep their own slice through the existing gates.
+  - Tier 3 is now `ne_core3` (goods, kit, fitted guns, plain guns, `ne_core2`) plus an area slice template (`ne_deep_<area>`, with salvage as the example).
+  - Re-ran the numbers: 21.9 / 38.6 / 65.2–66.0 / 120.8 a find; nights 445 / 887 (L1) or 924 (L1b) / 1375 / about 2450; careful runs to 760 unchanged at 4.9 / 3.8 or 3.6 / 2.3.
+  - The new-in-night list shrinks to supplies in tier 2 (Annex 3.9%, Foundry 2.5%). Water and food no longer leak.
+  - Added slice-keeping `expect.loot` cases, the core-and-slice rule for `docs/extending.md`, a leak risk, and two open questions (an Annex slice of its own; food in the Sump's deeper finds).
