@@ -1,11 +1,17 @@
 # Nerve: three points a night to cover a roll that fell short
 
-> **Status:** Ready
+> **Status:** Abandoned (Superseded)
 > **Author:** Claude Fable 5.2 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief, user: "The dice roll feels like a description, not a mechanic"). NE adoption of direction 2 (push after the roll).
 > **Related Projex:** 2611291759-check-push-plan.md (ExpeditionFramework, upstream: `pushes`, held checks, `push.ID` bot picks, `--checks`) | 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream of that) | 2611291759-margin-tiers-plan.md (NE, sibling: tiers and advantage; lands after this) | 2611291403-tight-rooms-plan.md, 2611291649-per-enemy-distance-plan.md (NE, land first: same pack files and balance tables)
 > **Worktree:** Yes
+
+---
+
+## Superseded (2026-11-29)
+
+Never executed. Superseded by 2611291818-steady-nerve-plan.md. The user dropped spending after the roll: "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me." Kept from this plan: the Nerve pool (3 a night), the list of 21 checks, the identity strategy (named sim players do not use the feature; twin rows measure it). Replaced: the price (Nerve is spent before the roll for two dice, keep the better, instead of covering a shortfall after it), smokes (+1 Nerve ahead of time instead of a refill), and the EF dependency (2611291759-check-push-plan.md is abandoned too). The text below is kept as written for the record; do not execute it.
 
 ---
 
