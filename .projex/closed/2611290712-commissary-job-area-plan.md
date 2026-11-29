@@ -1,6 +1,9 @@
 # commissary-job-area
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-11-29
+> **Walkthrough:** 2611290712-commissary-job-area-walkthrough.md
+> **Log:** 2611290712-commissary-job-area-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (user brief: the food thief invites the player on a Commissary job)
@@ -11,7 +14,7 @@
 
 ## Summary
 
-The vanilla **food thief** (`foodThief`: sells stolen food, says they hit the Commissary today) sometimes asks the player along on a job after a deal. If the player says yes, the thief names a night 1-3 days out ("tomorrow", or a weekday). On that night only, a fourth NE area, **`ne_commissary`**, is on the night map. The run is short: 5 rooms, mostly searching. Searches give cheap Commissary food and now and then a food stamp (the "Commissary tickets"). Everything found is marked stolen. Guards walk the later rooms. Being spotted (any fight, a failed hide, too much noise, getting caught heading home) costs -0.5 security and -1.5 lower-level reputation.
+The vanilla **food thief** (`foodThief`: sells stolen food, says they hit the Commissary today) sometimes asks the player along on a job after a deal. If the player says yes, the thief names a night 1-3 days out ("tomorrow", or a weekday). On that night only, a fourth NE area, **`ne_commissary`**, is on the night map. The run is short: 5 rooms, mostly searching. Searches give cheap Commissary food and now and then a food stamp (the "Commissary tickets"). Everything found is marked stolen. Guards walk the later rooms. Being spotted (any fight, a failed hide, too much noise, getting caught heading home) costs -0.5 security and -2.5 lower-level reputation.
 
 **Scope:** NightExpeditions only: data (`ExpeditionFramework/*.json`), story (`ZohFramework/main.zoh`), text (`Localization/*.csv`), self-test C# (`src/SelfTest.cs`, `src/ZohStory.cs`), `sim.json`, docs, README, manifest.
 **Estimated Changes:** 6 data files (+1 pack-file `debug_memory` entry if that field has landed), 1 story, 3 CSVs, 2 C# files, `sim.json`, 7 docs + README + manifest.
@@ -54,16 +57,18 @@ Ground truth behind the design:
 
 ### Success Criteria
 
-- [ ] After a deal, the food thief sometimes says `ne_commissary_invite` and offers Accept / Decline. No other customer ever does.
-- [ ] On Accept: one when-line (`ne_commissary_when_tomorrow`, or `ne_commissary_when_day_<0-6>` for 2-3 days out). That night `ne_commissary` is on the map, and on no other night.
-- [ ] On Decline: `ne_commissary_declined`. No invite for 4 days. While a job is booked (booked day ≥ today), there is no invite.
-- [ ] The run has 5 rooms: 2 `commissary_stock` + 3 `commissary_floor`. Search loot comes only from `ne_commissary_shelf`, and guard drops only from `ne_drop_commissary_guard`. Every item is stolen 25.
-- [ ] Spotted (`run.fights > 0 || run.caught || run.commissary_seen`) → security -0.5 and lower_level -1.5, once each, each with its night-log line. Not spotted → no Commissary rep change.
-- [ ] en/ja/zh: every new key is present on the same line number in all three, with identical placeholders. `python tools/rumour_keys.py` exits 0.
-- [ ] `ef-sim run --runs 4000 --digest --tally`: all checks passed. Every table row and digest line of base (NE `master` at close, after the rebase; 65 rows at plan time) is byte-identical in the result under the same ef-sim build. `matched.py` PASS (bar +3.0 pp) with the same gate figure base gives under that build (+3.88 at plan time). Lint has no warning beyond base's set.
-- [ ] Release build passes, and so does the `-p:SelfTests=true` build. `tools/zoh_members.py` passes against Zoh `master`.
-- [ ] Memory debug switch: if EF's `debug_memory` has landed by close, NE's pack has a Commissary booking switch through it, and NE has no hand-built memory-writing button. If it has not, NE has neither, and a memo records the follow-up (Step 6).
-- [ ] Rebased onto NE `master` before close; the concurrent agents' changes on `master` are all present in the result.
+- [x] After a deal, the food thief sometimes says `ne_commissary_invite` and offers Accept / Decline. No other customer ever does.
+- [x] On Accept: one when-line (`ne_commissary_when_tomorrow`, or `ne_commissary_when_day_<0-6>` for 2-3 days out). That night `ne_commissary` is on the map, and on no other night.
+- [x] On Decline: `ne_commissary_declined`. No invite for 4 days. While a job is booked (booked day ≥ today), there is no invite.
+- [x] The run has 5 rooms: 2 `commissary_stock` + 3 `commissary_floor`. Search loot comes only from `ne_commissary_shelf`, and guard drops only from `ne_drop_commissary_guard`. Every item is stolen 25.
+- [x] Spotted (`run.fights > 0 || run.caught || run.commissary_seen`) → security -0.5 and lower_level -2.5, once each, each with its night-log line. Not spotted → no Commissary rep change.
+- [x] en/ja/zh: every new key is present on the same line number in all three, with identical placeholders. `python tools/rumour_keys.py` exits 0.
+- [x] `ef-sim run --runs 4000 --digest --tally`: all checks passed. Every table row and digest line of base (NE `master` at close, after the rebase; 65 rows at plan time) is byte-identical in the result under the same ef-sim build. `matched.py` PASS (bar +3.0 pp) with the same gate figure base gives under that build (+3.88 at plan time). Lint has no warning beyond base's set.
+- [x] Release build passes, and so does the `-p:SelfTests=true` build. `tools/zoh_members.py` passes against Zoh `master`.
+- [x] Memory debug switch: if EF's `debug_memory` has landed by close, NE's pack has a Commissary booking switch through it, and NE has no hand-built memory-writing button. If it has not, NE has neither, and a memo records the follow-up (Step 6).
+- [x] Rebased onto NE `master` before close; the concurrent agents' changes on `master` are all present in the result.
+
+Ticked at close on deterministic evidence (round 2, base `23ff5e5`; see walkthrough). In-game proof J1–J6 is still pending, with the user.
 
 ### Out of Scope
 
@@ -633,8 +638,8 @@ Other agents land on NE `master` and EF `main` during execution. Their sim rows,
 |----|-------|-------|
 | J1 | The invite shows and only for the thief | Install a SelfTests build. Press "send the food thief tomorrow" and sleep a day. Buy from the thief. At goodbye, if no offer, repeat (to force it: set `done_after_deal` / `dismiss_after_deal` to 100 in the installed `Mods/NightExpeditions/ZohFramework/main.zoh`; then 5 in 6 deal visits offer). Other customers never offer. |
 | J2 | The date and the map | Accept. Note the line ("tomorrow" / weekday). That night: not on the map unless it is the day. On the named night: "The Commissary stores" is on the map. The next night it is gone. Shortcut, only if Step 6 added it: the `debug_memory` booking switch (where EF shows it, e.g. DevTools), then open the night map. |
-| J3 | The run | 5 rooms; searches give Commissary food marked stolen (heat 25 on the item), rarely a food stamp. Redeem a found stamp at the Commissary: +40, with no error in `Player.log`. Floor rooms bring guard walk-pasts, more often deeper and louder. Hide / bolt work. A standoff offers bribe / sneak / talk. |
-| J4 | Rep | A clean run gives no Commissary night-log lines. A spotted run gives both lines; security -0.5 and lower -1.5 (scaled by difficulty). |
+| J3 | The run | 5 rooms; searches give Commissary food marked stolen (heat 25 on the item), rarely a food stamp. Redeem a found stamp at the Commissary: +40, with no error in `Player.log`. Floor rooms bring guard walk-pasts, more often deeper and louder. Hide / bolt work. A standoff offers bribe / smokes / sneak / fight. |
+| J4 | Rep | A clean run gives no Commissary night-log lines. A spotted run gives both lines; security -0.5 and lower -2.5 (scaled by difficulty). |
 | J5 | Decline / one open job | Decline → "Suit yourself" and no offer for 4 days. After accepting, no new offer until the booked night has passed. |
 | J6 | Text | ja and zh read naturally, with terms matching the game's. |
 
@@ -670,6 +675,7 @@ Other agents land on NE `master` and EF `main` during execution. Their sim rows,
   - Step 6's direct-write `BookButton` is superseded by the conditional `debug_memory` switch, with a "not landed" path (memo, no switch). V10, J2, docs and Risks follow. Trigger: coordinator instruction (Constraints, verbatim).
   - Digest, row, lint, line-count and `matched.py` checks are now relative to base at close. A "Before close" rebase procedure was added. Trigger: concurrent `debug_memory` and melee-weak-enemy agents on NE `master` / EF `main`.
   - Step 5 and Risks: the stale-Zoh behaviour is now "skipped with a warning". Trigger: Zoh audit side note (Documentation Audit).
+- **2026-11-29 (execution, audit fix-forward):** Lower-level cost when seen raised from -1.5 to -2.5 (Summary, Success Criteria, J4; Steps keep the original text as written at plan time). Trigger: orchestrator decision on `2611291004-commissary-job-area-audit.md` Significant 2 (-1.5 is the low end of "fair" against vanilla's -1…-5 one-off changes). J3's standoff list corrected to bribe / smokes / sneak / fight (`talk_down` needs `#enforcer`; same audit, Minor).
 
 ## Notes
 
@@ -698,7 +704,7 @@ Other agents land on NE `master` and EF `main` during execution. Their sim rows,
 
 ### Open Questions
 
-- [ ] "Commissary tickets" is read as the game's `food_stamp` (the Commissary's currency). The user may have meant something else. Confirm at review.
+- [ ] "Commissary tickets" is read as the game's `food_stamp` (the Commissary's currency). The user may have meant something else. Confirm at review. At close: still open, pending user confirmation via the coordinator; shipped as `food_stamp`.
 
 ### Split Decision
 

@@ -24,6 +24,10 @@ that moment.
 - The framework never hands out more cards than the day's roll would have: each slot's own odds act as its daily budget
   and `intel_max` still caps each area. A quiet shop day simply reveals fewer cards.
 
+When the customer talking is the food thief (`foodThief`, the one who says they hit the Commissary), the after-deal
+and send-away entries first try the [Commissary job](commissary.md) offer. A rumor is passed on only when no offer
+was made, so a talk is either the offer or a rumor, never both.
+
 Without Zoh Framework nothing changes: cards roll automatically at the start of the day as described in
 [The city hears](reputation.md). Zoh Framework is optional and not a prerequisite; it discovers the story automatically
 from `ZohFramework/main.zoh`.

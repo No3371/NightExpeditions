@@ -8,6 +8,8 @@ them, and some of those people can be reasoned with. Some have a locker nobody h
 the dark, or a man with a cart who somehow sells down here. At the bottom there is someone who runs the place, and
 whatever they have been sitting on.
 
+Now and then the food thief asks you along on a job at the Commissary stores, on a night of their choosing.
+
 Every room asks the same question: go deeper, or go home with what you have. The bag gets heavier, the place gets
 louder, and nothing you found is yours until you carry it back out.
 
@@ -85,6 +87,7 @@ If you would rather know the odds than find them out, every rule and number is d
 | [The city hears](docs/reputation.md) | Reputation changes, the chance a faction hears, standing-gated scenes and map cards |
 | [The rival](docs/rival.md) | How a recurring rival forms, returns, and fights, plus save memory |
 | [Set pieces](docs/set-pieces.md) | Special floors in the Sump and how they interact with map cards |
+| [The Commissary job](docs/commissary.md) | The food thief's offer, the booked night, the five rooms, the guards, the stolen loot, and the cost of being seen |
 | [Customer rumors](docs/rumours.md) | Telling intel through Zoh small talk, the `at` map, rumor and lead-in lines |
 
 ## For modders and developers

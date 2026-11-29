@@ -131,7 +131,8 @@
             "success": [
               { "say": { "text": "ne_search_ok", "variants": 3, "tone": "good" } },
               { "find_loot": { "count": "run.natural >= 16 ? 2 : 1" } },
-              { "if": { "when": "run.depth >= 2 && dice(1, 100) <= 8", "then": [
+              // No stranger bleeds in the Commissary's stockroom, so the job never finds a body.
+              { "if": { "when": "!run.commissary && run.depth >= 2 && dice(1, 100) <= 8", "then": [
                 { "say": "ne_search_body" },
                 { "local_person": {} },
                 { "bind": { "self": "role.local", "do": [ { "drop": {} } ] } }
@@ -140,6 +141,14 @@
               { "branch_offer": { "percent": 2 } }
             ],
             "failure": [ { "fail_cue": {} }, { "cond": [
+              // In the Commissary a crash brings the staff closer instead of a fight on the spot: alarm 3 makes the
+              // next floor room's guard likelier, and at 6 they are waiting. The shared blunder's fight_now was
+              // rejected here: it put a fight in one Commissary night in four, before any guard had walked a room.
+              { "when": "run.natural == 1 && run.commissary", "do": [
+                { "set": { "var": "run.searches", "value": 0 } },
+                { "alarm": 3 },
+                { "say": { "text": "ne_commissary_search_blunder", "tone": "bad" } }
+              ] },
               { "when": "run.natural == 1", "do": [
                 { "set": { "var": "run.searches", "value": 0 } },
                 { "alarm": 3 },

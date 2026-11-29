@@ -138,3 +138,29 @@ its knockouts on these nights are no higher than on its ordinary ones (16.4% aga
 Per hit, an SMG shot (2d6 +3) does about 2.6 to the turtle and the frame and 2.0 to the scraper, and a handmade
 pistol 1; a combat knife does its full d5 (3 on average). They carry little: 40% to 50% drop an item, never a module
 or credits.
+
+## The Commissary job
+
+[The Commissary job](commissary.md) is measured by two rows with the `smg` kit: `lifter` (`runs[71]`), careful for
+this job (hide from the guard, both searches, home after the third room or once seen), and `greedy` (`runs[72]`), which
+pushes all five rooms. At 4000 runs per row (tally means per run; "spotted" is `run.commissary_spotted`):
+
+| Row | Cleared | KO | Extracted | Fights | Items | Credits (drops) | Spotted | Security / run | Lower / run |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| lifter (71) | 0.0% | 0.1% | 100% | 0.10 | 5.79 | 1.32 | 0.21 | -0.11 | -0.53 |
+| greedy (72) | 99.2% | 0.6% | 99.4% | 0.75 | 9.83 | 15.22 | 0.44 | -0.22 | -1.10 |
+
+- **Credits:** a shelf find is worth 18.5 credits on average at Commissary prices (686 / 37, the table's weighted
+  price), before the stolen markdown. So a careful job brings about **105 credits** of food, and a full one about
+  **180** plus the guards' drops (15 credits). A food stamp (40) is 1 find in 37: about 0.15 stamps a night careful,
+  0.25 pushing.
+- **Reputation:** per run it is spotted × cost (-0.5 security, -2.5 lower level, booked outright; see
+  [The city hears](reputation.md)), before the game's difficulty multipliers. Careful, about one job in five is seen;
+  pushing, close to one in two. The game's perks step every 20 points, which takes 8 seen jobs at lower level
+  (about 38 careful jobs, 18 pushing) and 40 at security, so a careless thief notices, but a few bad nights do not
+  lock anything: the ±50 standing gates are far off. -2.5 is about 1500 credits of lower-level trade (the game counts
+  that trade at 0.66) and in the middle of the game's own one-off changes (-1 to -5).
+- **Danger:** the job is short and the guards are weak (`hp 10`, 1d6, `bribe 60`): knockouts stay under 1%. Its cost
+  is the reputation and the alarm, not health.
+- **Neutrality:** the job's shared edits (`find_loot`, `search`) only branch on `run.commissary`, so every row above
+  this section, and every digest, is unchanged ([Testing](testing.md), `matched.py`: 71/71 rows and digests identical).

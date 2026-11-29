@@ -18,6 +18,7 @@
 | [The rival](rival.md) | How a recurring rival forms, returns, and fights, plus save memory |
 | [Set pieces](set-pieces.md) | Special floors in the Sump and how they interact with map cards |
 | [Side passages](side-passages.md) | The rare side passage offer: what raises it, the sealed way back, who waits at the end, the trappers' price |
+| [The Commissary job](commissary.md) | The food thief's offer, the booked night, the five rooms, the guards, the stolen loot, and the cost of being seen |
 | [Customer rumors](rumours.md) | Telling intel through Zoh small talk, the `at` map, rumor and lead-in lines |
 
 ## Modding & Extending

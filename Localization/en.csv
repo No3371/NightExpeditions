@@ -1165,3 +1165,44 @@ ne_dose_nightmare_blowback,The draft turns. You get a lungful of your own dust.
 ne_dose_cleanser,You push {0} in slow. Everything in your blood that shouldn't be there goes quiet. You recover {1} health.
 ne_dose_immune,You empty {0} into your arm. A chill, then a deep steady heat. You recover {1} health.
 ne_dose_regen,You inject {0}. A pins-and-needles warmth starts knitting you back together. You recover {1} health.
+ne_commissary_title,The Commissary stores
+ne_commissary_intro,"The thief is where they said, by a service door wedged open with a folded ration card. ""Shelves, not the counter. Fill the bag, keep your head down. We were never here."""
+ne_commissary_room_stock_0,A stockroom. Pallets of milk cartons under plastic wrap, a clipboard nobody has signed in days.
+ne_commissary_room_stock_1,Cold storage. Your breath shows. Crates with the Commissary seal go up to the ceiling.
+ne_commissary_room_stock_2,A sorting bay: split sacks of nutrifruit, a broken scale, the smell of old juice.
+ne_commissary_room_floor_0,The back of the shop floor. Through the slats you can see the counter and the lamp on the night man's desk.
+ne_commissary_room_floor_1,Aisles of tins under one humming tube. Somewhere ahead, keys jingle on a belt.
+ne_commissary_room_floor_2,The loading dock. The roller door is down, and a radio murmurs in the guard hut.
+ne_commissary_alarm,You've made too much noise. A whistle, then a second one, and torches turn your way.
+ne_commissary_watch_intro,Footsteps. A guard on his round comes down your aisle, torch low.
+ne_commissary_watch_hide,Get behind the pallets
+ne_commissary_watch_hide_info,Keep still and let him pass. A quiet night makes it easier.
+ne_commissary_watch_pass,The torch passes a hand's width from your boot. He keeps walking.
+ne_commissary_watch_found,"The torch stops on you. ""Hey. You. Stay right there."""
+ne_commissary_watch_bolt,Make for the door
+ne_commissary_watch_bolt_info,Leave now with what you carry. If he's quicker, you'll have to face him.
+ne_commissary_watch_bolted,You're out the service door before he finds the light switch. The thief is already gone.
+ne_commissary_search_blunder,A tower of tins comes down across the floor. Somewhere, a door opens.
+ne_commissary_rep_security,The Commissary filed a report with the precinct, and your description is in it. ({0})
+ne_commissary_rep_lower,Word got round the lower levels: someone was seen robbing the Commissary, the food they queue for. ({0})
+ne_enemy_commissary_guard,Commissary guard
+ne_enemy_commissary_guard_look,A night guard in a Commissary jacket, baton out. He looks more tired than angry.
+ne_enemy_commissary_guard_hit_0,{0}'s baton cracks across your forearm. You lose {1} health.
+ne_enemy_commissary_guard_hit_1,{0} slams you into a shelf. You lose {1} health.
+ne_enemy_commissary_guard_miss_0,The baton whistles past your ear.
+ne_enemy_commissary_guard_miss_1,You twist out of {0}'s grip.
+ne_enemy_commissary_guard_down_0,The guard sits down hard against the shelving and stays there.
+ne_enemy_commissary_guard_down_1,His baton rolls under the racks. He stays down, breathing hard.
+ne_commissary_invite,Listen. There's a back door into the Commissary stores, and I could use a second pair of hands. Shelves only, nobody gets hurt. You in?
+ne_commissary_invite_prompt,Go on the Commissary job?
+ne_commissary_accept,I'm in.
+ne_commissary_decline,Not me.
+ne_commissary_declined,Suit yourself. Offer won't stand forever.
+ne_commissary_when_tomorrow,Tomorrow night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_0,Sunday night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_1,Monday night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_2,Tuesday night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_3,Wednesday night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_4,Thursday night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_5,Friday night, then. Service door round the back. Don't be late.
+ne_commissary_when_day_6,Saturday night, then. Service door round the back. Don't be late.

@@ -9,7 +9,11 @@
   ],
   // Buttons in a DevTools build of the framework. ne_sim_branch at 1 offers a side passage in the first room of the
   // next night (enter_floor, rules.json); run_end (kit.json) sets it back to 0, so each press arms one night.
+  // ne_commissary_test at 1 puts the Commissary job on the night map until it is played (ne_commissary, areas.json,
+  // whose run_start sets it back to 0). A flag, because a button's value is a fixed number and the booking
+  // (memory.commissary_day) needs the day it is pressed on.
   "debug_memory": {
-    "ne_sim_branch": { "value": 1, "label": "offer a side passage in the next night's first room" }
+    "ne_sim_branch": { "value": 1, "label": "offer a side passage in the next night's first room" },
+    "ne_commissary_test": { "value": 1, "label": "put the Commissary job on the night map" }
   }
 }

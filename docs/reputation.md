@@ -19,6 +19,12 @@ reputation with them — the same reputation the game's own events, trades, and 
 | In the Annex, knocked someone out and killed nobody (see [Non-lethal takedowns](non-lethal.md)) | Security | +0.25 |
 | Clear the Foundry (beat any of the three bosses, or search the empty room when the boss is away) | Upper level | +0.5 |
 | Beat the Slag Hound pack leader in the Foundry | Revolution | -0.5 |
+| Seen on the [Commissary job](commissary.md) (a fight, caught going home, found by a guard, or the alarm) | Security | -0.5 |
+| Seen on the [Commissary job](commissary.md) (a fight, caught going home, found by a guard, or the alarm) | Lower level | -2.5 |
+
+Being seen on the Commissary job is booked outright: it does not wait on the chance a faction hears below, and it sits
+outside the ledger's ±1.5 nightly cap, so it lands in full (before the game's difficulty multipliers) on top of
+whatever else the night settles.
 
 ## How factions settle
 

@@ -24,6 +24,7 @@ required_verbs: ["ps.entry", "ef.rumour"];
 :: and lets every regular customer talk.
 :: tools/rumour_keys.py and the in-game self-test read the map and the customers, so neither needs changing with
 :: the numbers.
+:: The done and dismiss entries first offer the food thief's Commissary job (see @commissary_invite).
 /ps.entry; -> *entry;
 /jump ?, *entry;
 
@@ -41,8 +42,8 @@ required_verbs: ["ps.entry", "ef.rumour"];
 :: rumour is known: a customer with nothing to tell rolls nothing. A sixth line needs the 6 raised in all three
 :: entries and the count in tools/rumour_keys.py and src/SelfTest.cs; the script checks the three agree.
 :: Each entry ends with /exit: a checkpoint does not end the script, so without it a talk would run on into the next
-:: entry and tell a second card. The three bodies are the same apart from the lead-in; a jump to a shared tail
-:: would save a few lines and make each moment harder to read on its own.
+:: entry and tell a second card. The three rumour bodies are the same apart from the lead-in; a jump to a shared
+:: tail would save a few lines and make each moment harder to read on its own.
 @smalltalk_arrive
 /ef.rumour key: "rumour_{area}_{slot}_{pick}"; -> *rumour;
 /if *rumour, is: ?, /exit;;
@@ -52,6 +53,8 @@ required_verbs: ["ps.entry", "ef.rumour"];
 /exit;
 
 @smalltalk_done
+/call ?, "commissary_invite"; -> *invited;
+/if *invited, is: true, /exit;;
 /ef.rumour key: "rumour_{area}_{slot}_{pick}"; -> *rumour;
 /if *rumour, is: ?, /exit;;
 /rand 1, 6; -> *lead;
@@ -60,9 +63,65 @@ required_verbs: ["ps.entry", "ef.rumour"];
 /exit;
 
 @smalltalk_dismiss
+/call ?, "commissary_invite"; -> *invited;
+/if *invited, is: true, /exit;;
 /ef.rumour key: "rumour_{area}_{slot}_{pick}"; -> *rumour;
 /if *rumour, is: ?, /exit;;
 /rand 1, 6; -> *lead;
 /converse "rumour_lead_dismiss_${*lead}";
 /converse *rumour;
+/exit;
+
+:: The food thief's Commissary job. The thief has just said they hit the Commissary today, so the goodbye after a
+:: deal is where they ask the player along: one talk in six of theirs stays a rumour (so the thief is not only ever
+:: this), which at the moments' 30% makes about one deal visit in four. Not asked, in this order: any other customer;
+:: a job already booked and not yet past; within 4 days of a refusal; a lower-level standing below 0, since the
+:: lower levels' word is how the thief vets a partner, and being spotted on a job costs that same standing.
+:: /ef.remember is tried before a word is said, so a game whose Expedition Framework cannot book the night never
+:: hears the offer. Writing 0 is harmless here: no job is booked from today on. The answer is a choice in the talk.
+:: Yes books a night 1 to 3 days out (/rand leaves its max out) and names it: "tomorrow", or the weekday, since the
+:: game's calendar starts on a Sunday at day 0. The story keeps its own copy of the booked day (/write) for the
+:: "one open job" rule; the area reads Expedition Framework's copy. Each branch ends with /exit and a value: the
+:: calling entry plays its rumour only when this gives false.
+@commissary_invite
+/set *thief, false;
+/ps.customer; -> *who;
+/if *who, is: "foodThief", /set *thief, true;;
+/if *thief, is: false, /exit false;;
+/ps.today; -> *today;
+/read default: 0, *commissary_day;
+/if `*commissary_day >= *today`, /exit false;;
+/read default: 0, *commissary_ask_from;
+/if `*today < *commissary_ask_from`, /exit false;;
+/ps.rep "lower"; -> *lower;
+/if `*lower < 0`, /exit false;;
+/rand 1, 7; -> *roll;
+/if `*roll == 6`, /exit false;;
+/set *ready, false;
+/ef.remember "commissary_day", 0; -> *booked;
+/if *booked, is: true, /set *ready, true;;
+/if *ready, is: false, /exit false;;
+/converse "ne_commissary_invite";
+/choose/
+    prompt: "ne_commissary_invite_prompt"
+    true "ne_commissary_accept" "yes"
+    true "ne_commissary_decline" "no"
+/; -> *pick;
+/if *pick, is: "no", /call ?, "commissary_declined";;
+/if *pick, is: "no", /exit true;;
+/rand 1, 4; -> *wait;
+/eval `*today + *wait`; -> *commissary_day;
+/write *commissary_day;
+/ef.remember "commissary_day", *commissary_day;
+/eval `"ne_commissary_when_day_" + (*commissary_day % 7)`; -> *when;
+/if `*wait == 1`, /set *when, "ne_commissary_when_tomorrow";;
+/converse *when;
+/exit true;
+
+:: A refusal: the thief does not ask again for 4 days.
+@commissary_declined
+/ps.today; -> *today;
+/eval `*today + 4`; -> *commissary_ask_from;
+/write *commissary_ask_from;
+/converse "ne_commissary_declined";
 /exit;

@@ -138,6 +138,22 @@
   },
 
   "events": {
+    // A Commissary guard on his round (commissary_floor, areas.json). Found, by a failed hide or a slow bolt, opens the
+    // usual standoff (bribe, smokes, sneak, fight). A fight-only reveal was rejected: these are tired night staff,
+    // people who can be paid or slipped past, not something that must be beaten.
+    "commissary_watch": {
+      "text": "ne_commissary_watch_intro",
+      "choices": [
+        { "id": "commissary_hide", "label": "ne_commissary_watch_hide", "info": [ { "text": "ne_commissary_watch_hide_info" } ], "group": "tactics",
+          "check": { "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc",
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_commissary_watch_pass", "tone": "good" } }, { "alarm": -2 } ],
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_commissary_watch_found", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "alarm": 2 }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] } },
+        { "id": "commissary_bolt", "label": "ne_commissary_watch_bolt", "info": [ { "text": "ne_commissary_watch_bolt_info" } ], "group": "move",
+          "check": { "die": 20, "dc": "val.home_dc",
+            "success": [ { "say": { "text": "ne_commissary_watch_bolted", "tone": "good" } }, { "leave": "extracted" } ],
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_commissary_watch_found", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] } }
+      ]
+    },
     "standoff": {
       "scene": "standoff",
       "choices": [

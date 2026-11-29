@@ -9,7 +9,8 @@ namespace NightExpeditions
 {
     // F9 > Modding > "Night Expeditions: run self-tests" checks the customer rumours in a loaded save, and
     // "Night Expeditions: check today's roll" looks at the real day's map cards. Results go to the F8 console and
-    // Player.log, one line per check, led by the number the check has in docs/self-tests.md.
+    // Player.log, one line per check, led by the number the check has in docs/self-tests.md. "Night Expeditions: send
+    // the food thief tomorrow" only queues that customer, for trying the Commissary offer by hand.
     //
     // The first button plays days that never happen: it marks the areas as not rolled, runs the story's small-talk entries
     // as a customer's visit would, and reads the map cards that come up. For that it changes the three standings the cards
@@ -21,6 +22,7 @@ namespace NightExpeditions
 
         private const string RunButton = "Night Expeditions: run self-tests";
         private const string RollButton = "Night Expeditions: check today's roll";
+        private const string ThiefButton = "Night Expeditions: send the food thief tomorrow";
 
         private const string Provider = "expedition_framework";
         private const string StoryFile = "ZohFramework/main.zoh";
@@ -28,7 +30,7 @@ namespace NightExpeditions
         // A moment named with this ending in the header's "at" map runs the plain moment's entry, and Zoh Framework
         // lets it talk only after a deal with the customer.
         private const string AfterDealSuffix = "_after_deal";
-        private static readonly string[] Verbs = { "ef.rumour", "ef.tell" };
+        private static readonly string[] Verbs = { "ef.rumour", "ef.tell", "ef.remember" };
         // The list the header's smalltalk "customers" names (ZohFramework/customer_lists.txt): the regular customers
         // without the tourists, who are passing through and have no word of the night routes.
         private const string CustomerList = "locals";
@@ -75,6 +77,29 @@ namespace NightExpeditions
         {
             ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, RunButton, Run);
             ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, RollButton, CheckTodaysRoll);
+            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, ThiefButton, SendThief);
+        }
+
+        // Queues the vanilla food thief for the next day's line (the game's own future-customer queue; from the morning it
+        // counts the day after), so the Commissary offer can be tried without waiting on the thief's own visits. It queues
+        // a customer rather than writing the booking: the offer's gates are the story's own variables, and the booked
+        // night is pack memory that this mod does not write by hand.
+        private static void SendThief()
+        {
+            if (!PlayerStore.HasInstance)
+            {
+                ModEntry.Log.Warning(Prefix + "Load a save first.");
+                return;
+            }
+            // QueueFuturClient appends whatever it is given, so a second press would queue the thief twice.
+            List<string> queued = PlayerStore.Instance.futurStoreClientIdQueue;
+            if (queued != null && queued.Contains("foodThief"))
+            {
+                ModEntry.Log.Log(Prefix + "The food thief is already queued.");
+                return;
+            }
+            PlayerStore.Instance.QueueFuturClient("foodThief", 1);
+            ModEntry.Log.Log(Prefix + "The food thief is queued for the next day.");
         }
 
         public static void Unregister()

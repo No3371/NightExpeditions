@@ -10,7 +10,8 @@ dotnet run -c Release --project tools/EfSim -- run ../NightExpeditions --runs 40
 
 `ef-sim` reads this pack's `sim.json`: the kits, the careful and greedy (boss-pushing) players, and which area, kit, and
 player combinations to run. It loads the pack through the real loader, fails on any missing text key, plays every row,
-and verifies that each listed option gets offered, plus the packing, Gunsmith loot, and ship bay loot cases. Because a
+and verifies that each listed option gets offered, plus the packing, Gunsmith loot, and ship bay loot cases, and the
+Commissary loot case (every shelf and guard-drop item rolls, each `with stolen=25`). Because a
 simulated kit item has no in-game shape or price, each kit's combat knife carries the game's reported facts as props
 (5 cells, reach 5, breadth 1, price 75, no other kinds or purposes) and swings the same d5 +1 as in the game. Use at
 least the default 2000 runs — with fewer runs, a rare option can go unoffered by chance. The simulator rolls luck at
@@ -34,6 +35,7 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
 | `61–63` | `999`, `1092`, `1091` | Drugs and injectors: kits `hm-dose` / `smg-dose` (the `handmade` / `smg-5med` kits plus one or two of each dose) with bots `doser` (`careful` behind seven drug rules) and `doser_p` (`greedy` behind the same rules). Each shares its seed with a twin without drugs (`runs[3]`, `[8]`, `[18]`) for [Combat consumables](balance.md#combat-consumables). They check that every drug button is offered and pressed, that a crash follows a surge, and that the knockout save fires at most once a night (each kit carries one smelling salts, so the once-a-night guard itself is not yet put to the test). Sump and Foundry only, so `matched.py` needs no new pair. |
 | `64` | `2041` | Keypad lockers in the Foundry: row `57`'s keys with kit `smg-5med` and `codes.locker` pinned to `5308` for the Foundry, so a second area's code and keypad floor are played. Appended after the Annex pairs, so `matched.py` needs no new pair. |
 | `65–70` | `2042` (Sump), `2043` (Foundry) | [Plated enemies](melee.md#plated-enemies): `memory.ne_sim_foe` set to `1`, so every room fight is the area's plated enemy. Per area, on one seed: the gun kit with `shooter` (shoots them), the same kit with `careful` (swings at them), and `knife` with `careful`. Measured by tally `plated_met` and `plated_shots` for [Balance](balance.md#plated-enemies). Sump and Foundry only, so `matched.py` needs no new pair. |
+| `71–73` | `3001–3003` | [The Commissary job](commissary.md), kit `smg`: `71` bot `lifter` (careful for this job), `72` bot `greedy` (pushes all five rooms); both feed [Balance](balance.md#the-commissary-job). `73` is the booking row: bot `lifter`, `days`, `game.day` 2, `memory.start` `commissary_day` 3 with `carry`, and `expect` `shown 1`. Day 2 is not shown, day 3 is shown and its run clears the booking, day 4 is not shown, so the area shows exactly once: "that night only" and the guarded clear in one row. Not Annex rows, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -50,7 +52,7 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
   like-for-like balance table; the `random` bot takes one now and then. Copied rules that never fire in these three rows
   print `WARN sim.json: bots.delver[i] never picked an option`; only `bots.delver[14]` and `[15]` (the toll rules) and
   `bots.delver[25]` (the `side_passage` rule) have to fire.
-- **Plated enemies and the named bots:** Every named bot but `shooter` has one rule just before its shoot rule: in a
+- **Plated enemies and the named bots:** Every named bot but `shooter` and `lifter` has one rule just before its shoot rule: in a
   fight whose focused enemy has `plating`, `melee` (else `gun_butt`). They play as someone who reads the "shot-proof"
   mark and closes in; the rule picks what their shoot rule would for a knife or baton kit, which has no gun.
 - **`shooter` (rows `65` and `68`):** A copy of `careful` without that rule: it shoots plated enemies like any other,
@@ -60,6 +62,12 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
   (`muster_room`: the room roll's fight and ambush, and a blown door's hot room) is the area's plated enemy; fights
   from events and side passages still come from the pool, and the boss is the night's boss. `run_end` resets it to 0
   after each night.
+- **`lifter` (rows `71` and `73`):** Careful for the Commissary job: heal or run at half health in a fight, otherwise
+  shoot the weakest; `commissary_hide` when a guard comes (`commissary_watch`); `bribe`, else `sneak`, else `ambush` in
+  a standoff; both searches in every room; `head_home` after the third room, once seen (`run.commissary_seen`), or at
+  half health. `careful` was not reused: it has no rule for the watch event's choices. `expect.offered` lists both
+  watch choices, `commissary_hide` and `commissary_bolt`, so a guard walk-past that stops offering either fails the run.
+  It has no plated-enemy rule: the Commissary has no plated enemy.
 - **Side passage pin (`memory.ne_sim_branch`):** A test pin; in ordinary play it is always 0. At `1` the first room of
   the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night. `ef-sim` seeds it in
   rows `58–60`, and in the game a DevTools build's debug panel button sets it for the next night (see
@@ -71,7 +79,7 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for thirteen `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for sixteen `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -79,7 +87,10 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
   was taken and its leader cast) and `branch_paid` (the trappers were paid); rows `58–60` measure the last three (see
   [Balance](balance.md)), and three for [drugs and injectors](consumables.md): `surges` (white stims injected),
   `crashes` (crashes that followed), and `ko_saves` (knockouts the smelling salts turned into 1 health), measured by
-  rows `61–63`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
+  rows `61–63`, two for [plated enemies](melee.md#plated-enemies), `plated_met` and `plated_shots`, measured by rows
+  `65–70`, and `commissary_spotted` (1 when a [Commissary job](commissary.md) night was seen: a fight, caught
+  going home, or found by a guard or the alarm; the area's `run_end` sets it and books the cost from it), measured by
+  rows `71–73`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
 
@@ -161,8 +172,8 @@ without customer lists) is printed as a note, since the self-test skips that che
 
 ## In-game tools
 
-In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit, area unlocks and a side passage
-pin when Expedition Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
+In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit, area unlocks, a side passage
+pin and a Commissary job switch when Expedition Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
 [In-game self-tests](self-tests.md).
 
 - **`Expeditions: give test kit (night_expeditions)`:** The `debug_kit` items in `main.json`.
@@ -172,3 +183,8 @@ pin when Expedition Framework is built with `-p:DevTools=true`. For `-p:SelfTest
   Foundry: the first room past the entrance offers the side passage (a found one, so it can be a trappers' lure).
   That night's `run_end` sets it back to 0, so press it again before each night you want one. With no save loaded
   the line says nothing was written.
+- **`Expeditions: put the Commissary job on the night map (night_expeditions)`:** The second `debug_memory` entry in
+  `main.json`. Sets `memory.ne_commissary_test` to 1, which puts [the Commissary job](commissary.md) on the night map
+  whatever the day; the job's `run_start` sets it back to 0, so each press gives one job. In play it is always 0. (A
+  flag rather than the booking itself: a button sets a fixed number, and `memory.commissary_day` needs the day it is
+  pressed on.)

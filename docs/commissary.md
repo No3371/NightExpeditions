@@ -1,0 +1,128 @@
+# The Commissary job
+
+[All docs](README.md)
+
+> [!NOTE]
+> **Spoilers:** This page reveals when the food thief asks you along, how the night is booked, the job's rooms,
+> guards and loot, and what being seen costs.
+
+The game's food thief (`foodThief`) sells stolen food and says they hit the Commissary. Now and then, after a deal, they
+ask you along on the next job. Say yes and they name a night; on that night only, **The Commissary stores** is on the
+night map. It is a short job: five rooms, mostly shelves, with the night staff walking the shop floor. Everything you
+take is stolen goods, and being seen costs you with the precinct and, more, with the lower levels.
+
+The offer needs **Zoh Framework** (it is a choice in the thief's small talk). Without it, or with an Expedition Framework
+that cannot book the night (`/ef.remember`), the thief never asks and the job never shows.
+
+## The offer
+
+The thief asks at the goodbye after a deal, or when you send them away after one: the same moments that carry
+[customer rumors](rumours.md) (`done_after_deal` and `dismiss_after_deal`, 30% each in the story header). When the
+thief talks there, one talk in six stays an ordinary rumor, so about **one deal visit in four** brings the offer
+(30% × 5/6). They do not ask:
+
+- while a job is booked and its night has not passed;
+- within 4 days of a refusal;
+- while your lower-level standing is below 0 (the lower levels' word is how the thief picks a partner).
+
+No other customer ever offers. The thief is a vanilla customer the game sends on its own schedule, so the offer can be
+rare; the story's `/rand 1, 7` roll and the moment percents are the knobs.
+
+You answer in the conversation:
+
+- **"I'm in."** The thief names a night 1 to 3 days ahead: "Tomorrow night" for the next day, otherwise the weekday
+  (the game's calendar starts on a Sunday at day 0). That night the job is on the map. A job not taken lapses: the
+  area is on the map on the booked night only.
+- **"Not me."** "Suit yourself." No offer for 4 days.
+
+A talk that brings the offer passes on no rumor.
+
+## The night
+
+| Room | Count | What is there |
+|---|---|---|
+| Stockroom (`commissary_stock`) | Rooms 1 and 2 | Shelves: two searches |
+| Shop floor (`commissary_floor`) | Rooms 3, 4 and 5 | Shelves (two searches) and the night staff's round |
+
+Each room's text is one of three. There is no boss, no map card and no side passage, and you can head home from any
+room.
+
+**The guard's round.** Entering a shop floor room, a guard comes down your aisle with a chance of
+`25 + 20 × (room − 3) + 5 × alarm` percent: 25% in room 3, 45% in room 4, 65% in room 5 at alarm 0, and 5 points more
+per point of alarm. He is a tired night guard, and you choose:
+
+| Choice | Check | Success | Failure |
+|---|---|---|---|
+| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC | He passes; alarm -2 | Found: alarm +2, then a standoff with the guards |
+| Make for the door (`commissary_bolt`) | d20 vs. the head-home DC | Out the service door: you get home with what you carry | Found: a standoff with the guards |
+
+**The alarm.** At alarm 6 or more, a shop floor room opens with whistles and torches: the guards are waiting, and it is
+a standoff at once. Failed searches raise the alarm by 1. A search that rolls a natural 1 knocks over a tower of tins:
+the room's searches are gone and the alarm rises by 3, but no fight starts on the spot. The noise makes the next shop
+floor room's guard likelier, and at 6 they are waiting.
+
+**Standoffs** are the usual Night Expeditions ones: a bribe, smokes, sneaking past, or a fight. The guards are people,
+not monsters: sneaking past is always on offer, and a bribe is whenever you carry the price (60 credits a guard, 120
+for two). Being found still counts as seen, however it ends.
+
+**The guards** (`ne_enemy_commissary_guard`): 10 health, defense 10, attack +2 and a baton for 1d6, no armor, bribe 60;
+`drop_chance` 50 and `drop_credits` 8, with items from his own table (below). In room 5 two of them can come together.
+
+Searches use DC 9; a natural 16 or more finds two things. Nobody bleeds in the Commissary's stockroom: the job has no
+body finds.
+
+## The loot
+
+Every search find comes from the shelf table, and every guard drop from his own. Each item is **stolen** with heat
+**25**, the heat the food thief's own goods carry.
+
+| Table | Item | Weight | Commissary price |
+|---|---|---:|---:|
+| `ne_commissary_shelf` | Processed milk (`processed_milk`) | 8 | 16 |
+| | Processed juice (`processed_juice`) | 8 | 14 |
+| | Nutrifruit (`nutrifruit`) | 8 | 12 |
+| | Galaxy Blend (`galaxy_blend`) | 6 | 25 |
+| | Processed meat (`processed_meat`) | 4 | 25 |
+| | Water ration (`water_ration`) | 2 | 30 |
+| | Food stamp (`food_stamp`, a genuine 40-credit stamp) | 1 | 40 |
+| `ne_drop_commissary_guard` | Processed meat | 2 | 25 |
+| | Bandage (`bandage_item`) | 1 | 8 |
+
+One find in 37 is a food stamp: about one stamp every 4 to 6 nights on the job. A found stamp is redeemed at the
+Commissary like any other. Measured credits and finds per night are in [Balance](balance.md#the-commissary-job).
+
+## Being seen
+
+A Commissary night counts as **seen** if you fought (any fight), were caught heading home, or were found by a guard or
+the alarm (even if you then bribed or slipped away). A seen night costs, once each:
+
+| Faction | Change | Night log |
+|---|---|---|
+| Security | -0.5 | The Commissary filed a report with the precinct, and your description is in it. |
+| Lower level | -2.5 | Word got round the lower levels: someone was seen robbing the Commissary, the food they queue for. |
+
+Both are booked outright: they do not wait on the chance a faction hears, and they sit outside the ledger's nightly
+±1.5 cap (see [The city hears](reputation.md)). The game's difficulty multipliers then apply. -0.5 security is one
+Annex clear the other way. -2.5 lower level is in the middle of the game's own one-off changes (-1 to -5), ten acts of
+mercy, or about 1500 credits of lower-level trade. The game's perks step every 20 points, so a step takes 8 seen jobs
+at lower level and 40 at security. A night nobody sees costs nothing extra. The rest of the night (mercy, robbing a stranger) still settles through the ledger as anywhere.
+
+## Save keys
+
+| Key | Holder | What it is |
+|---|---|---|
+| `memory:night_expeditions:commissary_day` | Expedition Framework (`memory.commissary_day`) | The booked night's day. The area's `when` reads it; the job's start sets it back to 0 when it is that night |
+| `memory:night_expeditions:ne_commissary_test` | Expedition Framework (`memory.ne_commissary_test`) | The debug panel's switch (below); 0 in play |
+| `commissary_day` | Zoh Framework story variable | The story's own copy of the booked day, for the one-open-job rule |
+| `commissary_ask_from` | Zoh Framework story variable | The first day the thief asks again after a refusal |
+
+## Testing it
+
+- **`ef-sim`:** rows `71–73` (see [Testing](testing.md)): a careful and a pushing player, and a booking row that checks
+  the job shows on its night only.
+- **In-game self-test build** (`-p:SelfTests=true`): the **Night Expeditions: send the food thief tomorrow** button
+  queues the thief for the next day (see [In-game self-tests](self-tests.md)). To see the offer more often, raise
+  `done_after_deal` / `dismiss_after_deal` in the installed `ZohFramework/main.zoh`.
+- **DevTools build of Expedition Framework:** the `debug_memory` button **Expeditions: put the Commissary job on the
+  night map (night_expeditions)** sets `memory.ne_commissary_test` to 1, which puts the job on the map whatever the day;
+  the job's start sets it back to 0, so each press gives one job (see [In-game tools](testing.md#in-game-tools)).

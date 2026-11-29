@@ -128,7 +128,10 @@
 
     "find_loot": {
       "params": { "count": 1, "tier": "run.loot_tier", "deeper": 1 },
-      "do": [ { "repeat": { "count": "arg.count", "do": [
+      "do": [ { "repeat": { "count": "arg.count", "do": [ { "cond": [
+        // The Commissary job's shelves have their own table; the tiers and the bay roll are for the three places.
+        { "when": "run.commissary", "do": [ { "give_loot": "ne_commissary_shelf" } ] },
+        { "do": [
         { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, arg.tier + (arg.deeper && dice(1, 100) <= val.haul ? 1 : 0))" } },
         // About 1 find in 300 also turns up a ship bay (ne_bays); at some six finds a night, that is one bay in about 50
         // nights. It rolls beside the find rather than as an entry in the tier tables: their whole-number weights can't go
@@ -138,6 +141,7 @@
           { "give_loot": "ne_bays" },
           { "add": { "var": "run.bays_found", "value": "run.given" } }
         ] } }
+        ] } ] }
       ] } } ]
     },
     "find_credits": {

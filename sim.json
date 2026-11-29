@@ -378,6 +378,15 @@
       { "pick": ["search"] },
       { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 30 || (!val.offered.heal && player.hp * 100 < player.max_hp * 40) || (val.has_gun && val.shots_left <= 0)", "pick": ["head_home"] },
       { "pick": ["press_on"] }
+    ],
+    "lifter": [
+      { "when": "val.scene.combat && player.hp * 2 <= player.max_hp", "pick": ["heal", "smoke_run", "flee"] },
+      { "when": "val.scene.combat", "pick": ["shoot", "reload", "melee"], "target": "weakest" },
+      { "when": "val.scene.event", "pick": ["commissary_hide"] },
+      { "when": "val.scene.standoff", "pick": ["bribe", "sneak", "ambush"] },
+      { "when": "run.searches > 0", "pick": ["search"] },
+      { "when": "run.depth >= 3 || run.commissary_seen || player.hp * 2 <= player.max_hp", "pick": ["head_home"] },
+      { "pick": ["press_on"] }, { "first_except": [] }
     ]
   },
   "bridge": {
@@ -512,12 +521,16 @@
     { "area": "ne_sump", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 2042, "memory": { "start": { "ne_sim_foe": 1 } } },
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "shooter", "runs": 2000, "seed": 2043, "memory": { "start": { "ne_sim_foe": 1 } } },
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 2043, "memory": { "start": { "ne_sim_foe": 1 } } },
-    { "area": "ne_foundry", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 2043, "memory": { "start": { "ne_sim_foe": 1 } } }
+    { "area": "ne_foundry", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 2043, "memory": { "start": { "ne_sim_foe": 1 } } },
+    { "area": "ne_commissary", "kit": "smg", "bot": "lifter", "runs": 2000, "seed": 3001 },
+    { "area": "ne_commissary", "kit": "smg", "bot": "greedy", "runs": 2000, "seed": 3002 },
+    { "area": "ne_commissary", "kit": "smg", "bot": "lifter", "runs": 3, "seed": 3003, "days": true, "game": { "day": 2 },
+      "memory": { "start": { "commissary_day": 3 }, "carry": true }, "expect": { "shown": 1 } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted"],
   "expect": {
     "offered": [
-      "press_on", "search", "head_home", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
+      "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
       "smoke_run", "flee", "read_boss", "weak_point", "ambush", "sneak", "bribe", "feed", "smokes", "bait", "smoke_slip", "hand_back", "spare", "finish", "take",
       "give", "food", "rob", "pry", "cut", "pick", "force", "wait", "smoke", "light", "feel", "scan", "dive", "card", "blow", "wire", "shove", "dash", "valve",
       "stim", "test", "wade", "clean", "back", "pull10", "pull25", "pull50", "ticket", "counter", "move_on", "antitoxin", "strip", "leave_be", "finish_off", "keypad", "side_passage",
@@ -534,6 +547,8 @@
       { "area": "ne_sump", "missing": ["a weapon"] }
     ],
     "loot": [
+      { "area": "ne_commissary", "tables": ["ne_commissary_shelf", "ne_drop_commissary_guard"], "rolls": 2000, "seed": 7,
+        "must_roll": ["processed_milk with stolen=25", "processed_juice with stolen=25", "nutrifruit with stolen=25", "galaxy_blend with stolen=25", "processed_meat with stolen=25", "water_ration with stolen=25", "food_stamp with stolen=25", "bandage_item with stolen=25"] },
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "never_prefix": "gsx_" },
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "mods": ["gunsmith_expansion"],
         "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] },

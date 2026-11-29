@@ -1,5 +1,14 @@
 {
   "loot": {
+    // The Commissary job's shelves: exactly what the Commissary sells. Cheap and plentiful first; one find in 37 is a
+    // food stamp, about one stamp every 4 to 6 nights on the job. Every item is stolen 25, the heat the food thief's
+    // own goods carry.
+    "ne_commissary_shelf": { "items": [
+      { "item": "processed_milk", "weight": 8, "with": { "stolen": 25 } }, { "item": "processed_juice", "weight": 8, "with": { "stolen": 25 } },
+      { "item": "nutrifruit", "weight": 8, "with": { "stolen": 25 } }, { "item": "galaxy_blend", "weight": 6, "with": { "stolen": 25 } },
+      { "item": "processed_meat", "weight": 4, "with": { "stolen": 25 } }, { "item": "water_ration", "weight": 2, "with": { "stolen": 25 } },
+      { "item": "food_stamp", "weight": 1, "with": { "stolen": 25 } } ] },
+    "ne_drop_commissary_guard": { "items": [ { "item": "processed_meat", "weight": 2, "with": { "stolen": 25 } }, { "item": "bandage_item", "weight": 1, "with": { "stolen": 25 } } ] },
     "ne_supplies": {
       "items": [
         {

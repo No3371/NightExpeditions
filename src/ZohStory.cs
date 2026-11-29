@@ -113,7 +113,11 @@ namespace NightExpeditions
             List<string> said = new List<string>();
             try
             {
-                Delegate create = (Delegate)talkPump.Invoke(null, new object[] { consumer, EntryPrefix + moment });
+                // The third argument is the talking customer's id, which the story reads with /ps.customer. It is null, so
+                // a simulated talk is an ordinary customer's. Passing "foodThief" was rejected: the talk's verbs run for
+                // real, and when the Commissary offer's /choose is reached this loop resumes it with no answer, which is
+                // not "no", so the talk would take the accept branch and book a real Commissary night in the save.
+                Delegate create = (Delegate)talkPump.Invoke(null, new object[] { consumer, EntryPrefix + moment, null });
                 object pump = create.DynamicInvoke();
                 for (int i = 0; i < MaxSteps; i++)
                 {

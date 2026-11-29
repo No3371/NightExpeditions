@@ -1,5 +1,19 @@
 {
   "enemies": {
+    // The Commissary job's night guard. No enforcer tag: that tag feeds the rival logic, and a night porter is no
+    // enforcer. A low bribe and a surprised opening, because he is staff on a round, not someone hunting you.
+    "ne_enemy_commissary_guard": {
+      "name": "ne_enemy_commissary_guard",
+      "tags": ["melee_style", "human"],
+      "stats": { "hp": 10, "defense": 10, "attack": 2, "dice_count": 1, "dice_sides": 6, "armor": 0, "bleeds": 1, "bribe": 60, "drop_chance": 50, "drop_credits": 8 },
+      "behavior": "person_melee",
+      "attacks": {
+        "baton": { "tags": ["blunt"], "hit": "ne_enemy_commissary_guard_hit_0", "miss": "ne_enemy_commissary_guard_miss_0" },
+        "shove": { "tags": ["blunt"], "hit": "ne_enemy_commissary_guard_hit_1", "miss": "ne_enemy_commissary_guard_miss_1" }
+      },
+      "drops": "ne_drop_commissary_guard",
+      "opening": "surprised"
+    },
     "ne_enemy_stranger": {
       "name": "ne_enemy_stranger",
       "tags": [

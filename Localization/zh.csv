@@ -1165,3 +1165,44 @@ ne_dose_nightmare_blowback,风向一转，你自己吸了满满一口粉。
 ne_dose_cleanser,你缓缓推入 {0}。血液里所有不该存在的东西都安静了下来。你恢复了 {1} 点生命。
 ne_dose_immune,你把 {0} 整支打进手臂。一阵寒意过后，是深沉稳定的热度。你恢复了 {1} 点生命。
 ne_dose_regen,你注射了 {0}。一阵针刺般的暖意开始把你重新缝合起来。你恢复了 {1} 点生命。
+ne_commissary_title,配给站仓库
+ne_commissary_intro,那个小偷果然等在约好的地方，员工通道的门缝里塞着一张折起来的配给卡，门就这么虚掩着。“只拿货架上的，别碰柜台。装满袋子，头低着点。我们今晚从没来过这儿。”
+ne_commissary_room_stock_0,一间库房。一托托牛奶盒裹着塑料膜，挂板上的签收单好几天没人签过了。
+ne_commissary_room_stock_1,冷库。呼出的气都成了白雾。贴着配给站封条的板条箱一直码到天花板。
+ne_commissary_room_stock_2,分拣区：破麻袋里滚出来的营养果，一台坏掉的秤，空气里一股放久了的果汁味。
+ne_commissary_room_floor_0,卖场后侧。透过货架的缝隙，能看见柜台，还有值夜人桌上那盏灯。
+ne_commissary_room_floor_1,一排排罐头货架，头顶只有一根嗡嗡作响的灯管。前头不知什么地方，腰带上的钥匙叮当作响。
+ne_commissary_room_floor_2,装卸区。卷帘门已经拉下，警卫亭里的收音机在低声絮叨。
+ne_commissary_alarm,你弄出的动静太大了。一声哨响，紧接着又是一声，几道手电光朝你这边扫了过来。
+ne_commissary_watch_intro,有脚步声。一个巡逻的警卫压低手电，朝你这条过道走了过来。
+ne_commissary_watch_hide,躲到货板后面
+ne_commissary_watch_hide_info,一动不动，等他过去。今晚越安静，就越容易。
+ne_commissary_watch_pass,手电光离你的靴子只差一掌宽，扫了过去。他没停下脚步。
+ne_commissary_watch_found,手电光停在了你身上。“喂，你。站那儿别动。”
+ne_commissary_watch_bolt,冲向门口
+ne_commissary_watch_bolt_info,带着身上的东西马上走。要是他比你快，你就只能跟他正面碰上了。
+ne_commissary_watch_bolted,他还没摸到电灯开关，你已经从员工通道溜了出去。那个小偷早就没影了。
+ne_commissary_search_blunder,一摞罐头哗啦啦塌了一地。不知哪里，有扇门开了。
+ne_commissary_rep_security,配给站向安保部门报了案，报案材料里写着你的样貌。（{0}）
+ne_commissary_rep_lower,消息在下层区传开了：有人去偷配给站，偷的正是大家排队领的口粮。（{0}）
+ne_enemy_commissary_guard,配给站警卫
+ne_enemy_commissary_guard_look,一个穿着配给站夹克的夜班警卫，警棍已经拔了出来。他看上去更多的是累，而不是生气。
+ne_enemy_commissary_guard_hit_0,{0} 的警棍砸在你的前臂上，令你失去 {1} 点生命。
+ne_enemy_commissary_guard_hit_1,{0} 把你狠狠撞到货架上，令你失去 {1} 点生命。
+ne_enemy_commissary_guard_miss_0,警棍呼地一声擦着你的耳边掠过。
+ne_enemy_commissary_guard_miss_1,你猛一扭身，挣脱了 {0} 的手。
+ne_enemy_commissary_guard_down_0,警卫靠着货架重重地坐倒在地，再没起来。
+ne_enemy_commissary_guard_down_1,他的警棍滚到了货架底下。他倒在地上没起来，大口喘着粗气。
+ne_commissary_invite,听着，配给站仓库有个后门，我正缺个帮手。只拿货架上的，不伤人。干不干？
+ne_commissary_invite_prompt,去干配给站这一票吗？
+ne_commissary_accept,算我一个。
+ne_commissary_decline,我就不了。
+ne_commissary_declined,随你。这活儿可不会一直等你。
+ne_commissary_when_tomorrow,那就明晚。后面的员工通道。别迟到。
+ne_commissary_when_day_0,那就星期日晚上。后面的员工通道。别迟到。
+ne_commissary_when_day_1,那就星期一晚上。后面的员工通道。别迟到。
+ne_commissary_when_day_2,那就星期二晚上。后面的员工通道。别迟到。
+ne_commissary_when_day_3,那就星期三晚上。后面的员工通道。别迟到。
+ne_commissary_when_day_4,那就星期四晚上。后面的员工通道。别迟到。
+ne_commissary_when_day_5,那就星期五晚上。后面的员工通道。别迟到。
+ne_commissary_when_day_6,那就星期六晚上。后面的员工通道。别迟到。

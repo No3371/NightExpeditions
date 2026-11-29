@@ -2,6 +2,15 @@
 {
   "rooms": {
     "entrance": { },
+    // The Commissary job's rooms. Both set two searches; the floor rooms are where the night staff walk. A guard comes
+    // through a floor room more often the deeper and the louder it gets (25% at the first floor room, the third room,
+    // then +20 per room and +5 per point of alarm). At alarm 6 the staff are already looking, and the room opens on
+    // them. A separate patrol pool was rejected: muster draws from the area's fights, so the guards stay one list.
+    "commissary_stock": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_stock", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } } ] },
+    "commissary_floor": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_floor", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } },
+      { "cond": [
+        { "when": "run.alarm >= 6", "do": [ { "say": { "text": "ne_commissary_alarm", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] },
+        { "when": "dice(1, 100) <= 25 + 20 * (run.depth - 3) + 5 * run.alarm", "do": [ { "event": "commissary_watch" } ] } ] } ] },
     "floor": { "enter": [ { "enter_floor": {} } ] },
     "final": { "enter": [ { "enter_final": {} } ] },
 
@@ -81,6 +90,11 @@
     "knifer": { "weight": 2, "enemies": ["ne_enemy_knifer"], "when": "run.depth >= 2" },
     "rats_scav": { "weight": 2, "enemies": ["ne_enemy_rats", "ne_enemy_scav"], "when": "run.depth >= 3" },
     "snapper": { "weight": 1, "enemies": ["ne_enemy_snapper"], "when": "run.area_no == 1" },
+
+    // The Commissary job's guards. Its fights pool holds only these two, so the weight 2 of the regular fights above
+    // never meets them; at the default 1 each, room 5 brings one guard or two with even odds.
+    "commissary_guard": { "enemies": ["ne_enemy_commissary_guard"] },
+    "commissary_guards": { "enemies": ["ne_enemy_commissary_guard", "ne_enemy_commissary_guard"], "when": "run.depth >= 5" },
 
     "drone": { "weight": 2, "enemies": ["ne_enemy_drone"] },
     "looter": { "weight": 2, "enemies": ["ne_enemy_looter"] },
@@ -265,6 +279,37 @@
   },
 
   "areas": {
+    // The Commissary job: on the map only on the night the food thief named (memory.commissary_day, written by the
+    // story's /ef.remember when the player says yes), so a job not taken lapses by itself the next day. Past the
+    // template it differs in these ways:
+    // - The run clears the booking when it is today's. A plain clear was rejected: the night is played either way,
+    //   and a clear on another night would wipe a job booked for later.
+    // - It has no intel (intel_max 0) and no boss: a quick job, not a place.
+    // - Spotted means seen, so the cost is booked outright instead of through rep_book's chance to be heard.
+    // - memory.ne_commissary_test is for the debug panel's button (debug_memory, main.json) and is 0 in play: at 1 the
+    //   job is on the map whatever day it is, and the run sets it back to 0, so each press gives one job.
+    // The cost is -0.5 security (one Annex clear, two thirds of a loud Annex night) and -2.5 lower level (mid-range of
+    // the game's own one-off changes, -1 to -5; ten acts of mercy; about 1500 credits of lower-level trade, which the
+    // game counts at 0.66). -1.5 was rejected as the low end of "fair". Both are far from the ±50 standing gates: the
+    // game's perks step every 20 points, which takes 8 seen jobs at lower level and 40 at security.
+    "ne_commissary": {
+      "extends": "night_area",
+      "title": "ne_commissary_title",
+      "when": "(memory.commissary_day > 0 && memory.commissary_day == game.day) || memory.ne_commissary_test",
+      "layout": [ { "room": "commissary_stock", "count": 2, "unique": false }, { "room": "commissary_floor", "count": 3, "unique": false } ],
+      "intel_max": 0,
+      "vars": { "floors": 5, "search_dc": 9, "loot_tier": 0, "area_no": 4, "commissary": 1 },
+      "pools": { "fights": ["commissary_guard", "commissary_guards"], "bosses": [], "events": [], "word_security": [], "word_black": [], "word_lower": [], "keypad": [] },
+      "on": {
+        "run_start": [ { "if": { "when": "memory.commissary_day == game.day", "then": [ { "set": { "var": "memory.commissary_day", "value": 0 } } ] } },
+          { "set": { "var": "memory.ne_commissary_test", "value": 0 } } ],
+        "run_end": [
+          { "set": { "var": "run.commissary_spotted", "value": "run.fights > 0 || run.caught || run.commissary_seen" } },
+          { "if": { "when": "run.commissary_spotted", "then": [
+            { "reputation": { "faction": "security", "value": -0.5, "night_log": { "text": "ne_commissary_rep_security", "args": ["run.$rep"] } } },
+            { "reputation": { "faction": "lower_level", "value": -2.5, "night_log": { "text": "ne_commissary_rep_lower", "args": ["run.$rep"] } } } ] } } ]
+      }
+    },
     "ne_sump": {
       "extends": "night_area",
       "title": "ne_sump_title",
