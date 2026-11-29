@@ -576,40 +576,40 @@
 
   "behaviors": {
     "melee": [
-      { "intent": "charge", "weight": 100, "when": "!run.close" },
-      { "intent": "heavy", "weight": 25, "when": "run.close" },
-      { "intent": "attack", "weight": 75, "when": "run.close" }
+      { "intent": "charge", "weight": 1000, "when": "!run.close" },
+      { "intent": "heavy", "weight": 250, "when": "run.close" },
+      { "intent": "attack", "weight": 750, "when": "run.close" }
     ],
     "melee_boss": [
-      { "intent": "charge", "weight": 100, "when": "!run.close" },
-      { "intent": "heavy", "weight": 30, "when": "run.close" },
-      { "intent": "attack", "weight": 70, "when": "run.close" }
+      { "intent": "charge", "weight": 1000, "when": "!run.close" },
+      { "intent": "heavy", "weight": 300, "when": "run.close" },
+      { "intent": "attack", "weight": 700, "when": "run.close" }
     ],
     "ranged": [
-      { "intent": "take_aim", "weight": 20 },
-      { "intent": "reload", "weight": 15 },
-      { "intent": "attack", "weight": 65 }
+      { "intent": "take_aim", "weight": 200 },
+      { "intent": "reload", "weight": 150 },
+      { "intent": "attack", "weight": 650 }
     ],
     "ranged_boss": [
-      { "intent": "take_aim", "weight": 25 },
-      { "intent": "brace", "weight": 15 },
-      { "intent": "attack", "weight": 60 }
+      { "intent": "take_aim", "weight": 250 },
+      { "intent": "brace", "weight": 150 },
+      { "intent": "attack", "weight": 600 }
     ],
 
     // A badly hurt person may give up, run or shout before they fight on.
     "hurt_melee": [
-      { "intent": "surrender", "weight": 10 },
-      { "intent": "flee", "weight": 15 },
-      { "intent": "call_help", "weight": 25, "when": "!self.called_help" },
-      { "behavior": "melee", "weight": 50, "when": "!self.called_help" },
-      { "behavior": "melee", "weight": 75, "when": "self.called_help" }
+      { "intent": "surrender", "weight": 100 },
+      { "intent": "flee", "weight": 150 },
+      { "intent": "call_help", "weight": 250, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 500, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 750, "when": "self.called_help" }
     ],
     "hurt_ranged": [
-      { "intent": "surrender", "weight": 10 },
-      { "intent": "flee", "weight": 15 },
-      { "intent": "call_help", "weight": 25, "when": "!self.called_help" },
-      { "behavior": "ranged", "weight": 50, "when": "!self.called_help" },
-      { "behavior": "ranged", "weight": 75, "when": "self.called_help" }
+      { "intent": "surrender", "weight": 100 },
+      { "intent": "flee", "weight": 150 },
+      { "intent": "call_help", "weight": 250, "when": "!self.called_help" },
+      { "behavior": "ranged", "weight": 500, "when": "!self.called_help" },
+      { "behavior": "ranged", "weight": 750, "when": "self.called_help" }
     ],
     "person_melee": [
       { "behavior": "hurt_melee", "when": "self.hp * 10 <= self.max_hp * 4" },
@@ -627,10 +627,10 @@
       { "behavior": "melee", "when": "self.hp * 10 > self.max_hp * 4" }
     ],
     "rival_hurt": [
-      { "intent": "flee", "weight": 25 },
-      { "intent": "call_help", "weight": 25, "when": "!self.called_help" },
-      { "behavior": "melee", "weight": 50, "when": "!self.called_help" },
-      { "behavior": "melee", "weight": 75, "when": "self.called_help" }
+      { "intent": "flee", "weight": 250 },
+      { "intent": "call_help", "weight": 250, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 500, "when": "!self.called_help" },
+      { "behavior": "melee", "weight": 750, "when": "self.called_help" }
     ]
   }
 }

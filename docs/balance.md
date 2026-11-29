@@ -97,7 +97,8 @@ their shoot rule; see [Testing](testing.md#special-row-notes)), as someone who r
 
 **What they changed above.** They can turn up in every area, so every row moved when they came in, for three reasons:
 
-- The fight pools were re-weighted (2 for each regular fight, 1 for the plated one), so every night draws its fights
+- The fight pools were re-weighted (2 for each regular fight, 1 for the plated one; 20 and 10 since weights went to
+  Expedition Framework's default of 10, which kept every odd and every run), so every night draws its fights
   differently.
 - A plated enemy takes the place of about one fight in 5 on the first floor and one in 9 to 15 deeper, and it hits
   weakly. Gun rows meet 0.2 to 0.45 of them a night (tally `plated_met`), and with the knife on them they keep the
@@ -150,7 +151,7 @@ pushes all five rooms. At 4000 runs per row (tally means per run; "spotted" is `
 | lifter (71) | 0.0% | 0.1% | 100% | 0.10 | 5.79 | 1.32 | 0.21 | -0.11 | -0.53 |
 | greedy (72) | 99.2% | 0.6% | 99.4% | 0.75 | 9.83 | 15.22 | 0.44 | -0.22 | -1.10 |
 
-- **Credits:** a shelf find is worth 18.5 credits on average at Commissary prices (686 / 37, the table's weighted
+- **Credits:** a shelf find is worth 18.5 credits on average at Commissary prices (6860 / 370, the table's weighted
   price), before the stolen markdown. So a careful job brings about **105 credits** of food, and a full one about
   **180** plus the guards' drops (15 credits). A food stamp (40) is 1 find in 37: about 0.15 stamps a night careful,
   0.25 pushing.

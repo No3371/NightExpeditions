@@ -78,15 +78,15 @@ Every search find comes from the shelf table, and every guard drop from his own.
 
 | Table | Item | Weight | Commissary price |
 |---|---|---:|---:|
-| `ne_commissary_shelf` | Processed milk (`processed_milk`) | 8 | 16 |
-| | Processed juice (`processed_juice`) | 8 | 14 |
-| | Nutrifruit (`nutrifruit`) | 8 | 12 |
-| | Galaxy Blend (`galaxy_blend`) | 6 | 25 |
-| | Processed meat (`processed_meat`) | 4 | 25 |
-| | Water ration (`water_ration`) | 2 | 30 |
-| | Food stamp (`food_stamp`, a genuine 40-credit stamp) | 1 | 40 |
-| `ne_drop_commissary_guard` | Processed meat | 2 | 25 |
-| | Bandage (`bandage_item`) | 1 | 8 |
+| `ne_commissary_shelf` | Processed milk (`processed_milk`) | 80 | 16 |
+| | Processed juice (`processed_juice`) | 80 | 14 |
+| | Nutrifruit (`nutrifruit`) | 80 | 12 |
+| | Galaxy Blend (`galaxy_blend`) | 60 | 25 |
+| | Processed meat (`processed_meat`) | 40 | 25 |
+| | Water ration (`water_ration`) | 20 | 30 |
+| | Food stamp (`food_stamp`, a genuine 40-credit stamp) | 10 | 40 |
+| `ne_drop_commissary_guard` | Processed meat | 20 | 25 |
+| | Bandage (`bandage_item`) | 10 | 8 |
 
 One find in 37 is a food stamp: about one stamp every 4 to 6 nights on the job. A found stamp is redeemed at the
 Commissary like any other. Measured credits and finds per night are in [Balance](balance.md#the-commissary-job).

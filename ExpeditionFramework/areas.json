@@ -15,13 +15,13 @@
     "final": { "enter": [ { "enter_final": {} } ] },
 
     // The Sump's set pieces: a fixed scene in place of one floor's roll, on about one night in three (sump_plain is a
-    // plain floor at weight 6 against 1 each). What an earlier room carried over: a forecast at this depth or a
-    // blown door's next_hot takes the room instead, as on a plain floor, and the night has no set piece; a late
-    // arrival (the late role) and a peddler's quiet stretch (next_quiet) wait for the next plain floor, which is the
-    // only room that rolls for them. A free search lands here as anywhere.
+    // plain floor at weight 60 against the default 10 each). What an earlier room carried over: a forecast at this
+    // depth or a blown door's next_hot takes the room instead, as on a plain floor, and the night has no set piece; a
+    // late arrival (the late role) and a peddler's quiet stretch (next_quiet) wait for the next plain floor, which is
+    // the only room that rolls for them. A free search lands here as anywhere.
     // memory.ne_sim_set_piece is for ef-sim only and is 0 in play: 1, 2 or 3 makes that set piece the only one in the
     // pool, every night (the pinned rows at the end of sim.json).
-    "sump_plain": { "weight": 6, "when": "memory.ne_sim_set_piece == 0", "enter": [ { "enter_floor": {} } ] },
+    "sump_plain": { "weight": 60, "when": "memory.ne_sim_set_piece == 0", "enter": [ { "enter_floor": {} } ] },
     // A dry ledge: a breather and one search, but the next plain floor rolls +2 (run.next_mod). On the last floor
     // before the boss it is a plain rest: the boss room never rolls the table, so the +2 and the line about the next
     // stretch would be untrue.
@@ -81,36 +81,36 @@
   },
 
   "encounters": {
-    // Weight 2 for every regular fight and 1 for each area's plated one (snapper, riot_frame, slag_scraper): one fight in
-    // 5 on the first floor, falling as the deeper fights open up to one in 9 in the Sump, 11 in the Annex and 15 in the
-    // Foundry. run.area_no in their when matters only to muster_room's ef-sim pin (rules.json), which names all three;
-    // the pools already keep each to its area in play.
-    "rats": { "weight": 2, "enemies": ["ne_enemy_rats"] },
-    "scav": { "weight": 2, "enemies": ["ne_enemy_scav"] },
-    "knifer": { "weight": 2, "enemies": ["ne_enemy_knifer"], "when": "run.depth >= 2" },
-    "rats_scav": { "weight": 2, "enemies": ["ne_enemy_rats", "ne_enemy_scav"], "when": "run.depth >= 3" },
-    "snapper": { "weight": 1, "enemies": ["ne_enemy_snapper"], "when": "run.area_no == 1" },
+    // Weight 20 for every regular fight and 10 for each area's plated one (snapper, riot_frame, slag_scraper): one
+    // fight in 5 on the first floor, falling as the deeper fights open up to one in 9 in the Sump, 11 in the Annex and
+    // 15 in the Foundry. run.area_no in their when matters only to muster_room's ef-sim pin (rules.json), which names
+    // all three; the pools already keep each to its area in play.
+    "rats": { "weight": 20, "enemies": ["ne_enemy_rats"] },
+    "scav": { "weight": 20, "enemies": ["ne_enemy_scav"] },
+    "knifer": { "weight": 20, "enemies": ["ne_enemy_knifer"], "when": "run.depth >= 2" },
+    "rats_scav": { "weight": 20, "enemies": ["ne_enemy_rats", "ne_enemy_scav"], "when": "run.depth >= 3" },
+    "snapper": { "weight": 10, "enemies": ["ne_enemy_snapper"], "when": "run.area_no == 1" },
 
-    // The Commissary job's guards. Its fights pool holds only these two, so the weight 2 of the regular fights above
-    // never meets them; at the default 1 each, room 5 brings one guard or two with even odds.
+    // The Commissary job's guards. Its fights pool holds only these two, so the weight 20 of the regular fights above
+    // never meets them; at the default 10 each, room 5 brings one guard or two with even odds.
     "commissary_guard": { "enemies": ["ne_enemy_commissary_guard"] },
     "commissary_guards": { "enemies": ["ne_enemy_commissary_guard", "ne_enemy_commissary_guard"], "when": "run.depth >= 5" },
 
-    "drone": { "weight": 2, "enemies": ["ne_enemy_drone"] },
-    "looter": { "weight": 2, "enemies": ["ne_enemy_looter"] },
-    "enforcer_annex": { "weight": 2, "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 3" },
-    "looter_drone": { "weight": 2, "enemies": ["ne_enemy_looter", "ne_enemy_drone"], "when": "run.depth >= 4" },
-    "enforcer_looter": { "weight": 2, "enemies": ["ne_enemy_enforcer", "ne_enemy_looter"], "when": "run.depth >= 5" },
-    "riot_frame": { "weight": 1, "enemies": ["ne_enemy_riot_frame"], "when": "run.area_no == 2" },
+    "drone": { "weight": 20, "enemies": ["ne_enemy_drone"] },
+    "looter": { "weight": 20, "enemies": ["ne_enemy_looter"] },
+    "enforcer_annex": { "weight": 20, "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 3" },
+    "looter_drone": { "weight": 20, "enemies": ["ne_enemy_looter", "ne_enemy_drone"], "when": "run.depth >= 4" },
+    "enforcer_looter": { "weight": 20, "enemies": ["ne_enemy_enforcer", "ne_enemy_looter"], "when": "run.depth >= 5" },
+    "riot_frame": { "weight": 10, "enemies": ["ne_enemy_riot_frame"], "when": "run.area_no == 2" },
 
-    "welder": { "weight": 2, "enemies": ["ne_enemy_welder"] },
-    "slag_bot": { "weight": 2, "enemies": ["ne_enemy_slag_bot"] },
-    "hounds": { "weight": 2, "enemies": ["ne_enemy_scrap_hound", "ne_enemy_scarred_hound"], "when": "run.depth >= 2" },
-    "enforcer_foundry": { "weight": 2, "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 4" },
-    "looter_bot": { "weight": 2, "enemies": ["ne_enemy_looter", "ne_enemy_slag_bot"], "when": "run.depth >= 4" },
-    "welder_bot": { "weight": 2, "enemies": ["ne_enemy_welder", "ne_enemy_slag_bot"], "when": "run.depth >= 5" },
-    "enforcer_welder": { "weight": 2, "enemies": ["ne_enemy_enforcer", "ne_enemy_welder"], "when": "run.depth >= 5" },
-    "slag_scraper": { "weight": 1, "enemies": ["ne_enemy_slag_scraper"], "when": "run.area_no == 3" }
+    "welder": { "weight": 20, "enemies": ["ne_enemy_welder"] },
+    "slag_bot": { "weight": 20, "enemies": ["ne_enemy_slag_bot"] },
+    "hounds": { "weight": 20, "enemies": ["ne_enemy_scrap_hound", "ne_enemy_scarred_hound"], "when": "run.depth >= 2" },
+    "enforcer_foundry": { "weight": 20, "enemies": ["ne_enemy_enforcer"], "when": "run.depth >= 4" },
+    "looter_bot": { "weight": 20, "enemies": ["ne_enemy_looter", "ne_enemy_slag_bot"], "when": "run.depth >= 4" },
+    "welder_bot": { "weight": 20, "enemies": ["ne_enemy_welder", "ne_enemy_slag_bot"], "when": "run.depth >= 5" },
+    "enforcer_welder": { "weight": 20, "enemies": ["ne_enemy_enforcer", "ne_enemy_welder"], "when": "run.depth >= 5" },
+    "slag_scraper": { "weight": 10, "enemies": ["ne_enemy_slag_scraper"], "when": "run.area_no == 3" }
   },
 
   "templates": {

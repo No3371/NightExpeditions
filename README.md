@@ -60,7 +60,8 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Install
 
-1. Install and enable **Expedition Framework** 1.0.0 or later. This mod needs it.
+1. Install and enable **Expedition Framework**, a version whose `weight` default is 10 (see its changelog) or later.
+   This mod needs it.
 2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
 Optional:

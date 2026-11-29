@@ -4,54 +4,54 @@
     // food stamp, about one stamp every 4 to 6 nights on the job. Every item is stolen 25, the heat the food thief's
     // own goods carry.
     "ne_commissary_shelf": { "items": [
-      { "item": "processed_milk", "weight": 8, "with": { "stolen": 25 } }, { "item": "processed_juice", "weight": 8, "with": { "stolen": 25 } },
-      { "item": "nutrifruit", "weight": 8, "with": { "stolen": 25 } }, { "item": "galaxy_blend", "weight": 6, "with": { "stolen": 25 } },
-      { "item": "processed_meat", "weight": 4, "with": { "stolen": 25 } }, { "item": "water_ration", "weight": 2, "with": { "stolen": 25 } },
-      { "item": "food_stamp", "weight": 1, "with": { "stolen": 25 } } ] },
-    "ne_drop_commissary_guard": { "items": [ { "item": "processed_meat", "weight": 2, "with": { "stolen": 25 } }, { "item": "bandage_item", "weight": 1, "with": { "stolen": 25 } } ] },
+      { "item": "processed_milk", "weight": 80, "with": { "stolen": 25 } }, { "item": "processed_juice", "weight": 80, "with": { "stolen": 25 } },
+      { "item": "nutrifruit", "weight": 80, "with": { "stolen": 25 } }, { "item": "galaxy_blend", "weight": 60, "with": { "stolen": 25 } },
+      { "item": "processed_meat", "weight": 40, "with": { "stolen": 25 } }, { "item": "water_ration", "weight": 20, "with": { "stolen": 25 } },
+      { "item": "food_stamp", "weight": 10, "with": { "stolen": 25 } } ] },
+    "ne_drop_commissary_guard": { "items": [ { "item": "processed_meat", "weight": 20, "with": { "stolen": 25 } }, { "item": "bandage_item", "weight": 10, "with": { "stolen": 25 } } ] },
     "ne_supplies": {
       "items": [
         {
           "item": "small_pistol_ammo",
-          "weight": 4
+          "weight": 40
         },
         {
           "item": "heavy_pistol_ammo",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "small_pistol_ammo_p",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "heavy_pistol_ammo_p",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "bandage_item",
-          "weight": 4
+          "weight": 40
         },
         {
           "item": "topical_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "gsx_ammo_10_reload",
-          "weight": 3,
+          "weight": 30,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_ammo_22_reload",
-          "weight": 3,
+          "weight": 30,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_ammo_10_steel",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -60,40 +60,40 @@
       "items": [
         {
           "item": "printed_gun",
-          "weight": 6
+          "weight": 60
         },
         {
           "item": "handmade_pistol",
-          "weight": 6
+          "weight": 60
         },
         {
           "item": "heavy_handmade_pistol",
-          "weight": 4
+          "weight": 40
         },
         {
           "item": "combat_knife",
-          "weight": 4
+          "weight": 40
         },
         {
           "item": "glock_receiver",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "smg",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "heavy_pistol_ammo_p",
-          "weight": 6
+          "weight": 60
         },
         {
           "item": "gsx_crate_parts",
-          "weight": 2,
+          "weight": 20,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_crate_weapon",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -102,15 +102,15 @@
       "items": [
         {
           "item": "bandage_item",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "cup_noodle",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "packet_red_cigarette",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -118,15 +118,15 @@
       "items": [
         {
           "item": "small_raw_meat",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "meat_scrap",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "raw_meat",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -134,41 +134,41 @@
       "items": [
         {
           "item": "small_pistol_ammo",
-          "weight": 4
+          "weight": 40
         },
         {
           "item": "heavy_pistol_ammo",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "bandage_item",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "packet_red_cigarette",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "cup_noodle",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "flashlight",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "gsx_ammo_10_reload",
-          "weight": 2,
+          "weight": 20,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_ammo_22_reload",
-          "weight": 2,
+          "weight": 20,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_crate_ammo",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -177,23 +177,23 @@
       "items": [
         {
           "item": "combat_knife",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "smoke_grenade",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "crowbar",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -201,23 +201,23 @@
       "items": [
         {
           "item": "crowbar",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "flashlight",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "metal_scanner",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "heavy_pistol_ammo_p",
-          "weight": 2
+          "weight": 20
         }
       ]
     },
@@ -225,40 +225,40 @@
       "items": [
         {
           "item": "heavy_pistol_ammo_p",
-          "weight": 9
+          "weight": 90
         },
         {
           "item": "heavy_pistol_ammo",
-          "weight": 9
+          "weight": 90
         },
         {
           "item": "heavy_pistol_ammo_nl",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "sec_keycard",
-          "weight": 4
+          "weight": 40
         },
         {
           "item": "flashbang_grenade",
-          "weight": 6
+          "weight": 60
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 6
+          "weight": 60
         },
         {
           "item": "smoke_grenade",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "gsx_ammo_10_steel",
-          "weight": 3,
+          "weight": 30,
           "when": "mod(gunsmith_expansion)"
         },
         {
           "item": "gsx_crate_ammo",
-          "weight": 3,
+          "weight": 30,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -267,23 +267,23 @@
       "items": [
         {
           "item": "bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "small_pistol_ammo",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "flashlight",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "cat_bar",
-          "weight": 2
+          "weight": 20
         }
       ]
     },
@@ -291,23 +291,23 @@
       "items": [
         {
           "item": "small_pistol_ammo_p",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "heavy_pistol_ammo",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "wire_cutter",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "topical_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "packet_red_cigarette",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -315,31 +315,31 @@
       "items": [
         {
           "item": "hemostatic_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "crowbar",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "flashlight",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "combat_knife",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "smoke_grenade",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "wire_cutter",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "gsx_crate_parts",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -348,15 +348,15 @@
       "items": [
         {
           "item": "raw_meat",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "meat_scrap",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "small_raw_meat",
-          "weight": 3
+          "weight": 30
         }
       ]
     },
@@ -364,23 +364,23 @@
       "items": [
         {
           "item": "hemostatic_bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "bandage_item",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "cat_bar",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "raw_meat",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "gsx_crate_collector",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -389,11 +389,11 @@
       "items": [
         {
           "table": "t1moduleTable",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "materialTable",
-          "weight": 3
+          "weight": 30
         }
       ]
     },
@@ -401,23 +401,23 @@
       "items": [
         {
           "loot": "ne_supplies",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "toolTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "t1moduleTable",
-          "weight": 3
+          "weight": 30
         },
         {
           "table": "accessCardTable",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "packedFoodTable",
-          "weight": 3
+          "weight": 30
         }
       ]
     },
@@ -425,11 +425,11 @@
       "items": [
         {
           "loot": "ne_drop_enforcer_kit",
-          "weight": 3
+          "weight": 30
         },
         {
           "loot": "ne_arms",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -437,15 +437,15 @@
       "items": [
         {
           "loot": "ne_drop_enforcer_kit",
-          "weight": 2
+          "weight": 20
         },
         {
           "loot": "ne_arms",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "accessCardTable",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -453,15 +453,15 @@
       "items": [
         {
           "table": "t2moduleTable",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "t1moduleTable",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "materialTable",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -469,15 +469,15 @@
       "items": [
         {
           "table": "t2moduleTable",
-          "weight": 2
+          "weight": 20
         },
         {
           "loot": "ne_arms",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "accessCardTable",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -485,19 +485,19 @@
       "items": [
         {
           "item": "scrap_metal",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "metal_ingot",
-          "weight": 1
+          "weight": 10
         },
         {
           "table": "materialTable",
-          "weight": 4
+          "weight": 40
         },
         {
           "table": "t1moduleTable",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -506,11 +506,11 @@
       "items": [
         {
           "item": "small_raw_meat",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "raw_meat",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -518,11 +518,11 @@
       "items": [
         {
           "item": "scrap_metal",
-          "weight": 3
+          "weight": 30
         },
         {
           "table": "materialTable",
-          "weight": 2
+          "weight": 20
         }
       ]
     },
@@ -530,15 +530,15 @@
       "items": [
         {
           "item": "scrap_metal",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "metal_ingot",
-          "weight": 1
+          "weight": 10
         },
         {
           "table": "materialTable",
-          "weight": 2
+          "weight": 20
         }
       ]
     },
@@ -546,23 +546,23 @@
       "items": [
         {
           "loot": "ne_drop_welder",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "t2moduleTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "loot": "ne_arms",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "accessCardTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "gsx_crate_collector",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -571,23 +571,23 @@
       "items": [
         {
           "table": "t2moduleTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "loot": "ne_arms",
-          "weight": 2
+          "weight": 20
         },
         {
           "loot": "ne_drop_enforcer_kit",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "accessCardTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "gsx_crate_collector",
-          "weight": 1,
+          "weight": 10,
           "when": "mod(gunsmith_expansion)"
         }
       ]
@@ -600,34 +600,34 @@
       "items": [
         {
           "item": "small_bottled_water",
-          "weight": 3,
+          "weight": 30,
           "with": { "liquid": "ghostwater", "normalized_min_volume": 0.25, "normalized_max_volume": 0.9 }
         },
         {
           "item": "bottled_water",
-          "weight": 2,
+          "weight": 20,
           "with": { "liquid": "ghostwater", "normalized_min_volume": 0.25, "normalized_max_volume": 0.9 }
         },
         {
           "item": "bottled_water",
-          "weight": 1,
+          "weight": 10,
           "with": { "liquid": "basewater", "normalized_min_volume": 0.4, "normalized_max_volume": 1.0 }
         },
         {
           "item": "water_tablet",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "water_filter",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "hydroreed_filter",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "uv_filter",
-          "weight": 1
+          "weight": 10
         }
       ]
     },
@@ -635,23 +635,23 @@
       "items": [
         {
           "item": "cup_noodle",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "cat_bar",
-          "weight": 3
+          "weight": 30
         },
         {
           "item": "li_eat_snackbar",
-          "weight": 2
+          "weight": 20
         },
         {
           "item": "processed_cheese",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "packedFoodTable",
-          "weight": 2
+          "weight": 20
         }
       ]
     },
@@ -661,85 +661,85 @@
       "items": [
         {
           "table": "junkTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "table": "materialTable",
-          "weight": 2
+          "weight": 20
         },
         {
           "table": "householdTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "table": "toolTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "table": "medicalTable",
-          "weight": 1
+          "weight": 10
         },
         {
           "loot": "ne_supplies",
-          "weight": 3
+          "weight": 30
         },
         {
           "loot": "ne_sump_water",
-          "weight": 3
+          "weight": 30
         },
         {
           "loot": "ne_sump_food",
-          "weight": 2
+          "weight": 20
         }
       ]
     },
-    // Whole-number weights: the other entries sit in threes so the keycard table can weigh 2 (1 in 22 finds) and only
-    // 1 in the Sump (1 in 46), whose deeper finds roll this table. The Sump also adds its water here, and its
+    // Whole-number weights: the other entries sit in thirties so the keycard table can weigh 20 (1 in 22 finds) and
+    // only 10 in the Sump (1 in 46), whose deeper finds roll this table. The Sump also adds its water here, and its
     // ne_supplies share stays within a point of the Annex's.
     "ne_tier1": {
       "items": [
         {
           "table": "materialTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "toolTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "medicalTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "makeshiftWeaponTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "t1moduleTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "table": "accessCardTable",
-          "weight": 2,
+          "weight": 20,
           "when": "run.area_no != 1"
         },
         {
           "table": "accessCardTable",
-          "weight": 1,
+          "weight": 10,
           "when": "run.area_no == 1"
         },
         {
           "loot": "ne_sump_water",
-          "weight": 3,
+          "weight": 30,
           "when": "run.area_no == 1"
         },
         {
           "loot": "ne_supplies",
-          "weight": 9
+          "weight": 90
         },
         {
           "loot": "ne_arms",
-          "weight": 3
+          "weight": 30
         }
       ]
     },
@@ -747,34 +747,34 @@
       "items": [
         {
           "item": "scrap_metal",
-          "weight": 6,
+          "weight": 60,
           "when": "run.area_no == 3"
         },
         {
           "item": "metal_ingot",
-          "weight": 3,
+          "weight": 30,
           "when": "run.area_no == 3"
         },
         {
           "table": "junkTable",
-          "weight": 3,
+          "weight": 30,
           "when": "run.area_no == 3"
         },
         {
           "table": "t2moduleTable",
-          "weight": 3
+          "weight": 30
         },
         {
           "table": "accessCardTable",
-          "weight": 4
+          "weight": 40
         },
         {
           "table": "medicalTable",
-          "weight": 6
+          "weight": 60
         },
         {
           "loot": "ne_arms",
-          "weight": 9
+          "weight": 90
         }
       ]
     },
@@ -782,11 +782,11 @@
       "items": [
         {
           "item": "storage_bay",
-          "weight": 1
+          "weight": 10
         },
         {
           "item": "machine_bay",
-          "weight": 1
+          "weight": 10
         }
       ]
     }

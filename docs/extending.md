@@ -102,7 +102,7 @@ Each consumes one item per use. Exact numbers are in [Drugs and injectors](consu
 ```json
 "patch": [
   { "target": "night_expeditions:loot.ne_arms",
-    "add": { "items": [ { "item": "my_gun", "weight": 2 } ] } }
+    "add": { "items": [ { "item": "my_gun", "weight": 20 } ] } }
 ]
 ```
 
@@ -144,8 +144,8 @@ definitions with your pack ID.
     }
   },
   "encounters": {
-    "smuggler":        { "weight": 2, "enemies": ["my_enemy_smuggler"] },
-    "smuggler_looter": { "weight": 2, "enemies": ["my_enemy_smuggler", "night_expeditions:ne_enemy_looter"],
+    "smuggler":        { "weight": 20, "enemies": ["my_enemy_smuggler"] },
+    "smuggler_looter": { "weight": 20, "enemies": ["my_enemy_smuggler", "night_expeditions:ne_enemy_looter"],
                          "when": "run.depth >= 3" }
   },
   "patch": [
@@ -160,8 +160,10 @@ Night Expeditions enemy and modify it. Night Expeditions' behaviors (`melee`, `r
 `person_melee`, `person_ranged`, `rival`, and `rival_hurt`) and intents live in `ExpeditionFramework/combat.json`. Your
 name key (`my_enemy_smuggler`) and any other text keys go in your own `Localization/*.csv`.
 
-Night Expeditions' regular fights have `weight` 2 and each area's plated one has 1, so an encounter left at the default
-weight of 1 turns up half as often as a regular one. Give it 2 to match.
+Night Expeditions' regular fights have `weight` 20 and each area's plated one has 10, so an encounter left at the
+default weight of 10 turns up half as often as a regular one. Give it 20 to match. Night Expeditions' weights are on
+Expedition Framework's scale with a default of 10: a pack written for the old default of 1 multiplies its weights by 10
+(see Expedition Framework's changelog).
 
 `plating` is armor against shots only: a shot loses `armor` plus `plating` (an armor-piercing round ignores both), a
 melee blow loses only `armor`. With `plating` above 0 a shot that lands says it glanced (a critical hit keeps its own
