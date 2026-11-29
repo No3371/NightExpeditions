@@ -130,29 +130,31 @@
       "player": { "hp": "max(10, 30 - game.wounds * 2)", "defense": 12, "search_mod": 0, "shot_mod": 0, "sick_mod": 0 },
       "groups": ["explore", "attack", "tactics", "supplies", "move"],
       "luck": { "value": "game.luck", "low": 5, "high": 16 },
+      // Text keys here name their pack. A template's fields are read as the extending area's own, so an unprefixed
+      // "ne_roll" in another pack's area on night_base would look for that pack's ne_roll and show the key.
       "texts": {
-        "ef_found": "ne_found_item",
-        "ef_roll_vs": "ne_roll_vs",
-        "ef_roll": "ne_roll",
-        "ef_roll_d6": "ne_roll_d6",
-        "ef_group_explore": "ne_group_explore",
-        "ef_group_attack": "ne_group_attack",
-        "ef_group_tactics": "ne_group_tactics",
-        "ef_group_supplies": "ne_group_supplies",
-        "ef_group_move": "ne_group_move",
-        "ef_log": "ne_log_title",
-        "ef_actions": "ne_actions_title",
-        "ef_trade_deal": "ne_trade_deal",
-        "ef_trade_finish": "ne_trade_finish",
-        "ef_leave_extracted": "ne_action_leave",
-        "ef_leave_knocked_out": "ne_action_blackout"
+        "ef_found": "night_expeditions:ne_found_item",
+        "ef_roll_vs": "night_expeditions:ne_roll_vs",
+        "ef_roll": "night_expeditions:ne_roll",
+        "ef_roll_d6": "night_expeditions:ne_roll_d6",
+        "ef_group_explore": "night_expeditions:ne_group_explore",
+        "ef_group_attack": "night_expeditions:ne_group_attack",
+        "ef_group_tactics": "night_expeditions:ne_group_tactics",
+        "ef_group_supplies": "night_expeditions:ne_group_supplies",
+        "ef_group_move": "night_expeditions:ne_group_move",
+        "ef_log": "night_expeditions:ne_log_title",
+        "ef_actions": "night_expeditions:ne_actions_title",
+        "ef_trade_deal": "night_expeditions:ne_trade_deal",
+        "ef_trade_finish": "night_expeditions:ne_trade_finish",
+        "ef_leave_extracted": "night_expeditions:ne_action_leave",
+        "ef_leave_knocked_out": "night_expeditions:ne_action_blackout"
       },
       "packing": {
-        "no_backpack": "ne_need_weapon",
-        "card": "ne_card_missing",
+        "no_backpack": "night_expeditions:ne_need_weapon",
+        "card": "night_expeditions:ne_card_missing",
         "needs": [
-          { "items": "#weapon", "missing": "ne_need_weapon" },
-          { "items": ["#melee", "#has_rounds"], "missing": "ne_need_ammo" }
+          { "items": "#weapon", "missing": "night_expeditions:ne_need_weapon" },
+          { "items": ["#melee", "#has_rounds"], "missing": "night_expeditions:ne_need_ammo" }
         ]
       }
     },

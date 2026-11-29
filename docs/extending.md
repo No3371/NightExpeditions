@@ -374,6 +374,10 @@ what to pack:
 - **Text:** with Expedition Framework 1.2.0 or later, your enemy's keys live in your own `Localization`: its name,
   `<id>_down_0` and `<id>_down_1` (Night Expeditions' line when it falls), `<id>_look`, and its attacks' `hit` and
   `miss` written `my_mod:key`. Older frameworks look these up in Night Expeditions and show the key.
+- **Framework lines and packing:** `night_base`'s `texts` and `packing` name Night Expeditions' keys in full
+  (`night_expeditions:ne_roll`), so your area shows Night Expeditions' lines without copying them. `extends` merges
+  top-level fields only: a `texts` or `packing` of your own replaces `night_base`'s whole, and its keys are looked up in
+  your pack unless written `night_expeditions:key`.
 - **Night Expeditions required:** an area on `night_base` cannot load without Night Expeditions, so put it in a file
   included with `"requires": ["night_expeditions"]` ([above](#a-pack-beside-night-expeditions)) and list Night
   Expeditions as your mod's prerequisite.
