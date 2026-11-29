@@ -676,8 +676,9 @@
     // would drift the first time one of them changed.
     "enter_floor": [
       { "enter_room": {} },
-      // memory.ne_sim_branch is for ef-sim only and is 0 in play: 1 offers the side passage in the first room of every
-      // night (the pinned rows at the end of sim.json). run_end (kit.json) writes it back to 0.
+      // memory.ne_sim_branch is a test pin, 0 in ordinary play: 1 offers the side passage in the first room of the night.
+      // ef-sim's pinned rows at the end of sim.json seed it each night, and a DevTools build's debug panel sets it for the
+      // next night (debug_memory, main.json). run_end (kit.json) writes it back to 0.
       { "if": { "when": "memory.ne_sim_branch && run.depth == 1", "then": [ { "branch_offer": {} } ] } },
       { "cond": [
         { "when": "scheduled(run.depth)", "do": [ { "forecast_room": {} } ] },

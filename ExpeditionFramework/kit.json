@@ -334,7 +334,9 @@
           // memory.ne_sim_set_piece pins one Sump set piece for ef-sim (areas.json) and is 0 in play. This is its only
           // write: it keeps a pin from outliving its night, and without a write lint warns that the name always reads 0.
           { "set": { "var": "memory.ne_sim_set_piece", "value": 0 } },
-          // memory.ne_sim_branch pins a side passage offer for ef-sim (enter_floor, rules.json) and is 0 in play; this is its only write.
+          // memory.ne_sim_branch pins a side passage offer (enter_floor, rules.json) for ef-sim and for the DevTools debug
+          // panel's button (debug_memory, main.json), and is 0 in ordinary play. This is its only write in data: it keeps
+          // a press of the button to one night.
           { "set": { "var": "memory.ne_sim_branch", "value": 0 } }
         ]
       }

@@ -49,8 +49,10 @@ use, and for loot entries' `with` with its `liquid` modifier and its `normalized
   like-for-like balance table; the `random` bot takes one now and then. Copied rules that never fire in these three rows
   print `WARN sim.json: bots.delver[i] never picked an option`; only `bots.delver[13]` and `[14]` (the toll rules) and
   `bots.delver[24]` (the `side_passage` rule) have to fire.
-- **Side passage pin (`memory.ne_sim_branch`):** Exists for `ef-sim` only; in play it is always 0. At `1` the first
-  room of the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night.
+- **Side passage pin (`memory.ne_sim_branch`):** A test pin; in ordinary play it is always 0. At `1` the first room of
+  the night offers the side passage (`enter_floor`); `run_end` resets it to 0 after each night. `ef-sim` seeds it in
+  rows `58–60`, and in the game a DevTools build's debug panel button sets it for the next night (see
+  [In-game tools](#in-game-tools)).
 - **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
   (given its own scene name) at lower-level standing 80, -80, and 0.
 - **Set-piece pin (`memory.ne_sim_set_piece`):** Exists for `ef-sim` only; in play it is always 0. `run_end` resets it
@@ -148,6 +150,14 @@ without customer lists) is printed as a note, since the self-test skips that che
 
 ## In-game tools
 
-In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit and area unlocks when Expedition
-Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
+In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit, area unlocks and a side passage
+pin when Expedition Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
 [In-game self-tests](self-tests.md).
+
+- **`Expeditions: give test kit (night_expeditions)`:** The `debug_kit` items in `main.json`.
+- **`Expeditions: offer a side passage in the next night's first room (night_expeditions)`:** The `debug_memory` entry in
+  `main.json`. Sets `memory.ne_sim_branch` to 1 in the loaded save and writes `Debug memory: set memory.ne_sim_branch
+  of night_expeditions to 1 (was 0)` to `Player.log` and the screen. Run a night in the Sump, the Annex or the
+  Foundry: the first room past the entrance offers the side passage (a found one, so it can be a trappers' lure).
+  That night's `run_end` sets it back to 0, so press it again before each night you want one. With no save loaded
+  the line says nothing was written.

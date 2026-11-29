@@ -6,5 +6,10 @@
     "bandage_item", "bandage_item", "bandage_item", "combat_knife", "flashlight", "crowbar", "smoke_grenade", "cup_noodle",
     "caffeine_pill", "smelling_salt", "fanta_pill", "dream_dust", "nightmare_dust", "pure_white_injector", "black_injector",
     "large_purple_injector", "pink_injector"
-  ]
+  ],
+  // Buttons in a DevTools build of the framework. ne_sim_branch at 1 offers a side passage in the first room of the
+  // next night (enter_floor, rules.json); run_end (kit.json) sets it back to 0, so each press arms one night.
+  "debug_memory": {
+    "ne_sim_branch": { "value": 1, "label": "offer a side passage in the next night's first room" }
+  }
 }
