@@ -7,8 +7,8 @@ ne_need_ammo,配枪弹药
 ne_status_line,房间 {0}/{1}     警戒 {2} {3}/{4}
 ne_status_health,生命 {0} {1}/{2}
 ne_status_round,第 {0} 回合
-ne_status_far,  远距离
-ne_status_close,  近距离
+ne_status_far,"  远距离"
+ne_status_close,"  近距离"
 ne_status_cover,掩体后
 ne_status_aim,瞄准 +{0}
 ne_status_bleeding,流血
@@ -21,8 +21,8 @@ ne_status_kit,随身工具：{0}
 ne_status_load_light,轻装上阵：手上和背上共 {0} 格。逃跑、躲藏和悄悄回家都更容易。
 ne_status_load_heavy,负重累累：手上和背上共 {0} 格。逃跑、躲藏和悄悄回家都更难。
 ne_status_enemy,{0} {1} {2}/{3}{4}{5}
-ne_status_armor,  护甲 {0}
-ne_status_plating,  防弹
+ne_status_armor,"  护甲 {0}"
+ne_status_plating,"  防弹"
 ne_status_pending,{0}  ({1} 生命) 正盯着你
 ne_status_clear,四周毫无动静。
 # Intents shown under each enemy
@@ -109,8 +109,8 @@ ne_search_fail_0,翻来翻去只有一堆烂铁，动静倒传出去老远。
 ne_search_fail_1,你失手碰翻了东西，哐当声在空旷处回荡了半天。
 ne_search_fail_2,白忙活一场，什么都没捞着，反倒弄出了不小的响动。
 ne_search_blunder,整排货架被你拽得轰然倒塌，紧接着身后便响起了急促的脚步声！
-ne_found_item,  + {0}
-ne_found_credits,  + {0} 信用点
+ne_found_item,"  + {0}"
+ne_found_credits,"  + {0} 信用点"
 # Heading home
 ne_home_clear,你顺着来时的路全身而退。
 ne_home_caught,冷不防有人闪身走出，堵死了你的去路！
@@ -300,9 +300,9 @@ ne_do_brace,{0} 咔哒一声锁死了外层护甲板。
 ne_do_flee,{0} 胆气尽丧，掉头就跑！
 ne_do_help_none,{0} 扯着嗓子求援，但四周无人应答。
 ne_do_help_arrives,{0} 高声呼救，把附近的 {1} 引了过来！
-ne_tell_heavy,  ! {0} 沉肩蓄力，准备使出全力一击。
-ne_tell_aim,  ! {0} 正在用准星锁定你。
-ne_tell_help,  ! {0} 正准备开口呼叫同伴。
+ne_tell_heavy,"  ! {0} 沉肩蓄力，准备使出全力一击。"
+ne_tell_aim,"  ! {0} 正在用准星锁定你。"
+ne_tell_help,"  ! {0} 正准备开口呼叫同伴。"
 ne_enemy_miss_cover,{0} 的攻击尽数倾泻在你的掩体上。
 ne_enemy_heavy_hit,{0} 势大力沉的一击正中你身上，夺走 {1} 点生命！
 ne_enemy_aimed_hit,{0} 蓄谋已久的一枪正中目标，令你失去 {1} 点生命！
@@ -504,7 +504,7 @@ ne_boss_no_gun,你手里连把枪都没有，没法跟它打。
 ne_drop_body,你掏了掏{0}的口袋。
 ne_drop_carcass,你在{0}的尸骸上翻找了一番。
 ne_drop_wreck,你撬开{0}的残骸翻找可用零件。
-ne_drop_nothing,  没什么值得带走的。
+ne_drop_nothing,"  没什么值得带走的。"
 ne_status_haul,战利品加成 +{0}%
 ne_equip,你把 {0} 抄在手里。
 ne_hands_hint,只有装在背包两侧手持栏里的武器才能用于战斗，把枪械或刀刃拖过去即可切换。

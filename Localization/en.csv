@@ -7,8 +7,8 @@ ne_need_ammo,matching ammo
 ne_status_line,Room {0}/{1}     Alarm {2} {3}/{4}
 ne_status_health,Health {0} {1}/{2}
 ne_status_round,Round {0}
-ne_status_far,  at range
-ne_status_close,  close
+ne_status_far,"  at range"
+ne_status_close,"  close"
 ne_status_cover,IN COVER
 ne_status_aim,AIM +{0}
 ne_status_bleeding,BLEEDING
@@ -21,8 +21,8 @@ ne_status_kit,Kit: {0}
 ne_status_load_light,Travelling light: {0} cells in hand and on your back. Running, hiding and slipping home come easier.
 ne_status_load_heavy,Weighed down: {0} cells in hand and on your back. Running, hiding and slipping home come harder.
 ne_status_enemy,{0} {1} {2}/{3}{4}{5}
-ne_status_armor,  armor {0}
-ne_status_plating,  shot-proof
+ne_status_armor,"  armor {0}"
+ne_status_plating,"  shot-proof"
 ne_status_pending,{0}  ({1} HP) sizing you up
 ne_status_clear,Dead quiet. Nothing stirs.
 # Intents shown under each enemy
@@ -109,8 +109,8 @@ ne_search_fail_0,Nothing but flaking rust, and the racket carries down the hall.
 ne_search_fail_1,Your elbow sends something clattering into the dark. The echo takes its time dying.
 ne_search_fail_2,Picked clean—and you made a hell of a noise finding out.
 ne_search_blunder,The whole rotten shelf gives way with a deafening crash—and heavy boots answer right behind you!
-ne_found_item,  + {0}
-ne_found_credits,  + {0} credits
+ne_found_item,"  + {0}"
+ne_found_credits,"  + {0} credits"
 # Heading home
 ne_home_clear,You retrace your steps and slip back into the night unseen.
 ne_home_caught,A shadow steps out of the doorway, cutting off your retreat!
@@ -300,9 +300,9 @@ ne_do_brace,{0} slams its blast plates into locked position.
 ne_do_flee,{0}'s nerve breaks—they bolt for the dark!
 ne_do_help_none,{0} hollers for backup, but only echoes answer.
 ne_do_help_arrives,{0} yells for backup—and {1} comes charging in!
-ne_tell_heavy,  ! {0} shifts their weight back, coiling for a bone-breaker.
-ne_tell_aim,  ! {0} is steadying a dead-eye shot on you.
-ne_tell_help,  ! {0} draws breath to holler for backup.
+ne_tell_heavy,"  ! {0} shifts their weight back, coiling for a bone-breaker."
+ne_tell_aim,"  ! {0} is steadying a dead-eye shot on you."
+ne_tell_help,"  ! {0} draws breath to holler for backup."
 ne_enemy_miss_cover,{0}'s attack chews harmlessly into your cover.
 ne_enemy_heavy_hit,{0}'s haymaker lands like a falling beam, stripping {1} health!
 ne_enemy_aimed_hit,{0}'s dead-eye shot punches clean through your guard for {1} health!
@@ -504,7 +504,7 @@ ne_boss_no_gun,You've got no firearm equipped to fight it with.
 ne_drop_body,You turn {0}'s pockets out.
 ne_drop_carcass,You carve through what's left of {0}.
 ne_drop_wreck,You pry into {0}'s smoking chassis.
-ne_drop_nothing,  Nothing worth the weight.
+ne_drop_nothing,"  Nothing worth the weight."
 ne_status_haul,Haul +{0}%
 ne_equip,You ready {0} in hand.
 ne_hands_hint,Only weapons placed in the two hand slots beside your pack can be used in a fight. Drag a gun or blade over to swap.

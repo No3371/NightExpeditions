@@ -7,8 +7,8 @@ ne_need_ammo,銃の弾薬
 ne_status_line,部屋 {0}/{1}     警戒 {2} {3}/{4}
 ne_status_health,体力 {0} {1}/{2}
 ne_status_round,ラウンド {0}
-ne_status_far,  遠距離
-ne_status_close,  近距離
+ne_status_far,"  遠距離"
+ne_status_close,"  近距離"
 ne_status_cover,遮蔽物あり
 ne_status_aim,狙い +{0}
 ne_status_bleeding,出血中
@@ -21,8 +21,8 @@ ne_status_kit,携行ツール：{0}
 ne_status_load_light,身軽だ：手と背中で{0}マス。逃げるのも隠れるのも、こっそり帰るのも楽になる。
 ne_status_load_heavy,荷が重い：手と背中で{0}マス。逃げるのも隠れるのも、こっそり帰るのも難しくなる。
 ne_status_enemy,{0} {1} {2}/{3}{4}{5}
-ne_status_armor,  装甲 {0}
-ne_status_plating,  防弾
+ne_status_armor,"  装甲 {0}"
+ne_status_plating,"  防弾"
 ne_status_pending,{0}  (HP {1}) がこちらを窺っている
 ne_status_clear,動くものの気配はない。
 # Intents shown under each enemy
@@ -109,8 +109,8 @@ ne_search_fail_0,出てきたのは錆びた鉄屑ばかりで、物音だけが
 ne_search_fail_1,うっかり何かを蹴倒してしまい、乾いた音がいつまでも反響した。
 ne_search_fail_2,空っぽだ。おまけに派手な音を立ててしまった。
 ne_search_blunder,棚ごと派手に崩れ落ちた――すぐ背後から足音が迫ってくる！
-ne_found_item,  + {0}
-ne_found_credits,  + {0} クレジット
+ne_found_item,"  + {0}"
+ne_found_credits,"  + {0} クレジット"
 # Heading home
 ne_home_clear,来た道を辿り、誰にも見つからずに抜け出した。
 ne_home_caught,暗がりから何者かが飛び出し、退路を塞がれた！
@@ -300,9 +300,9 @@ ne_do_brace,{0}が装甲板をガチリと固定して防御を固めた。
 ne_do_flee,{0}は戦意を失い、一目散に逃げ出した！
 ne_do_help_none,{0}が大声で助けを呼んだが、誰も現れなかった。
 ne_do_help_arrives,{0}の叫び声に呼応し、{1}が駆けつけた！
-ne_tell_heavy,  ! {0}が大きく振りかぶり、強烈な一撃を放とうとしている。
-ne_tell_aim,  ! {0}がこちらに狙いを定めている。
-ne_tell_help,  ! {0}が仲間を呼ぼうとしている。
+ne_tell_heavy,"  ! {0}が大きく振りかぶり、強烈な一撃を放とうとしている。"
+ne_tell_aim,"  ! {0}がこちらに狙いを定めている。"
+ne_tell_help,"  ! {0}が仲間を呼ぼうとしている。"
 ne_enemy_miss_cover,{0}の攻撃は遮蔽物に阻まれた。
 ne_enemy_heavy_hit,{0}の強烈な一撃をまともに食らい、体力を {1} 失った！
 ne_enemy_aimed_hit,{0}の狙い澄ました一撃が命中し、体力を {1} 失った！
@@ -504,7 +504,7 @@ ne_boss_no_gun,手元に戦える銃がない。
 ne_drop_body,{0}のポケットを漁った。
 ne_drop_carcass,{0}の死骸から使えそうな物を探した。
 ne_drop_wreck,{0}の残骸をこじ開けて部品を漁った。
-ne_drop_nothing,  めぼしい物は何もなかった。
+ne_drop_nothing,"  めぼしい物は何もなかった。"
 ne_status_haul,戦利品 +{0}%
 ne_equip,{0}を手に構えた。
 ne_hands_hint,戦闘で使えるのはバックパック横の2つの手持ち枠に入れた武器だけだ。銃や刃物をそこへドラッグして持ち替えよう。
