@@ -11,7 +11,7 @@
 
 ## Summary
 
-The player starts each night with **3 Nerve**. *Steady yourself* spends one, ahead of time: the next of 21 get-away, entry and search checks rolls two dice and keeps the better. The edge waits until such a check is rolled, then it is gone. A pack of smokes, smoked in a quiet room, gives +1 Nerve once a night. Nothing happens after the die: the resource is committed before the roll.
+The player starts each night with **1 Nerve**. *Steady yourself* spends it, ahead of time and at no cost in time: the next of 21 get-away, entry and search checks rolls two dice and keeps the better. The edge waits until such a check is rolled, then it is gone. A pack of smokes, smoked in a quiet room, gives +1 Nerve once a night, so the most is 2. Nothing happens after the die: the resource is committed before the roll.
 
 The button of each eligible check shows the steadied odds once the player has steadied ("64% odds, two dice, keep the better"), and with the margin tiers of the sibling plan the same edge raises the clean chance and lowers the bad one.
 
@@ -30,9 +30,9 @@ The named sim players never steady or smoke, so **every existing row keeps its d
 | A status with a turn or room length | Rejected | Turns count only in fights and a room length would expire unused: the player would pay for nothing. The edge should wait for the roll it was bought for |
 | **One *Steady yourself* action that arms `run.steadied`; the next eligible check reads it (`adv`) and its `after` clears it** | **Chosen** | One button, gone while armed; the HUD says "Steadied"; pack data only |
 
-**Cost in time.** In a fight it takes the turn (the enemies act), as `aim` does. Outside a fight it is an action like a search: no enemy acts, but `after_action` fires, so a bleeding player bleeds once more while they breathe. No further price outside a fight: Nerve is the price, and there is nothing else there to pay with.
+**Cost in time: none (user).** `"turn": false`: in a fight the enemies do not act, and outside one `after_action` does not fire (no bleeding tick), as with the kit's other free actions (bandage, pills). Nerve is the whole price.
 
-**What the turn cost means in a fight (arithmetic, not opinion).** Two dice keep-the-better passes exactly as often as rolling twice: at 40% to flee, steady-then-flee is 64% after two enemy turns, and fleeing twice is also 64% with a chance of being out after one. So for pass odds alone, steadying *inside* a fight is the worse play for a repeatable check. Its uses are: steadying **before** the fight (the edge carries in, and the first `flee` gets it for no turn), and the clean tier (a steadied `flee` is clean about twice as often). This is the user's "ahead of time", and the plan keeps it honest in the docs. See Decisions.
+**Why free (arithmetic, not opinion).** Two dice keep-the-better passes exactly as often as rolling twice. With a turn cost, steady-then-flee at 40% was 64% after two enemy turns, and fleeing twice is also 64% with a chance of being out after one: steadying inside a fight was the worse play, a trap. Free, the same 64% costs one enemy turn instead of two, so steadying in a fight is a real play and often the best one: the player steadies at the moment the roll matters instead of guessing rooms ahead. "Ahead of time" still holds in the user's sense: the point is committed before the die, never after. With one point a night the decision is *which* roll, not *whether*.
 
 ### Which checks take the edge (41 die checks; 6 more `"die": 20` are `roll` effects with no DC)
 
@@ -42,7 +42,7 @@ The named sim players never steady or smoke, so **every existing row keeps its d
 | Getting in, getting through | locker `pry` `cut` `pick` `force`; barricade `pry` `shove`; door `wire`; vent `dash` `valve`; dark `feel`; sunken `dive`; tainted `wade` | **Yes** | The event shows the odds, then the player chooses to steady or not: the plainest "commit first" there is. Nerve spent here is not there for the way out |
 | Looking | `search`, `read_boss` | **Yes** | The standing temptation to spend a point on loot |
 | Attacks | `shoot`, `melee`, `gun_butt` | No | `aim` is already their commit-before-the-roll (a turn for +3 or +5). A second one would make Nerve a damage resource and put it into the combat maths the gate measures |
-| `aim`, `cover` | | No | They *are* preparation; steadying a preparation is two turns to set up one. 85% and 75% already |
+| `aim`, `cover` | | No | They *are* preparation; the night's one point on an 85% or 75% roll is a waste the button should not offer |
 | Talk and trade | `bribe`, `smokes`, `talk_down`, `bait` | No | Stay as they are (user) |
 | The stranger, slots | `give`, `food`, `rob`; `pull10` `pull25` `pull50` `ticket` | No | Failing still pays, or the gamble is the point; an edge on a slot machine is a money pump |
 | Inline | enemy attack, flashbang resist, nightmare dust, `hazard` | No | Not a button: nothing the player can prepare for by name. (`adv` works inline; this is a design choice, revisit `hazard` later) |
@@ -51,9 +51,9 @@ The named sim players never steady or smoke, so **every existing row keeps its d
 
 ### Pool and smokes
 
-- Pool 3 a night, flat; not tied to luck (user).
-- *Have a smoke* (`calm`): one `#smokes` item, +1 Nerve, **once a night**, in a quiet room only (not in a fight, a standoff or an event), and it may take the pool to 4. Once a night because smokes are cheap: without the limit Nerve is bought with credits and stops being scarce. Above the starting pool because the user's point is calming down *ahead of time*, not refilling after.
-- What a point is worth: at even odds the edge is +25 pp on one roll (50% → 75%), +9 pp at 90%, +16 pp at 20%. Stronger per point than a flat +1 (5 pp), so three a night is the cap to measure, not to raise.
+- Pool **1** a night (user: "Nerve should starts at 1"), flat; not tied to luck (user).
+- *Have a smoke* (`calm`): one `#smokes` item, +1 Nerve, **once a night**, in a quiet room only (not in a fight, a standoff or an event), and it may take the pool to 2 (smoke before spending) or refill it to 1 (after). Once a night because smokes are cheap: without the limit Nerve is bought with credits and stops being scarce. Above the starting pool because the user's point is calming down *ahead of time*, not refilling after.
+- What a point is worth: at even odds the edge is +25 pp on one roll (50% → 75%), +9 pp at 90%, +16 pp at 20%. Stronger per point than a flat +1 (5 pp), and now one roll a night, two with a smoke: small on purpose. The steadier rows measure whether it is felt at all (Step 5's band).
 
 ---
 
@@ -65,8 +65,8 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 
 ### Success Criteria
 
-- [ ] C1: `run.nerve` starts at the area's `nerve` var (3); HUD shows Nerve, and "Steadied" while armed.
-- [ ] C2: `steady` (night kit; scenes room, event, standoff, combat): `when run.nerve > 0 && !run.steadied`; −1 Nerve, arms `run.steadied`; takes the turn in a fight.
+- [ ] C1: `run.nerve` starts at the area's `nerve` var (1); HUD shows Nerve, and "Steadied" while armed.
+- [ ] C2: `steady` (night kit; scenes room, event, standoff, combat): `when run.nerve > 0 && !run.steadied`; −1 Nerve, arms `run.steadied`; `"turn": false` (no enemy turn, no `after_action`).
 - [ ] C3: The 21 checks carry `"adv": "val.steady"` and their action's `after` runs `unsteady`; the other 20 carry neither. An armed edge survives any other action, room and fight until one of the 21 is rolled.
 - [ ] C4: `calm` (night kit, room scene): one `#smokes`, +1 Nerve, once a night.
 - [ ] C5: Text in en, ja, zh (8 keys), same line numbers, lint parity clean.
@@ -183,15 +183,15 @@ Step 0 binds and takes the reference. Step 1 adds Nerve, `steady`, `calm`. Step 
 
 ```json
 // kit.json, night kit
-// One point of Nerve, spent before the roll. Takes the turn in a fight, as aim does; outside one it is an action like a
-// search (a bleeding player bleeds). One button rather than a steadied twin of each of the 21 buttons.
+// One point of Nerve, spent before the roll. Free: no enemy turn, no after_action (user). Nerve is the whole price.
+// One button rather than a steadied twin of each of the 21 buttons.
 { "id": "steady", "label": "ne_action_steady", "group": "tactics",
-  "in": ["room", "event", "standoff", "combat"],
+  "in": ["room", "event", "standoff", "combat"], "turn": false,
   "when": "run.nerve > 0 && !run.steadied",
   "info": [ { "text": "ne_action_steady_info", "args": ["run.nerve"] } ],
   "do": [ { "add": { "var": "run.nerve", "value": -1 } }, { "set": { "var": "run.steadied", "value": 1 } },
           { "add": { "var": "run.steadies", "value": 1 } }, { "say": { "text": "ne_steady_ok", "tone": "good" } } ] },
-// Smokes calm you down ahead of time: +1 Nerve, above the night's three if they are untouched. Once a night: smokes
+// Smokes calm you down ahead of time: +1 Nerve, to 2 if the night's one is unspent. Once a night: smokes
 // are cheap, and without the limit Nerve would be bought with credits. Quiet rooms only.
 { "id": "calm", "label": "ne_action_calm", "group": "supplies",
   "info": [ { "icon": "item" }, { "text": "ne_action_calm_info", "args": ["item.name"] } ],
@@ -203,7 +203,7 @@ Step 0 binds and takes the reference. Step 1 adds Nerve, `steady`, `calm`. Step 
 
 ```json
 // areas.json, night_base
-"vars": { …, "nerve": 3 }
+"vars": { …, "nerve": 1 }
 // HUD, alarm row, after ne_status_alarm
 { "text": "ne_status_nerve", "args": ["run.nerve"] },
 { "when": "run.steadied", "text": "ne_status_steadied", "tone": "good" }
@@ -262,7 +262,7 @@ Do-Projex: Encouraged
 | `ne_status_nerve` | `Nerve {0}` | `胆力 {0}` | `胆气 {0}` |
 | `ne_status_steadied` | `Steadied` | `集中` | `已定神` |
 | `ne_action_steady` | `Steady yourself` | `呼吸を整える` | `定一定神` |
-| `ne_action_steady_info` | `1 of {0} Nerve: your next risky move rolls two dice and keeps the better` | `胆力 {0} のうち 1：次の危険な行動はダイス2個、高い方` | `消耗 1 点胆气（现有 {0}）：下一次冒险掷两次，取高` |
+| `ne_action_steady_info` | `Costs 1 Nerve (you have {0}), takes no time: your next risky move rolls two dice and keeps the better` | `胆力 1 消費（所持 {0}）、時間はかからない：次の危険な行動はダイス2個、高い方` | `消耗 1 点胆气（现有 {0}），不花时间：下一次冒险掷两次，取高` |
 | `ne_steady_ok` | `You breathe out slowly and let your hands go still.` | `ゆっくり息を吐き、手の震えを止めた。` | `你缓缓吐出一口气，让双手静下来。` |
 | `ne_action_calm` | `Have a smoke` | `一服する` | `抽一根` |
 | `ne_action_calm_info` | `{0}: +1 Nerve, once a night` | `{0}：胆力 +1（一晩に一度）` | `{0}：胆气 +1（每晚一次）` |
@@ -290,12 +290,12 @@ Do-Projex: Encouraged
 
 ```json
 { "when": "val.scene.room", "pick": ["calm"] },
-{ "when": "!val.scene.combat && player.hp * 2 <= player.max_hp", "pick": ["steady"] },
+{ "when": "player.hp * 2 <= player.max_hp", "pick": ["steady"] },
 { "when": "val.scene.standoff && val.shots_left <= 3", "pick": ["steady"] },
 { "when": "val.scene.event && run.nerve >= 2", "pick": ["steady"] }
 ```
 
-(Smoke at the first quiet moment. Steady ahead when hurt or dry, before the way out is needed; spend a spare point at an event. Never inside a fight: § Form's arithmetic.) A rule that never picks is a `WARN` to explain or remove.
+What the bot does with one point: it **holds it for the way out**. It steadies the moment it is at half health or less, in any scene, fights included (free, so it is pressed right before the base bot's `flee` / `fall_back` / `sneak`), or in a standoff it is too dry to shoot through. It does not spend the night's own point on an entry or a search. Only a second point (`run.nerve >= 2`, which needs a smoke) goes to an event; the smoke is taken at the first quiet room. So: rows without smokes steady at most once a night and the event rule never picks there (expected: explain that `WARN`, do not remove the rule; it picks in the smokes row). A hurt bot whose next eligible roll happens to be a `search` wastes the point; `--checks` and `steadied_used` show how often, and that is a bot limit to state in the docs, not to tune around.
 
 3. Rows appended at the end (no `matched.py` pair): twins of 3, 6, 8 (`steadier`) and 16, 18 (`steadier_p`), same area, kit, runs, seed; one row with smokes: Foundry, new kit `smg-smokes` (`smg-5med` plus 2 `packet_red_cigarette`), `steadier`, seed 1092.
 4. `tally`: `steadies`, `steadied_used`, `calms`. `expect.offered`: `steady`, `calm`.
@@ -309,6 +309,8 @@ Do-Projex: Encouraged
 Verify-Projex: Encouraged
 
 **Objective:** C6, C8 (numbers), C9.
+
+Band reasoning: the old band (60% to 95%) was set for three points with a turn cost. One free point on the get-away roll is worth +16 to +25 pp on that one roll, once a night: it should be visible (hence 97%, not 100%) and cannot plausibly remove a third of knockouts unless one check is doing too much (hence 70%). The old lever "lower the pool" is gone: 1 is the floor and the user's value.
 **Confidence:** High for identity, Medium for the band
 **Depends on:** Step 4
 
@@ -322,9 +324,10 @@ Verify-Projex: Encouraged
 
 | Measured | Action |
 |---|---|
-| Annex and Foundry steadier rows keep 60% to 95% of their twins' knockouts | Keep pool 3 |
-| Below 60% | Set `vars.nerve` to 2, rerun this step once |
-| Above 95% | Keep and report: the bot rules are the first suspect, then the turn cost |
+| Annex and Foundry steadier rows keep 70% to 97% of their twins' knockouts | Keep as planned |
+| Below 70% in a twin pair (one point does too much) | **Keep 1** (the user's number; it is not a tuning value). Read that row's `--checks`: if one check carries it (`head_home` 85% → 98% is the suspect), take that check off the list and rerun once; else keep and report |
+| Smokes row below 70% of the Foundry steadier row (different seed: only a gap that size counts) | Make the smoke a refill only: `"when": "!run.calms && run.nerve < 1"`, so the most held is 1; rerun that row once |
+| Above 97% in every twin pair (one point is not felt) | Keep and report. Bot rules are the first suspect (`steadies` per night well under 1 = the bot rarely gets hurt enough to spend). If the bot does spend and it still does nothing, the option for the user is a second smoke a night (`run.calms < 2`); not applied by this plan |
 | Steadier gap (Foundry − Annex) below +3.0 pp | Keep; **report to the user**. The gate is defined on the rows that do not steady and is unchanged |
 
 4. ButcherHunt rerun → identical to base.
@@ -343,7 +346,7 @@ Do-Projex: Encouraged
 **Confidence:** High
 **Depends on:** Step 5
 
-**Files:** `docs/rules.md` (§ Nerve: the pool, steadying, what takes the edge by group and what never does, the turn cost and the plain statement that inside a fight two tries equal one steadied try so the edge is for steadying ahead and for clean results, smokes), `docs/balance.md` (§ Nerve: twin table at 4000 runs, Nerve spent and used per night, `--checks` lines for `flee`, `sneak`, `head_home`, `search` in twin and steadier rows, band verdict, steadier gap, "Neutrality: rows 0-N and digests unchanged"), `docs/testing.md` (rows, bots, `random_never`, `first_except` lists, EF version), `docs/extending.md` (add-ons: `"adv": "night_expeditions:…"` value name, `unsteady`, `vars.nerve`, `random_never` for their own random rows), `README.md` (one feature line).
+**Files:** `docs/rules.md` (§ Nerve: the pool, steadying, what takes the edge by group and what never does, that it takes no time, that one point a night makes the choice of roll the decision, smokes for a second), `docs/balance.md` (§ Nerve: twin table at 4000 runs, Nerve spent and used per night, `--checks` lines for `flee`, `sneak`, `head_home`, `search` in twin and steadier rows, band verdict, steadier gap, "Neutrality: rows 0-N and digests unchanged"), `docs/testing.md` (rows, bots, `random_never`, `first_except` lists, EF version), `docs/extending.md` (add-ons: `"adv": "night_expeditions:…"` value name, `unsteady`, `vars.nerve`, `random_never` for their own random rows), `README.md` (one feature line).
 
 **Changes:** As listed, numbers from Step 5.
 **Rationale:** —
@@ -401,6 +404,12 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 
 ---
 
+## Revision Log
+
+- **2026-11-29:** Two user decisions. (1) "Nerve should starts at 1": the pool starts at 1, not 3; a smoke still gives +1 once a night in a quiet room, so the most is 2. (2) Steadying is free: `"turn": false`, no enemy turn and no `after_action`; Nerve is the whole cost. Changed: Summary, § Form (cost in time; the trap paragraph is now the reason it is free), § Pool and smokes, C1, C2, Step 1 (`"nerve": 1`, `"turn": false`, comments), Step 3 (`ne_action_steady_info` wording in en / ja / zh), Step 4 (steadier rules: hold the one point for the way out, steady when hurt in any scene including fights; only a smoke's second point goes to an event), Step 5 (band 70% to 97%; "lower the pool" removed, 1 is fixed; levers are the eligible list, a refill-only smoke, and a second smoke as a user option), Step 6, Risks, Decisions. Unchanged: the 21 eligible checks, the identity strategy, the rows, the open item on showing steadied odds before spending (held).
+
+---
+
 ## Notes
 
 ### Split verdict
@@ -410,17 +419,18 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 ### Risks
 
 - **The table understates players who steady:** by design; steadier rows, band and information gap say by how much.
-- **Steadying inside a fight is weak** (§ Form). If playtest reads it as a trap, the fix is one key (`"turn": false`) and a re-measure of the steadier rows only.
-- **`head_home` steadied:** DC 4 goes from 85% to 98%. Intended: a point kept for the way out is the choice. Measured in `--checks`.
+- **One point is thin:** many nights it is spent on one `flee` and that is all the player sees of the system. Intended at this value (user); the steadier rows and the 97% line say whether it is felt. The smoke is the only way to a second.
+- **Free in a fight is the strong form:** the edge is bought at the moment of need, so Nerve's worth concentrates on get-away rolls. Named sim players still never steady, so the gate rows are untouched; the steadier rows carry the whole effect.
+- **`head_home` steadied:** DC 4 goes from 85% to 98%. Intended: the point kept for the way out is the choice; Step 5 drops `head_home` from the list if it alone breaks the band. Measured in `--checks`.
 - **A forgotten `after`:** an eligible check without `unsteady` would keep the edge forever. V2 counts both keys; V8 checks spending.
 - **Random and `first_except` bots:** identity rests on the two guards in `sim.json`. An add-on's random rows need the same key.
 
 ### Decisions for the user (defaults chosen)
 
-- In a fight, steadying takes the turn (as instructed). Alternative if it plays as a trap: free in fights, Nerve as the only price.
-- Smokes: once a night, quiet rooms only, may take the pool to 4.
+- Resolved (user): steadying is free, in a fight and out of one (`"turn": false`). Nerve is the only price.
+- Smokes: once a night, quiet rooms only, may take the pool to 2.
 - No what-if line on eligible buttons before Nerve is spent: the steadied odds show once steadied, and the *Steady yourself* button states the rule. Adding "steadied: N%" to 21 buttons would need a small EF addition (the odds one step of advantage up as a label argument) and one more panel line per button.
-- Applied from the user's answers: Nerve pool accepted; no luck scaling; hidden luck rule kept (follow-up in the memo); social checks unchanged.
+- Applied from the user's answers: Nerve pool accepted, starting at 1 (user); no luck scaling; hidden luck rule kept (follow-up in the memo); social checks unchanged.
 
 ### Open Questions
 
