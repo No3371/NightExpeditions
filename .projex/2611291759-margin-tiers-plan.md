@@ -341,6 +341,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 ## Revision Log
 
 - **2026-11-29:** Sibling plan replaced (2611291759-nerve-pushes-plan.md abandoned → 2611291818-steady-nerve-plan.md): header, Summary (what a steadied roll does to the tiers), the table's cross-reference, Dependencies, Step 0, balance strategy (steadier rows re-measured in the final run), Decisions (the user's answers recorded), memo link. No step, threshold or gate rule changed. Trigger: user, relayed by the orchestrator: "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me." and their answers: computed thresholds kept; tight rooms ship flat first and this plan swaps in the long-gun term; write a memo for the hidden rolls.
+- **2026-11-29:** Sibling plan revised (Nerve starts at 1, steadying is free): the steadier band quoted in Notes is now 70% to 97%. Nothing else here depends on the pool size.
 
 ---
 
@@ -356,7 +357,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 - Step 1 is odds-neutral at base modifiers by arithmetic (table above), checked row by row (V3).
 - Step 2 pays only in alarm and one skipped owner roll; gated by `matched.py` and a 2.0 pp per-row band; ordered back-out ladder that never compensates through enemy stats.
 - Step 3 touches only long guns in tight rooms, where the named players already swing a blade; measured on a pinned `shooter` row; reverts alone.
-- Nerve (sibling plan) is not in the gate rows at all: the named players never steady. The steadier rows, appended by that plan, move here like any row and are re-measured in Step 4's final run; their band (60% to 95% of the twin's knockouts) is re-checked there.
+- Nerve (sibling plan) is not in the gate rows at all: the named players never steady. The steadier rows, appended by that plan, move here like any row and are re-measured in Step 4's final run; their band (70% to 97% of the twin's knockouts; one free point of Nerve a night) is re-checked there.
 
 ### Risks
 
