@@ -309,7 +309,7 @@ ne_enemy_aimed_hit,{0}'s dead-eye shot punches clean through your guard for {1} 
 # Magazines
 ne_mag_start,You slap a {1}-round magazine of {2} into {0}.
 ne_reload,You drive a fresh magazine of {1} home into {0}.
-ne_reload_waste,Dumping {2} chambered rounds onto the floor, you slam {1} into {0}.
+ne_reload_waste,Thumbing {2} chambered rounds out, you slam {1} into {0}. They go back as ammo, all but the odd one to three that roll off into the dark.
 # Carried items
 ne_feed_ok,You hurl the {0} into the shadows. The ravenous pack piles over itself chasing the scent, leaving your way clear.
 ne_smokes_ok,You hold out the {0}. They each thumb a smoke, strike a light, and suddenly find the ceiling very interesting.
@@ -874,7 +874,7 @@ ne_info_very_loud,Deafening
 ne_event_slots_pull_info,{0} spins left
 ne_action_reload_info,{0} [{1}/{2}]
 ne_action_reload_with,with {0} (x{1})
-ne_action_reload_waste_info,Discards {0} chambered rounds
+ne_action_reload_waste_info,Unloads {0} chambered rounds back as ammo; 1–3 loose ones are lost
 ne_action_press_leave_info,Abandons {0} item(s) on the floor
 ne_action_melee_info,with {0}
 ne_action_weak_point,Press the opening

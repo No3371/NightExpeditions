@@ -309,7 +309,7 @@ ne_enemy_aimed_hit,{0} 蓄谋已久的一枪正中目标，令你失去 {1} 点�
 # Magazines
 ne_mag_start,你把装有 {1} 发 {2} 的弹匣推入 {0}。
 ne_reload,你把一匣 {1} 拍进 {0}。
-ne_reload_waste,你直接退掉膛内剩下的 {2} 发子弹，换上一匣 {1} 装入 {0}。
+ne_reload_waste,你退出膛内剩下的 {2} 发子弹，换上一匣 {1} 装入 {0}。退出的子弹收回成弹药，只有零散的一到三发滚进了黑暗里。
 # Carried items
 ne_feed_ok,你把 {0} 远远抛进暗处，饥肠辘辘的兽群一拥而上，把你忘在了脑后。
 ne_smokes_ok,你递过去 {0}，对方接过点上，睁一只眼闭一只眼放你过去了。
@@ -874,7 +874,7 @@ ne_info_very_loud,动静极大
 ne_event_slots_pull_info,剩余 {0} 次
 ne_action_reload_info,{0} [{1}/{2}]
 ne_action_reload_with,使用 {0}（x{1}）
-ne_action_reload_waste_info,退掉膛内已装填的 {0} 发子弹
+ne_action_reload_waste_info,退出膛内已装填的 {0} 发子弹，收回成弹药（零散的 1–3 发会丢失）
 ne_action_press_leave_info,舍弃地上的 {0} 件物品
 ne_action_melee_info,使用 {0}
 ne_action_weak_point,直击破绽

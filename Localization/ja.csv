@@ -309,7 +309,7 @@ ne_enemy_aimed_hit,{0}の狙い澄ました一撃が命中し、体力を {1} �
 # Magazines
 ne_mag_start,{1}発入りの{2}マガジンを{0}に装填した。
 ne_reload,{1}のマガジンを{0}に叩き込んだ。
-ne_reload_waste,残っていた{2}発を排莢し、新しく{1}を{0}に装填した。
+ne_reload_waste,残っていた{2}発を抜き、新しく{1}を{0}に装填した。抜いた弾は弾薬に戻したが、半端な1～3発は闇に転がっていった。
 # Carried items
 ne_feed_ok,暗がりへ{0}を放り投げると、群れはそちらに殺到してこちらのことなど忘れたようだ。
 ne_smokes_ok,{0}を差し出すと、連中はそれを受け取って火をつけ、見て見ぬふりをしてくれた。
@@ -874,7 +874,7 @@ ne_info_very_loud,大音響
 ne_event_slots_pull_info,残り {0} 回
 ne_action_reload_info,{0} [{1}/{2}]
 ne_action_reload_with,{0}を使用（x{1}）
-ne_action_reload_waste_info,装填中の {0} 発を破棄
+ne_action_reload_waste_info,装填中の {0} 発を弾薬に戻す（半端な1～3発は失う）
 ne_action_press_leave_info,床の {0} 個を置き去りにする
 ne_action_melee_info,{0}を使用
 ne_action_weak_point,弱点を突く
