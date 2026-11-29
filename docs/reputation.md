@@ -65,7 +65,7 @@ The city's standing colors four scenes, each only past 50 either way:
   pump crew or the night watch; at 50 or more the Foundry's watch is easier to talk round (DC 7 instead of 10). See
   [Patrols](rules.md#patrols).
 - **Rogue enforcers:** In a standoff against rogue enforcers only, at security 50 or more, you can talk them down — a
-  d20 check against DC 7 that sends them off like a bribe, without paying, or starts the fight.
+  d20 check against DC 7 (5 for an apprentice) that sends them off like a bribe, without paying, or starts the fight.
 - **A stranger:** At lower level 50 or more, knows you and doesn't beg: you can hear them out for what is in the next
   room (or who holds the last one), and robbing them is still offered. At -50 or less they slip away before you reach
   them, and only moving on is left.

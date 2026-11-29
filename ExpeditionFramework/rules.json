@@ -153,11 +153,19 @@
     "trade_gunsmith": "game.start.gunsmith || game.save.networkUpgrade.RETIRED_GUNSMITH",
     // What a trade knows, where two rooms read the same knowledge. eye_tainted: the rot gets in by the mouth, so a
     // failed wade burns but does not sicken. eye_unjumped: a group that never gets the first strike (meet_fight); a
-    // boss is never in it. eye_sneak: the standoff sneak's bonus against ordinary animals. +3 rather than a second die:
-    // the check's odds on the button show it, and it is the size of one die's edge near DC 10.
+    // boss is never in it. The rancher's is any group of animals; the aquafarmer's a water animal (tag aquatic: the
+    // snapper), which bites only when cornered; rock bottom's a group of the Sump's own people, who take him for one of
+    // theirs (the Sump only: elsewhere he is a stranger like anyone). eye_sneak: the standoff sneak's bonus against
+    // ordinary animals the rancher reads, or the water animals the aquafarmer does. +3 rather than a second die: the
+    // check's odds on the button show it, and it is the size of one die's edge near DC 10. The boss test comes first in
+    // both and draws nothing, so an add-on patching either must keep it.
     "eye_tainted": "val.trade_water_merchant || val.trade_chemist",
-    "eye_unjumped": "val.trade_rancher && !any_enemy(target.#boss) && all_enemies(target.#animal)",
-    "eye_sneak": "val.trade_rancher && !any_enemy(target.#boss) && all_enemies(target.#animal) ? 3 : 0"
+    "eye_unjumped": "!any_enemy(target.#boss) && ((val.trade_rancher && all_enemies(target.#animal)) || (val.trade_aquafarmer && all_enemies(target.#aquatic)) || (val.trade_rock_bottom && run.area_no == 1 && all_enemies(target.#human)))",
+    "eye_sneak": "!any_enemy(target.#boss) && ((val.trade_rancher && all_enemies(target.#animal)) || (val.trade_aquafarmer && all_enemies(target.#aquatic))) ? 3 : 0",
+    // eye_dive: the aquafarmer reads still water and silt as a fish tank's. eye_smell: the hydroponic farmer smells rot,
+    // steam and hot metal before she reaches them; +2, a little less than knowing a room (+3), since she only smells it.
+    "eye_dive": "val.trade_aquafarmer ? 3 : 0",
+    "eye_smell": "val.trade_hydroponic_farmer ? 2 : 0"
   },
 
   "effects": {
@@ -365,8 +373,14 @@
           { "add": { "var": "run.eye_reads", "value": 1 } }
         ] } }
       ] } },
-      { "if": { "when": "val.trade_rancher && val.eye_sneak > 0", "then": [
+      { "if": { "when": "val.trade_rancher && val.eye_sneak > 0 && all_enemies(target.#animal)", "then": [
         { "say": { "text": "ne_eye_ranch_animals", "tone": "hint" } },
+        { "add": { "var": "run.eye_reads", "value": 1 } }
+      ] } },
+      // The gunsmith counts the guns and sees which are neglected: information only. Enemies here have no jam or wear
+      // to read, and the gunsmith's night is already the gun's, so the line changes no odds and draws no dice.
+      { "if": { "when": "val.trade_gunsmith && count_enemies(target.#ranged_style) > 0", "then": [
+        { "say": { "text": "ne_eye_gun_read", "args": ["count_enemies(target.#ranged_style)"], "tone": "hint" } },
         { "add": { "var": "run.eye_reads", "value": 1 } }
       ] } }
     ],
@@ -389,10 +403,20 @@
       ] } ]
     },
 
-    // The line a trade hears when meet_fight spares it the first strike.
+    // The line a trade hears when meet_fight spares it the first strike. Each line names its own group as well as its
+    // trade: one player can read two trades (a start and another's network upgrade), and a rancher spared by rock
+    // bottom's eye must not hear claws on concrete from a crew of people.
     "trade_eye_unjumped": [
-      { "if": { "when": "val.trade_rancher", "then": [
+      { "if": { "when": "val.trade_rancher && all_enemies(target.#animal)", "then": [
         { "say": { "text": "ne_eye_ranch_heard", "tone": "hint" } },
+        { "add": { "var": "run.eye_reads", "value": 1 } }
+      ] } },
+      { "if": { "when": "val.trade_aquafarmer && all_enemies(target.#aquatic)", "then": [
+        { "say": { "text": "ne_eye_fish_snapper", "tone": "hint" } },
+        { "add": { "var": "run.eye_reads", "value": 1 } }
+      ] } },
+      { "if": { "when": "val.trade_rock_bottom && run.area_no == 1 && all_enemies(target.#human)", "then": [
+        { "say": { "text": "ne_eye_bottom_known", "tone": "hint" } },
         { "add": { "var": "run.eye_reads", "value": 1 } }
       ] } }
     ],
@@ -473,9 +497,11 @@
         { "if": { "when": { "scene": "standoff" }, "then": [ { "set": { "var": "run.claimant", "value": 1 } } ] } }
       ]
     },
+    // The fence knows a drop from a home by the mark on it, so half the owners she would meet never come. The dice are
+    // drawn first and the same for everyone; only the bar moves.
     "locker_owner": {
       "params": { "percent": 0 },
-      "do": [ { "if": { "when": "dice(1, 100) <= arg.percent", "then": [ { "claimant": {} } ] } } ]
+      "do": [ { "if": { "when": "dice(1, 100) <= (val.trade_fence ? arg.percent / 2 : arg.percent)", "then": [ { "claimant": {} } ] } } ]
     },
 
     "dark_body": {
@@ -638,11 +664,17 @@
       { "if": { "when": "self.#enforcer", "then": [ { "rival_begin": { "outcome": 2 } } ] } }
     ],
 
-    // A stretch to get through. harder raises the DC for a worse one (the Sump's flooding tunnel).
+    // A stretch to get through. harder raises the DC for a worse one (the Sump's flooding tunnel). In the Foundry the
+    // hydroponic farmer smells the hazard (hot metal, rot) before she is in it: val.eye_smell on the roll, the same room,
+    // not a forecast of the next.
     "hazard": { "params": { "harder": 0 }, "do": [
       { "hint": { "missing": "#light", "text": "ne_hint_light" } },
+      { "if": { "when": "val.trade_hydroponic_farmer && run.area_no == 3", "then": [
+        { "say": { "text": "ne_eye_farm_foundry", "tone": "hint" } },
+        { "add": { "var": "run.eye_reads", "value": 1 } }
+      ] } },
       { "check": {
-        "die": 20, "mod": "val.light + val.sick", "dc": "run.hazard_dc + arg.harder", "pass_at": 21,
+        "die": 20, "mod": "val.light + val.sick + (run.area_no == 3 ? val.eye_smell : 0)", "dc": "run.hazard_dc + arg.harder", "pass_at": 21,
         "success": [
           { "set": { "var": "run.searches", "value": "run.natural >= run.hazard_dc + arg.harder + 5 ? 1 : 0" } },
           { "say": { "cases": [

@@ -12,10 +12,11 @@
   // The peddler's prices, as a percent of each item's value: the cart's and the counter's info line read the same ones.
   // He sells 15% under value, which is what makes the cart worth a stop, and pays a little less than he asks, so
   // nothing can be bought and sold back for a profit. A wary peddler (robbed, or black market at -50 or below) sells at
-  // full price and pays well under it.
+  // full price and pays well under it. The fence knows what her goods are worth and he can tell, so he pays her 84; still
+  // less than he asks (85), so she cannot turn a profit buying back either.
   "values": {
     "peddler_asks": "run.peddler_wary ? 100 : 85",
-    "peddler_pays": "run.peddler_wary ? 60 : 80"
+    "peddler_pays": "run.peddler_wary ? 60 : (val.trade_fence ? 84 : 80)"
   },
 
   "carts": {
@@ -264,12 +265,12 @@
         // Security's own deserters hear your name out when the city's security likes you: offered only against a group
         // that is all enforcers and only at a standing of 50 or more, so no balance row ever sees it. Success sends them
         // off the way a bribe does, without a credit paid; it goes through nobody's run_off, so none of them becomes
-        // the rival from it.
+        // the rival from it. The apprentice talks better (DC 2 lower), not to more people: the standing gate stays.
         {
           "id": "talk_down", "label": "ne_action_talk_down", "info": [ { "text": "ne_action_talk_down_info" } ], "group": "tactics",
           "when": "game.rep.security >= 50 && all_enemies(target.#enforcer)",
           "check": {
-            "die": 20, "dc": 7,
+            "die": 20, "dc": "7 - 2 * val.trade_apprentice",
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_talk_down_ok", "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_talk_down_fail", "tone": "bad" } }, { "fight_now": {} } ]
           }
@@ -520,7 +521,13 @@
       ] },
       "enter": [
         { "sound": { "sounds": [ { "audio": "night_expeditions:cough" } ], "delay": 0.6 } },
-        { "if": { "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ] } }
+        { "if": { "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [ { "hint": { "missing": "#food", "text": "ne_hint_food" } } ] } },
+        // The apprentice has sold to people like this across a counter: each gift below (medicine, food, seeds) is 2
+        // easier for her, and she hears the deserters out better too (talk_down). Shown only where the gifts are offered.
+        { "if": { "when": "val.trade_apprentice && game.rep.lower_level > -50 && game.rep.lower_level < 50", "then": [
+          { "say": { "text": "ne_eye_shop_stranger", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } }
       ],
       "choices": [
         {
@@ -541,7 +548,7 @@
           "uses": { "select": "#medicine", "order": "item.heal_count * item.heal_sides", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
-            "die": 20, "dc": 8,
+            "die": 20, "dc": "8 - 2 * val.trade_apprentice",
             // Someone you helped may know a way in nobody uses (a side passage), and does not sell you to a crew: never a lure.
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
@@ -554,20 +561,21 @@
           "uses": { "select": "#food", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
-            "die": 20, "dc": 10,
+            "die": 20, "dc": "10 - 2 * val.trade_apprentice",
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_food_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
-        // Seeds (#seeds) are next month's food, not tonight's: DC 8 as medicine, where food is 10. Same tip and thanks.
+        // Seeds (#seeds) are next month's food, not tonight's: DC 8 as medicine, where food is 10 (each 2 less for the
+        // apprentice). Same tip and thanks.
         {
           "id": "seeds", "label": "ne_event_stranger_seeds", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_seeds_info", "args": [ "item.name" ] } ], "group": "supplies",
           "when": "game.rep.lower_level > -50 && game.rep.lower_level < 50",
           "uses": { "select": "#seeds", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
-            "die": 20, "dc": 8,
+            "die": 20, "dc": "8 - 2 * val.trade_apprentice",
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_seeds_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_seeds_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
@@ -614,6 +622,10 @@
             { "set": { "var": "run.keypad_wrong", "value": 0 } },
             { "say": { "text": "ne_event_locker_keypad_seen", "tone": "hint" } }
           ] } }
+        ] } },
+        { "if": { "when": "val.trade_fence", "then": [
+          { "say": { "text": "ne_eye_fence_locker", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
         ] } }
       ],
       "choices": [
@@ -897,6 +909,10 @@
         { "if": { "when": "val.trade_water_merchant", "then": [
           { "say": { "text": "ne_eye_water_sunken", "tone": "hint" } },
           { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } },
+        { "if": { "when": "val.trade_aquafarmer", "then": [
+          { "say": { "text": "ne_eye_fish_sunken", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
         ] } }
       ],
       "choices": [
@@ -911,7 +927,7 @@
         {
           "id": "dive", "label": "ne_event_sunken_dive", "group": "explore",
           "check": {
-            "die": 20, "mod": "val.light + val.sick + 1", "dc": 12,
+            "die": 20, "mod": "val.light + val.sick + 1 + val.eye_dive", "dc": 12,
             "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_sunken_dive_ok", "tone": "good" } },
               { "find_loot": { "count": 2 } }
@@ -1074,13 +1090,17 @@
         { "if": { "when": "val.trade_water_merchant", "then": [
           { "say": { "text": "ne_eye_water_vent", "tone": "hint" } },
           { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } },
+        { "if": { "when": "val.trade_hydroponic_farmer", "then": [
+          { "say": { "text": "ne_eye_farm_vent", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
         ] } }
       ],
       "choices": [
         {
           "id": "dash", "label": "ne_event_vent_dash", "info": [ { "text": "ne_event_vent_dash_info" } ], "group": "explore",
           "check": {
-            "die": 20, "mod": "val.sick", "dc": 12,
+            "die": 20, "mod": "val.sick + val.eye_smell", "dc": 12,
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_vent_dash_ok", "tone": "good" } } ],
             "failure": [
               { "set": { "var": "run.harm", "value": "dice(1, 6)" } },
@@ -1189,6 +1209,12 @@
         ] } },
         { "if": { "when": "val.trade_chemist && !val.trade_water_merchant", "then": [
           { "say": { "text": "ne_eye_chem_tainted", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } },
+        // The hydroponic farmer knows the water is poison by what does not grow in it: a line only, since knowing it
+        // poisons does not keep it out of the mouth. A trade that already said how (val.eye_tainted) speaks for her.
+        { "if": { "when": "val.trade_hydroponic_farmer && !val.eye_tainted", "then": [
+          { "say": { "text": "ne_eye_farm_tainted", "tone": "hint" } },
           { "add": { "var": "run.eye_reads", "value": 1 } }
         ] } }
       ],
@@ -1313,6 +1339,10 @@
             { "say": { "text": "ne_event_peddler_friend", "tone": "good" } }
           ] }
         ] },
+        { "if": { "when": "val.trade_fence && !run.peddler_wary && !run.peddler_refuses", "then": [
+          { "say": { "text": "ne_eye_fence_peddler", "tone": "hint" } },
+          { "add": { "var": "run.eye_reads", "value": 1 } }
+        ] } },
         { "new_cart": "peddler_cart" }
       ],
       "choices": [

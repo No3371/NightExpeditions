@@ -47,6 +47,7 @@ and the rows' `lockdowns` and `expect.locked`.
 | `82–98` | `999`, `998`, `1092` | [Trade kits](balance.md#trade-kits) and [trade tools](rules.md#trade-tools): kits `water`, `ranch`, `chem`, `fence`, `farm` in the Sump with `careful` (`82–86`, seed 999) and `greedy` (`87–91`, 998), and in the Foundry with `careful` (`92–96`, 1092); then `chem-dust` (the `chem` kit plus two `dream_dust`) in the Sump (`97`, 999) and the Foundry (`98`, 1092), both `careful`. Each shares its seed with a knife twin (`runs[10]`, `[20]`, `[43]`) and a handmade twin (`[3]`, `[13]`, `[42]`). No `game` pins: rows that pin `game.start.*` are added after these. Sump and Foundry only, so `matched.py` needs no new pair. |
 | `99–111` | `999`, `998`, `1092` | [The trade eye](balance.md#the-trade-eye) and [trades](rules.md#trades): twins of the trade kit rows with the trade's start pinned (`"game": { "start.water_merchant": 1 }`, `start.rancher`, `start.chemist`), each on its base row's kit, area, bot and seed: `99–101` (bases `82–84`, Sump careful), `102–104` (`87–89`, Sump greedy), `105–107` (`92–94`, Foundry careful), `108` and `109` (`chem-dust`, bases `97` and `98`). `110`: kit `chem-guide` (`chem-dust` plus `chemistry_guide`), Sump careful 999, no `game`: the book alone makes the chemist, so it plays as `108` exactly. `111`: `ranch` Sump careful 999 with `"game": { "save.networkUpgrade.RETIRED_RANCHER": 1 }`: the upgrade alone makes the rancher, so it plays as `100` exactly. Tally `eye_reads` is above 0 in each and 0 in rows `0–98`; `doses_given` is above 0 only in `108–110`, the rows that carry dream dust. |
 | `112–120` | `5101–5108` | [Lockdowns](lockdowns.md): `112–114` Annex `smg-5med` careful, 300 nights in a row (`days`, `memory.carry`) at security 80, 0 and -80, `expect.locked` min 50 / 90 / 110 (the inquiry's length follows standing); `115` Annex with `news:stationWideBlackout` pinned and `intel`: locked every night (200), no room, boss or keypad card; `116` Commissary booking row (row `73`'s keys) with a stored inquiry on its first 2 nights: shown once, locked 2, the booked night lapses; `117` / `118` Foundry `smg-5med` careful `intel` on one seed, with and without a stored Annex inquiry: the cordon card shows (`intel.word_cordon` ≥ 1) and not; `119` Foundry at black market 80 with the inquiry: no cordon card, the black-market card instead; `120` Sump `handmade` at lower level 80 with the inquiry: the cordon and the stranger's card together. `112–115` are in `matched.py`'s `EXCLUDED`. Tally `inquiry` is 0.00 on every Sump and Foundry row. |
+| `121–130` | `999`, `1092` | [The trade eye](balance.md#the-trade-eye), the other six trades: twins with the trade's start pinned, each on its base row's kit, area, bot and seed. `121–123` knife Sump careful (base `10`) with `start.aquafarmer`, `start.apprentice`, `start.rock_bottom`; `124` / `125` the `farm` kit, Sump and Foundry careful (bases `86`, `96`), `start.hydroponic_farmer`; `126` / `127` the `fence` kit, Sump and Foundry careful (bases `85`, `95`), `start.fence`; `128` handmade Sump careful (base `3`) and `129` `smg-5med` Foundry careful (base `8`), `start.gunsmith`: the gunsmith's line draws nothing, so each plays as its base row exactly. `130`: knife Sump careful 999 with `"game": { "save.networkUpgrade.AQUACULTURE": 1 }`: the upgrade alone makes the aquafarmer, so it plays as `121` exactly. Tally `eye_reads` is above 0 in each and 0 in every row before `99`. |
 
 ### Special row notes
 
@@ -96,11 +97,12 @@ and the rows' `lockdowns` and `expect.locked`.
   kits carry water, so the bots rarely spend a test strip or read the water with a scanner at the tainted room: with
   the water taken out of the `water` kit, its Sump careful row barely moves (15.7% against 15.6% cleared). The order is
   left as it is, so a carried bottle is still washed with first.
-- **Trade eye twins (rows `99–111`):** The eight bots' shared standoff rule is `["feed", "dose", "smokes"]`: `dose`
+- **Trade eye twins (rows `99–111`, `121–130`):** The eight bots' shared standoff rule is `["feed", "dose", "smokes"]`: `dose`
   is offered only to a chemist facing someone in withdrawal, so the rule picks as before in every row without a
   trade, and `expect.offered` lists `dose` so a run where no chemist ever offers one fails. Every trade edge sits behind
-  a `val.trade_X` that reads 0 without a pin, and its dice are drawn only when it is 1, so rows `0–98` keep their
-  table lines and digests byte for byte. A twin follows its base row's runs until the first edge changes a draw;
+  a `val.trade_X` that reads 0 without a pin, and its dice are drawn only when it is 1 (the fence's locker owner
+  draws its die for everyone, as before, and only the bar moves), so every row without a trade pin keeps its table
+  line and digest byte for byte. A twin follows its base row's runs until the first edge changes a draw;
   after that its runs are on other dice, so a twin and its base differ by about a point from that alone.
 - **Stranger standing reads:** Checked manually on a scratch copy with a bot that acts only in the stranger's scene
   (given its own scene name) at lower-level standing 80, -80, and 0.
@@ -123,7 +125,7 @@ and the rows' `lockdowns` and `expect.locked`.
   `commissary_fought` (1 when that night had a fight, which books the higher cost), measured by rows `71–73`, and
   `load_cost` (the load's cost as the night starts; 0 on every row before 74), and two for [trades](rules.md#trades):
   `eye_reads` (trade eye lines shown) and `doses_given` (doses handed to someone in withdrawal), measured by rows
-  `99–111`, and `inquiry` (1 when a night started a [Precinct inquiry](lockdowns.md); the Annex's and the
+  `99–111` and `121–130`, and `inquiry` (1 when a night started a [Precinct inquiry](lockdowns.md); the Annex's and the
   Commissary's `run_end` set it), measured by the baseline Annex and Commissary rows and `112–114`. The drug counters
   and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
@@ -157,7 +159,7 @@ python ../NightExpeditions/tools/matched.py <sim.json> <run.txt> [<ref_table> [<
   KO gap under `3.0 pp` or a reference line differs; `2` = structural error (missing `--tally`, unpaired Annex row,
   config mismatch beyond `area`/`seed`/`expect`, or invalid arguments).
 - **Trade eye twins:** after the gate line, `trade eye twins (information)` prints each `EYE_TWINS` pair (base row,
-  twin row; see rows `99–111`) with both rows' cleared and KO and the twin's difference. Information only: it never
+  twin row; see rows `99–111` and `121–130`) with both rows' cleared and KO and the twin's difference. Information only: it never
   changes the exit code.
 - **Positional coupling:** `PAIRS`, `FIRST_NEW = 42` and `EYE_TWINS` in `tools/matched.py` index `sim.json` rows by
   position; adding or reordering rows in `sim.json` requires updating them. `tools/` is never installed into `Mods/NightExpeditions`.

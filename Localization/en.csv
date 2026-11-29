@@ -1301,3 +1301,13 @@ ne_action_dose_info,{0}: the shaking one takes it, and they let you by
 ne_dose_given,You hold out the {0}. He takes it without a word; the others look at him, then at you, and step back.
 ne_eye_ranch_heard,You hear them before they hear you: claws on concrete, the sound a pack makes when it's feeding.
 ne_eye_ranch_animals,You know animals. These are feeding, not hunting: keep low and downwind and they won't look up.
+ne_eye_fish_sunken,Still water and silt, like the bottom of a tank nobody's cleaned. You know where things settle: by the outflow.
+ne_eye_fish_snapper,A snapper. They don't come for you unless you corner them or step on them. Give it room.
+ne_eye_farm_vent,You smelled this a room back: hot water and old grease. You're already holding your breath.
+ne_eye_farm_foundry,Hot metal and something rotting under it. You smelled it coming and you're ready for it.
+ne_eye_farm_tainted,Nothing grows in that water, not even the scum. Whatever's in it would kill a tray of seedlings overnight.
+ne_eye_fence_locker,You know the mark scratched by the hinge: a drop, not someone's home. Whoever left it isn't close.
+ne_eye_fence_peddler,He sees you looking at his stock the way he looks at it, and his prices for what you carry come up.
+ne_eye_shop_stranger,You've sold to people like this across a counter a hundred times. You know what they want before they say it.
+ne_eye_bottom_known,They look at your coat and your boots and decide you're one of theirs. Nobody moves first.
+ne_eye_gun_read,{0} of them carrying. You can tell by how they hold them which guns haven't been cleaned in a while.

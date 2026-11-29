@@ -333,10 +333,16 @@ only these values, never the start itself.
 - **A mod's own start** reads 0 for all nine (its scenario id is its own). To make it a trade, patch that trade's
   value with `|| game.start.my_start` (the id as the game knows it).
 - **Hook points:** `eye_tainted` (who is not sickened by tainted water), `eye_unjumped` (a met group that never strikes
-  first) and `eye_sneak` (the standoff sneak bonus against ordinary animals) are values too; the shared effects
+  first: the rancher's animals, the aquafarmer's water animals, rock bottom's Sump people), `eye_sneak` (the standoff
+  sneak bonus against the rancher's and the aquafarmer's animals), `eye_dive` (the aquafarmer's sunken-pit dive) and
+  `eye_smell` (the hydroponic farmer's vent dash and Foundry hazard) are values too; the shared effects
   `trade_eye_standoff` (after a standoff's foes are described) and `trade_eye_unjumped` (when `eye_unjumped` spares the
   first strike) hold each trade's lines there. A patch that replaces one of them must write back the lines already in
-  it, or those trades go quiet.
+  it, or those trades go quiet; one that replaces `eye_unjumped` or `eye_sneak` must keep the leading
+  `!any_enemy(target.#boss)`, or a boss's group is spared too.
+- **A water animal of your own** joins the aquafarmer's eye by carrying the tag `aquatic` (as `ne_enemy_snapper` does):
+  a group that is all `aquatic` never strikes first on an aquafarmer, and her sneak against it is 3 easier. Tag it
+  `animal` as well if the rancher should read it too.
 
 ## A new destination
 

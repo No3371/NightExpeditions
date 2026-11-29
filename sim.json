@@ -713,7 +713,17 @@
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 5107, "intel": true, "game": { "rep.black_market": 80 },
       "lockdowns": { "ne_annex": { "investigation": 2 } }, "expect": { "intel.word_cordon": 0, "intel.word_black": { "min": 1 } } },
     { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 5108, "intel": true, "game": { "rep.lower_level": 80 },
-      "lockdowns": { "ne_annex": { "investigation": 2 } }, "expect": { "intel.word_cordon": { "min": 1 }, "intel.word_lower": { "min": 1 } } }
+      "lockdowns": { "ne_annex": { "investigation": 2 } }, "expect": { "intel.word_cordon": { "min": 1 }, "intel.word_lower": { "min": 1 } } },
+    { "area": "ne_sump", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.aquafarmer": 1 } },
+    { "area": "ne_sump", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.apprentice": 1 } },
+    { "area": "ne_sump", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.rock_bottom": 1 } },
+    { "area": "ne_sump", "kit": "farm", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.hydroponic_farmer": 1 } },
+    { "area": "ne_foundry", "kit": "farm", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.hydroponic_farmer": 1 } },
+    { "area": "ne_sump", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.fence": 1 } },
+    { "area": "ne_foundry", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.fence": 1 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 999, "game": { "start.gunsmith": 1 } },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "start.gunsmith": 1 } },
+    { "area": "ne_sump", "kit": "knife", "bot": "careful", "runs": 2000, "seed": 999, "game": { "save.networkUpgrade.AQUACULTURE": 1 } }
   ],
   "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry"],
   "expect": {

@@ -139,7 +139,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **The cart:** two finds from the area's table, one from the table above (the Foundry's own in the Foundry), a
   bandage, and one tool (flashlight, smoke or flashbang grenade, crowbar, wire cutter or metal scanner). What you sell
   him joins the cart.
-- **His prices:** he sells at 85% of an item's value and pays 80% for yours. The negotiation screen shows each as a
+- **His prices:** he sells at 85% of an item's value and pays 80% for yours (84% to a fence, who knows what her goods
+  are worth; see [Trades](#trades)). The negotiation screen shows each as a
   "Discount" line, beside the game's own lines (an addiction, a perfume) and before any bargain. Your shop's retail
   markup does not apply to him. Paying less than he asks means nothing can be bought and sold back for a profit.
 - **His purse:** 100 credits in the Sump, 240 in the Annex and 320 in the Foundry. What you spend with him he can spend
@@ -188,7 +189,7 @@ decides: any start that buys the tool gets the same button.
 | `#eng_card` | `eng_keycard`, `cmd_keycard` (fence) | Vent (Foundry) | Shuts the main from its panel: no check, silent, one find |
 | `#keycard` | `sec_keycard`, now `cmd_keycard` | Door (Annex) | As before |
 | `#marker` | `marking_pen`, `labeler_blue` (rancher, aquafarmer) | Heading home | Home DC 1 lower (5%), the Commissary bolt too; shown on the button |
-| `#seeds` | `nutrifruit_seed`, `fillerweed_seed` (farmer), `coffee_bean` (chemist) | Stranger | A gift: DC 8 (food 10), same tip and thanks, counts as mercy |
+| `#seeds` | `nutrifruit_seed`, `fillerweed_seed` (farmer), `coffee_bean` (chemist) | Stranger | A gift: DC 8 (food 10; each 2 less for an apprentice), same tip and thanks, counts as mercy |
 | `#decoy` | `rat` (rancher) | Standoff, people or animals | Throw it wide: sneak 5 easier; the rat is gone. A dead rat works the same: the game keeps its id, so the text is written for a thrown rat, live or not |
 | `#food` | now `nutrifruit` (rancher) | Feed, bait, stranger | As any food |
 
@@ -211,8 +212,8 @@ book tonight.
 | Gunsmith | `gunsmith` | Retired gunsmith | none |
 | Fence, apprentice, rock bottom | their start | none | none |
 
-A mod's own start is no trade unless a pack says so ([Extending](extending.md#trades)). Three trades read the room: a
-line on entering where the room touches their work, and an edge in the same room.
+A mod's own start is no trade unless a pack says so ([Extending](extending.md#trades)). Every trade reads the room: a
+line on entering where the room touches their work, and an edge in the same room (the gunsmith's is the line alone).
 
 | Trade | Where | What you see | What it changes |
 |---|---|---|---|
@@ -225,10 +226,23 @@ line on entering where the room touches their work, and an edge in the same room
 | Chemist | Standoff | Among ordinary people, half the time one is in withdrawal | **Offer a dose:** a dream dust or a painkiller, no roll; they let you by. Counts as paid (debts, black market) |
 | Rancher | A room's animals | You hear them first | An all-animal group you meet in a room never strikes first. A room ambush (the room roll's 1) and the rat warren still jump you |
 | Rancher | Standoff with animals | They are feeding, not hunting | Sneak and throwing a rat wide are 3 easier |
+| Aquafarmer | Sunken pit | Still water and silt, like a tank's bottom | The dive is 3 easier |
+| Aquafarmer | A room's snapper | It bites only when cornered | A snapper you meet in a room never strikes first; sneak and throwing a rat wide are 3 easier |
+| Hydroponic farmer | Vent (Foundry) | She smelled it a room back | The dash is 2 easier |
+| Hydroponic farmer | The Foundry's hazard | Hot metal and rot, smelled coming | The hazard roll is 2 easier (the Foundry only) |
+| Hydroponic farmer | Tainted water | Nothing grows in it | A line only (a water merchant or chemist says theirs instead) |
+| Fence | Locker | Whose mark it is: a drop, not a home | Its owner turns up half as often |
+| Fence | Peddler | He sees her eye for stock | He pays her 84% instead of 80% (still under the 85% he asks); not when he is wary |
+| Apprentice | Stranger | What they want before they say it | Medicine, food and seeds are each 2 easier (6, 8, 6) |
+| Apprentice | Standoff with deserters | (no line) | Talking them down is 2 easier (5); still only at security 50 or more |
+| Rock bottom | A room's Sump people | They take you for one of theirs | An all-human group you meet in a Sump room never strikes first |
+| Gunsmith | Standoff with guns | How many carry, which guns are neglected | Nothing: information only |
 
 Nobody in withdrawal among a boss's group, enforcers, Kade, or the Commissary's guards: each is there for a reason a
-dose does not answer, and Kade's meetings carry over from night to night. Smokes still work on them. The other six
-trades have their values but read nothing in a room yet.
+dose does not answer, and Kade's meetings carry over from night to night. Smokes still work on them. No trade spares a
+boss's group the first strike, and a room ambush (the room roll's 1) still jumps every trade. Rock bottom is a stranger
+outside the Sump. Each row reads its trade's value, from `trade_water_merchant` to `trade_aquafarmer` and
+`trade_gunsmith`, never the start itself ([Extending](extending.md#trades)).
 
 ## Gunsmith Expansion
 

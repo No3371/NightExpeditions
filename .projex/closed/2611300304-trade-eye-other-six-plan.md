@@ -1,6 +1,9 @@
 # The trade eye, phase 2: aquafarmer, hydroponic farmer, fence, apprentice, rock bottom, gunsmith read the room
 
-> **Status:** Ready
+> **Status:** Complete
+> **Completed:** 2026-11-30
+> **Walkthrough:** 2611300304-trade-eye-other-six-walkthrough.md
+> **Log:** 2611300304-trade-eye-other-six-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291852-trades-after-dark-imagine.md
 > **Source:** Orchestrator (Track A, T2, Q5: "then the rest") from 2611291852-trades-after-dark-imagine.md § T2
@@ -36,12 +39,12 @@ After phase 1 six vanilla starts still read nothing at night. T2's point is that
 
 ### Success Criteria
 
-- [ ] C1 Each of the six trades has its edge and line(s) as in the Summary, behind its `val.trade_X` (directly or through `eye_*`).
-- [ ] C2 10 text keys, three locales, identical line numbers and placeholders; lint 0 errors, warnings = W0.
-- [ ] C3 Identity: every row present before this plan (phase 1's twins included) has a byte-identical table line and digest; gate = G0 PASS; ButcherHunt and EF samples identical.
-- [ ] C4 New twin rows: `eye_reads` > 0 in each, 0 in all older rows except phase 1's twins (unchanged values); the gunsmith twins' table lines (cleared, KO) equal their base rows' (information only).
-- [ ] C5 Numbers and band verdict in `docs/balance.md` § The trade eye.
-- [ ] C6 Docs updated; NE builds, ScanCheck, `rumour_keys.py`, `zoh_members.py` as phase 1 V11.
+- [x] C1 Each of the six trades has its edge and line(s) as in the Summary, behind its `val.trade_X` (directly or through `eye_*`).
+- [x] C2 10 text keys, three locales, identical line numbers and placeholders; lint 0 errors, warnings = W0.
+- [x] C3 Identity: every row present before this plan (phase 1's twins included) has a byte-identical table line and digest; gate = G0 PASS; ButcherHunt and EF samples identical.
+- [x] C4 New twin rows: `eye_reads` > 0 in each, 0 in all older rows except phase 1's twins (unchanged values); the gunsmith twins' table lines (cleared, KO) equal their base rows' (information only).
+- [x] C5 Numbers and band verdict in `docs/balance.md` § The trade eye.
+- [x] C6 Docs updated; NE builds, ScanCheck, `rumour_keys.py`, `zoh_members.py` as phase 1 V11.
 
 ### Out of Scope
 

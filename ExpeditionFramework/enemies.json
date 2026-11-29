@@ -177,12 +177,14 @@
     // draw blood, so meeting one costs rounds and time rather than health, and they carry little. Not human: no
     // surrender, bribe or knockout, so a fight with one ends only when it is down or you leave. run.plated_met counts
     // them for the ef-sim's tally only.
+    // The snapper is aquatic too: a water animal the aquafarmer reads (rules.json, eye_unjumped and eye_sneak).
     "ne_enemy_snapper": {
       "name": "ne_enemy_snapper",
       "on": { "appeared": [ { "add": { "var": "run.plated_met", "value": 1 } } ] },
       "tags": [
         "melee_style",
-        "animal"
+        "animal",
+        "aquatic"
       ],
       "stats": {
         "hp": 8,

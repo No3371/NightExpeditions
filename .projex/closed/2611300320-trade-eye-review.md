@@ -4,7 +4,7 @@
 > **Author:** Claude Opus 5.5 (review-projex subagent)
 > **Parent:** 2611300304-trade-eye-first-three-plan.md
 > **Reviewer:** Claude Opus 5.5 (review-projex subagent, pre-execution)
-> **Executed:** phase 1 → 2611300304-trade-eye-first-three-walkthrough.md (M1 and L1–L7 applied); phase 2 (2611300304-trade-eye-other-six-plan.md) not executed yet, so this review stays open
+> **Executed:** phase 1 → 2611300304-trade-eye-first-three-walkthrough.md (M1 and L1–L7 applied); phase 2 → 2611300304-trade-eye-other-six-walkthrough.md (M1 and L1–L3 applied; L8's `phase2/` scratch folder replaced by the orchestrator's); both phases closed, so this review closes with phase 2
 > **Targets:** 2 | **Related Projex:** 2611300304-trade-eye-first-three-plan.md | 2611300304-trade-eye-other-six-plan.md | 2611291852-trades-after-dark-imagine.md (§ T2, Shared EF infra, Measuring a trade, Challenges, Open Unknowns) | 2611300305-trade-tools-keys-plan.md (T1, executes first) | 2611300320-trade-tools-keys-review.md | 2611300304-trade-deal-plan.md (T3) | 2611300320-trade-deal-review.md | ExpeditionFramework 2611300256-game-start-reads-plan.md, 2611300305-game-start-reads-review.md
 
 ---
@@ -112,15 +112,15 @@ Both plans hold up against NE `master` 927a8ae (nothing has changed since they w
 - *Are the rewritten `eye_unjumped`/`eye_sneak` identity-safe for phase 1's twins?* Held. They are logically the same for the rancher, and the `!any_enemy(target.#boss)` hoist draws nothing.
 
 **Must-fix before execution:**
-- [ ] **M1 Ordering vs T3.**
+- [x] **M1 Ordering vs T3.**
   - Change Related Projex/Dependencies to "Blocks: 2611300304-trade-deal-plan.md (its `start.fence` rows read the fence's eye)".
   - The orchestrator runs phase 1 → phase 2 → T3, as the deal plan's Requires already says.
   - If T3 must go first instead, C3 has to exempt T3's `start.fence` rows explicitly, and V2's identity reference must be cut before them.
 
 **Lesser:**
-- [ ] L1 Hydroponic farmer twins: pin `start.hydroponic_farmer` on T1's `farm` rows (Sump careful 999, Foundry careful 1092; greedy optional), the way phase 1 twins T1 kits. Keep the knife twin only if the knife-row comparison is wanted as well.
-- [ ] L2 Apprentice: either apply `- 2 * val.trade_apprentice` to T1's stranger `seeds` DC too, or say why the knowledge stops at food and medicine.
-- [ ] L3 V9 inherits phase 1's V11; add EF `tests/Sim` there (phase 1 L6).
+- [x] L1 Hydroponic farmer twins: pin `start.hydroponic_farmer` on T1's `farm` rows (Sump careful 999, Foundry careful 1092; greedy optional), the way phase 1 twins T1 kits. Keep the knife twin only if the knife-row comparison is wanted as well.
+- [x] L2 Apprentice: either apply `- 2 * val.trade_apprentice` to T1's stranger `seeds` DC too, or say why the knowledge stops at food and medicine.
+- [x] L3 V9 inherits phase 1's V11; add EF `tests/Sim` there (phase 1 L6).
 
 ---
 

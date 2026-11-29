@@ -421,7 +421,44 @@ Foundry careful `smg-5med` (`runs[8]`) 35.0 / 21.1, handmade (`runs[42]`) 4.4 / 
   is far off: the Sump careful twins clear 16% to 27% with 15% to 16% knocked out, against the handmade pistol's 47.4 /
   9.1. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
 
-Rows 0–98 and their digests are unchanged by the trade eye.
+### The other six trades
+
+Rows 121–130 play the other six the same way (`trade_aquafarmer`, `trade_hydroponic_farmer`, `trade_fence`,
+`trade_apprentice`, `trade_rock_bottom`, `trade_gunsmith`): twins of a base row on its seed with the start pinned. Row 130 is the
+knife Sump careful row with the aquafarmer's network upgrade (Aquaculture) in place of the start and matches its start
+twin (121) exactly, 17.8 / 16.2. At 4000 runs per row (cleared / knocked out, %):
+
+| Twin (base) | Base | Twin | Difference |
+|---|---:|---:|---:|
+| Sump, aquafarmer, knife careful (121, base 10) | 17.6 / 15.5 | 17.8 / 16.2 | +0.2 / +0.7 |
+| Sump, apprentice, knife careful (122, base 10) | 17.6 / 15.5 | 17.6 / 15.5 | 0.0 / 0.0 |
+| Sump, rock bottom, knife careful (123, base 10) | 17.6 / 15.5 | 19.3 / 15.9 | +1.7 / +0.4 |
+| Sump, hydroponic farmer, careful (124, base 86) | 16.3 / 15.2 | 16.3 / 15.2 | 0.0 / 0.0 |
+| Foundry, hydroponic farmer, careful (125, base 96) | 4.2 / 23.1 | 4.4 / 22.8 | +0.2 / -0.3 |
+| Sump, fence, careful (126, base 85) | 13.0 / 2.2 | 13.1 / 2.2 | +0.1 / 0.0 |
+| Foundry, fence, careful (127, base 95) | 3.3 / 21.0 | 3.2 / 20.4 | -0.1 / -0.6 |
+| Sump, gunsmith, handmade careful (128, base 3) | 47.4 / 9.1 | 47.4 / 9.1 | 0.0 / 0.0 |
+| Foundry, gunsmith, `smg-5med` careful (129, base 8) | 35.0 / 21.1 | 35.0 / 21.1 | 0.0 / 0.0 |
+
+- **Gunsmith:** the count of guns is a line and nothing else, so both twins play as their base rows exactly.
+- **Apprentice:** the `knife` kit carries no food or seeds and no bot gives medicine, and no row meets deserters at
+  security 50 or more, so the 2 easier gifts and talk are never rolled; only the line shows (0.05 a night).
+- **Hydroponic farmer:** in the Sump she has only the tainted-water line, so the Sump twin is its base; in the Foundry
+  the vent and the hazard bonus clear a little more and knock out a little less.
+- **Aquafarmer and rock bottom:** the twins knocked out a little more than their base were run again on seeds
+  5101–5103 at 8000 runs: knife base 15.50, aquafarmer 15.27, rock bottom 15.70 (within one standard error, about 0.3).
+  Seed divergence, not an edge that hurts. Rock bottom clears the most of the six (+1.7): Sump crews never strike first.
+- **The band:** every Sump twin knocks out at least 2.2% (SMG careful `runs[4]` 2.1%) and clears under 89.7%; every
+  Foundry twin clears under 35.0% (`runs[8]`), and all but one knock out at least 21.1%. The exception is the fence's
+  Foundry twin (127, 20.4%). Accepted: the fence's Foundry base row (95) is already at 21.0% with no trade; on seeds
+  5101–5103 at 8000 runs the base and twin are 20.2% and 20.1%, so the fence's eye moves the Foundry KO by about 0.1
+  pp; and the fence clears 3% against the SMG's 35%: its low KO comes from going home early on two rounds, not from
+  being safer than a gun, which is what the ceiling guards. Odds of three quarters instead of half for the locker's
+  owner were tried and moved the Foundry twin only to 20.6%, inside noise, so the owner stays half as likely. The floor
+  is still far off: the Sump careful twins clear 13% to 19% (the gunsmith's handmade row aside) against the handmade
+  pistol's 47.4 / 9.1.
+
+Rows 0–98 and their digests are unchanged by the trade eye, and so are the lockdown rows 112–120.
 
 ## Lockdowns
 

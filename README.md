@@ -56,7 +56,9 @@ which until you are standing in front of them, unless someone tells you first.
 - What your own trade stocks counts too: a chemist's scanner, a fence's keycards, a rancher's rats, a marking pen
   ([Trade tools](docs/rules.md#trade-tools)).
 - What your trade knows counts as well: a water merchant reads the water, a chemist the vials and the one who needs a
-  dose, a rancher the animals. Your start, your network upgrade or the trade's guide book makes it yours
+  dose, a rancher the animals, an aquafarmer the pit and the snapper, a hydroponic farmer the steam and the rot, a fence
+  a locker's mark and the peddler's prices, an apprentice the customer in the dark, rock bottom the Sump's own people,
+  a gunsmith the guns. Your start, your network upgrade or the trade's guide book makes it yours
   ([Trades](docs/rules.md#trades)).
 - Once in a long while a find is a ship's Storage Bay or Machine Bay. It won't go in a bag, so keep a hand free.
 - Getting carried out costs you. The bigger the thing you were hauling, the less likely it made the trip back.
