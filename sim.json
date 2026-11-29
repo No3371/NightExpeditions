@@ -527,7 +527,7 @@
     { "area": "ne_commissary", "kit": "smg", "bot": "lifter", "runs": 3, "seed": 3003, "days": true, "game": { "day": 2 },
       "memory": { "start": { "commissary_day": 3 }, "carry": true }, "expect": { "shown": 1 } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",

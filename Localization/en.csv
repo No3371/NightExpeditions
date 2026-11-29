@@ -1177,6 +1177,7 @@ ne_commissary_alarm,You've made too much noise. A whistle, then a second one, an
 ne_commissary_watch_intro,Footsteps. A guard on his round comes down your aisle, torch low.
 ne_commissary_watch_hide,Get behind the pallets
 ne_commissary_watch_hide_info,Keep still and let him pass. A quiet night makes it easier.
+ne_commissary_watch_hide_info_stock,Keep still and let him pass. Back here the stock is stacked high, and a quiet night helps too.
 ne_commissary_watch_pass,The torch passes a hand's width from your boot. He keeps walking.
 ne_commissary_watch_found,"The torch stops on you. ""Hey. You. Stay right there."""
 ne_commissary_watch_bolt,Make for the door
@@ -1185,6 +1186,8 @@ ne_commissary_watch_bolted,You're out the service door before he finds the light
 ne_commissary_search_blunder,A tower of tins comes down across the floor. Somewhere, a door opens.
 ne_commissary_rep_security,The Commissary filed a report with the precinct, and your description is in it. ({0})
 ne_commissary_rep_lower,Word got round the lower levels: someone was seen robbing the Commissary, the food they queue for. ({0})
+ne_commissary_rep_security_fight,The Commissary filed a report with the precinct: you laid hands on their night staff, and your description is in it. ({0})
+ne_commissary_rep_lower_fight,Word got round the lower levels: someone robbed the Commissary, the food they queue for, and fought the night staff to do it. ({0})
 ne_enemy_commissary_guard,Commissary guard
 ne_enemy_commissary_guard_look,A night guard in a Commissary jacket, baton out. He looks more tired than angry.
 ne_enemy_commissary_guard_hit_0,{0}'s baton cracks across your forearm. You lose {1} health.

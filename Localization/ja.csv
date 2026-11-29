@@ -1177,6 +1177,7 @@ ne_commissary_alarm,音を立てすぎた。笛が鳴り、もう一つ続き、
 ne_commissary_watch_intro,足音だ。巡回中の警備員が、懐中電灯を低く構えてこの通路へやって来る。
 ne_commissary_watch_hide,パレットの陰に隠れる
 ne_commissary_watch_hide_info,じっとして、やり過ごす。静かな夜ほどうまくいく。
+ne_commissary_watch_hide_info_stock,じっとして、やり過ごす。ここは在庫が高く積まれているし、静かな夜ならなおさらうまくいく。
 ne_commissary_watch_pass,懐中電灯の光がブーツのすぐ脇をかすめる。警備員はそのまま歩いていった。
 ne_commissary_watch_found,光がこちらで止まった。「おい、そこのお前。動くな」
 ne_commissary_watch_bolt,出口へ走る
@@ -1185,6 +1186,8 @@ ne_commissary_watch_bolted,警備員が明かりのスイッチを探り当て�
 ne_commissary_search_blunder,積み上げた缶詰の山が床一面に崩れ落ちた。どこかで、ドアの開く音がする。
 ne_commissary_rep_security,売店が保安局に被害届を出した。届けには、こちらの人相がしっかり書かれている。（{0}）
 ne_commissary_rep_lower,下層区画に噂が広まった。皆が列に並んで食べ物を買う、あの売店を荒らした奴がいるらしい。（{0}）
+ne_commissary_rep_security_fight,売店が保安局に被害届を出した。夜勤の警備員に手を出したことも、こちらの人相も、しっかり書かれている。（{0}）
+ne_commissary_rep_lower_fight,下層区画に噂が広まった。皆が列に並んで食べ物を買う、あの売店を荒らした上に、夜勤の警備員とやり合った奴がいるらしい。（{0}）
 ne_enemy_commissary_guard,売店の警備員
 ne_enemy_commissary_guard_look,売店のジャケットを着た夜警が、警棒を抜いている。怒っているというより、疲れて見える。
 ne_enemy_commissary_guard_hit_0,{0}の警棒が前腕を打ち据え、体力を {1} 失った。

@@ -138,14 +138,17 @@
   },
 
   "events": {
-    // A Commissary guard on his round (commissary_floor, areas.json). Found, by a failed hide or a slow bolt, opens the
-    // usual standoff (bribe, smokes, sneak, fight). A fight-only reveal was rejected: these are tired night staff,
-    // people who can be paid or slipped past, not something that must be beaten.
+    // A Commissary guard on his round (commissary_stock from the second room, commissary_floor; areas.json). Found, by a
+    // failed hide or a slow bolt, opens the usual standoff (bribe, smokes, sneak, fight). A fight-only reveal was
+    // rejected: these are tired night staff, people who can be paid or slipped past, not something that must be beaten.
+    // In the stockroom the hide is 2 easier (run.commissary_cover). The bolt is not eased there: it already succeeds
+    // about 17 times in 20 and ends the job, so an easier bolt would only make quitting easier, not evading.
     "commissary_watch": {
       "text": "ne_commissary_watch_intro",
       "choices": [
-        { "id": "commissary_hide", "label": "ne_commissary_watch_hide", "info": [ { "text": "ne_commissary_watch_hide_info" } ], "group": "tactics",
-          "check": { "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc",
+        { "id": "commissary_hide", "label": "ne_commissary_watch_hide",
+          "info": [ { "cases": [ { "when": "run.commissary_cover > 0", "text": "ne_commissary_watch_hide_info_stock" }, { "text": "ne_commissary_watch_hide_info" } ] } ], "group": "tactics",
+          "check": { "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc - run.commissary_cover",
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_commissary_watch_pass", "tone": "good" } }, { "alarm": -2 } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_commissary_watch_found", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "alarm": 2 }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] } },
         { "id": "commissary_bolt", "label": "ne_commissary_watch_bolt", "info": [ { "text": "ne_commissary_watch_bolt_info" } ], "group": "move",

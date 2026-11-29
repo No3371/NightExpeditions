@@ -2,12 +2,18 @@
 {
   "rooms": {
     "entrance": { },
-    // The Commissary job's rooms. Both set two searches; the floor rooms are where the night staff walk. A guard comes
-    // through a floor room more often the deeper and the louder it gets (25% at the first floor room, the third room,
-    // then +20 per room and +5 per point of alarm). At alarm 6 the staff are already looking, and the room opens on
-    // them. A separate patrol pool was rejected: muster draws from the area's fights, so the guards stay one list.
-    "commissary_stock": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_stock", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } } ] },
+    // The Commissary job's rooms. Both set two searches. The night staff walk the floor rooms more often the deeper and
+    // the louder it gets (25% at the first floor room, the third room, then +20 per room and +5 per point of alarm). At
+    // alarm 6 the staff are already looking, and a floor room opens on them. From the second stockroom on, a guard
+    // checks the back now and then (15% + 5 per point of alarm), and there the stacked stock is cover:
+    // run.commissary_cover takes 2 off the hide's DC (commissary_watch). The cover is set per room rather than read
+    // from run.depth so it follows the stockroom if the layout changes. A separate patrol pool was rejected: muster
+    // draws from the area's fights, so the guards stay one list.
+    "commissary_stock": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_stock", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } },
+      { "set": { "var": "run.commissary_cover", "value": 2 } },
+      { "if": { "when": "run.depth >= 2 && dice(1, 100) <= 15 + 5 * run.alarm", "then": [ { "event": "commissary_watch" } ] } } ] },
     "commissary_floor": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_floor", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } },
+      { "set": { "var": "run.commissary_cover", "value": 0 } },
       { "cond": [
         { "when": "run.alarm >= 6", "do": [ { "say": { "text": "ne_commissary_alarm", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] },
         { "when": "dice(1, 100) <= 25 + 20 * (run.depth - 3) + 5 * run.alarm", "do": [ { "event": "commissary_watch" } ] } ] } ] },
@@ -288,10 +294,14 @@
     // - Spotted means seen, so the cost is booked outright instead of through rep_book's chance to be heard.
     // - memory.ne_commissary_test is for the debug panel's button (debug_memory, main.json) and is 0 in play: at 1 the
     //   job is on the map whatever day it is, and the run sets it back to 0, so each press gives one job.
-    // The cost is -0.5 security (one Annex clear, two thirds of a loud Annex night) and -2.5 lower level (mid-range of
-    // the game's own one-off changes, -1 to -5; ten acts of mercy; about 1500 credits of lower-level trade, which the
-    // game counts at 0.66). -1.5 was rejected as the low end of "fair". Both are far from the ±50 standing gates: the
-    // game's perks step every 20 points, which takes 8 seen jobs at lower level and 40 at security.
+    // Seen costs -0.75 security (a loud Annex night) and -3 lower level (inside the game's own one-off changes, -1 to
+    // -5; about 1800 credits of lower-level trade, which the game counts at 0.66). A night with a fight costs -1.5
+    // security (the most the ledger lets any other night cost a faction) and -3.5 lower level instead: hitting the
+    // night staff is worse than being glimpsed, most of all to the precinct the guards answer to. Any fight counts
+    // (ambush, failed sneak or bribe): the report reads the same whoever swung first. A second pair of effects on fight
+    // nights was rejected for four log lines and two amounts to add up; a cost per fight because a pushing night often
+    // holds two or three, which would pass the ±1.5 any other night is held to. The game's perks step every 20 points:
+    // 7 seen or 6 fought jobs at lower level, 27 or 14 at security.
     "ne_commissary": {
       "extends": "night_area",
       "title": "ne_commissary_title",
@@ -305,9 +315,14 @@
           { "set": { "var": "memory.ne_commissary_test", "value": 0 } } ],
         "run_end": [
           { "set": { "var": "run.commissary_spotted", "value": "run.fights > 0 || run.caught || run.commissary_seen" } },
+          { "set": { "var": "run.commissary_fought", "value": "run.fights > 0" } },
           { "if": { "when": "run.commissary_spotted", "then": [
-            { "reputation": { "faction": "security", "value": -0.5, "night_log": { "text": "ne_commissary_rep_security", "args": ["run.$rep"] } } },
-            { "reputation": { "faction": "lower_level", "value": -2.5, "night_log": { "text": "ne_commissary_rep_lower", "args": ["run.$rep"] } } } ] } } ]
+            { "reputation": { "faction": "security", "value_x100": "run.commissary_fought ? -150 : -75", "night_log": { "cases": [
+              { "when": "run.commissary_fought", "text": "ne_commissary_rep_security_fight", "args": ["run.$rep"] },
+              { "text": "ne_commissary_rep_security", "args": ["run.$rep"] } ] } } },
+            { "reputation": { "faction": "lower_level", "value_x100": "run.commissary_fought ? -350 : -300", "night_log": { "cases": [
+              { "when": "run.commissary_fought", "text": "ne_commissary_rep_lower_fight", "args": ["run.$rep"] },
+              { "text": "ne_commissary_rep_lower", "args": ["run.$rep"] } ] } } } ] } } ]
       }
     },
     "ne_sump": {

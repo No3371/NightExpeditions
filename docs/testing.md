@@ -65,7 +65,7 @@ weight, such as the Sump's set pieces, come up ten times less often and every ro
   from events and side passages still come from the pool, and the boss is the night's boss. `run_end` resets it to 0
   after each night.
 - **`lifter` (rows `71` and `73`):** Careful for the Commissary job: heal or run at half health in a fight, otherwise
-  shoot the weakest; `commissary_hide` when a guard comes (`commissary_watch`); `bribe`, else `sneak`, else `ambush` in
+  shoot the weakest; `commissary_hide` when a guard comes (`commissary_watch`, from room 2); `bribe`, else `sneak`, else `ambush` in
   a standoff; both searches in every room; `head_home` after the third room, once seen (`run.commissary_seen`), or at
   half health. `careful` was not reused: it has no rule for the watch event's choices. `expect.offered` lists both
   watch choices, `commissary_hide` and `commissary_bolt`, so a guard walk-past that stops offering either fails the run.
@@ -81,7 +81,7 @@ weight, such as the Sump's set pieces, come up ten times less often and every ro
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for sixteen `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for seventeen `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -90,9 +90,9 @@ weight, such as the Sump's set pieces, come up ten times less often and every ro
   [Balance](balance.md)), and three for [drugs and injectors](consumables.md): `surges` (white stims injected),
   `crashes` (crashes that followed), and `ko_saves` (knockouts the smelling salts turned into 1 health), measured by
   rows `61–63`, two for [plated enemies](melee.md#plated-enemies), `plated_met` and `plated_shots`, measured by rows
-  `65–70`, and `commissary_spotted` (1 when a [Commissary job](commissary.md) night was seen: a fight, caught
-  going home, or found by a guard or the alarm; the area's `run_end` sets it and books the cost from it), measured by
-  rows `71–73`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
+  `65–70`, and two for the [Commissary job](commissary.md): `commissary_spotted` (1 when a night was seen: a fight,
+  caught going home, or found by a guard or the alarm; the area's `run_end` sets it and books the cost from it) and
+  `commissary_fought` (1 when that night had a fight, which books the higher cost), measured by rows `71–73`. The drug counters are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
 

@@ -143,25 +143,32 @@ or credits.
 ## The Commissary job
 
 [The Commissary job](commissary.md) is measured by two rows with the `smg` kit: `lifter` (`runs[71]`), careful for
-this job (hide from the guard, both searches, home after the third room or once seen), and `greedy` (`runs[72]`), which
-pushes all five rooms. At 4000 runs per row (tally means per run; "spotted" is `run.commissary_spotted`):
+this job (hide from the guard, both searches, home after the third room or once seen; the guard can now come in room
+2), and `greedy` (`runs[72]`), which pushes all five rooms. At 4000 runs per row (tally means per run; "spotted" is
+`run.commissary_spotted`, "fought" is `run.commissary_fought`):
 
-| Row | Cleared | KO | Extracted | Fights | Items | Credits (drops) | Spotted | Security / run | Lower / run |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| lifter (71) | 0.0% | 0.1% | 100% | 0.10 | 5.79 | 1.32 | 0.21 | -0.11 | -0.53 |
-| greedy (72) | 99.2% | 0.6% | 99.4% | 0.75 | 9.83 | 15.22 | 0.44 | -0.22 | -1.10 |
+| Row | Cleared | KO | Extracted | Fights | Items | Food credits / run | Credits (drops) | Spotted | Fought | Security / run | Lower / run |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| lifter (71) | 0.0% | 0.0% | 100% | 0.12 | 5.76 | 107 | 1.51 | 0.25 | 0.11 | -0.27 | -0.81 |
+| greedy (72) | 99.0% | 0.7% | 99.3% | 0.80 | 9.82 | 182 | 15.83 | 0.46 | 0.46 | -0.69 | -1.61 |
 
 - **Credits:** a shelf find is worth 18.5 credits on average at Commissary prices (6860 / 370, the table's weighted
-  price), before the stolen markdown. So a careful job brings about **105 credits** of food, and a full one about
-  **180** plus the guards' drops (15 credits). A food stamp (40) is 1 find in 37: about 0.15 stamps a night careful,
-  0.25 pushing.
-- **Reputation:** per run it is spotted × cost (-0.5 security, -2.5 lower level, booked outright; see
-  [The city hears](reputation.md)), before the game's difficulty multipliers. Careful, about one job in five is seen;
-  pushing, close to one in two. The game's perks step every 20 points, which takes 8 seen jobs at lower level
-  (about 38 careful jobs, 18 pushing) and 40 at security, so a careless thief notices, but a few bad nights do not
-  lock anything: the ±50 standing gates are far off. -2.5 is about 1500 credits of lower-level trade (the game counts
-  that trade at 0.66) and in the middle of the game's own one-off changes (-1 to -5).
+  price), before the stolen markdown; food credits / run is items × 18.5. So a careful job brings about **107
+  credits** of food, and a full one about **182** plus the guards' drops (16 credits). A food stamp (40) is 1 find in
+  37: about 0.16 stamps a night careful, 0.27 pushing.
+- **Reputation:** per run it is (spotted − fought) × the seen cost (-0.75 security, -3 lower level) plus fought × the
+  fought cost (-1.5, -3.5): a fight replaces the seen cost, it does not add to it. Both are booked outright (see
+  [The city hears](reputation.md)), before the game's difficulty multipliers. Careful, about one job in four is seen
+  and one in nine has a fight (a failed sneak with no bribe money); pushing, close to one in two is seen, and every
+  seen night is a fight, because `greedy` ambushes every guard it meets. The game's perks step every 20 points: at
+  lower level that is 7 seen or 6 fought jobs (about 25 careful jobs, 12 pushing), at security 27 seen or 14 fought
+  (about 74 careful, 29 pushing), so a careless thief notices, but a few bad nights do not lock anything: the ±50
+  standing gates are far off. -0.75 security is a loud Annex night and -1.5 the ledger's nightly cap, the most any
+  other night costs a faction; -3 and -3.5 lower level are about 1800 and 2100 credits of lower-level trade (the game
+  counts that trade at 0.66), inside the game's own one-off changes (-1 to -5). The room-2 guard adds few sightings
+  (spotted rose by 0.04 careful and 0.02 pushing); most of the cost comes from the fight rule.
 - **Danger:** the job is short and the guards are weak (`hp 10`, 1d6, `bribe 60`): knockouts stay under 1%. Its cost
   is the reputation and the alarm, not health.
 - **Neutrality:** the job's shared edits (`find_loot`, `search`) only branch on `run.commissary`, so every row above
-  this section, and every digest, is unchanged ([Testing](testing.md), `matched.py`: 71/71 rows and digests identical).
+  this section, and every digest of rows 0–70, is unchanged ([Testing](testing.md), `matched.py`: 71/71 rows and
+  digests identical); rows 71–73 moved with the room-2 guard.

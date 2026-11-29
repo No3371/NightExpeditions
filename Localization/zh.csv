@@ -1177,6 +1177,7 @@ ne_commissary_alarm,你弄出的动静太大了。一声哨响，紧接着又是
 ne_commissary_watch_intro,有脚步声。一个巡逻的警卫压低手电，朝你这条过道走了过来。
 ne_commissary_watch_hide,躲到货板后面
 ne_commissary_watch_hide_info,一动不动，等他过去。今晚越安静，就越容易。
+ne_commissary_watch_hide_info_stock,一动不动，等他过去。这里货堆得高，今晚越安静就越容易。
 ne_commissary_watch_pass,手电光离你的靴子只差一掌宽，扫了过去。他没停下脚步。
 ne_commissary_watch_found,手电光停在了你身上。“喂，你。站那儿别动。”
 ne_commissary_watch_bolt,冲向门口
@@ -1185,6 +1186,8 @@ ne_commissary_watch_bolted,他还没摸到电灯开关，你已经从员工通�
 ne_commissary_search_blunder,一摞罐头哗啦啦塌了一地。不知哪里，有扇门开了。
 ne_commissary_rep_security,配给站向安保部门报了案，报案材料里写着你的样貌。（{0}）
 ne_commissary_rep_lower,消息在下层区传开了：有人去偷配给站，偷的正是大家排队领的口粮。（{0}）
+ne_commissary_rep_security_fight,配给站向安保部门报了案：你对夜班警卫动了手，报案材料里还写着你的样貌。（{0}）
+ne_commissary_rep_lower_fight,消息在下层区传开了：有人去偷配给站，偷的正是大家排队领的口粮，还跟夜班警卫动了手。（{0}）
 ne_enemy_commissary_guard,配给站警卫
 ne_enemy_commissary_guard_look,一个穿着配给站夹克的夜班警卫，警棍已经拔了出来。他看上去更多的是累，而不是生气。
 ne_enemy_commissary_guard_hit_0,{0} 的警棍砸在你的前臂上，令你失去 {1} 点生命。

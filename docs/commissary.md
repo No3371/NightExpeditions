@@ -8,7 +8,8 @@
 
 The game's food thief (`foodThief`) sells stolen food and says they hit the Commissary. Now and then, after a deal, they
 ask you along on the next job. Say yes and they name a night; on that night only, **The Commissary stores** is on the
-night map. It is a short job: five rooms, mostly shelves, with the night staff walking the shop floor. Everything you
+night map. It is a short job: five rooms, mostly shelves, with the night staff walking the shop floor and, now and then, the
+back of the stockroom. Everything you
 take is stolen goods, and being seen costs you with the precinct and, more, with the lower levels.
 
 The offer needs **Zoh Framework** (it is a choice in the thief's small talk). Without it, or with an Expedition Framework
@@ -41,25 +42,26 @@ A talk that brings the offer passes on no rumor.
 
 | Room | Count | What is there |
 |---|---|---|
-| Stockroom (`commissary_stock`) | Rooms 1 and 2 | Shelves: two searches |
+| Stockroom (`commissary_stock`) | Rooms 1 and 2 | Shelves: two searches; from room 2, now and then a guard checking the back |
 | Shop floor (`commissary_floor`) | Rooms 3, 4 and 5 | Shelves (two searches) and the night staff's round |
 
 Each room's text is one of three. There is no boss, no map card and no side passage, and you can head home from any
 room.
 
-**The guard's round.** Entering a shop floor room, a guard comes down your aisle with a chance of
+**The guard's round.** In the second stockroom a guard checks the back with a chance of `15 + 5 × alarm` percent (15%
+at alarm 0); the first stockroom is always quiet. Entering a shop floor room, a guard comes down your aisle with a chance of
 `25 + 20 × (room − 3) + 5 × alarm` percent: 25% in room 3, 45% in room 4, 65% in room 5 at alarm 0, and 5 points more
 per point of alarm. He is a tired night guard, and you choose:
 
 | Choice | Check | Success | Failure |
 |---|---|---|---|
-| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC | He passes; alarm -2 | Found: alarm +2, then a standoff with the guards |
+| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC, 2 lower in the stockroom (the stock is stacked high) | He passes; alarm -2 | Found: alarm +2, then a standoff with the guards |
 | Make for the door (`commissary_bolt`) | d20 vs. the head-home DC | Out the service door: you get home with what you carry | Found: a standoff with the guards |
 
 **The alarm.** At alarm 6 or more, a shop floor room opens with whistles and torches: the guards are waiting, and it is
 a standoff at once. Failed searches raise the alarm by 1. A search that rolls a natural 1 knocks over a tower of tins:
-the room's searches are gone and the alarm rises by 3, but no fight starts on the spot. The noise makes the next shop
-floor room's guard likelier, and at 6 they are waiting.
+the room's searches are gone and the alarm rises by 3, but no fight starts on the spot. The noise makes the next guard
+likelier, and at 6 they are waiting.
 
 **Standoffs** are the usual Night Expeditions ones: a bribe, smokes, sneaking past, or a fight. The guards are people,
 not monsters: sneaking past is always on offer, and a bribe is whenever you carry the price (60 credits a guard, 120
@@ -96,16 +98,19 @@ Commissary like any other. Measured credits and finds per night are in [Balance]
 A Commissary night counts as **seen** if you fought (any fight), were caught heading home, or were found by a guard or
 the alarm (even if you then bribed or slipped away). A seen night costs, once each:
 
-| Faction | Change | Night log |
-|---|---|---|
-| Security | -0.5 | The Commissary filed a report with the precinct, and your description is in it. |
-| Lower level | -2.5 | Word got round the lower levels: someone was seen robbing the Commissary, the food they queue for. |
+| Faction | Seen | Fought | Night log |
+|---|---:|---:|---|
+| Security | -0.75 | -1.5 | Seen: The Commissary filed a report with the precinct, and your description is in it. Fought: The Commissary filed a report with the precinct: you laid hands on their night staff, and your description is in it. |
+| Lower level | -3 | -3.5 | Seen: Word got round the lower levels: someone was seen robbing the Commissary, the food they queue for. Fought: Word got round the lower levels: someone robbed the Commissary, the food they queue for, and fought the night staff to do it. |
 
-Both are booked outright: they do not wait on the chance a faction hears, and they sit outside the ledger's nightly
-±1.5 cap (see [The city hears](reputation.md)). The game's difficulty multipliers then apply. -0.5 security is one
-Annex clear the other way. -2.5 lower level is in the middle of the game's own one-off changes (-1 to -5), ten acts of
-mercy, or about 1500 credits of lower-level trade. The game's perks step every 20 points, so a step takes 8 seen jobs
-at lower level and 40 at security. A night nobody sees costs nothing extra. The rest of the night (mercy, robbing a stranger) still settles through the ledger as anywhere.
+A night with any fight (an ambush, a failed sneak or bribe) books the fought cost instead of the seen cost, not on top
+of it. Both are booked outright: they do not wait on the chance a faction hears, and they sit outside the ledger's
+nightly ±1.5 cap (see [The city hears](reputation.md)). The game's difficulty multipliers then apply. -0.75 security
+is a loud Annex night; -1.5 with a fight is the most the ledger lets any other night cost a faction. -3 and -3.5 lower
+level sit inside the game's own one-off changes (-1 to -5), about 1800 and 2100 credits of lower-level trade. The
+fight weighs most with security, the precinct the guards answer to; the lower levels resent the theft of their food
+more than the brawl. The game's perks step every 20 points, so a step takes 27 seen or 14 fought jobs at security, and
+7 seen or 6 fought jobs at lower level. A night nobody sees costs nothing extra. The rest of the night (mercy, robbing a stranger) still settles through the ledger as anywhere.
 
 ## Save keys
 
