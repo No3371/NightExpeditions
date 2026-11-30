@@ -42,5 +42,6 @@ the riot frame or the Lockdown Unit opens none, so a night with no one killed ne
 Combat reads tags rather than item IDs. Add `"non_lethal"` to your item's `item_stats` tags (along with `"melee"` if
 the game does not already classify it as a melee weapon), or add `"soft_shells"` to a `non_lethal` gun that should load
 any round of its caliber and fire it soft (as Gunsmith Expansion's `gsx_riot_gun` does). Night Expeditions uses this
-same mechanism for `tazer`, `stun_baton`, and `stun_gun`. See
+same mechanism for `tazer`, `stun_baton`, and `stun_gun`, and Expedition Framework's `gunsmith.json` for Gunsmith
+Expansion's less-lethal guns and impulse weapons. See
 [Extending and patching Night Expeditions](extending.md#items-no-patch-needed) for full `item_stats` examples.

@@ -51,6 +51,8 @@
     "stun_gun": { "tags": ["non_lethal"] },
     "revolver": { "tags": ["revolver"] },
     "gsx_snub_revolver": { "tags": ["revolver"] },
+    "gsx_hand_cannon": { "tags": ["revolver"] },
+    "gsx_gilded_pistol": { "tags": ["revolver"] },
     "gsx_riot_gun": { "tags": ["soft_shells"] },
     // sound is what the shoot action plays for the gun ("sound": "item"). Each of the game's pistols keeps one shot and
     // the SMGs fire a burst; other guns keep the game's. Melee sounds follow the blow's outcome (swing_hit, combat.json).

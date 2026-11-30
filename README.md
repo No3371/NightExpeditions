@@ -78,7 +78,7 @@ which until you are standing in front of them, unless someone tells you first.
 Optional:
 
 - **Zoh Framework** lets customers tell you the night's rumors. Without it, they simply show on the map.
-- **Gunsmith Expansion**'s ammo and crates turn up in the loot, and its less-lethal guns work as you would hope.
+- **Gunsmith Expansion**'s ammo and crates turn up in the loot, and its less-lethal guns and stun weapons work as you would hope.
 
 The text is in English, Japanese and Chinese. Status: 1.0.1, for game version 0.46.
 

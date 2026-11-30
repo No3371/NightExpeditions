@@ -751,7 +751,7 @@
         "must_roll": ["processed_milk with stolen=25", "processed_juice with stolen=25", "nutrifruit with stolen=25", "galaxy_blend with stolen=25", "processed_meat with stolen=25", "water_ration with stolen=25", "food_stamp with stolen=25", "bandage_item with stolen=25"] },
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "never_prefix": "gsx_" },
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "mods": ["gunsmith_expansion"],
-        "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] },
+        "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_ammo_45", "gsx_ammo_12", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] },
       { "area": "ne_foundry", "tables": ["ne_bays"], "rolls": 200, "seed": 7, "must_roll": ["storage_bay", "machine_bay"] },
       { "area": "ne_sump", "tables": ["ne_tier0"], "rolls": 2000, "seed": 7,
         "must_roll": ["small_bottled_water with normalized_min_volume=0.25 normalized_max_volume=0.9 liquid=ghostwater", "bottled_water with normalized_min_volume=0.25 normalized_max_volume=0.9 liquid=ghostwater",

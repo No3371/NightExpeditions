@@ -247,7 +247,11 @@ outside the Sump. Each row reads its trade's value, from `trade_water_merchant` 
 ## Gunsmith Expansion
 
 With Gunsmith Expansion installed, its loot joins the tables in `ExpeditionFramework/loot.json`: reload and steel ammo
-in supplies and scavenger/enforcer drops, ammo/parts/weapon crates in drops and the arms table, and a rare collector
-crate from Foundry bosses. Crates open at home using Gunsmith's own odds. Its less-lethal pistol and riot gun also
-integrate with [Non-lethal takedowns](non-lethal.md) (and become live guns after conversion). Without Gunsmith
+in supplies and scavenger/enforcer drops, .45 AFP and 12 gauge rounds in supplies and enforcer drops, ammo/parts/weapon
+crates in drops and the arms table, and a rare collector crate from Foundry bosses. Crates open at home using
+Gunsmith's own odds. Its less-lethal pistol and riot gun also integrate with [Non-lethal takedowns](non-lethal.md)
+(and become live guns after conversion), as do its Improvised Stun Prod, Shock Baton and Pulse Pistol (the Prod and
+the Pulse Pistol turn lethal with a Voltage Delimiter fitted; their tags come from Expedition Framework's own Gunsmith
+file, so an older Expedition Framework fights them as plain melee). The hand cannon and gilded pistol reload as
+revolvers. Without Gunsmith
 Expansion, none of these entries roll.

@@ -53,6 +53,16 @@
           "item": "gsx_ammo_10_steel",
           "weight": 10,
           "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_45",
+          "weight": 10,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_12",
+          "weight": 10,
+          "when": "mod(gunsmith_expansion)"
         }
       ]
     },
@@ -254,6 +264,16 @@
         {
           "item": "gsx_ammo_10_steel",
           "weight": 30,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_45",
+          "weight": 20,
+          "when": "mod(gunsmith_expansion)"
+        },
+        {
+          "item": "gsx_ammo_12",
+          "weight": 20,
           "when": "mod(gunsmith_expansion)"
         },
         {
