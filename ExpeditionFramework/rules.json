@@ -135,6 +135,11 @@
     // The way home fails on a d20 under home_dc: 4 on a quiet or cleared night with a usual load, three rolls in twenty.
     // At 3 an early exit fails one time in ten, which makes turning back with a full bag after a few rooms close to free.
     "home_dc": "(run.cleared ? 4 : 4 + run.alarm / 2) + val.heavy_bag + val.load - val.marked",
+    // The chance, in percent, that the room ahead is tight (area var tight; unset reads 0, so an area extending
+    // night_area without it never has one). The boss room never is: its fights are tuned as they are, and a lost boss
+    // fight's retreat would put a tight boss room ahead again. On the Commissary job only its stock aisles (the first
+    // run.stock_rooms rooms) can be; the shop floor is where the guard round walks, and a tight floor would stack on it.
+    "tight_chance": "run.commissary ? (run.depth + 1 <= run.stock_rooms ? run.tight : 0) : (run.depth + 1 >= run.rooms ? 0 : run.tight)",
     // A side passage can be offered: the area has them (run.branch), none was taken tonight, the boss room is neither
     // cleared nor the room you are in. The boss room is ruled out because after a lost boss fight the retreat puts that
     // room ahead again, and a reroute from there would lay a second boss room over the one you are standing in.
@@ -175,9 +180,11 @@
     // Two steps of 5% each rather than a slope on every point lost, so a scratch costs nothing and the odds on the
     // button drop only once the bar already reads as trouble.
     "flee_hurt": "player.hp * 4 <= player.max_hp ? 2 : player.hp * 2 <= player.max_hp ? 1 : 0",
-    // A heavy load slows the run, a light one speeds it (val.load). +2 while anyone is close: whoever is on you makes
-    // running hard, and a step per close enemy would stack on count_enemies() already above.
-    "flee_dc": "8 + count_enemies() + (run.boss_fight ? 3 : 0) + (any_enemy(target.close) ? 2 : 0) + val.flee_hurt + val.load",
+    // A heavy load slows the run, a light one speeds it (val.load), twice over in a tight room, where every turn of a
+    // cramped way out catches what you carry; doubled here only, not in sneak_dc or home_dc, which are about slipping
+    // past and the whole way back rather than a scramble out of this room. +2 while anyone is close: whoever is on you
+    // makes running hard, and a step per close enemy would stack on count_enemies() already above.
+    "flee_dc": "8 + count_enemies() + (run.boss_fight ? 3 : 0) + (any_enemy(target.close) ? 2 : 0) + val.flee_hurt + val.load * (room.tight ? 2 : 1)",
     // Only the melee-style enemies on you hold you there; one still across the room does not.
     "fall_back_dc": "9 + count_enemies(target.#melee_style && target.close)",
     "read_mod": "(carried(#scanner) > 0 || carried(#light) > 0 ? 2 : 0) + val.sick",
@@ -189,13 +196,18 @@
     "plating": "target.armor_broken ? 0 : target.plating",
     "jam": "item.reliability >= 50 ? 1 : item.reliability >= 25 ? 2 : 3",
     "heavy_gun": "item.firepower > 70 ? 1 : 0",
-    "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + player.hit_mod + val.sick - (val.heavy_gun && !target.close ? 1 : 0)",
+    // In a tight room a long gun (reach 6 or more: the SMG, the shotgun) is 2 harder to bring to bear, with no room to
+    // shoulder it; a pistol (reach 4) is unaffected, so it is the gun these rooms reward. Reach rather than cells:
+    // cells counts the grid squares, and every gun, pistols too, fills 10 or more.
+    "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + player.hit_mod + val.sick - (val.heavy_gun && !target.close ? 1 : 0) - (room.tight && item.reach >= 6 ? 2 : 0)",
     "gun_damage": "item.firepower <= 20 ? 1d6 + 2 : item.firepower <= 35 ? 1d8 + 2 : item.firepower <= 50 ? 1d10 + 2 : item.firepower <= 70 ? 2d6 + 3 : 2d8 + 3",
     "melee_mod": "val.sick + player.hit_mod - (!target.close || run.rushing ? 2 : 0)",
     // The die and the hit bonus come from the framework's melee model (the die and the bonus it reads from expedition_framework).
     // Rushing in costs 2 to hit (melee_mod). A weapon with reach 6 or more (crowbar, stun baton, machete) gets 1 of that
-    // back, so a long weapon is half as hurt by closing in, not immune.
-    "melee_reach": "run.rushing && item.reach >= 6 ? 1 : 0",
+    // back, so a long weapon is half as hurt by closing in, not immune. In a tight room the same long weapon is 1 worse,
+    // with no room to swing it. The rush term is left as it is: in a tight room everyone is close from the start
+    // (the night kit's appeared hook, kit.json), so nobody is rushed and neither the penalty nor the refund fires.
+    "melee_reach": "(run.rushing && item.reach >= 6 ? 1 : 0) - (room.tight && item.reach >= 6 ? 1 : 0)",
     // A trade is what the save started as, the trade's network upgrade (the one that start is given, bought later by
     // anyone), or the trade's guide book carried tonight; the game itself counts a regular customer of a trade by start
     // or upgrade. Content reads only these values, never game.start or the upgrade, so an add-on can widen a trade by
@@ -946,8 +958,32 @@
         { "when": "run.branched", "text": "ne_room_header_branched", "args": ["run.depth"] },
         { "text": "ne_room_header", "args": ["run.depth", "run.rooms"] }
       ], "tone": "heading" } },
-      { "say": { "text": "ne_travel", "variants": 6 } }
+      { "say": { "text": "ne_travel", "variants": 6 } },
+      // After the travel line, so the arrival line follows the room header. run.ahead_told lets tell_ahead speak once
+      // a room.
+      { "set": { "var": "run.ahead_told", "value": 0 } },
+      { "if": { "when": "room.tight", "then": [ { "say": { "text": "ne_room_tight", "tone": "bad" } } ] } },
+      { "decide_ahead": {} }
     ],
+    // Decides whether the room ahead is tight, and what the player hears of it. Decided on arrival here rather than
+    // at the room's end, so nothing that happens in this room (a fight, an event, a hazard) changes what lies ahead.
+    // heard_tight is right three times in four on a tight room and wrong one time in ten on an open one: honest enough
+    // to act on, not a promise. A chance of 0 draws no dice, so the boss room and the shop floor roll nothing and an
+    // area without tight rooms rolls as it did.
+    "decide_ahead": [ { "if": { "when": "val.tight_chance > 0", "then": [
+      { "traits": { "set": {
+        "tight": "dice(1, 100) <= val.tight_chance",
+        "heard_tight": "next.tight ? dice(1, 100) <= 75 : dice(1, 100) <= 10"
+      } } }
+    ] } } ],
+    // The log line about the room ahead, once a room, when the room's business is done: in the room scene (floor_tail,
+    // the Commissary rooms, the entrance) or after a won fight (combat_end). Not at enter_room: said before the room's
+    // own contents, it would read as a line about this room. run.heard_ahead is read only by ef-sim's tally.
+    "tell_ahead": [ { "if": { "when": [ "next.heard_tight", "!run.ahead_told", { "scene": "room" } ], "then": [
+      { "set": { "var": "run.ahead_told", "value": 1 } },
+      { "add": { "var": "run.heard_ahead", "value": 1 } },
+      { "say": { "text": "{area}_ahead_tight", "tone": "hint" } }
+    ] } } ],
 
     // The room a map card promised, scheduled at this depth. One time in ten someone got there first.
     "forecast_room": [
@@ -967,7 +1003,8 @@
       // Past a side passage nobody has picked the rooms over: a room that has anything to search has one search more.
       { "if": { "when": [ "run.branched", "run.searches > 0", { "not": { "scene": "combat" } } ], "then": [
         { "add": { "var": "run.searches", "value": 1 } }
-      ] } }
+      ] } },
+      { "tell_ahead": {} }
     ],
     // Puts the side passage up for this room. percent 100 draws no die; a lower one draws only when a passage can be
     // offered at all, so an area without side passages and a night already branched roll exactly as before.

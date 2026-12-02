@@ -26,7 +26,9 @@ are written for Expedition Framework's default `weight` of 10; with an older one
 weight, such as the Sump's set pieces, come up ten times less often and every row moves. `bag_space` needs an
 Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `ef-sim` rejects the key. The same goes
 for area lockdowns ([Lockdowns](lockdowns.md)): the areas' `lockdowns`, the `lockdown` effect and `lockdown()` read,
-and the rows' `lockdowns` and `expect.locked`.
+and the rows' `lockdowns` and `expect.locked`. [Tight rooms](melee.md#tight-rooms) need an Expedition Framework with
+room traits: the `traits` effect, the `next.` and `room.` reads (in the pack and in the bots' rules) and the rows'
+`traits` pin; an older one fails to load the pack.
 
 ## What `sim.json` rows check
 
@@ -51,6 +53,7 @@ and the rows' `lockdowns` and `expect.locked`.
 | `131–142` | `999`, `1030`, `1092`, `3101` | [Dealing](rules.md#dealing), bot `trader`: `131–135` the Sump (999): `water` as the water merchant, `chem-dust` with no trade and as the chemist, `ranch-meat` (the `ranch` kit plus 2 fat meat and 2 meat scraps) as the rancher, `fence` as the fence; `136–138` Annex Nine (1030) and `139–141` the Foundry (1092): `water`, `chem-dust` and `fence` with their starts pinned. Each Sump and Foundry row shares kit, area and seed with a `careful` row (`99`, `97`, `108`, `100` for `ranch`, `126`; `105`, `109`, `127`), the same player without the two new rules. `142`: the water merchant in the Sump on seed 3101 with `memory.carry`, the only row where regulars, orders and sales at the night round's camp can happen (they start the night after a sale), with `memory.expect` `ne_regulars_sump` ≥ 1. Deal and the camp open the buyers' counter: ef-sim sells every unit it takes, dearest first, within the purse, priced at `bridge.trade.value_stat` (`stock_price`) times the line's percent. Tallies `deals`, `deal_units`, `deal_credits`, `buyouts`, `round_sales` and `orders_filled`; `round_sales` and `orders_filled` are 0 in `131–141`, the proof that a sale eases nothing on its own night. `136–138` are in `matched.py`'s `EXCLUDED`. |
 | `143` | `1030` | [Dealing](rules.md#dealing): the Annex fence reference, `fence` kit, bot `careful`, fence start pinned: the no-dealing twin of `138` (the Sump's and the Foundry's are `126` and `127`), the row the Annex Buy them out row is judged by in [Balance](balance.md#trade-nights-dealing). In `matched.py`'s `EXCLUDED`. |
 | `144–146` | `999`, `1030`, `1092` | [Trade tools](rules.md#trade-tools): the black lamp. Kit `fence-lamp` (`fence` plus the fence start's two `black_lamp`), bot `trader`, fence start pinned, in the Sump, Annex Nine and the Foundry: the lamp beside the fence trader rows `135`, `138` and `141`. Tally `lamp_calls` (nights the lamp called sellers); `expect.offered` includes `lamp` and `lamp_browse`. `145` is in `matched.py`'s `EXCLUDED`. |
+| `147–155` | `2044–2052` | [Tight rooms](balance.md#tight-rooms): `147–153` pin `"traits": { "tight": 1 }`, so every room the pack decides is tight (the boss room never is): `147` Sump `smg`, `148` Sump `handmade`, `149` Sump `knife`, `150` Foundry `smg-5med`, `151` Foundry `knife`, all `careful`; `152` / `153` are `147` / `150` with `memory.ne_sim_foe` too (every room fight plated, to read how plated and tight stack against rows `66` and `69`). `154`: Foundry, kit `smg-noblade` (`smg-5med` without its knife), bot `wary` (`careful` plus one rule: head home on a heard tight room ahead with a long gun, no blade and a scratch), no pin: the warning read and acted on. `155`: Commissary `smg` `lifter`, tight pinned (both stock aisles). Tallies `tight_fights`, `tight_swings` and `heard_ahead`. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -126,7 +129,7 @@ and the rows' `lockdowns` and `expect.locked`.
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for twenty-six `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-one `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -145,7 +148,9 @@ and the rows' `lockdowns` and `expect.locked`.
 [dealing](rules.md#dealing): `deals` (Deals that stood), `deal_units` (units the buyers' counter took at those Deals
 and at the camp), `deal_credits` (credits they and the camp paid, order bonuses included), `buyouts`, `round_sales`
 (counters that sold at the night round's camp), `orders_filled` and `lamp_calls` (nights the black lamp called
-sellers), measured by rows `131–146`; the deal counters are also read by `run_end` (regulars). The drug counters
+sellers), measured by rows `131–146`; the deal counters are also read by `run_end` (regulars), and three for
+[tight rooms](melee.md#tight-rooms): `tight_fights` (fights in a tight room), `tight_swings` (melee swings there) and
+`heard_ahead` (warnings of a tight room ahead in the log), measured by rows `147–155`. The drug counters
   and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.

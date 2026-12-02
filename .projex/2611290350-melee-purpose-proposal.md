@@ -3,7 +3,7 @@
 > **Status:** Draft
 > **Author:** Claude Fable 5.2 (proposer)
 > **Parent:** User
-> **Related Projex:** 2611142022-night-set-pieces-proposal.md (set-piece vehicle for tight rooms) | 2611140132-ef-ner-capability-boundaries-explore.md (EF/NE boundary) | 2611270440-ne-content-expansion-a-imagine.md, 2611270430-ne-content-expansion-b-imagine.md (content direction) | closed: 2611251512-ne-uses-ef-melee-model-plan.md (current melee numbers) | closed: 2611290931-melee-weak-sturdy-foes-patch.md (M9 variant shipped) | closed: 2611291649-per-enemy-distance-plan.md + EF 2611291649-enemy-distance-plan.md (Option C core, at the user's request: per-enemy `close`; walkthroughs 2611291649-per-enemy-distance-walkthrough.md, EF 2611291649-enemy-distance-walkthrough.md; reach, flanking, guard still open)
+> **Related Projex:** 2611142022-night-set-pieces-proposal.md (set-piece vehicle for tight rooms) | 2611140132-ef-ner-capability-boundaries-explore.md (EF/NE boundary) | 2611270440-ne-content-expansion-a-imagine.md, 2611270430-ne-content-expansion-b-imagine.md (content direction) | closed: 2611251512-ne-uses-ef-melee-model-plan.md (current melee numbers) | closed: 2611290931-melee-weak-sturdy-foes-patch.md (M9 variant shipped) | closed: 2611291649-per-enemy-distance-plan.md + EF 2611291649-enemy-distance-plan.md (Option C core, at the user's request: per-enemy `close`; walkthroughs 2611291649-per-enemy-distance-walkthrough.md, EF 2611291649-enemy-distance-walkthrough.md; reach, flanking, guard still open) | closed: 2611291403-tight-rooms-plan.md (M6 tight rooms shipped, on EF room traits; walkthrough 2611291403-tight-rooms-walkthrough.md)
 
 ---
 

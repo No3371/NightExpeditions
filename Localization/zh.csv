@@ -10,6 +10,7 @@ ne_status_round,第 {0} 回合
 ne_status_far,"  远距离"
 ne_status_close,"  近距离"
 ne_status_cover,掩体后
+ne_status_tight,狭窄空间
 ne_status_aim,瞄准 +{0}
 ne_status_bleeding,流血
 ne_status_sick,中毒 -1
@@ -88,6 +89,7 @@ ne_roll,[d20 {0}]
 ne_roll_vs,[d20 {0}{1}={2} 对 {3}]
 # Travelling
 ne_room_header,第 {0} / {1} 个房间
+ne_room_tight,四壁向你挤压过来。这里发生的一切，都在一臂之内。
 ne_travel_0,你在浓重的黑暗中深一脚浅一脚地往前摸索。
 ne_travel_1,你压暗手电，小心翼翼地探路前行。
 ne_travel_2,你侧身挤过一道窄缝，继续往里走。
@@ -435,6 +437,7 @@ ne_enemy_lockdown_down_1,“封锁……解除。”机甲的指示灯彻底暗�
 # The Sump
 ne_sump_title,集水坑
 ne_sump_intro,你顺着铁梯爬进淹水的底舱下层，这里的积水居然是温的，透着股说不出的古怪。
+ne_sump_ahead_tight,前方的管道窄得只能爬行，你自己的喘息声被原样弹了回来。
 ne_enemy_pump_warden_intro,主水泵前堵着个穿补丁工装裤的庞大身影，看样子已经在这儿守了不知多少年。
 ne_sump_jackpot,主水泵后面，堆满了这几年来积攒下的紧俏物资。
 ne_sump_room_stash,一口密封完好的维修柜，看样子已经好些年没人动过了。
@@ -466,6 +469,7 @@ ne_sump_warren_hoard,鼠窝后头藏着它们积攒的老底，这些年顺水�
 # Annex Nine
 ne_annex_title,九号附楼
 ne_annex_intro,你硬撬开旧安保附楼的防爆门，走廊里的应急灯居然还亮着。
+ne_annex_ahead_tight,下一道门后，走廊变成了检修管道。每一点声响都会回荡两遍。
 ne_enemy_lockdown_intro,军械库大门自动滑开，一台封锁机甲迈步而出，仍在机械地执行着早已被废弃的指挥室留下的死命令。
 ne_annex_jackpot,军械库里的物资依然满满当当，当年领走装备的人再也没回来办过归还手续。
 ne_annex_room_stash,一间证物保管库，门上的锁头早已被人剪断了。
@@ -584,6 +588,7 @@ ne_weak_drone_swarm_lost,失去信号的无人机群乱作一团，在半空四�
 # The Foundry
 ne_foundry_title,铸造厂
 ne_foundry_intro,你从废弃冶炼厂的铁网缺口钻进去，迎面撞上一堵热浪；厂房深处，冷却收缩的钢铁仍在自行发出阵阵呻吟。
+ne_foundry_ahead_tight,前面那排铸模之间，窄得几乎转不开身。
 ne_foundry_jackpot,工头的保险库一直没人动过，里头塞满了当年没发出去的工钱、备件，以及老掉牙的机器零件。
 ne_foundry_room_stash,被炉渣熏黑的铁栅栏后面藏着间工具室，荒废至今也没人回来取过。
 ne_foundry_room_quiet_0,早已冷却的浇铸车间里，一排排敞开的铸模宛如空洞的大嘴。
@@ -884,6 +889,7 @@ ne_action_reload_info,{0} [{1}/{2}]
 ne_action_reload_with,使用 {0}（x{1}）
 ne_action_reload_waste_info,退出膛内已装填的 {0} 发子弹，收回成弹药（零散的 1–3 发会丢失）
 ne_action_press_leave_info,舍弃地上的 {0} 件物品
+ne_action_press_tight_info,前面听着很窄：长枪施展不开
 ne_action_melee_info,使用 {0}
 ne_action_weak_point,直击破绽
 # Ledger of the night: boss intro ({0} is the boss), final room mood, closing night-log line
@@ -1222,6 +1228,7 @@ ne_dose_immune,你把 {0} 整支打进手臂。一阵寒意过后，是深沉稳
 ne_dose_regen,你注射了 {0}。一阵针刺般的暖意开始把你重新缝合起来。你恢复了 {1} 点生命。
 ne_commissary_title,配给站仓库
 ne_commissary_intro,那个小偷果然等在约好的地方，员工通道的门缝里塞着一张折起来的配给卡，门就这么虚掩着。“只拿货架上的，别碰柜台。装满袋子，头低着点。我们今晚从没来过这儿。”
+ne_commissary_ahead_tight,下一条货道的货一直堆到天花板，缝隙勉强容得下一个肩膀。
 ne_commissary_room_stock_0,一间库房。一托托牛奶盒裹着塑料膜，挂板上的签收单好几天没人签过了。
 ne_commissary_room_stock_1,冷库。呼出的气都成了白雾。贴着配给站封条的板条箱一直码到天花板。
 ne_commissary_room_stock_2,分拣区：破麻袋里滚出来的营养果，一台坏掉的秤，空气里一股放久了的果汁味。

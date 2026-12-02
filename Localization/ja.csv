@@ -10,6 +10,7 @@ ne_status_round,ラウンド {0}
 ne_status_far,"  遠距離"
 ne_status_close,"  近距離"
 ne_status_cover,遮蔽物あり
+ne_status_tight,狭所
 ne_status_aim,狙い +{0}
 ne_status_bleeding,出血中
 ne_status_sick,中毒 -1
@@ -88,6 +89,7 @@ ne_roll,[d20 {0}]
 ne_roll_vs,[d20 {0}{1}={2} 対 {3}]
 # Travelling
 ne_room_header,部屋 {0} / {1}
+ne_room_tight,壁が迫ってくる。ここで起きることは、すべて手の届く距離で起きる。
 ne_travel_0,重苦しい闇の中、足元を確かめながら先へ進む。
 ne_travel_1,明かりを落とし、慎重に足場を選んで進む。
 ne_travel_2,狭い隙間を身をよじって抜け、さらに奥へと向かう。
@@ -435,6 +437,7 @@ ne_enemy_lockdown_down_1,「封鎖……解除」――ユニットの稼働ラ�
 # The Sump
 ne_sump_title,集水層
 ne_sump_intro,ハシゴを伝って水没した下層区画へと降り立つ。足元の水は妙に生温かく、嫌な予感がする。
+ne_sump_ahead_tight,この先、配管は這って進むしかないほど狭まっている。自分の息遣いが跳ね返ってくる。
 ne_enemy_pump_warden_intro,メインポンプの前に、継ぎ接ぎのつなぎを着た巨体が立ち塞がっている。ずっとここで獲物を待っていたようだ。
 ne_sump_jackpot,ポンプの後ろには、何年もかけて溜め込まれたお宝が山積みになっていた。
 ne_sump_room_stash,固く密閉された保守用ロッカーだ。何年も開けられた形跡がない。
@@ -466,6 +469,7 @@ ne_sump_warren_hoard,巣の奥には、これまで水流がここまで運ん�
 # Annex Nine
 ne_annex_title,第9別館
 ne_annex_intro,旧保安局・第9別館の耐爆扉をこじ開けて中へ踏み込む。非常灯はまだ生きているようだ。
+ne_annex_ahead_tight,次の扉の先で、廊下は保守用のダクトに変わる。どんな音も二度返ってくる。
 ne_enemy_lockdown_intro,武器庫の扉がひとりでに開き、封鎖ユニットが姿を現した。とうに滅びた司令室の命令を今も忠実に守り続けている。
 ne_annex_jackpot,武器庫の中身は手つかずのまま残っていた。持ち出された記録も返却された記録も、そこで途絶えている。
 ne_annex_room_stash,証拠品保管庫だ。南京錠はすでに誰かに焼き切られている。
@@ -584,6 +588,7 @@ ne_weak_drone_swarm_lost,ドローン群は混乱してふらふらと漂って�
 # The Foundry
 ne_foundry_title,旧鋳造所
 ne_foundry_intro,放棄された精錬所のフェンスの隙間から中へ滑り込むと、熱気の壁が押し寄せてきた。施設の奥深くで、冷えゆく金属がひとりでに軋む音が響いている。
+ne_foundry_ahead_tight,次の鋳型の列の間には、振り返る隙間もほとんどない。
 ne_foundry_jackpot,職長の金庫室は手つかずのまま残されていた。未払いの給料や予備部品、とうに止まった機械のパーツが眠っている。
 ne_foundry_room_stash,スラグで真っ黒に煤けた格子の奥に工具室が残っている。誰も取りに戻らなかったようだ。
 ne_foundry_room_quiet_0,冷え切った鋳造フロアに、空っぽの口を開けたような鋳型が並んでいる。
@@ -884,6 +889,7 @@ ne_action_reload_info,{0} [{1}/{2}]
 ne_action_reload_with,{0}を使用（x{1}）
 ne_action_reload_waste_info,装填中の {0} 発を弾薬に戻す（半端な1～3発は失う）
 ne_action_press_leave_info,床の {0} 個を置き去りにする
+ne_action_press_tight_info,この先は狭そうだ：長物は構えられない
 ne_action_melee_info,{0}を使用
 ne_action_weak_point,弱点を突く
 # Ledger of the night: boss intro ({0} is the boss), final room mood, closing night-log line
@@ -1222,6 +1228,7 @@ ne_dose_immune,{0}を腕に打ち切る。悪寒の後、深く安定した熱�
 ne_dose_regen,{0}を注射する。ピリピリとした温もりが体を繋ぎ直し始めた。体力が {1} 回復した。
 ne_commissary_title,売店の倉庫
 ne_commissary_intro,泥棒は約束どおりの場所にいた。通用口には折りたたんだ配給カードが挟まれ、少しだけ開けてある。「狙うのは棚で、カウンターには手を出さないで。袋を詰めたら、顔は伏せたまま。ここには誰も来なかった。いいですね」
+ne_commissary_ahead_tight,次の通路は天井まで在庫が積み上がり、隙間は肩幅ほどしかない。
 ne_commissary_room_stock_0,在庫室だ。ラップで巻かれた牛乳パックのパレットと、何日も誰もサインしていない受領表。
 ne_commissary_room_stock_1,冷蔵室だ。吐く息が白い。売店の封印が押された木箱が天井まで積まれている。
 ne_commissary_room_stock_2,仕分け場だ。破れた袋からこぼれたニュートリフルーツ、壊れた秤、古いジュースの匂い。

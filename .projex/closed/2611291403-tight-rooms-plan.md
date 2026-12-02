@@ -1,6 +1,10 @@
 # Tight rooms: cramped places hinted one room ahead
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-12-02
+> **Walkthrough:** 2611291403-tight-rooms-walkthrough.md
+> **Log:** 2611291403-tight-rooms-log.md
+> **Auto-Close:** Yes
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief: first consumer of EF room traits, "tight rooms" per M6 of 2611290350-melee-purpose-proposal.md with the user's six-point review applied). The proposal is still Draft; the user's review is the accepted direction for M6 only.

@@ -35,6 +35,8 @@ which until you are standing in front of them, unless someone tells you first.
   them after that is also your call.
 - **Anything can be a weapon, and it shows.** A machete is not a box cutter. A weapon is as good as its size, its
   reach and its make, including the ones other mods add.
+- **Some rooms are tight, and you'll usually hear it before you go in.** A pipe that narrows to a crawl leaves no
+  room for a long gun or a long blade, and nobody backs off: the pistol and the knife are what work there.
 - **Drugs help, at a price.** Pills, dust and injectors from your shop work down there: a sharper eye, a dulled blow,
   a gamble, a choking cloud, a second wind, a flush. Most wear off, the white stim crashes hard, and smelling salts
   only pull you up once a night.

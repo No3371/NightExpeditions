@@ -294,7 +294,8 @@ Where the numbers live:
 |---|---|
 | A check or formula: `sneak_dc`, `home_dc`, `flee_dc`, `fall_back_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach`, the load's cells and cost `load_cells` and `load` (a patch replacing `sneak_dc`, `home_dc` or `flee_dc` drops `+ val.load` unless it writes it back) | `values.NAME` (`rules.json`) |
 | The melee die and hit bonus, for every pack | `expedition_framework:values.melee_sides` and `melee_bonus` |
-| An area's length, hazard, search difficulty, loot tier, or jackpot | `areas.ne_sump`, `areas.ne_annex`, `areas.ne_foundry`, under `vars` |
+| An area's length, hazard, search difficulty, loot tier, jackpot, or tight-room chance (`tight`) | `areas.ne_sump`, `areas.ne_annex`, `areas.ne_foundry`, under `vars` |
+| Which rooms can be tight at all (the boss room and the Commissary's shop floor never are) | `values.tight_chance` (`rules.json`) |
 | An enemy's health, defense, damage, bribe, or drops | `enemies.ne_enemy_NAME` |
 | Who fights together, and from which room on | `encounters.NAME` (`areas.json`) |
 | What the player can always do | `kits.night` (`kit.json`) and `kits.fighting` (`combat.json`) |
@@ -308,7 +309,8 @@ An area that changes its `floors` should update its `intel_max` to match: half t
 A patch that replaces `values.shot_mod`, `values.melee_mod` or `effects.hurt` must keep what the drugs rely on:
 `player.hit_mod` in both values and their `target.close` terms (the heavy gun's range and the rush), and in `hurt` the
 `blow` param with the Numb soak and the Alert knockout save. Without them the drugs' to-hit, painkiller and smelling
-salts stop working.
+salts stop working. Likewise a patch replacing `values.shot_mod`, `values.melee_reach` or `values.flee_dc` drops its
+`room.tight` term (the long gun's -2, the long blade's -1, the load counted twice) unless it writes it back.
 
 To add a kit to every area, as in the last patch example above, define the kit in your pack: its actions then appear
 beside Night Expeditions' own in all three areas.
@@ -402,6 +404,12 @@ Key details when extending `night_area`:
   While Annex Nine's inquiry runs, your area can also show the cordon card (`word_cordon`), which picks from your
   `word_black` pool, so an empty `word_black` keeps it off; with Zoh Framework it is told by
   `rumour_<area>_word_cordon_<pick>`.
+- **Tight rooms (optional):** An area extending `night_area` has no [tight rooms](melee.md#tight-rooms) unless it sets
+  `"tight"` in its `vars` (the percent chance of each room but the boss's) and adds `{area}_ahead_tight`, the log
+  line warning of a tight room ahead. The room traits are named `tight` (the truth) and `heard_tight` (what the
+  player was told); another pack can read them as `room.tight`, `next.tight` and `next.heard_tight` (Expedition
+  Framework's room traits), for instance to put an info line on its own button, but should not decide them itself:
+  `night_expeditions:decide_ahead` already does, once a room.
 - **Side passages (optional):** An area extending `night_area` has no [side passages](side-passages.md) unless it sets
   `"branch": 1` in its `vars` and adds `{area}_branch_offer` (the offer), `{area}_branch_take` (taking it: the way back
   seals) and `{area}_branch_out` (the boss room dealt with: the way home opens). Add pools `branch_trappers` and

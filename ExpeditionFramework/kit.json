@@ -95,7 +95,8 @@
           "id": "press_on",
           "label": { "cases": [ { "when": "run.depth + 1 == run.rooms", "text": "ne_action_final" }, { "text": "ne_action_press" } ] },
           "info": [
-            { "when": "run.ground > 0", "text": "ne_action_press_leave_info", "args": [ "run.ground" ], "tone": "bad" }
+            { "when": "run.ground > 0", "text": "ne_action_press_leave_info", "args": [ "run.ground" ], "tone": "bad" },
+            { "when": "next.heard_tight", "text": "ne_action_press_tight_info", "tone": "bad" }
           ],
           "group": "explore",
           // A paid trappers' toll leaves you in the last room with it uncleared, and there is nothing past it.
@@ -164,6 +165,9 @@
               { "room": "floor", "count": "run.branch_len", "unique": false },
               { "room": "final" }
             ] } },
+            // The reroute dropped the traits decided for the rooms it replaced, so the first unmapped room is decided
+            // here, as you take it, with no hint: nobody has mapped it.
+            { "decide_ahead": {} },
             { "next_room": {} }
           ]
         },
@@ -206,8 +210,11 @@
                 { "fight_now": { "close": 1, "describe": 1 } },
                 { "no_bleed_tick": {} }
               ] },
+              // In a tight Commissary aisle a failed search knocks stock over: alarm +2, not +1. The aisles and not the
+              // shop floor: the floor is never tight (val.tight_chance), as it is where the guards walk, and a tight floor
+              // would stack on their round. Elsewhere a tight room's failed search is an ordinary one.
               { "do": [
-                { "alarm": 1 },
+                { "alarm": "room.tight && run.commissary ? 2 : 1" },
                 { "say": { "text": "ne_search_fail", "variants": 3 } }
               ] }
             ] } ]
@@ -342,7 +349,11 @@
 
         // Past a side passage everyone you meet is sealed in too (the cornered status, rules.json).
         "appeared": [
-          { "if": { "when": "run.branched", "then": [ { "status": { "to": "self", "id": "cornered" } } ] } }
+          { "if": { "when": "run.branched", "then": [ { "status": { "to": "self", "id": "cornered" } } ] } },
+          // In a tight room everyone is close as they appear: those who start the fight and anyone who joins it (a call
+          // for help, a returning stranger). One hook for every arrival rather than a close_all at each fight start,
+          // which would leave a latecomer at range in a room with no range.
+          { "if": { "when": "room.tight", "then": [ { "set": { "var": "self.close", "value": 1 } } ] } }
         ],
 
         "knocked_out": [

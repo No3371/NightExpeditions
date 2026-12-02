@@ -32,6 +32,25 @@ plating. A combat knife (d5) loses nothing. The turtle is a fight in 5 on a nigh
 the deeper fights open up; the frame 1 in 11 and the scraper 1 in 15 at depth. The status line marks them
 "shot-proof", and a landed shot says it glanced. See [Balance](balance.md#plated-enemies) for what they cost a gun.
 
+## Tight rooms
+
+Some rooms are cramped: a pipe narrowing to a crawl, service ducts, the gaps between moulds, a stockroom aisle stacked to
+the ceiling. Whether the room ahead is tight is settled before you get there, and you usually hear it first (see
+[Core rules](rules.md#the-room-ahead)). In a tight room's fights:
+
+- **Everyone is close,** from the start and whoever joins later. Nobody is rushed, so the rush penalty and refund never
+  come into it.
+- **No backing off and no cover:** *Break back to range* and *Duck into cover* are not offered. Aim builds to +3 at most,
+  not +5.
+- **Long guns are awkward:** a gun with a reach of 6 or more (the SMG, the shotgun) is **-2** to hit; a pistol is
+  unaffected. An unsuppressed shot is **2** alarm, not 1: it rings down the pipe.
+- **Long blades are awkward:** a melee weapon with a reach of 6 or more (the crowbar, stun baton, and combat machete)
+  is **-1** to hit. A knife is unaffected.
+- **Running pays the load twice:** your load's step on fleeing counts double (a heavy kit +2 or +4, a light one -2).
+
+So a tight room rewards the pistol and the knife, and the warning before it is the time to draw one, or to turn back.
+Fists and a gun butt play as anywhere. See [Balance](balance.md#tight-rooms) for what it costs each kit.
+
 ## Stun weapons
 
 The tazer, stun baton, and stun gun carry the framework's `stun` tag and Night Expeditions' `non_lethal` tag. Their
@@ -59,12 +78,12 @@ the d20 attack roll).
 | Kitchen knife | d5 +0 | Slashes |
 | Combat knife | d5 +1 | Slashes |
 | Lead pipe | d6 -1 | |
-| Crowbar | d6 +0 | Rush refund |
+| Crowbar | d6 +0 | Rush refund; -1 in tight rooms |
 | Hatchet | d8 +0 | Slashes |
 | Tazer | d4 +1 | Stuns, non-lethal |
-| Stun baton | d6 +1 | Stuns, non-lethal, rush refund |
+| Stun baton | d6 +1 | Stuns, non-lethal, rush refund; -1 in tight rooms |
 | Meat cleaver | d6 +0 | Slashes |
-| Combat machete | d9 +1 | Slashes, rush refund |
+| Combat machete | d9 +1 | Slashes, rush refund; -1 in tight rooms |
 | Stun gun | d3 +1 | Stuns, non-lethal |
 
 ## For modders
@@ -73,8 +92,9 @@ the d20 attack roll).
   `val.expedition_framework.melee_bonus` (d20 hit bonus). Any pack can curate a weapon's numbers via `item_stats` — see
   [Extending and patching Night Expeditions](extending.md#items-no-patch-needed) and Expedition Framework's Items
   documentation (Melee numbers).
-- **Rush refund:** Defined as `values.melee_reach` in `ExpeditionFramework/rules.json` (`+1` when rushing in with
-  `item.reach >= 6`).
+- **Rush refund and tight rooms:** Defined as `values.melee_reach` in `ExpeditionFramework/rules.json` (`+1` when
+  rushing in with `item.reach >= 6`, `-1` with the same reach in a tight room, `room.tight`). The long-gun term is in
+  `values.shot_mod` (`-2` with `item.reach >= 6` in a tight room).
 - **Tags:** Another mod's melee weapon tagged `non_lethal` knocks people out, `stun` adds the 50% stun chance (and
   also counts as soft), and the framework's `cut` tag plays the slash hit sounds. See
   [Extending and patching Night Expeditions](extending.md#items-no-patch-needed) for `item_stats` examples.

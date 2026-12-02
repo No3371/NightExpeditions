@@ -1,7 +1,9 @@
 // The three destinations. What they share is in the template; each one only states what makes it different.
 {
   "rooms": {
-    "entrance": { },
+    // The entrance decides the first room ahead (decide_ahead, rules.json); every later room decides the one after it
+    // as it is entered (enter_room).
+    "entrance": { "enter": [ { "decide_ahead": {} }, { "tell_ahead": {} } ] },
     // The Commissary job's rooms. Both set two searches. The night staff walk the floor rooms more often the deeper and
     // the louder it gets (25% at the first floor room, the third room, then +20 per room and +5 per point of alarm). At
     // alarm 6 the staff are already looking, and a floor room opens on them. From the second stockroom on, a guard
@@ -11,12 +13,14 @@
     // draws from the area's fights, so the guards stay one list.
     "commissary_stock": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_stock", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } },
       { "set": { "var": "run.commissary_cover", "value": 2 } },
-      { "if": { "when": "run.depth >= 2 && dice(1, 100) <= 15 + 5 * run.alarm", "then": [ { "event": "commissary_watch" } ] } } ] },
+      { "if": { "when": "run.depth >= 2 && dice(1, 100) <= 15 + 5 * run.alarm", "then": [ { "event": "commissary_watch" } ] } },
+      { "tell_ahead": {} } ] },
     "commissary_floor": { "enter": [ { "enter_room": {} }, { "say": { "text": "ne_commissary_room_floor", "variants": 3 } }, { "set": { "var": "run.searches", "value": 2 } },
       { "set": { "var": "run.commissary_cover", "value": 0 } },
       { "cond": [
         { "when": "run.alarm >= 6", "do": [ { "say": { "text": "ne_commissary_alarm", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] },
-        { "when": "dice(1, 100) <= 25 + 20 * (run.depth - 3) + 5 * run.alarm", "do": [ { "event": "commissary_watch" } ] } ] } ] },
+        { "when": "dice(1, 100) <= 25 + 20 * (run.depth - 3) + 5 * run.alarm", "do": [ { "event": "commissary_watch" } ] } ] },
+      { "tell_ahead": {} } ] },
     "floor": { "enter": [ { "enter_floor": {} } ] },
     "final": { "enter": [ { "enter_final": {} } ] },
 
@@ -267,6 +271,8 @@
           ] },
           { "parts": [
             { "when": { "scene": "combat" }, "text": "ne_status_round", "args": ["run.turn"] },
+            // In and out of fights: the player learns the room is cramped before a standoff turns into one.
+            { "when": "room.tight", "text": "ne_status_tight", "tone": "bad" },
             { "when": "player.in_cover", "text": "ne_status_cover", "tone": "good" },
             { "when": "run.aim > 0", "text": "ne_status_aim", "args": ["run.aim"], "tone": "good" },
             { "when": "player.bleeding", "text": "ne_status_bleeding", "tone": "bad" },
@@ -344,9 +350,11 @@
       "extends": "night_area",
       "title": "ne_commissary_title",
       "when": "(memory.commissary_day > 0 && memory.commissary_day == game.day) || memory.ne_commissary_test",
-      "layout": [ { "room": "commissary_stock", "count": 2, "unique": false }, { "room": "commissary_floor", "count": 3, "unique": false } ],
+      // stock_rooms is read by the layout and by val.tight_chance (rules.json), so the tight aisles follow the
+      // stockrooms if their count changes.
+      "layout": [ { "room": "commissary_stock", "count": "run.stock_rooms", "unique": false }, { "room": "commissary_floor", "count": 3, "unique": false } ],
       "intel_max": 0,
-      "vars": { "floors": 5, "search_dc": 9, "loot_tier": 0, "area_no": 4, "commissary": 1 },
+      "vars": { "floors": 5, "search_dc": 9, "loot_tier": 0, "area_no": 4, "commissary": 1, "tight": 35, "stock_rooms": 2 },
       "pools": { "fights": ["commissary_guard", "commissary_guards"], "bosses": [], "events": [], "word_security": [], "word_black": [], "word_lower": [], "keypad": [] },
       // A guard killed on the job opens the precinct's inquiry here too (val.lockdown_days). The area shows only on its
       // booked night, so the lock is seen only when the thief books a night inside it: the card is greyed with the
@@ -390,8 +398,9 @@
       ],
       // branch_trappers: of the side passages you notice yourself, how many in a hundred a crew is keeping open as a
       // lure (branch_offer, rules.json). Needs a leader in pools.branch_trappers, or a lure would promise a crew that is
-      // not there.
-      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "branch": 1, "branch_trappers": 50, "set_at": "1 + dice(1, 3)" },
+      // not there. tight: how many rooms in a hundred are cramped (val.tight_chance, rules.json). The Sump's pipes are
+      // tighter than the Annex and the Foundry, which share one chance so the Foundry-over-Annex balance gap holds.
+      "vars": { "floors": 4, "hazard_dc": 10, "hazard_die": 4, "search_dc": 8, "loot_tier": 0, "tip": 25, "jackpot": 200, "area_no": 1, "turf_lower": 1, "branch": 1, "branch_trappers": 50, "set_at": "1 + dice(1, 3)", "tight": 25 },
       // 4 floors + the final room = 5 rooms, half rounded down (the template's rule beside intel_max).
       "intel_max": 2,
       // One pool slot at floor run.set_at (2, 3 or 4; never the first, so a night opens as it always has) picks a set
@@ -428,7 +437,7 @@
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_sump",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1, "branch_trappers": 50 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
       // Why Annex Nine can be shut (lockdowns): the map card is greyed with the reason's title and description and the
       // game's days left. investigation: the Precinct still owns the annex on paper, so its people killed here (the
       // security count in combat.json) open an inquiry; Foundry deaths don't, the Foundry being someone else's turf.
@@ -471,7 +480,7 @@
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_annex",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1, "branch_trappers": 50 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
       "pools": {
         "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder", "slag_scraper"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],

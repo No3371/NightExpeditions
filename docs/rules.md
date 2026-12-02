@@ -47,7 +47,10 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   alarm.
 - **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
   or less (5% per step). The percentage shown on the button already includes this penalty. Your load moves it too (see
-  **Load** above). It is 2 harder while anyone is close.
+  **Load** above), twice over in a tight room. It is 2 harder while anyone is close.
+- **Tight rooms:** everyone is close, there is no backing off or cover, aim stops at +3, a long gun is -2 and a long
+  blade -1 to hit, and an unsuppressed shot is 2 alarm (see [Melee weapons](melee.md#tight-rooms) and
+  [The room ahead](#the-room-ahead)).
 - **Melee rushing:** Rushing in costs 2 to hit, or 1 with a long weapon; it closes on that enemy only (see
   [Melee weapons](melee.md)).
 - **Plated enemies:** One regular in each area turns rounds: the Sump's snapping turtle, the Annex's riot frame and the
@@ -62,6 +65,22 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   shot a `single_shot` gun, and the sound reflects which fired. The combat line also uses the attack's own hit/miss
   text, except that a heavy blow or aimed shot that lands uses Night Expeditions' dedicated line, and any miss while you
   are in cover uses the cover-miss line (see [Extending](extending.md#adding-an-enemy-or-a-fight)).
+
+## The room ahead
+
+Each room's **tight** is settled one room ahead: on arrival in a room (or at the entrance, for the first one) the next
+room is decided, so nothing you do where you stand changes it. The chance is 25% a room in the Sump, 15% in Annex Nine
+and the Foundry, and 35% for each of the Commissary's two stock aisles; the boss room and the Commissary's shop floor
+are never tight.
+
+What you hear is a separate roll: a tight room is heard 75 times in 100, an open one 10. A warning is right about 71%
+of the time in the Sump and 57% in the Annex and the Foundry; no warning is not a promise either. You hear it in two
+places: the *Push deeper* button says it sounds cramped ahead, and once the room's business is done (its scene, or a
+fight won) the log has a line about the way ahead. Arriving in a tight room says so, and the HUD shows **TIGHT
+QUARTERS** while you are in one.
+
+A [side passage](side-passages.md) leads into rooms nobody has mapped: the first is decided as you take it, with no
+warning, and the rest as usual.
 
 ## Ammo
 

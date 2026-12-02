@@ -10,6 +10,7 @@ ne_status_round,Round {0}
 ne_status_far,"  at range"
 ne_status_close,"  close"
 ne_status_cover,IN COVER
+ne_status_tight,TIGHT QUARTERS
 ne_status_aim,AIM +{0}
 ne_status_bleeding,BLEEDING
 ne_status_sick,SICK -1
@@ -88,6 +89,7 @@ ne_roll,[d20 {0}]
 ne_roll_vs,[d20 {0}{1}={2} vs {3}]
 # Travelling
 ne_room_header,ROOM {0} OF {1}
+ne_room_tight,The walls close in. Whatever happens here happens at arm's length.
 ne_travel_0,You press on into the thick of the dark.
 ne_travel_1,Keeping your light hooded, you pick your way forward.
 ne_travel_2,You worm through a narrow breach in the wall and keep moving.
@@ -435,6 +437,7 @@ ne_enemy_lockdown_down_1,"LOCKDOWN... RESCINDED." The optic strip dims to nothin
 # The Sump
 ne_sump_title,The Sump
 ne_sump_intro,Rung by rusted rung, you descend into the drowned underbelly. The black water lapping at your shins is fever-warm.
+ne_sump_ahead_tight,Ahead the pipe narrows to a crawl. Your own breathing comes back at you.
 ne_enemy_pump_warden_intro,Blocking the main intake turbine stands a mountain of a man in oil-soaked coveralls. He's been keeping watch down here a long, dark time.
 ne_sump_jackpot,Tucked dry behind the main turbine sits a decade's worth of hoarded salvage.
 ne_sump_room_stash,A gasket-sealed maintenance locker, untouched since the water rose.
@@ -466,6 +469,7 @@ ne_sump_warren_hoard,Buried behind the nests glitters everything the current eve
 # Annex Nine
 ne_annex_title,Annex Nine
 ne_annex_intro,You pry open the blast doors of Old Security's ninth annex. Inside, the red emergency strips still hum on dying cells.
+ne_annex_ahead_tight,Past the next door the corridor turns into service ducts. Every sound comes back twice.
 ne_enemy_lockdown_intro,The armory bulkhead parts on greased rails, and a Lockdown Unit clanks out—still enforcing curfew for a regime that no longer exists.
 ne_annex_jackpot,The precinct armory racks are still half-full; the officers who signed those rifles out never came back from patrol.
 ne_annex_room_stash,An evidence cage with its hardened padlock already torched through.
@@ -584,6 +588,7 @@ ne_weak_drone_swarm_lost,Deaf and blind, the drones drift in erratic circles.
 # The Foundry
 ne_foundry_title,The Foundry
 ne_foundry_intro,You slip through a cut in the smelter's chain-link fence into a wall of dry furnace heat. Deep in the dark, cooling girders groan like settling bones.
+ne_foundry_ahead_tight,Between the next moulds there is barely room to turn around.
 ne_foundry_jackpot,Nobody ever cracked the shift boss's strongroom—unclaimed wage packets, brass fittings, and precision parts for dead machinery.
 ne_foundry_room_stash,Behind a slag-crusted grate sits a master tool crib, untouched since the walkout.
 ne_foundry_room_quiet_0,Across the cold casting floor, open sand-molds gape like shallow graves.
@@ -884,6 +889,7 @@ ne_action_reload_info,{0} [{1}/{2}]
 ne_action_reload_with,with {0} (x{1})
 ne_action_reload_waste_info,Unloads {0} chambered rounds back as ammo; 1–3 loose ones are lost
 ne_action_press_leave_info,Abandons {0} item(s) on the floor
+ne_action_press_tight_info,Sounds cramped ahead: no room for a long gun
 ne_action_melee_info,with {0}
 ne_action_weak_point,Press the opening
 # Ledger of the night: boss intro ({0} is the boss), final room mood, closing night-log line
@@ -1222,6 +1228,7 @@ ne_dose_immune,You empty {0} into your arm. A chill, then a deep steady heat. Yo
 ne_dose_regen,You inject {0}. A pins-and-needles warmth starts knitting you back together. You recover {1} health.
 ne_commissary_title,The Commissary stores
 ne_commissary_intro,The thief is where they said, by a service door wedged open with a folded ration card. "Shelves, not the counter. Fill the bag, keep your head down. We were never here."
+ne_commissary_ahead_tight,The next aisle is stacked to the ceiling, the gaps barely a shoulder wide.
 ne_commissary_room_stock_0,A stockroom. Pallets of milk cartons under plastic wrap, a clipboard nobody has signed in days.
 ne_commissary_room_stock_1,Cold storage. Your breath shows. Crates with the Commissary seal go up to the ceiling.
 ne_commissary_room_stock_2,A sorting bay: split sacks of nutrifruit, a broken scale, the smell of old juice.

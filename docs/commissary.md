@@ -48,7 +48,7 @@ A talk that brings the offer passes on no rumor.
 
 | Room | Count | What is there |
 |---|---|---|
-| Stockroom (`commissary_stock`) | Rooms 1 and 2 | Shelves: two searches; from room 2, now and then a guard checking the back |
+| Stockroom (`commissary_stock`) | Rooms 1 and 2 | Shelves: two searches; from room 2, now and then a guard checking the back; 35% each is a [tight](melee.md#tight-rooms) aisle |
 | Shop floor (`commissary_floor`) | Rooms 3, 4 and 5 | Shelves (two searches) and the night staff's round |
 
 Each room's text is one of three. There is no boss, no map card and no side passage, and you can head home from any
@@ -68,6 +68,11 @@ per point of alarm. He is a tired night guard, and you choose:
 a standoff at once. Failed searches raise the alarm by 1. A search that rolls a natural 1 knocks over a tower of tins:
 the room's searches are gone and the alarm rises by 3, but no fight starts on the spot. The noise makes the next guard
 likelier, and at 6 they are waiting.
+
+**Tight aisles.** Each stockroom is tight 35 times in a hundred, decided one room ahead like any [tight room](rules.md#the-room-ahead):
+the stock is stacked to the ceiling and the gaps are a shoulder wide. A failed search there knocks stock over: alarm +2
+instead of +1. A fight in a tight aisle (a guard who finds you checking the back) plays by the tight-room rules. The shop
+floor is never tight: it is where the guards walk, and a tight floor would stack on their round.
 
 **Standoffs** are the usual Night Expeditions ones: a bribe, smokes, sneaking past, or a fight. The guards are people,
 not monsters: sneaking past is always on offer, and a bribe is whenever you carry the price (60 credits a guard, 120

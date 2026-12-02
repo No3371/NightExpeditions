@@ -214,7 +214,8 @@
       "uses": { "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2 },
       "do": [
         { "add": { "var": "item.loaded", "value": -1 } },
-        { "alarm": "item.suppressed ? 0 : 1" },
+        // An unsuppressed shot in a tight room rings down the pipe: 2 alarm, not 1.
+        { "alarm": "item.suppressed ? 0 : room.tight ? 2 : 1" },
         // Rounds spent on a plated enemy. run.plated_shots is read only by the ef-sim's tally.
         { "if": { "when": "val.plating > 0", "then": [ { "add": { "var": "run.plated_shots", "value": 1 } } ] } },
         // A suppressed gun's shot, as its button has no sound of its own: a gun tagged burst_fire (item_stats) gets the
@@ -263,7 +264,9 @@
           ],
           "group": "attack", "in": "combat", "targets": "focus",
           "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "-val.expedition_framework.melee_sides - val.expedition_framework.melee_bonus", "limit": 1 },
-          "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} } ],
+          // run.tight_swings is read only by the ef-sim's tally, as run.plated_shots is.
+          "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} },
+            { "if": { "when": "room.tight", "then": [ { "add": { "var": "run.tight_swings", "value": 1 } } ] } } ],
           "check": {
             "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
             // Any pack opts a weapon in with item_stats tags ["non_lethal"]; the framework's stun tag (tazer, stun baton, stun gun)
@@ -300,11 +303,12 @@
           "id": "aim",
           "label": "ne_action_aim",
           "group": "tactics", "in": "combat", "targets": "focus",
-          "when": "run.aim < 5 && best_item(#firearm+in_hand, item.loaded, 0) > 0",
+          // A tight room caps aim at 3, not 5: there is no distance to settle a sight picture over.
+          "when": "run.aim < (room.tight ? 3 : 5) && best_item(#firearm+in_hand, item.loaded, 0) > 0",
           "check": {
             "die": 20, "dc": 4,
             "success": [
-              { "set": { "var": "run.aim", "value": "min(5, run.aim + (run.natural >= 15 ? 5 : 3))" } },
+              { "set": { "var": "run.aim", "value": "min(room.tight ? 3 : 5, run.aim + (run.natural >= 15 ? 5 : 3))" } },
               { "say": { "text": "ne_aim_ok", "args": ["target.name", "run.aim"], "tone": "good" } }
             ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_aim_fail", "tone": "bad" } } ]
@@ -314,6 +318,8 @@
           "id": "cover",
           "label": "ne_action_cover",
           "group": "tactics", "in": "combat",
+          // Nothing to get behind in a tight room: everyone is already at arm's length.
+          "when": "!room.tight",
           "check": {
             "die": 20, "dc": 6,
             "success": [ { "win_cue": {} },
@@ -332,8 +338,8 @@
           "group": "tactics", "in": "combat",
           // Backs off from everyone close, not the focused enemy alone: one step back leaves the whole scrum. Per
           // enemy, each brute would charge straight back and falling back would cost a turn per brute, never worth it.
-          // fall_back_dc counts the melee-style enemies on you.
-          "when": "any_enemy(target.close)",
+          // fall_back_dc counts the melee-style enemies on you. Not in a tight room: there is nowhere to back off to.
+          "when": "any_enemy(target.close) && !room.tight",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.fall_back_dc", "fail_at": 1, "pass_at": 21,
             "success": [ { "win_cue": {} },
@@ -413,6 +419,8 @@
           // getting caught heading home, a failed sneak) and count a standoff the player slips out of; combat_start fires
           // once per fight.
           { "add": { "var": "run.fights", "value": 1 } },
+          // run.tight_fights counts the fights in a tight room, for ef-sim's tally only.
+          { "if": { "when": "room.tight", "then": [ { "add": { "var": "run.tight_fights", "value": 1 } } ] } },
           { "set": { "var": "run.aim", "value": 0 } },
           { "set": { "var": "run.boss_read", "value": 0 } },
           { "set": { "var": "run.weak_used", "value": 0 } },
@@ -489,6 +497,8 @@
             ] },
             { "do": [
               { "say": { "text": "ne_fight_won", "variants": 3, "tone": "good" } },
+              // The scene is already room here, so tell_ahead can speak; not after the boss, whose room has nothing ahead.
+              { "if": { "when": "!run.boss_fight", "then": [ { "tell_ahead": {} } ] } },
               // Past a side passage a won fight leaves two searches, not one.
               { "set": { "var": "run.searches", "value": "max(run.searches, run.branched ? 2 : 1)" } },
               // Whoever you beat was standing in front of something: now and then, a way in nobody uses. Not after the boss.

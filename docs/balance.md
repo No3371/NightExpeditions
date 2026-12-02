@@ -18,29 +18,32 @@ costs nothing (see [Core rules](rules.md#setting-out-and-coming-home)).
 
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, SMG | 2.0 | 91.0 | 2.5 | 96.5 |
-| Sump, handmade | 8.5 | 48.5 | 23.0 | 65.5 |
-| Annex, SMG | 15.5 | 40.5 | 32.5 | 55.0 |
-| Annex, shotgun | 14.0 | 47.0 | 27.0 | 62.5 |
-| Annex, handmade | 24.0 | 5.0 | 53.5 | 7.0 |
-| Foundry, SMG | 21.0 | 35.0 | 39.0 | 47.0 |
-| Foundry, shotgun | 18.0 | 40.0 | 33.5 | 55.5 |
+| Sump, SMG | 1.5 | 85.5 | 3.0 | 95.5 |
+| Sump, handmade | 9.5 | 53.5 | 20.0 | 69.0 |
+| Annex, SMG | 19.0 | 36.5 | 32.5 | 53.0 |
+| Annex, shotgun | 16.0 | 39.0 | 28.5 | 59.0 |
+| Annex, handmade | 26.5 | 5.0 | 53.5 | 8.0 |
+| Foundry, SMG | 23.5 | 29.5 | 39.0 | 44.0 |
+| Foundry, shotgun | 22.0 | 35.0 | 34.5 | 50.0 |
+
+These include [tight rooms](#tight-rooms), where the simulated players draw the knife (that section has the table
+before them).
 
 With the melee model (see [Melee weapons](melee.md)), the simulated combat knife swings d5 +1 (matching the game). A
-knife-only player in the Sump clears 18% careful, and 38% pushing with 41% knocked out.
+knife-only player in the Sump clears 19% careful, and 38% pushing with 42% knocked out.
 [Non-lethal takedowns](non-lethal.md) do not affect these rows: the careful and pushing kits carry a combat knife, so
 they never punch or use a gun butt, and a lethal knife blow is never soft.
 
 **Side passages, pushing** (rows `58–60`, the pushing player taking a [side passage](side-passages.md) offered in the
-first room of every night): Sump SMG 8.3% knocked out, 89.7% cleared; Annex SMG 60.5% knocked out, 30.8% cleared;
-Foundry SMG 73.7% knocked out, 19.4% cleared. Half of these passages are trappers' lures (tally `branch_trap` 0.50)
-and four in five end at a side-passage boss (`branch_new_boss` 0.80); the trappers are paid off on 2% of Sump
-nights, 11% of Annex nights and 10% of Foundry nights (`branch_paid`; the pushing player pays only at half health
+first room of every night): Sump SMG 9.8% knocked out, 85.8% cleared; Annex SMG 64.5% knocked out, 25.8% cleared;
+Foundry SMG 78.1% knocked out, 15.2% cleared. Half of these passages are trappers' lures (tally `branch_trap` 0.50)
+and four in five end at a side-passage boss (`branch_new_boss` 0.80); the trappers are paid off on 5% of Sump
+nights, 12% of Annex nights and 9% of Foundry nights (`branch_paid`; the pushing player pays only at half health
 or less). Sealed in with no way out but the boss room, the deeper areas knock out far more than pushing on the known
 route (32% and 39% above).
 
-**How often a side passage is offered:** at least one offer goes up on **12.1%** of nights, the mean of tally
-`branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (10% to 14% per row; about 12% at the
+**How often a side passage is offered:** at least one offer goes up on **11.8%** of nights, the mean of tally
+`branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (10% to 13% per row; about 12% at the
 default 2000 runs too). The named players never take one, so these rows stay a like-for-like balance table.
 
 ## Deeper finds and credits by floor
@@ -565,3 +568,80 @@ per night):
   When dealing came in, the camp joined the Sump, Annex and Foundry event pools, and the forecast's rooms card picks
   from that pool by position, so rows 31–34, 52, 53, 57, 64 and 117–120 drew other cards; a row with no sale never has
   regulars, so a forecast camp there is met closed.
+
+## Tight rooms
+
+Some rooms are [tight](melee.md#tight-rooms): everyone is close, nobody backs off or takes cover, aim stops at +3, a
+long gun is 2 harder to hit with and a long blade 1, an unsuppressed shot is 2 alarm, and running pays the load twice.
+The pack decides each room's `tight` one room ahead (Expedition Framework's room traits) at the area's chance, and
+`heard_tight`, what the player is told, 75 times in 100 when it is tight and 10 when it is not:
+
+| Area | Tight | Told when tight | Told when open | A warning is right |
+|---|---:|---:|---:|---:|
+| Sump | 25% | 75% | 10% | 71% |
+| Annex Nine, the Foundry | 15% | 75% | 10% | 57% |
+| Commissary stock aisles | 35% | 75% | 10% | 80% |
+
+The boss room and the Commissary's shop floor are never tight. The Annex and the Foundry share one chance so the
+Foundry-over-Annex gap holds: it went from +3.18 to **+3.65** points at 4000 runs per row (gate passes; +2.94 to +3.81 at
+`sim.json`'s 2000). Every digest changed: the decision draws dice in each room.
+
+The simulated players (all but `shooter`) swing a blade in hand whenever the room is tight, as they do at a plated
+enemy, and a gun-only kit keeps shooting. That is what the table shows: a gun kit with a knife gives up its SMG or
+shotgun in one fight in six to eight (tally `tight_fights` 0.33 to 0.46 of 2.5 to 3.2 fights a night), and clears
+drop by up to 8 points, most with the shotgun, while knockouts move by up to 4.3. The handmade pistol, which tight rooms leave
+alone, clears more in the Sump (48.3% → 53.4% careful), and the knife rows barely move (within ±2). A player who keeps
+shooting a pistol, or turns back on the warning, does better than these rows. At 4000 runs per row:
+
+| Row | Base cleared / KO (%) | Now cleared / KO (%) |
+|---|---|---|
+| Sump, handmade, careful (3) | 48.3 / 8.7 | 53.4 / 9.5 |
+| Sump, SMG, careful (4) | 90.8 / 1.8 | 85.5 / 1.5 |
+| Annex, handmade, careful (5) | 4.8 / 24.2 | 5.2 / 26.5 |
+| Annex, SMG, careful (6) | 40.4 / 15.5 | 36.7 / 18.9 |
+| Annex, shotgun, careful (7) | 46.8 / 14.1 | 38.9 / 16.2 |
+| Foundry, SMG, careful (8) | 35.0 / 21.1 | 29.7 / 23.4 |
+| Foundry, shotgun, careful (9) | 39.8 / 17.9 | 35.1 / 22.2 |
+| Sump, knife, careful (10) | 18.4 / 15.9 | 18.8 / 15.6 |
+| Sump, handmade, pushing (13) | 65.4 / 22.9 | 69.1 / 20.2 |
+| Sump, SMG, pushing (14) | 96.4 / 2.7 | 95.3 / 3.1 |
+| Annex, handmade, pushing (15) | 7.2 / 53.3 | 8.2 / 53.5 |
+| Annex, SMG, pushing (16) | 55.0 / 32.4 | 53.1 / 32.7 |
+| Annex, shotgun, pushing (17) | 62.7 / 26.8 | 59.2 / 28.4 |
+| Foundry, SMG, pushing (18) | 46.9 / 39.1 | 43.9 / 39.0 |
+| Foundry, shotgun, pushing (19) | 55.4 / 33.7 | 50.0 / 34.5 |
+| Sump, knife, pushing (20) | 37.7 / 41.0 | 38.0 / 42.1 |
+
+Side passages run deeper through rooms the pack decides, tight ones among them: rows 58–60 knock out 1.5 to 4.4 points
+more than before (Sump 8.3 → 9.8, Annex 60.5 → 64.5, Foundry 73.7 → 78.1).
+
+**Every room tight** (rows 147–155 pin `tight` to 1, so every room the pack decides is tight; the boss room stays open):
+
+| Row | Cleared | KO | Fights | Tight fights | Tight swings | Heard ahead | Plated met | Compare |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Sump, SMG, careful (147) | 70.0% | 2.6% | 2.40 | 1.70 | 6.67 | 2.74 | 0.25 | 4: 85.5 / 1.5 |
+| Sump, handmade, careful (148) | 58.3% | 10.4% | 2.40 | 1.72 | 6.69 | 2.72 | 0.23 | 3: 53.4 / 9.5 |
+| Sump, knife, careful (149) | 17.6% | 15.3% | 1.73 | 1.08 | 3.72 | 2.29 | 0.13 | 10: 18.8 / 15.6 |
+| Foundry, SMG, careful (150) | 11.9% | 34.1% | 1.66 | 1.52 | 9.59 | 2.53 | 0.23 | 8: 29.7 / 23.4 |
+| Foundry, knife, careful (151) | 4.5% | 22.7% | 1.32 | 1.06 | 4.14 | 2.15 | 0.13 | 43: 4.3 / 22.7 |
+| Sump, SMG, careful, plated (152) | 80.2% | 1.6% | 2.54 | 1.73 | 6.68 | 2.75 | 1.41 | 66: 81.9 / 1.7 |
+| Foundry, SMG, careful, plated (153) | 40.7% | 14.6% | 2.55 | 2.08 | 10.28 | 3.23 | 1.77 | 69: 39.2 / 10.6 |
+| Foundry, SMG no blade, `wary` (154) | 24.0% | 17.2% | 2.47 | 0.25 | 0.00 | 0.80 | 0.30 | — |
+| Commissary, SMG, lifter (155) | 0.0% | 0.1% | 0.15 | 0.01 | 0.07 | 1.49 | 0.00 | 71: 0.0 / 0.0 |
+
+- **A knife's night:** with every room tight the knife rows play as they do anyway (Sump 17.6 / 15.3 against 18.8 /
+  15.6; Foundry 4.5 / 22.7 against 4.3 / 22.7): the rules that cost a gun cost a knife nothing.
+- **A long gun's night:** the SMG careful player who swings a knife in every fight loses the most in the Foundry
+  (cleared 29.7 → 11.9, knocked out 23.4 → 34.1). In the game a player warned of a tight room can keep the pistol,
+  draw a better blade, or turn back; one tight room in six or seven is what a real night has.
+- **Plated and tight together:** the plated enemies hit weakly, so a night of tight rooms full of them (152, 153) is
+  far milder than a night of tight rooms full of the area's other fights (147, 150), and close to plated rooms alone
+  (66, 69): Sump knocked out 1.6 against 1.7, Foundry 14.6 against 10.6. A blade is the answer to both, so they don't
+  stack against the same player. Rows 65 and 68 (`shooter`, no tight rule) knock out 2.1 and 9.4 (base 2.4 and 9.1).
+- **The warning:** pinned rows hear about 2.2 to 3.2 warnings a night (75% of the decided rooms); row 154's `wary`
+  player, with a long gun and no blade, turns home on a warning once a little hurt. Unpinned rows hear 0.55 to 1.0 a
+  night (`heard_ahead`).
+- **The Commissary:** about one aisle in three is tight, and the player hears 0.65 warnings a night (row 71). A fight in an aisle is
+  rare (`tight_fights` 0.01): it takes a guard finding you in the second stockroom. A tight aisle's failed search
+  (alarm +2) brings the guards a little sooner: spotted 0.25 → 0.27 a night careful (row 71) and 0.45 → 0.49 pushing
+  (72), fought 0.11 → 0.13 and 0.45 → 0.49; cleared and knocked out move 0.1 points at most.
