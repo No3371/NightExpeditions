@@ -1,13 +1,13 @@
 # Dual attack, as ruled: any two short weapons in hand, a free swing, a shot at −3
 
-> **Status:** Blocked
+> **Status:** Ready
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291839-dual-attack-plan.md
 > **Source:** 2611291839-dual-attack-plan.md (Escalated: § Ruled shape, both 2026-12-02 Revision Log entries) + user rulings, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md § Rulings → Dual wield, Opened up, Order of work 4; § Revision follow-ups). Original request: "Duel attack option for dual melee or dual guns. Less accurate, but rolls both attack."
-> **Related Projex:** 2611291839-dual-attack-plan.md (superseded by this plan) | 2611291839-dual-hand-items-plan.md (ExpeditionFramework, upstream, **Requires**; In Progress) | 2611291839-cover-and-guard-plan.md, 2611291839-cover-and-guard-walkthrough.md (NE, closed bb64200: Guard, `opened`, cover 0 vs close blows) | 2611291839-guard-dual-rebalance-plan.md (ButcherHunt, downstream; Blocked on this) | 2611291759-margin-tiers-plan.md (NE, closed e101f57: `shoot`'s `adv`) | 2611291818-steady-nerve-plan.md (NE, closed f7fb8b1: no edge on attacks) | 2611302101-decisions-to-review-memo.md (rulings)
+> **Related Projex:** 2611291839-dual-attack-plan.md (superseded by this plan) | 2611291839-dual-hand-items-plan.md, 2611291839-dual-hand-items-walkthrough.md (ExpeditionFramework, upstream, **Requires**; closed: EF `main` dc9de33) | 2611291839-cover-and-guard-plan.md, 2611291839-cover-and-guard-walkthrough.md (NE, closed bb64200: Guard, `opened`, cover 0 vs close blows) | 2611291839-guard-dual-rebalance-plan.md (ButcherHunt, downstream; Blocked on this) | 2611291759-margin-tiers-plan.md (NE, closed e101f57: `shoot`'s `adv`) | 2611291818-steady-nerve-plan.md (NE, closed f7fb8b1: no edge on attacks) | 2611302101-decisions-to-review-memo.md (rulings)
 > **Worktree:** Yes
 
-**Blocked on:** EF `2611291839-dual-hand-items-plan.md` closing onto EF `main` (pairing never picks the item itself, `bind` `item`/`with`, `item_sound`, ef-sim two hands, the `odds` info piece). Its branch had no commits at planning time. → `Ready` when it lands.
+**Blocked on (cleared 2026-12-03, EF `main` dc9de33):** EF `2611291839-dual-hand-items-plan.md` closing onto EF `main` (pairing never picks the item itself, `bind` `item`/`with`, `item_sound`, ef-sim two hands, the `odds` info piece). Its branch had no commits at planning time. → `Ready` when it lands.
 
 ---
 
@@ -144,7 +144,7 @@ design (no mixed pair, flat −3/−5, row identity) no longer holds.
 
 ### Dependencies
 
-- **Requires:** EF `2611291839-dual-hand-items-plan.md` closed onto EF `main` (Steps 1-4b); ef-sim built from that `main`.
+- **Requires:** EF `2611291839-dual-hand-items-plan.md` closed onto EF `main` (Steps 1-4b); ef-sim built from that `main`. ✓ closed dc9de33. Its deviations that touch this plan: the ef-sim two-hand rule counts kit **entries** in hand (max 2), not `count` (`dual-hm` / `dual-knife` keep 2 in-hand entries); `SameItem` ignores text-id handles, so two kit entries with id `gun` are two items (self-pairing is still filtered by reference: A7 holds); the `odds` piece stores two fields internally (pack syntax `{ "odds": {...}, "item": "with" }` unchanged).
 - **Blocks:** ButcherHunt `2611291839-guard-dual-rebalance-plan.md` (its pick list takes this plan's ids `dual_shoot`, `dual_mixed`, `dual_swing` and tally `duals`).
 
 ### Constraints
@@ -608,14 +608,15 @@ Commands from the EF checkout; PowerShell. `$M` = `python <work-root>/tools/matc
 
 No split: heuristic tripped (~620 lines, 7 steps; ~40 KB) but steps tightly coupled: each M-run measures everything before it, and a split at Step 4 would leave three buttons no bot presses. Single scope (NE pack).
 
-### Open Questions (defaults applied; the user may override before execution)
+### Open Questions (defaults applied; accepted by the orchestrator 2026-12-03)
 
-- [ ] Q1 Mixed pair: the blade leads (default) or the gun? (L1 is the gun-first variant.)
-- [ ] Q2 Mixed pair at a far enemy: no button (default) | shot only | rush in, then shoot?
-- [ ] Q3 Bots press every dual whenever offered (default), ahead of *Fire* and *Strike*; against plated enemies and in tight rooms only the two-blade dual?
-- [ ] Q4 Button names *Fire both* / *Strike with both* / *Strike and shoot*, and the ja/zh drafts in Step 3?
-- [ ] Q5 The second roll re-aims at the next enemy when the first drops the target (default), or is lost (L2)?
+- [x] Q1 Mixed pair: the blade leads (default) or the gun? (L1 is the gun-first variant.)
+- [x] Q2 Mixed pair at a far enemy: no button (default) | shot only | rush in, then shoot?
+- [x] Q3 Bots press every dual whenever offered (default), ahead of *Fire* and *Strike*; against plated enemies and in tight rooms only the two-blade dual?
+- [x] Q4 Button names *Fire both* / *Strike with both* / *Strike and shoot*, and the ja/zh drafts in Step 3?
+- [x] Q5 The second roll re-aims at the next enemy when the first drops the target (default), or is lost (L2)?
 
 ## Revision Log
 
 - **2026-12-03:** Created (plan-projex), superseding 2611291839-dual-attack-plan.md (Escalated), rewritten to the user's ruled shape. Trigger: decisions interview 2026-12-02 and its follow-ups (2611302101-decisions-to-review-memo.md).
+- **2026-12-03:** Status `Blocked` → `Ready`; Related Projex, Blocked-on and Dependencies record the EF close; Q1-Q5 defaults marked accepted. Trigger: EF 2611291839-dual-hand-items-walkthrough.md (closed, EF `main` dc9de33: two-hand rule counts entries, text-id handles never the same item, `odds` stores two fields); orchestrator brief accepting the open-question defaults.
