@@ -79,7 +79,7 @@ From 2612022001-item-stores-plan.md as revised 2026-12-02 after its red team (26
 | S11 | ef-sim: kit props `charge`/`max_charge`/`charges`/`size` (kit props over `item_stats`); row key `stores: { NAME: [ {id,count,charge,max_charge,size,tags,props} ] }`, seeded before the row's first night and dated that day; `expect` keys `stored.NAME` / `stored.NAME.FIELD`, read after the row's last night; a seed reaches later nights only with `memory.carry: true`; projection needs `days: true`; no nesting (`nested` inert); the sim's found list is honoured; ids are not checked (a wrong id passes the sim) | sim rows |
 | S12 | Store memory `store.NAME` kept by EF; DevTools build: "return store NAME to the shop"; no undo copy of a record (EF Open Question 8) | docs, play test |
 | S13 | Gate (red-team F17): NE executes only after the item-stores plan closes **and** the user's in-game J1, J2, J3, J5 (self-tests 38g window session, 38h machine spill) pass on a SelfTests build, recorded in that plan's walkthrough | Step 0 |
-| S14 | **No EF plan covers this yet** (user answer 2026-12-02: rack 4 → 8 → 12). A store's size per save: content grows a store's grid in a run (placeholder: `store_resize { store, size: [w,h] }`, own pack, settles first) and sets it back on an empty store; the record keeps the size, so the window, the verbs' capacity, `stored(NAME, space)` and ef-sim use it. Names here are placeholders until EF plans it. Absent at Step 0 → Step 3b skipped, not a stop | Step 3b; seizure and dismantle resets |
+| S14 | **Folded into the item-stores plan as its D23 (2026-12-02)** (user answer 2026-12-02: rack 4 → 8 → 12; *was: no EF plan covers this*). A store's size per save: `store_resize { store, size?: [w, h] }` (own pack; each side a number or an expression read when it runs; omitted = the declared size; settles first; acts in runs and on the map) grows or resets the grid; a shrink below what the store holds changes nothing (one warning), so reset after `store_empty` or once `stored(rig) == 0`; `store_empty` keeps the size. The record keeps the size, so the window, the verbs' capacity, `stored(NAME, space)` and `stored(NAME, cells|width|height)` follow it; sim rows seed it (`"stores": { "rig": { "size": [4, 2], "items": [...] } }`) and expect `stored.rig.cells`. This plan's placeholder names are EF's. Ships with S1–S12, so S13's gate covers it; absent at Step 0 (cut before execution) → Step 3b skipped, not a stop | Step 3b; seizure and dismantle resets |
 
 Not relied on: E6 `with.charge` (charge-modifier plan), `item.charge` on carried items (D14 says stored views only), a night hook (D-note: seizure is lazy, see Step 4), `found: true` (no MVP source gives a cell in the Substation), E8 as the primary path for the recharger's cells (the splice's nested put is; E8 only catches what didn't fit), cross-pack writes.
 
@@ -101,7 +101,7 @@ EF defaults awaiting a user ruling that this plan follows (not settled; Open Que
 ### Dependencies
 
 - **Requires (merged first):** EF 2612022001-item-stores-plan.md (S1-S12) closed, plus its gate S13: the user's in-game J1, J2, J3, J5 (38g, 38h) recorded as passed in its walkthrough (the deterministic suite can't see the window-session and spill defects the red team found). NE queue in memo § 6g / approved order, all of which edit areas.json, rules.json, sim.json, text, docs and matched.py rows: 2611291403-tight-rooms-plan.md, 2611291818-steady-nerve-plan.md, 2611291759-margin-tiers-plan.md, 2611291839-cover-and-guard-plan.md, 2611291839-dual-attack-plan.md (Escalated; re-plan first), 2612021843-deal-counter-and-black-lamp-plan.md (In Progress). 2612021922-night-desk-first-news-plan.md (Ready) touches the same files; run this plan after it too, unless the user orders otherwise (its ja/zh placeholder header is reused here).
-- **Required for Step 3b only:** S14, an EF capability no plan covers yet (per-save store size). Absent at execution → Step 3b skipped, the rack fixed at 4, the follow-up logged.
+- **Required for Step 3b only:** S14, per-save store size, now part of the item-stores plan (its D23; *was: no plan covered it*), so it arrives with S1–S12. Absent at execution (cut from that plan) → Step 3b skipped, the rack fixed at 4, the follow-up logged.
 - **Not required:** 2612022001-charge-modifier-plan.md (phase 2).
 - **Blocks:** imagine phase 2 (news days, salvage cells, Jackson, keycard gate).
 
@@ -164,7 +164,7 @@ tight-rooms adds a `traits` decide in `enter_room` (dice each room, every digest
 1. Confirm EF master contains the item-stores plan (its CHANGELOG "Added: stores") and grep `docs/effects.md`, `docs/expressions.md`, `docs/testing.md` in EF for S1-S11 names (`store_open`, `store_put`, `store_take`, `store_power`, `store_empty`, `stored(`, `charge_per_day`, `nested`, `found`, `stored.NAME` expect keys, `"stores"` row key) and rules (`charge_per_day` a whole number, `accepts` required, put loose-only by default, found refused by default, E8 machine-only). Any missing or renamed → stop, mark this plan Blocked, note the diff.
 1a. Confirm the S13 gate: the item-stores walkthrough records the user's J1, J2, J3, J5 (38g, 38h) as passed. Not recorded → Blocked.
 1b. Read the item-stores plan's Open Questions 2, 5, 7, 8 (and the decisions memo) for user rulings. Any ruling that differs from the default this plan follows (A8) → stop and revise this plan first.
-1c. Check S14 (a store's size per save) in EF docs and changelog. Present → Step 3b runs (use EF's names for the placeholders). Absent → Step 3b is skipped (not Blocked), the rack stays [4,1], and the execution log records the follow-up for the user.
+1c. Check S14 (a store's size per save, item-stores D23) in EF docs and changelog. Present → Step 3b runs (use EF's names for the placeholders). Absent → Step 3b is skipped (not Blocked), the rack stays [4,1], and the execution log records the follow-up for the user.
 2. Confirm NE master holds the queue (git log for each queued plan's close or merge commit); dual-attack may be re-planned or dropped: follow the memo.
 3. Build EF and run the baseline from the EF folder: `dotnet run -c Release --project tools/EfSim -- run <NE-worktree> --runs 4000 --digest --tally` → `base.txt` (UTF-8). Record the row count N (first new row index = N), the warning count of `lint --strict`, and the matched gate value (`python tools/matched.py sim.json base.txt`).
 4. Note the Sump twins: rows with `area: ne_sump` and kits/bots handmade+careful, smg+careful, handmade+greedy (today rows 3 and 13 are among them; take indices from the post-queue file).
@@ -360,7 +360,7 @@ Vault `enter` also says the frame line when `memory.ne_rig == 3` (rounds done of
     { "store_empty": { "store": "rig" } },
     { "set": { "var": "memory.ne_rig", "value": 0 } },
     { "set": { "var": "memory.ne_inspect_day", "value": 0 } },
-    // "Everything" (user 2026-12-02): the upgrades and any work under way go with the rig. store_resize is S14's placeholder name; leave it out when S14 is absent.
+    // "Everything" (user 2026-12-02): the upgrades and any work under way go with the rig. store_resize is EF's name (item-stores D23); leave it out when S14 is absent.
     { "set": { "var": "memory.ne_rig_tier", "value": 0 } },
     { "set": { "var": "memory.ne_rig_work", "value": 0 } },
     { "store_resize": { "store": "rig", "size": [4, 1] } },
@@ -579,6 +579,7 @@ Unmerged: drop the worktree branch. Merged: revert the squash commit; no other f
   - **Rounds of work:** `splice` is now one press per round (row marked superseded in place): parts on the first round, frame state `ne_rig` 3, `ne_rig_work` in memory, `rig_round` (a fail is a shock 1d4; natural 1 an arc flash 1d6+2, a round undone), `sweep_roll` and event `substation_sweep` (hide, bolt via `retreat`, smoke). Checked: existing EF serves it (repeatable room actions, `event`, `retreat`, memory; room traits and the peddler's `stay` not needed): Current State bullet, A9, A10. C2, C5, Steps 1 (values), 3, 6, 7 (kit `rigger_up`, bot `tender_bolt`, rows N+9–N+11, tallies, build KO ≤ 10%), 8, V4, V5, J3, R8, Q8, Q-P8–Q-P10.
   - **Seizure takes everything:** run_start also clears `ne_rig_tier`, `ne_rig_work` and the size (S14); C4, Step 4, Q-P2, dismantle row. A frame is never inspected.
   - **Knockout:** the rack and finished rounds are safe (Impact, C4, Q7). **Rate 6, placement:** defaults confirmed (Q2, Q3). **Recharger in hand:** A3, Q-P1, J3. **Mod removal:** C10, Step 8, Step 9, Q13 (EF's DevTools return, S12).
+- **2026-12-02 (S14 planned):** S14 now has a home — trigger: 2612022001-item-stores-plan.md (ExpeditionFramework) revised 2026-12-02: its Open Question 9 resolved, size per save folded in as D23. S14 row, Dependencies, Step 0 1c, the Step 4 comment and R7 reworded. EF's names match this plan's placeholders (`store_resize`, `size: [w, h]`, expression sides allowed); extras Step 3b and Step 7 may use: `size` omitted = the declared size, `stored(rig, cells|width|height)`, a sim seed `{ size, items }` (rows N+10/N+11 can start at [4, 2]/[4, 3]). No step, criterion or status change.
 
 ## Notes
 
@@ -601,7 +602,7 @@ Unmerged: drop the worktree branch. Merged: revert the squash commit; no other f
 - R4 A3 false (no hand slot takes the recharger). Mitigation: Q-P1; the build then needs a different carry path, a design change.
 - R5 The splice's `nested: true` put reaches cells in carried devices (S3): a lamp's cell could go into the rack. Mitigation: Q-P6, J3; narrow the filter if EF offers a holder filter.
 - R6 A user ruling on EF Open Questions 2, 5, 7 or 8 lands differently from the default followed here (A8). Mitigation: Step 0 1b stops; revise.
-- R7 S14 (a store's size per save) has no EF plan yet. Mitigation: Step 3b is its only consumer; absent at execution → skipped, the rack fixed at 4, follow-up logged. The user decides whether EF folds it into the item-stores plan before that executes (its record format isn't in any save yet) or plans it after.
+- R7 S14 (a store's size per save): *was* without an EF plan; folded into the item-stores plan as D23 (2026-12-02, orchestrator decision), so it lands with S1–S12. Residual: cut from that plan before it executes → Step 3b skipped, the rack fixed at 4, follow-up logged.
 - R8 Shocks and sweeps on a build night add knockouts the imagine's targets didn't price. Mitigation: N+3/N+9 bound (≤ 10%); tune `shock_die`, `work_sweep`, `sweep_hide_dc`, `bolt_dc` first.
 
 ### Size and split
