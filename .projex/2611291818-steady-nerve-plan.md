@@ -1,6 +1,6 @@
 # Nerve: steady yourself before a roll, and the next one keeps the better of two dice
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Fable 5.2 (plan-projex subagent)
 > **Parent:** 2611291759-nerve-pushes-plan.md
 > **Source:** Supersedes 2611291759-nerve-pushes-plan.md. User (orchestrator relay): "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me."
