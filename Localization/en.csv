@@ -1005,63 +1005,63 @@ ne_forecast_word_cordon_desc,The Precinct has the blast doors. The cart-runners 
 ne_forecast_word_cordon_help,Tonight: a friendly peddler is likely waiting along your route
 # Customer rumours: Zoh Framework small talk. One line per told card, key = rumour_<area>_<slot>_<pick>, plus five lead-ins per moment, key = rumour_lead_<moment>_<1 to 5>
 rumour_lead_arrive_1,Barely slept. Whole building was up talking.
-rumour_lead_arrive_2,"Hour in the water line today. People just don't shut up, you know?"
-rumour_lead_arrive_3,"God, my feet. Sorry, just came off a ten-hour shift—brain's fried."
+rumour_lead_arrive_2,Hour in the water line today. People just don't shut up, you know?
+rumour_lead_arrive_3,God, my feet. Sorry, just came off a ten-hour shift—brain's fried.
 rumour_lead_arrive_4,Old lady next door cornered me on the stairs again. Talked my ear right off.
 rumour_lead_arrive_5,Nice and quiet in here. Everyone out on the street's going on about something.
 rumour_lead_done_1,That'll do me. Oh—wait.
-rumour_lead_done_2,"Thanks. Hey, you hear anything yet today?"
-rumour_lead_done_3,"Alright, one less headache. Heard a weird one on the walk over, actually."
-rumour_lead_done_4,"Got to run, left the kids locked in. Quick thing though."
+rumour_lead_done_2,Thanks. Hey, you hear anything yet today?
+rumour_lead_done_3,Alright, one less headache. Heard a weird one on the walk over, actually.
+rumour_lead_done_4,Got to run, left the kids locked in. Quick thing though.
 rumour_lead_done_5,Cheers. Whole morning shift was talking at the canteen—thought of you.
-rumour_lead_dismiss_1,"Alright, I'm going, I'm going. Oh—"
+rumour_lead_dismiss_1,Alright, I'm going, I'm going. Oh—
 rumour_lead_dismiss_2,Fair enough. Bet you haven't heard this though.
 rumour_lead_dismiss_3,Mostly just stepped in out of the wind anyway. Here.
-rumour_lead_dismiss_4,"Yeah, alright, you're busy. One quick thing."
+rumour_lead_dismiss_4,Yeah, alright, you're busy. One quick thing.
 rumour_lead_dismiss_5,Suit yourself. Free tip on my way out.
-rumour_ne_sump_word_black_peddler,"One of the night-peddlers was asking after you. Taking his cart down the Sump tonight, hoping you show."
+rumour_ne_sump_word_black_peddler,One of the night-peddlers was asking after you. Taking his cart down the Sump tonight, hoping you show.
 rumour_ne_sump_word_lower_stranger,Some kid from down below was on our stairs asking for you by name. Said he'd wait in the Sump tonight.
 rumour_ne_sump_word_cordon_peddler,Annex Nine's taped off with the Precinct on the doors. The cart-runner who works in there says he's trying the Sump tonight.
-rumour_ne_sump_boss_ne_enemy_pump_warden,"Pump Warden's back in the Sump. Bad lungs on him, though—little bit of smoke and he chokes right up."
-rumour_ne_sump_boss_ne_enemy_brood_mother,"Stay out of the Sump tonight. That giant Brood Mother's nested in the back, and the whole rat pack is starving."
-rumour_ne_sump_boss_ne_enemy_sluice_boss,"Sluice Boss is holed up in the back of the Sump, blind drunk as usual. Shine a bright light in his eyes when he's like that, he's done."
+rumour_ne_sump_boss_ne_enemy_pump_warden,Pump Warden's back in the Sump. Bad lungs on him, though—little bit of smoke and he chokes right up.
+rumour_ne_sump_boss_ne_enemy_brood_mother,Stay out of the Sump tonight. That giant Brood Mother's nested in the back, and the whole rat pack is starving.
+rumour_ne_sump_boss_ne_enemy_sluice_boss,Sluice Boss is holed up in the back of the Sump, blind drunk as usual. Shine a bright light in his eyes when he's like that, he's done.
 rumour_ne_sump_rooms_stranger,Kid from our block went down the Sump last night and didn't come up. His ma thinks he's still breathing down there.
-rumour_ne_sump_rooms_locker,"Big padlocked locker down in the Sump, still shut tight. Scavs in line were almost throwing punches over who gets first crack at it."
+rumour_ne_sump_rooms_locker,Big padlocked locker down in the Sump, still shut tight. Scavs in line were almost throwing punches over who gets first crack at it.
 rumour_ne_sump_rooms_patrol_sump,My cousin's on the night pump crew. Says there's always somebody down the Sump who shouldn't be, and the crew never tells.
 rumour_ne_sump_rooms_dark,Main breaker blew in the Sump. Whole stretch of tunnel's black as pitch.
-rumour_ne_sump_rooms_sunken,"Old drunk at the bar swears he saw good metal shining at the bottom of a flooded pit in the Sump. He's a drunk, though, so who knows."
+rumour_ne_sump_rooms_sunken,Old drunk at the bar swears he saw good metal shining at the bottom of a flooded pit in the Sump. He's a drunk, though, so who knows.
 rumour_ne_sump_rooms_barricade,Some crank piled furniture across a tunnel in the Sump and holes up behind it. Screamed his head off when I flashed a light that way.
-rumour_ne_sump_rooms_cooler,"Street clinic lost a cooler down in the Sump. Full of unlabeled vials—nurse dropped it and ran, no way she's going back."
+rumour_ne_sump_rooms_cooler,Street clinic lost a cooler down in the Sump. Full of unlabeled vials—nurse dropped it and ran, no way she's going back.
 rumour_ne_sump_rooms_tainted,Sump water's glowing green again. Smelled it two streets over.
-rumour_ne_sump_rooms_peddler,"Peddler's down in the Sump tonight, if you're buying."
+rumour_ne_sump_rooms_peddler,Peddler's down in the Sump tonight, if you're buying.
 rumour_ne_annex_word_security_patrol,Overheard two Precinct guards at the noodle stall—they're sweeping Annex Nine hard tonight. Your name came up.
-rumour_ne_annex_word_black_peddler,"Night-peddler sent word he's setting up inside Annex Nine tonight. Specifically hoping you'd drop by, off the books."
+rumour_ne_annex_word_black_peddler,Night-peddler sent word he's setting up inside Annex Nine tonight. Specifically hoping you'd drop by, off the books.
 rumour_ne_annex_word_cordon_peddler,Annex Nine's taped off. The cart-runner who works in there is waiting outside the doors for the tape to come down.
-rumour_ne_annex_boss_ne_enemy_lockdown,"That old Lockdown Unit's parked in the back of Annex Nine. Guy who used to service it says the seam down its spine never welded shut right—one good blast'd peel it open."
-rumour_ne_annex_boss_ne_enemy_riot_captain,"Riot Captain's holding the back of Annex Nine. Out of smokes for four days, apparently—dying for a drag."
-rumour_ne_annex_boss_ne_enemy_drone_swarm,"Radio's all static since Monday. Whole swarm of sentry drones nested in the back of Annex Nine, broadcasting on some open channel."
-rumour_ne_annex_rooms_stranger,"Lady on the second floor's beside herself. Her husband went into Annex Nine last night, hasn't walked out—she's dead sure he's still alive."
+rumour_ne_annex_boss_ne_enemy_lockdown,That old Lockdown Unit's parked in the back of Annex Nine. Guy who used to service it says the seam down its spine never welded shut right—one good blast'd peel it open.
+rumour_ne_annex_boss_ne_enemy_riot_captain,Riot Captain's holding the back of Annex Nine. Out of smokes for four days, apparently—dying for a drag.
+rumour_ne_annex_boss_ne_enemy_drone_swarm,Radio's all static since Monday. Whole swarm of sentry drones nested in the back of Annex Nine, broadcasting on some open channel.
+rumour_ne_annex_rooms_stranger,Lady on the second floor's beside herself. Her husband went into Annex Nine last night, hasn't walked out—she's dead sure he's still alive.
 rumour_ne_annex_rooms_locker,Somebody found an untouched locker way back in Annex Nine. Factory padlock still on it.
 rumour_ne_annex_rooms_patrol,Twenty credits to walk Annex Nine tonight with a lamp and a club. That's what they offered me. Told 'em no thanks.
 rumour_ne_annex_rooms_dark,Annex Nine. Lights out in the west wing—transformer blew.
 rumour_ne_annex_rooms_door,Armory bulkhead in Annex Nine's still on the mag-lock. Needs one of those old precinct keycards.
 rumour_ne_annex_rooms_barricade,Somebody jammed steel desks floor-to-ceiling across a hall in Annex Nine. Doesn't say a word—just watches through the gaps.
-rumour_ne_annex_rooms_cooler,"Ditched my med-cooler in Annex Nine when the shooting started. Unmarked vials inside, take 'em if you want 'em."
-rumour_ne_annex_rooms_slots,"Don't laugh, alright? The slot machine in the Annex Nine break room still has power. Guy I know put a token in and got real salvage."
-rumour_ne_annex_rooms_peddler,"Saw a peddler wheeling his cart into Annex Nine earlier. Who sets up shop in a place like that?"
+rumour_ne_annex_rooms_cooler,Ditched my med-cooler in Annex Nine when the shooting started. Unmarked vials inside, take 'em if you want 'em.
+rumour_ne_annex_rooms_slots,Don't laugh, alright? The slot machine in the Annex Nine break room still has power. Guy I know put a token in and got real salvage.
+rumour_ne_annex_rooms_peddler,Saw a peddler wheeling his cart into Annex Nine earlier. Who sets up shop in a place like that?
 rumour_ne_foundry_word_black_peddler,Night trader's been telling people you deal straight. Set up his cart inside the Foundry tonight hoping you'll pass through.
 rumour_ne_foundry_word_cordon_peddler,The Precinct's got Annex Nine taped off. The cart-runner who sells in there is hauling up to the Foundry tonight.
 rumour_ne_foundry_boss_ne_enemy_foreman,Furnace Foreman's in the back of the Foundry. Runs that asbestos suit so cherry-hot you can't get near him without cooling him down first.
 rumour_ne_foundry_boss_ne_enemy_crane_operator,Crane Operator locked himself in the overhead cab at the Foundry again. Taped every air vent shut against the soot—one smoke bomb up there and he'd suffocate.
-rumour_ne_foundry_boss_ne_enemy_slag_leader,"Those feral slag-hounds? Big pack leader's denned up in the back of the Foundry. Starving, too—smell of meat and it goes completely stupid."
+rumour_ne_foundry_boss_ne_enemy_slag_leader,Those feral slag-hounds? Big pack leader's denned up in the back of the Foundry. Starving, too—smell of meat and it goes completely stupid.
 rumour_ne_foundry_rooms_stranger,Cinder-picker's barrow is still chained outside the Foundry from last night. Boys reckon he's hurt inside.
 rumour_ne_foundry_rooms_locker,Old shift-boss locker in the Foundry. Bent three crowbars already.
 rumour_ne_foundry_rooms_patrol_foundry,The Foundry's got a watch on between shifts now. They don't fight you, they just walk you out. Mostly.
 rumour_ne_foundry_rooms_dark,Breaker's dead in the Foundry. One whole bay is black as coal.
 rumour_ne_foundry_rooms_barricade,Some hermit blocked off a Foundry hall with scrap iron. Chucks bolts at your head if you get close.
-rumour_ne_foundry_rooms_cooler,"Medic's cold-box sitting in the Foundry from the riots. Unlabeled ampoules, if you're the gambling type."
+rumour_ne_foundry_rooms_cooler,Medic's cold-box sitting in the Foundry from the riots. Unlabeled ampoules, if you're the gambling type.
 rumour_ne_foundry_rooms_peddler,Peddler hauled his cart into the Foundry tonight. Figures the furnace heat keeps the pickpockets out.
-rumour_ne_foundry_rooms_vent,"Steam pipe ruptured right across a walkway in the Foundry. Burned my cousin's sleeve clean off, blistered his whole arm."
+rumour_ne_foundry_rooms_vent,Steam pipe ruptured right across a walkway in the Foundry. Burned my cousin's sleeve clean off, blistered his whole arm.
 rumour_ne_sump_keypad_locker,Maintenance slapped a keypad on one of the old Sump lockers. Pipe-fitter let today's code slip over a drink: {0}.
 rumour_ne_annex_keypad_locker,One of Annex Nine's lockers got a keypad this week. Bought today's code cheap off an off-duty guard: {0}.
 rumour_ne_foundry_keypad_locker,Foundry crews keep one locker on a rolling day code. Pulled today's off an old shift boss: {0}.
@@ -1078,7 +1078,7 @@ ne_sump_branch_offer,Off the main bore, a side culvert gapes beneath a sluice ga
 ne_sump_branch_take,You duck under the iron lip. Halfway past, a rusted tooth shears—the gate slams shut behind you with a booming clang, and black water climbs the steps at your back. Only way left is in.
 ne_sump_branch_out,With the back room quiet, you spot the hand-winch for the outflow gate. Iron gears shriek, the sluice lifts, and a dry culvert climbs back toward street grates.
 ne_annex_branch_offer,Set flush into the concrete, a service bulkhead stands a hand's width ajar, its status lamp pulsing amber. Whatever wing lies beyond never made it onto the precinct floor plans.
-ne_annex_branch_take,"You slip through the gap. Overhead speakers click live—""LOCKDOWN""—and every bulkhead behind you slams home in crisp sequence. No way back. Only through."
+ne_annex_branch_take,You slip through the gap. Overhead speakers click live—"LOCKDOWN"—and every bulkhead behind you slams home in crisp sequence. No way back. Only through.
 ne_annex_branch_out,The override panel beside the door flips green. Deep in the annex behind you, deadbolts cycle back with a distant, rhythmic thud.
 ne_foundry_branch_offer,Branching off into the heat haze, a narrow casting gallery still spins its amber warning beacons. Nobody's worked this line since the walkout—at least, nobody you'd want to run into.
 ne_foundry_branch_take,Twelve steps in, a seized chain snaps overhead and a crucible tips. Molten slag floods the corridor behind you—blinding white, then dull orange, then a solid crusting wall. Forward is all that's left.
@@ -1087,7 +1087,7 @@ ne_branch_boss_unknown,Whatever word you caught on the street, it wasn't about t
 ne_sump_branch_lure,Off the main bore, a side culvert stands open under a sluice gate cranked neatly to half-height. Its chain gleams with fresh grease, and twenty feet in, a lantern burns warm against the brick.
 ne_sump_branch_trap,You duck under the gate. Somewhere up in the dark a boot kicks the pawl free—iron crashes down behind you, a dry laugh echoes down the pipe, and black water starts climbing the steps.
 ne_annex_branch_lure,A service bulkhead stands wedged open with a supply crate, its status lamp pulsing amber. Across the threshold, the linoleum dust is chewed up with fresh boot prints coming and going.
-ne_annex_branch_trap,"You step past the threshold. Behind you, hands yank the crate clear and a jury-rigged wall panel spits blue sparks. ""LOCKDOWN,"" purrs the recorded voice right on somebody's cue, and the bulkheads slam home in sequence."
+ne_annex_branch_trap,You step past the threshold. Behind you, hands yank the crate clear and a jury-rigged wall panel spits blue sparks. "LOCKDOWN," purrs the recorded voice right on somebody's cue, and the bulkheads slam home in sequence.
 ne_foundry_branch_lure,A side casting gallery cuts straight into the furnace heat. Ten paces in sits an open crate of clean copper offcuts—a little too neat—and overhead, the ladle chains are swaying though the line is dead.
 ne_foundry_branch_trap,Ten paces in, a sharp whistle cuts down from the gantry and the overhead ladle tips on cue. Molten iron seals the gallery at your back; up in the rafters, somebody's already pricing your pack.
 ne_action_toll_pay,Pay the toll
@@ -1113,7 +1113,7 @@ ne_weak_wrecker_chief_lost,Fighting the current with a wet pole, the wrecker chi
 ne_enemy_ringleader,Looter ringleader
 ne_enemy_ringleader_intro,The sealed wing ends in a records hall stacked chest-high with crates packed for haul-out. Behind them, a looter in a stripped riot vest thumbs a jury-rigged lockdown remote and eyes you like inventory.
 ne_enemy_ringleader_toll,"""You walked in on your own two feet. {0} credits cycles the doors back open—or empty tonight's haul and we keep what takes our fancy. Otherwise we strip the lot off what's left of you."""
-ne_enemy_ringleader_paid,"The ringleader clicks the remote. ""LOCKDOWN LIFTED,"" purrs the recorded voice, and the bulkheads down the corridor unseal one by one."
+ne_enemy_ringleader_paid,The ringleader clicks the remote. "LOCKDOWN LIFTED," purrs the recorded voice, and the bulkheads down the corridor unseal one by one.
 ne_enemy_ringleader_look,Hunkered behind a breastwork of packed crates, the ringleader rests a carbine across a lid—the spliced lockdown remote taped snug to its stock.
 ne_enemy_ringleader_hit_0,{0} leans over the crates and snaps a clean round into you for {1} health.
 ne_enemy_ringleader_hit_1,{0} sends a tight double-tap down the hall; the second round punches home for {1} health.
@@ -1221,7 +1221,7 @@ ne_dose_cleanser,You push {0} in slow. Everything in your blood that shouldn't b
 ne_dose_immune,You empty {0} into your arm. A chill, then a deep steady heat. You recover {1} health.
 ne_dose_regen,You inject {0}. A pins-and-needles warmth starts knitting you back together. You recover {1} health.
 ne_commissary_title,The Commissary stores
-ne_commissary_intro,"The thief is where they said, by a service door wedged open with a folded ration card. ""Shelves, not the counter. Fill the bag, keep your head down. We were never here."""
+ne_commissary_intro,The thief is where they said, by a service door wedged open with a folded ration card. "Shelves, not the counter. Fill the bag, keep your head down. We were never here."
 ne_commissary_room_stock_0,A stockroom. Pallets of milk cartons under plastic wrap, a clipboard nobody has signed in days.
 ne_commissary_room_stock_1,Cold storage. Your breath shows. Crates with the Commissary seal go up to the ceiling.
 ne_commissary_room_stock_2,A sorting bay: split sacks of nutrifruit, a broken scale, the smell of old juice.
@@ -1234,7 +1234,7 @@ ne_commissary_watch_hide,Get behind the pallets
 ne_commissary_watch_hide_info,Keep still and let him pass. A quiet night makes it easier.
 ne_commissary_watch_hide_info_stock,Keep still and let him pass. Back here the stock is stacked high, and a quiet night helps too.
 ne_commissary_watch_pass,The torch passes a hand's width from your boot. He keeps walking.
-ne_commissary_watch_found,"The torch stops on you. ""Hey. You. Stay right there."""
+ne_commissary_watch_found,The torch stops on you. "Hey. You. Stay right there."
 ne_commissary_watch_bolt,Make for the door
 ne_commissary_watch_bolt_info,Leave now with what you carry. If he's quicker, you'll have to face him.
 ne_commissary_watch_bolted,You're out the service door before he finds the light switch. The thief is already gone.
