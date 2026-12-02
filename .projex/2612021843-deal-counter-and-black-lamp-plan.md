@@ -1,6 +1,6 @@
 # Deal opens a counter, the camp sells at one, and the black lamp calls sellers
 
-> **Status:** Blocked (finalized 2026-12-02 with the user's answers to Q1–Q4; Ready when 2612021843-cart-buys-and-sim-sale-plan.md closes in EF)
+> **Status:** Ready
 > **Author:** Claude Opus 5.5 (plan-projex subagent, trade-window orchestration)
 > **Parent:** 2612021843-cart-buys-and-sim-sale-plan.md (ExpeditionFramework)
 > **Source:** user ruling 1d and "Black lamp" (2611302101-decisions-to-review-memo.md § Rulings: "build the trade window"; "goes into the trade-window follow-up, as the fence's way to call sellers"); 2611291852-trades-after-dark-imagine.md T3; 2611300304-trade-deal-plan.md (closed; D2–D6 stand)
@@ -75,7 +75,7 @@ The user ruled (1d) that Deal opens a real trade window as the next plan after D
 
 ### Dependencies
 
-- **Requires:** 2612021843-cart-buys-and-sim-sale-plan.md closed on EF `main` (Step 0). This plan is finalized and waits only on that close (Status `Blocked`, then `Ready`).
+- **Requires:** 2612021843-cart-buys-and-sim-sale-plan.md closed on EF `main` (Step 0). Met: EF closed it 2026-12-02, squashed into EF `main` as `ab43f49` (2612021843-cart-buys-and-sim-sale-walkthrough.md).
 - **Blocks:** none.
 
 ### Key Files
@@ -521,6 +521,8 @@ Ephemeral branch; abandon with `projex-abandon --worktree`. After close: `git re
 ## Revision Log
 
 - **2026-12-02:** Applied the user's answers to Q1–Q4. Q1: N1 superseded, Deal opens the counter on the press and rolls on closing a sale (failure: goods kept, credits taken back, fight; empty counter: no roll); orders moved to the passed roll (new N8); N2, N4, C1, C2 rewritten; B1 superseded, B2 widened, B5 added; Step 2 and Step 3 code; text rows `ne_action_deal_info`, `ne_deal_fail`; Step 6 sim note; J1; risk "the player picks the stake". Q4: N5 rewritten, standing scales with the counter's credits (`rep_book` term `run.rep_dealt / 4`), new C10 and V13, reputation.md and ledger.md planned rows. Q2, Q3: N7, N6 kept as written. EF feasibility checked against 2612021843-cart-buys-and-sim-sale-plan.md (D6, D8, `FinishTrade`): no EF change needed (§ After the parent plan). Status Draft → Blocked (finalized; Ready when the EF plan closes) — trigger: user answers 2026-12-02 relayed by the orchestrator ("If you hand over something, shouldn't that be the one that gets grabbed?"; Q4 "match the store").
+
+- **2026-12-02:** Status Blocked → Ready; § Dependencies marks the EF requirement met — trigger: 2612021843-cart-buys-and-sim-sale-plan.md closed, squashed into EF `main` as `ab43f49` (EF `.projex/closed/` holds its plan, log and walkthrough).
 
 ---
 
