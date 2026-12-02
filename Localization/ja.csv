@@ -1385,3 +1385,11 @@ ne_status_opened,隙あり
 ne_info_opened,受け止めた隙：命中+3
 ne_action_cover_info,弾は防げるが、詰め寄られての一撃は防げない。
 ne_cover_pinned,{0}に物陰まで詰め寄られた。遮蔽物では一撃を防げない。
+ne_action_dual_shoot,二丁で撃つ
+ne_action_dual_shoot_info,片手撃ちで二発
+ne_action_dual_swing,両手で打ちかかる
+ne_action_dual_swing_info,左右の手で一撃ずつ
+ne_action_dual_mixed,打ちかかって撃つ
+ne_action_dual_mixed_info,一撃と片手撃ち
+ne_dual_then,続けて{0}。
+ne_dual_none,{0}の届く相手はもういない。

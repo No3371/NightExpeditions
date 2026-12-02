@@ -1385,3 +1385,11 @@ ne_status_opened,Opened up
 ne_info_opened,Open after your block: +3
 ne_action_cover_info,Stops shots, not a blow from someone on you.
 ne_cover_pinned,{0} is on you behind your cover: it won't stop a blow.
+ne_action_dual_shoot,Fire both
+ne_action_dual_shoot_info,Two shots, each one-handed
+ne_action_dual_swing,Strike with both
+ne_action_dual_swing_info,Two blows, one from each hand
+ne_action_dual_mixed,Strike and shoot
+ne_action_dual_mixed_info,A blow and a one-handed shot
+ne_dual_then,Then the {0}.
+ne_dual_none,The {0} finds no one left in reach.

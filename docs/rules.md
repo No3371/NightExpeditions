@@ -59,6 +59,16 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   in the coming enemy turn rolls against your defense +4 (+5 with a second melee weapon in hand). A blow the guard
   turned, one that would have landed without it, leaves that enemy **opened up**: +3 to your next swing at it, through
   its next turn. Guns and fists can't guard, and a shot is never a blow. See [Melee weapons](melee.md#guard).
+- **Two weapons (dual attack):** with two weapons in hand, one button rolls both. *Fire both* (two loaded guns, any distance): the
+  stronger gun shoots, then the other, each at **-3** (a gun fired one-handed). *Strike with both* (two melee weapons,
+  the focused enemy close): two swings, both at full odds. *Strike and shoot* (a melee weapon and a loaded gun, the
+  focused enemy close): the swing at full odds, then the shot at -3. A gun with a reach of 6 or more (the SMG, the
+  shotgun) never pairs: it keeps *Fire*. Any melee weapon pairs. The button shows both weapons' odds. Each shot spends
+  its round, raises its own alarm and may wear its gun; aim steadies one shot (the first of *Fire both*, the shot of
+  *Strike and shoot*); one press leaves you exposed once. The second roll goes at the first one's target, or, if that
+  one dropped, at the next enemy standing, which the focus moves to (a blade only if that one is close); with nobody
+  there it finds no one and a gun spends no round. An enemy your guard opened is +3 to both swings. With a far enemy
+  focused, the swing buttons rush as before (*Strike*). See [Melee weapons](melee.md#two-weapons).
 - **Tight rooms:** everyone is close, there is no backing off or cover (*Guard* is still offered), aim stops at +3, a long gun rolls two dice and
   keeps the worse (see [Margins](#margins)), a long blade is -1 to hit, and an unsuppressed shot is 2 alarm (see
   [Melee weapons](melee.md#tight-rooms) and [The room ahead](#the-room-ahead)).

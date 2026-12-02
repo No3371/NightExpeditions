@@ -214,6 +214,10 @@
     // with no room to swing it. The rush term is left as it is: in a tight room everyone is close from the start
     // (the night kit's appeared hook, kit.json), so nobody is rushed and neither the penalty nor the refund fires.
     "melee_reach": "(run.rushing && item.reach >= 6 ? 1 : 0) - (room.tight && item.reach >= 6 ? 1 : 0)",
+    // A shot with a weapon in the other hand is a gun fired one-handed: 3 off. A swing beside it is not aimed, so dual
+    // swings take nothing (two blades: both). A long gun (reach 6+) gets no dual at all rather than a bigger penalty:
+    // dual_shoot and dual_mixed leave it out in uses.
+    "dual_shot_pen": "3",
     // A blow is an attack made in arm's reach: no ranged delivery tag, and a damage form or a melee-style enemy (an
     // enemy of another pack with no attacks falls back on its tag). Read from the attack rather than the enemy, so a
     // ranged boss's hook is a blow and a scavenger's zip gun is not.

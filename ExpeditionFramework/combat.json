@@ -84,6 +84,102 @@
       { "sound": "night_expeditions:whoosh" }
     ],
 
+    // What a shot costs before the roll, for the gun in item: a round, the noise, the plated tally, a suppressed gun's
+    // sound, the wear roll and the brass. shoot and the dual shots share it so the two can't drift.
+    "shot_prep": [
+      { "add": { "var": "item.loaded", "value": -1 } },
+      // An unsuppressed shot in a tight room rings down the pipe: 2 alarm, not 1.
+      { "alarm": "item.suppressed ? 0 : room.tight ? 2 : 1" },
+      // Rounds spent on a plated enemy. run.plated_shots is read only by the ef-sim's tally.
+      { "if": { "when": "val.plating > 0", "then": [ { "add": { "var": "run.plated_shots", "value": 1 } } ] } },
+      // A suppressed gun's shot, as its button has no sound of its own: a gun tagged burst_fire (item_stats) gets the
+      // silenced burst, one tagged auto_fire the silenced full-auto, any other one the silenced shot. No gun here is
+      // auto_fire; the tag is for other packs' guns.
+      { "if": { "when": "item.suppressed == 1", "then": [ { "cond": [
+        { "when": "item.#burst_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_burst" } ] } } ] },
+        { "when": "item.#auto_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_auto" } ] } } ] },
+        { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_shot" } ] } } ] }
+      ] } ] } },
+      // 5% a shot the gun drops one condition step (new, excellent, good, fair, poor); never below poor.
+      { "if": { "when": "item.condition > 1 && dice(1, 20) == 1", "then": [
+        { "wear": 1 },
+        { "say": { "text": "ne_gun_worn", "args": ["item.name"], "tone": "bad" } }
+      ] } },
+      // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
+      // the same line the reload sound draws.
+      { "cond": [
+        { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
+        { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
+      ] }
+    ],
+
+    // A shot that didn't land: a jam on a low natural names the gun, any other miss the target. shoot and the dual shots
+    // share it.
+    "shot_miss": [
+      { "cond": [
+        { "when": "run.natural <= val.jam", "do": [ { "say": { "text": "ne_shot_misfire", "args": ["item.name"], "tone": "bad" } } ] },
+        { "do": [ { "say": { "text": "ne_shot_miss", "variants": 3, "args": ["target.name"] } } ] }
+      ] }
+    ],
+
+    // A landed blow from the blade in item. melee and the dual swings share it.
+    "blade_hit": [
+      // Any pack opts a weapon in with item_stats tags ["non_lethal"]; the framework's stun tag (tazer, stun baton, stun gun)
+      // also stuns.
+      { "swing_hit": { "sides": "val.expedition_framework.melee_sides", "stuns": "item.#stun", "soft": "item.#non_lethal || item.#stun", "cut": "item.#cut" } }
+    ],
+
+    // An unsuppressed gun's own sound from inside an effect: shoot's "sound": "item" reaches the pressed item only, so a
+    // dual's guns play theirs here (the framework holds a second shot in the same frame back).
+    "gun_sound": [ { "if": { "when": "!item.suppressed", "then": [ { "item_sound": { "else": "pistol_fire" } } ] } } ],
+
+    // The second weapon of a dual press, run with it as item (bind). The first roll's target if still standing; else the
+    // first enemy still standing, which the focus moves to, a blade only if that one is close; else nobody, and a gun
+    // spends no round. The framework moves the focus off a fallen enemy only when it next lists the buttons, so a test of
+    // target.focused here would still find the fallen one: the press moves the focus itself, to the enemy the framework
+    // would pick (the first one standing). run.dual_aimed stops the walk at that enemy. arg.gun: the second weapon is a gun.
+    "dual_second": {
+      "params": { "gun": 0 },
+      "do": [ { "cond": [
+        { "when": "target.hp > 0", "do": [ { "dual_roll": { "gun": "arg.gun" } } ] },
+        { "when": "any_enemy(1)", "do": [
+          { "set": { "var": "run.dual_aimed", "value": 0 } },
+          { "for_each": { "where": "!run.dual_aimed", "do": [
+            { "set": { "var": "run.dual_aimed", "value": 1 } },
+            { "focus": {} },
+            { "cond": [
+              { "when": "arg.gun || target.close", "do": [ { "dual_roll": { "gun": "arg.gun" } } ] },
+              { "do": [ { "say": { "text": "ne_dual_none", "args": ["item.name"] } } ] }
+            ] }
+          ] } }
+        ] },
+        { "do": [ { "say": { "text": "ne_dual_none", "args": ["item.name"] } } ] }
+      ] } ]
+    },
+
+    // No adv on a dual shot: long_gun_tight reads 0 for every gun that can dual (reach under 6), so copying shoot's adv was
+    // rejected as dead text.
+    "dual_roll": {
+      "params": { "gun": 0 },
+      "do": [
+        { "say": { "text": "ne_dual_then", "args": ["item.name"] } },
+        // run.dual_seconds is read only by the ef-sim's tally.
+        { "add": { "var": "run.dual_seconds", "value": 1 } },
+        { "cond": [
+          { "when": "arg.gun", "do": [
+            { "shot_prep": {} }, { "gun_sound": {} },
+            { "check": { "die": 20, "mod": "val.shot_mod - val.dual_shot_pen", "dc": "val.defense", "fail_at": "val.jam",
+                         "success": [ { "shot_hit": {} } ], "failure": [ { "shot_miss": {} } ] } }
+          ] },
+          { "do": [
+            { "set_text": { "var": "run.$weapon", "value": "item.name" } },
+            { "check": { "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
+                         "success": [ { "blade_hit": {} } ], "failure": [ { "swing_miss": {} } ] } }
+          ] }
+        ] }
+      ]
+    },
+
     // The sound of the attack in progress: its own hit_sound, miss_sound or sound when it has one, else by its tags,
     // first match first. Delivery comes before damage form, so a bayonet charge that is a projectile is heard as a shot;
     // an attack with neither blunt nor cut never gets a melee sound, and a miss with nothing that fits is silent rather
@@ -222,39 +318,11 @@
       ],
       "group": "attack", "in": "combat", "targets": "focus",
       "uses": { "select": { "all": ["#firearm", "#in_hand"] }, "order": "-item.firepower", "limit": 2 },
-      "do": [
-        { "add": { "var": "item.loaded", "value": -1 } },
-        // An unsuppressed shot in a tight room rings down the pipe: 2 alarm, not 1.
-        { "alarm": "item.suppressed ? 0 : room.tight ? 2 : 1" },
-        // Rounds spent on a plated enemy. run.plated_shots is read only by the ef-sim's tally.
-        { "if": { "when": "val.plating > 0", "then": [ { "add": { "var": "run.plated_shots", "value": 1 } } ] } },
-        // A suppressed gun's shot, as its button has no sound of its own: a gun tagged burst_fire (item_stats) gets the
-        // silenced burst, one tagged auto_fire the silenced full-auto, any other one the silenced shot. No gun here is
-        // auto_fire; the tag is for other packs' guns.
-        { "if": { "when": "item.suppressed == 1", "then": [ { "cond": [
-          { "when": "item.#burst_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_burst" } ] } } ] },
-          { "when": "item.#auto_fire", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_auto" } ] } } ] },
-          { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:silenced_shot" } ] } } ] }
-        ] } ] } },
-        // 5% a shot the gun drops one condition step (new, excellent, good, fair, poor); never below poor.
-        { "if": { "when": "item.condition > 1 && dice(1, 20) == 1", "then": [
-          { "wear": 1 },
-          { "say": { "text": "ne_gun_worn", "args": ["item.name"], "tone": "bad" } }
-        ] } },
-        // Brass on the floor a moment after the shot; a gun that holds 8 or more is taken for one that fires a burst,
-        // the same line the reload sound draws.
-        { "cond": [
-          { "when": "item.capacity >= 8", "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "repeat": 3, "gap": 0.13, "volume": [0.5, 0.75], "pitch": [0.92, 1.1] } } ] },
-          { "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:shell_drop" } ], "delay": 0.7, "volume": [0.55, 0.75], "pitch": [0.94, 1.08] } } ] }
-        ] }
-      ],
+      "do": [ { "shot_prep": {} } ],
       "check": {
         "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam", "adv": "-val.long_gun_tight",
         "success": [ { "shot_hit": {} } ],
-        "failure": [ { "cond": [
-          { "when": "run.natural <= val.jam", "do": [ { "say": { "text": "ne_shot_misfire", "args": ["item.name"], "tone": "bad" } } ] },
-          { "do": [ { "say": { "text": "ne_shot_miss", "variants": 3, "args": ["target.name"] } } ] }
-        ] } ]
+        "failure": [ { "shot_miss": {} } ]
       },
       "after": [ { "set": { "var": "run.aim", "value": 0 } } ]
     }
@@ -280,12 +348,89 @@
             { "if": { "when": "room.tight", "then": [ { "add": { "var": "run.tight_swings", "value": 1 } } ] } } ],
           "check": {
             "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
-            // Any pack opts a weapon in with item_stats tags ["non_lethal"]; the framework's stun tag (tazer, stun baton, stun gun)
-            // also stuns.
-            "success": [ { "swing_hit": { "sides": "val.expedition_framework.melee_sides", "stuns": "item.#stun", "soft": "item.#non_lethal || item.#stun", "cut": "item.#cut" } } ],
+            "success": [ { "blade_hit": {} } ],
             "failure": [ { "swing_miss": {} } ]
           },
           "after": [ { "set": { "var": "run.rushing", "value": 0 } } ]
+        },
+        {
+          "id": "dual_shoot",
+          "label": "ne_action_dual_shoot",
+          "info": [ { "icon": "item" }, { "icon": "with" }, { "text": "ne_action_dual_shoot_info" },
+                    { "odds": { "die": 20, "mod": "val.shot_mod - val.dual_shot_pen", "dc": "val.defense", "fail_at": "val.jam" } },
+                    { "odds": { "die": 20, "mod": "val.shot_mod - val.dual_shot_pen", "dc": "val.defense", "fail_at": "val.jam" }, "item": "with" } ],
+          "group": "attack", "in": "combat", "targets": "focus",
+          // Two short guns in hand, both loaded; the stronger leads. A long gun never pairs: Fire as before.
+          "uses": { "select": { "all": ["#firearm", "#in_hand"] }, "each": false, "order": "-item.firepower",
+                    "with": { "select": { "all": ["#firearm", "#in_hand"] }, "where": "with.loaded > 0 && with.reach < 6", "each": false } },
+          "when": "item.loaded > 0 && item.reach < 6",
+          "do": [ { "shot_prep": {} }, { "gun_sound": {} } ],
+          "check": {
+            "die": 20, "mod": "val.shot_mod - val.dual_shot_pen", "dc": "val.defense", "fail_at": "val.jam",
+            "success": [ { "shot_hit": {} } ],
+            "failure": [ { "shot_miss": {} } ]
+          },
+          "after": [
+            // Aim steadied the first gun, not both.
+            { "set": { "var": "run.aim", "value": 0 } },
+            // run.duals is read only by the ef-sim's tally.
+            { "add": { "var": "run.duals", "value": 1 } },
+            { "bind": { "item": "with", "with": "item", "do": [ { "dual_second": { "gun": 1 } } ] } }
+          ]
+        },
+        {
+          "id": "dual_swing",
+          "label": "ne_action_dual_swing",
+          "info": [ { "icon": "item" }, { "icon": "with" }, { "text": "ne_action_dual_swing_info" },
+                    { "odds": { "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1 } },
+                    { "odds": { "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1 }, "item": "with" },
+                    { "when": "target.opened", "text": "ne_info_opened", "tone": "good" } ],
+          "group": "attack", "in": "combat", "targets": "focus",
+          // Only at someone close: Strike rushes a far enemy, and rushing in with both hands up is not a move.
+          "where": "target.close",
+          "uses": { "select": { "all": ["#melee", "#in_hand"] }, "each": false, "order": "-val.expedition_framework.melee_sides - val.expedition_framework.melee_bonus",
+                    "with": { "select": { "all": ["#melee", "#in_hand"] }, "each": false } },
+          // run.tight_swings counts presses that swing in a tight room, as melee's does.
+          "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} },
+            { "if": { "when": "room.tight", "then": [ { "add": { "var": "run.tight_swings", "value": 1 } } ] } } ],
+          "check": {
+            "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
+            "success": [ { "blade_hit": {} } ],
+            "failure": [ { "swing_miss": {} } ]
+          },
+          "after": [
+            { "set": { "var": "run.rushing", "value": 0 } },
+            { "add": { "var": "run.duals", "value": 1 } },
+            { "bind": { "item": "with", "with": "item", "do": [ { "dual_second": { "gun": 0 } } ] } }
+          ]
+        },
+        {
+          "id": "dual_mixed",
+          "label": "ne_action_dual_mixed",
+          "info": [ { "icon": "item" }, { "icon": "with" }, { "text": "ne_action_dual_mixed_info" },
+                    { "odds": { "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1 } },
+                    { "odds": { "die": 20, "mod": "val.shot_mod - val.dual_shot_pen", "dc": "val.defense", "fail_at": "val.jam" }, "item": "with" },
+                    { "when": "target.opened", "text": "ne_info_opened", "tone": "good" } ],
+          "group": "attack", "in": "combat", "targets": "focus",
+          "where": "target.close",
+          // The blade leads: it reaches only someone close, the gun anyone, so if the blow drops the target the shot still
+          // finds the next enemy. The gun leading was rejected: a kill by the shot would leave the blade nobody more often.
+          "uses": { "select": { "all": ["#melee", "#in_hand"] }, "each": false, "order": "-val.expedition_framework.melee_sides - val.expedition_framework.melee_bonus",
+                    "with": { "select": { "all": ["#firearm", "#in_hand"] }, "where": "with.loaded > 0 && with.reach < 6", "each": false } },
+          "do": [ { "set_text": { "var": "run.$weapon", "value": "item.name" } }, { "start_swing": {} },
+            { "if": { "when": "room.tight", "then": [ { "add": { "var": "run.tight_swings", "value": 1 } } ] } } ],
+          "check": {
+            "die": 20, "mod": "val.expedition_framework.melee_bonus + val.melee_mod + val.melee_reach", "dc": "val.defense", "fail_at": 1,
+            "success": [ { "blade_hit": {} } ],
+            "failure": [ { "swing_miss": {} } ]
+          },
+          "after": [
+            { "set": { "var": "run.rushing", "value": 0 } },
+            { "add": { "var": "run.duals", "value": 1 } },
+            { "bind": { "item": "with", "with": "item", "do": [ { "dual_second": { "gun": 1 } } ] } },
+            // Aim steadied the shot, which comes second here.
+            { "set": { "var": "run.aim", "value": 0 } }
+          ]
         },
         {
           "id": "gun_butt",

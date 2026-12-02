@@ -34,7 +34,10 @@ one fails to load the pack. From that Expedition Framework on, the area luck rul
 default, so they are part of every digest; `--checks` prints its per-row block after the tally, and `matched.py`
 stops reading the tally there. [Margins](rules.md#margins) use the same framework's `strong` / `bad` tiers and
 `run.tier` on ten checks and `shoot`'s `adv` for a long gun in a tight room; `--checks` gives each check's pass,
-clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](balance.md#margins).
+clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](balance.md#margins). The
+[two-weapon buttons](melee.md#two-weapons) need an Expedition Framework with two hands: `uses.with` that never pairs an
+item with itself, `bind` with `item` / `with`, `item_sound` and the `odds` info piece; an older one fails to load
+the pack.
 
 ## What `sim.json` rows check
 
@@ -63,6 +66,7 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
 | `156–161` | `999`, `1030`, `1092`, `1029`, `1091` | [Nerve](balance.md#nerve): twins of rows `3`, `6`, `8` with bot `steadier` (`156` Sump `handmade`, `157` Annex `smg-5med`, `158` Foundry `smg-5med`) and of rows `16`, `18` with `steadier_p` (`159` Annex, `160` Foundry, `smg-5med`), on their twin's seed; `161`: Foundry, kit `smg-smokes` (`smg-5med` plus 2 `packet_red_cigarette`), `steadier`, seed `1092`. Tallies `steadies`, `steadied_used`, `calms`. The Annex rows `157` and `159` are in `matched.py`'s `EXCLUDED` and read in its steadier gap block. |
 | `162` | `2043` | [Margins](balance.md#margins): Foundry, kit `smg-5med`, bot `shooter` (no tight-room blade rule, so it keeps shooting), tight pinned: the long gun's two dice, keep the worse, measured on the `--checks` `shoot` line. Foundry only, so `matched.py` needs no new pair. |
 | `163–166` | `1092`, `999` | [Cover and guard](balance.md#cover-and-guard): twins of row `8` (Foundry `smg-5med` careful, 1092) with bot `careful_oldcover` (`163`) and `careful_noguard` (`164`), and of row `10` (Sump `knife` careful, 999) with the same two (`165`, `166`). `careful_oldcover` takes cover against heavy blows and aimed shots, as every named player did before guard, and never guards; `careful_noguard` takes cover against aimed shots only and never guards. With the final `careful` (rows `8`, `10`) they split the cover change from the guard. Tally `guards` and `blocks` are 0 in all four. Sump and Foundry only, so `matched.py` needs no new pair. |
+| `167–174` | `999`, `998`, `1092` | [Dual attack](balance.md#dual-attack): kits `dual-hm` (`handmade` with its combat knife swapped for a second `gun`: two pistols) and `dual-knife` (`knife` plus a second `combat_knife`), each with `careful` in the Sump (`167`, `170`; 999) and the Foundry (`169`, `172`; 1092) and with `greedy` in the Sump (`168`, `171`; 998), on the seed of its one-weapon twin (`3`, `13`, `42`; `10`, `20`, `43`). `173` / `174`: `handmade` with bot `careful_nodual` in the Sump (999) and the Foundry (1092), which reproduce rows `3` and `42`. Tallies `duals` and `dual_seconds`. Sump and Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -146,6 +150,16 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
   blade), so it prints `WARN sim.json: bots.wary[6] never picked an option`. `careful_oldcover` and `careful_noguard`
   (rows `163–166`) are `careful` without the guard rule, with the old cover rule (heavy blows and aimed shots) and the
   new one; their copied rules that never fire in those rows print the same warning. `expect.offered` lists `guard`.
+- **Dual attack:** every named bot presses a two-weapon button first whenever one is offered: its combat rule is
+  `["dual_shoot", "dual_mixed", "shoot", "reload", "dual_swing", "melee", "gun_butt", "flee"]` (`lifter`'s
+  `["dual_shoot", "dual_mixed", "shoot", "reload", "dual_swing", "melee"]`), its plated rule
+  `["dual_swing", "melee", "gun_butt"]` (a mixed press would spend a round on plating) and its tight-room rule
+  `["dual_swing", "melee"]`. A kit pairs only two short guns, two blades, or a blade and a short gun in hand; the SMG
+  and shotgun kits (reach 7) and the one-weapon kits never do. So a weapon rule like this one can move only the rows of
+  kits `handmade`, `random1`, `random2`, `hm-dose` and `light`, the `random` bot's rows (it presses whatever is
+  offered) and rows `167–172`: 31 of rows `0–166`. The other 136 keep their table lines and digests byte for byte.
+  `careful_nodual` (rows `173–174`) is `careful` without the dual ids, the floor beside the eager policy; it plays
+  rows `3` and `42` exactly. `expect.offered` lists `dual_shoot`, `dual_swing` and `dual_mixed`.
 - **The night round's camp on the forecast (`intel` rows):** the camp is in the Sump, Annex and Foundry event pools,
   and the forecast's rooms card picks from that pool by position, whatever its `when`, so an `intel` row can draw the
   camp as a card. With no sale behind them those rows have no regulars, and the camp is met closed (it buys nothing).
@@ -158,7 +172,7 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-six `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-eight `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -183,7 +197,9 @@ sellers), measured by rows `131–146`; the deal counters are also read by `run_
 [Nerve](rules.md#nerve): `steadies` (times *Steel yourself* was pressed), `steadied_used` (rolls the status was
 spent on) and `calms` (smokes had for Nerve), measured by rows `156–161`, and two for [cover and guard](melee.md#guard):
 `guards` (times *Guard* was pressed) and `blocks` (blows a guard turned), 0 in every row whose kit has no blade or
-whose bot has no guard rule (`shooter`, `lifter`, rows `163–166`). The drug counters
+whose bot has no guard rule (`shooter`, `lifter`, rows `163–166`), and two for the [dual attack](melee.md#two-weapons):
+`duals` (two-weapon presses) and `dual_seconds` (second rolls that found someone), 0 in every row whose kit can't
+pair two weapons and in rows `173–174`. The drug counters
   and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.

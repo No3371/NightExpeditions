@@ -311,6 +311,8 @@ Where the numbers live:
 | An enemy's health, defense, damage, bribe, or drops | `enemies.ne_enemy_NAME` |
 | Who fights together, and from which room on | `encounters.NAME` (`areas.json`) |
 | What the player can always do | `kits.night` (`kit.json`) and `kits.fighting` (`combat.json`) |
+| The shot itself: its round, alarm, plated tally, suppressed sound, wear and brass; what a miss says; a blade's landed blow | `effects.shot_prep`, `effects.shot_miss`, `effects.blade_hit` (`combat.json`), shared by `shoot`, `melee` and the dual buttons |
+| The two-weapon shot penalty (3) | `values.dual_shot_pen` (`rules.json`) |
 | A status such as `bleeding` or `sick` | `statuses.NAME` (`rules.json`) |
 | A drug's effect: `wired`, `numb`, `high`, `bad_trip`, `surge`, `crash`, `alert`, `clean`, `immune`, `mending`, `choking` | `statuses.NAME` (`rules.json`) |
 | What each drug button does and when it shows | `kits.consumables` (`consumables.json`) |
@@ -324,6 +326,12 @@ A patch that replaces `values.shot_mod`, `values.melee_mod` or `effects.hurt` mu
 salts stop working. Likewise a patch replacing `values.melee_reach` or `values.flee_dc` drops its `room.tight` term
 (the long blade's -1, the load counted twice) unless it writes it back; the long gun's two dice live in
 `values.long_gun_tight` and the `shoot` check's `adv`, so a `shot_mod` patch keeps them.
+
+`shoot`'s `do` is a single call to `effects.shot_prep` and its miss a call to `effects.shot_miss`; `melee`'s landed
+blow is `effects.blade_hit`. The two-weapon buttons (`dual_shoot`, `dual_swing`, `dual_mixed` in `kits.fighting`)
+call the same effects for each weapon, so a patch of `interactions.shoot.do` now patches a one-call list: change
+`effects.shot_prep` instead and both buttons follow. A bot in another pack's `sim.json` that should fight two-handed
+names the three ids before `shoot` and `melee`, as Night Expeditions' own bots do ([Testing](testing.md)).
 
 To add a kit to every area, as in the last patch example above, define the kit in your pack: its actions then appear
 beside Night Expeditions' own in all three areas.

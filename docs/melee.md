@@ -4,7 +4,8 @@
 
 A melee weapon's damage die and hit bonus come from Expedition Framework's melee model: they are derived from what the
 game reports about the weapon itself rather than a fixed list of item IDs, so melee weapons from other mods get numbers
-too. When two melee weapons are in hand, the one with the higher die plus bonus swings.
+too. When two melee weapons are in hand, the one with the higher die plus bonus swings, and *Strike with both* swings
+the two (see [Two weapons](#two-weapons)).
 
 With no melee weapon in hand, you fall back to **bare fists** (or a **gun butt** if holding a firearm): **d3 -1** to
 hit, non-lethal (knocks people out without killing them).
@@ -69,11 +70,30 @@ When it holds, every blow from a close enemy during the coming enemy turn rolls 
 second melee weapon in hand). A blow the guard turned, one that would have landed without it, misses with its own line
 and a block sound and leaves that enemy **opened up** through its next turn: your next swing at it is **+3** to hit,
 shown on the swing's button. A shot is never a blow, so a guard does nothing against a gun, and fists or a gun butt
-can't guard. With two melee weapons in hand, the guard uses the one with the easiest DC.
+can't guard. With two melee weapons in hand, the guard uses the one with the easiest DC. An enemy it opened is +3 to
+both swings of a two-weapon press, the blade's swing of *Strike and shoot* included.
 
 Guard is an action rather than a passive chance to parry: every gun kit carries a knife, so a passive parry would change
 every fight with nothing to decide. An enemy's heavy blow is telegraphed on its line, so the answer belongs on your turn,
 as cover answers an aimed shot. See [Balance](balance.md#cover-and-guard) for what it changed.
+
+## Two weapons
+
+With a second weapon in hand, one press attacks with both, at the focused enemy while it is close:
+
+- **Strike with both** (two melee weapons): the weapon with the higher die plus bonus swings, then the other. Both
+  swings roll at full odds: a swing beside another is not aimed, so it costs nothing.
+- **Strike and shoot** (a melee weapon and a loaded gun of reach under 6): the swing at full odds, then the shot at
+  **-3**, the gun fired one-handed. The blade goes first: it reaches only someone close and the gun anyone, so if the
+  blow drops the enemy, the shot still finds the next one.
+
+Both buttons show each weapon's odds, are offered only while the focused enemy is close (at range, *Strike* rushes as
+before; there is no two-handed rush), leave you exposed once per press, and play each weapon's own hit and miss.
+When the first roll drops its enemy, the second goes at the next enemy standing, the one the focus moves to: a blade
+only if that one is close, a gun at any distance; with nobody in reach the second weapon finds no one. A guard's
+opening (+3) counts for both swings; two melee weapons in hand also guard at +5 rather than +4 ([Guard](#guard)).
+Any melee weapon pairs, long or short; only a long gun (reach 6 or more) never does. See
+[Core rules](rules.md#fighting) for *Fire both* and [Balance](balance.md#dual-attack) for what each pair is worth.
 
 ## Stun weapons
 

@@ -1385,3 +1385,11 @@ ne_status_opened,露出破绽
 ne_info_opened,格挡后的破绽：命中+3
 ne_action_cover_info,能挡子弹，挡不住近身的一击。
 ne_cover_pinned,{0}逼到你的掩体后，掩体挡不住这一击。
+ne_action_dual_shoot,双枪齐射
+ne_action_dual_shoot_info,单手各开一枪
+ne_action_dual_swing,双手齐攻
+ne_action_dual_swing_info,左右手各一击
+ne_action_dual_mixed,近身一击再开枪
+ne_action_dual_mixed_info,一记近身攻击加一发单手射击
+ne_dual_then,紧接着是{0}。
+ne_dual_none,{0}已够不着任何人。

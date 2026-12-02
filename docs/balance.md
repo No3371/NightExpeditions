@@ -19,16 +19,17 @@ costs nothing (see [Core rules](rules.md#setting-out-and-coming-home)).
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
 | Sump, SMG | 2.5 | 83.5 | 3.5 | 94.5 |
-| Sump, handmade | 11.5 | 50.0 | 21.5 | 66.5 |
+| Sump, handmade | 8.5 | 59.0 | 16.5 | 73.0 |
 | Annex, SMG | 18.0 | 36.0 | 34.0 | 51.0 |
 | Annex, shotgun | 16.0 | 40.0 | 29.5 | 57.0 |
-| Annex, handmade | 25.5 | 5.0 | 54.0 | 7.5 |
+| Annex, handmade | 26.5 | 5.5 | 54.0 | 8.5 |
 | Foundry, SMG | 25.5 | 28.0 | 41.5 | 42.0 |
 | Foundry, shotgun | 23.5 | 32.0 | 36.5 | 48.0 |
 
 These include [tight rooms](#tight-rooms), where the simulated players draw the knife (that section has the table
 before them), and [guarding](#cover-and-guard) against heavy blows (that section has the careful player's rows before
-it).
+it). The handmade rows include the [dual attack](#dual-attack) too: with the pistol and the knife in hand, the
+simulated players swing and shoot in one press at anyone close (that section has their rows before it).
 
 With the melee model (see [Melee weapons](melee.md)), the simulated combat knife swings d5 +1 (matching the game). A
 knife-only player in the Sump clears 17.5% careful, and 36.5% pushing with 42% knocked out.
@@ -132,16 +133,18 @@ five with the random player (about 78% knocked out in the Annex) and seven with 
 
 | Matched rows | Annex KO (%) | Foundry KO (%) | Annex clear (%) | Foundry clear (%) |
 |---|---:|---:|---:|---:|
-| All 20 pairs | 43.6 | 48.1 | 22.0 | 18.3 |
-| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 36.4 | 42.6 | 24.5 | 19.9 |
+| All 20 pairs | 43.5 | 47.7 | 22.2 | 18.6 |
+| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 36.6 | 42.1 | 24.7 | 20.3 |
 
-The Foundry knocks out **4.48 percentage points** more (+4.5 in the rounded table) and clears 3.7 points less, passing
+The Foundry knocks out **4.22 percentage points** more (+4.2 in the rounded table) and clears 3.6 points less, passing
 the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Testing](testing.md#matched-annex-vs-foundry-check-toolsmatchedpy)).
-Per pair it knocks out more in 17 of the 20 rows, by 0.3 (`pack_baton` pushing) to 9.1 (handmade, careful). The
-three exceptions are three of the five random-player rows (0.5 to 1.2 less), where the random player sometimes walks out when the Foundry's night watch asks it to (see
+Per pair it knocks out more in 16 of the 20 rows, by 0.3 (`pack_baton` pushing) to 8.2 (`smg-5med` careful with memory). The
+four exceptions are four of the five random-player rows (0.0 to 0.8 less), where the random player sometimes walks out when the Foundry's night watch asks it to (see
 [Patrols](#patrols)). They and the smallest gaps sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.
 The gap was +3.27 before the night round's camp joined the event pools ([Trade nights: dealing](#trade-nights-dealing)):
 the two `intel` pairs (`31/52`, `32/53`) draw other forecast cards since, and their gaps were +3.1 and +3.8 then.
+The [dual attack](#dual-attack) took it from +4.48 to **+4.22** (+4.55 to +4.07 at `sim.json`'s 2000), most of it the
+handmade careful pair (+9.1 → +6.9) and the random-player pairs.
 
 ## Combat consumables
 
@@ -154,7 +157,7 @@ when bleeding or at half health or less, and the pink injector at 65% or less. A
 
 | Row (twin) | Twin KO (%) | Doser KO (%) | Twin clear (%) | Doser clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, handmade, careful (61 vs 3) | 11.4 | 0.6 | 50.2 | 74.0 |
+| Sump, handmade, careful (61 vs 3) | 8.4 | 0.6 | 58.8 | 81.9 |
 | Foundry, SMG, careful (62 vs 8) | 25.5 | 7.4 | 27.9 | 60.9 |
 | Foundry, SMG, pushing (63 vs 18) | 41.3 | 14.8 | 41.8 | 75.7 |
 
@@ -305,9 +308,9 @@ large backpack, 94). At 4000 runs per row:
 
 | Row | Load | Cleared | KO | Extracted | Twin | Twin cleared / KO / extracted |
 |---|---:|---:|---:|---:|---|---|
-| Sump, light, careful (74) | −1 | 50.9% | 9.5% | 90.5% | 3 | 50.2 / 11.4 / 88.6 |
-| Foundry, light, careful (75) | −1 | 4.5% | 32.5% | 67.5% | 42 | 4.1 / 34.7 / 65.3 |
-| Foundry, light, greedy (76) | −1 | 6.9% | 52.9% | 47.1% | 44 | 6.8 / 58.0 / 42.0 |
+| Sump, light, careful (74) | −1 | 56.9% | 8.3% | 91.7% | 3 | 58.8 / 8.4 / 91.7 |
+| Foundry, light, careful (75) | −1 | 5.9% | 30.7% | 69.3% | 42 | 5.4 / 33.5 / 66.6 |
+| Foundry, light, greedy (76) | −1 | 8.6% | 52.3% | 47.7% | 44 | 8.6 / 56.1 / 43.9 |
 | Foundry, heavy, careful (77) | +1 | 33.1% | 25.8% | 74.3% | 9 | 32.1 / 23.4 / 76.6 |
 | Foundry, heavy, greedy (78) | +1 | 47.5% | 39.7% | 60.3% | 19 | 48.2 / 36.5 / 63.6 |
 | Foundry, laden, greedy (79) | +2 | 45.1% | 44.9% | 55.1% | 19 | 48.2 / 36.5 / 63.6 |
@@ -318,13 +321,13 @@ large backpack, 94). At 4000 runs per row:
 | smg-large, greedy (81) | +1 | 98.4% | 1.3% | 98.7% | 0.54 | 0.54 | -0.81 | -1.89 | 72: 0.48 / 0.48 / -0.72 / -1.68 |
 
 - **Per step:** where getting away is often tried (the Foundry with a weak gun, or pushing), a step moves knockouts
-  by about 3 to 5 pp (Foundry handmade pushing 58.0% → 52.9% one step lighter; Foundry shotgun pushing 36.5% →
-  39.7% one step heavier, 44.9% two); in the Sump careful and the Foundry shotgun careful, by about 2 points (11.4% →
-  9.5% lighter, 23.4% → 25.8% heavier). Clears move less (about a point for one step, 3.1 pp for two), since a clear
+  by about 3 to 5 pp (Foundry handmade pushing 56.1% → 52.3% one step lighter; Foundry shotgun pushing 36.5% →
+  39.7% one step heavier, 44.9% two); in the Sump careful and the Foundry shotgun careful, by 0 to 2 points (8.4% →
+  8.3% lighter, 23.4% → 25.8% heavier). Clears move less (about a point for one step, 3.1 pp for two), since a clear
   is won by fighting, not by running. Two 4000-run rows differ by about 2 pp from noise alone, so single rows (the Sump
-  careful −1.9 for one step, the Foundry shotgun careful +2.4) read as direction, not size.
-- **Light helps a weak gun most:** the handmade kit in the Foundry goes from 58.0% to 52.9% knocked out pushing with a
-  satchel (34.7% to 32.5% careful). The sim does not model what fits in a small bag: the light kit carries the
+  careful −0.1 for one step, the Foundry shotgun careful +2.4) read as direction, not size.
+- **Light helps a weak gun most:** the handmade kit in the Foundry goes from 56.1% to 52.3% knocked out pushing with a
+  satchel (33.5% to 30.7% careful). The sim does not model what fits in a small bag: the light kit carries the
   handmade kit's ammo and bandages, so in the game a satchel also means fewer finds carried home.
 - **Heavy is a cost, not a wall:** the heaviest kit, two steps, pushing the Foundry, is knocked out 44.9% of the time
   against 36.5% with a medium backpack, and clears a little less often (45.1% against 48.2%). Smoke, bribes and talk ignore the
@@ -348,18 +351,18 @@ extracted, %):
 
 | Row | Cleared | KO | Extracted | Knife twin | Handmade twin |
 |---|---:|---:|---:|---|---|
-| Sump, water, careful (82) | 16.3 | 15.8 | 84.2 | 10: 17.5 / 16.0 | 3: 50.2 / 11.4 |
+| Sump, water, careful (82) | 16.3 | 15.8 | 84.2 | 10: 17.5 / 16.0 | 3: 58.8 / 8.4 |
 | Sump, ranch, careful (83) | 24.8 | 15.6 | 84.4 | 10 | 3 |
 | Sump, chem, careful (84) | 16.0 | 16.1 | 84.0 | 10 | 3 |
 | Sump, fence, careful (85) | 13.7 | 1.5 | 98.5 | 10 | 3 |
 | Sump, farm, careful (86) | 15.2 | 16.2 | 83.8 | 10 | 3 |
 | Sump, chem-dust, careful (97) | 16.0 | 16.1 | 84.0 | 10 | 3 |
-| Sump, water, greedy (87) | 32.4 | 44.6 | 55.4 | 20: 36.5 / 41.9 | 13: 66.6 / 21.3 |
+| Sump, water, greedy (87) | 32.4 | 44.6 | 55.4 | 20: 36.5 / 41.9 | 13: 72.8 / 16.7 |
 | Sump, ranch, greedy (88) | 48.3 | 34.6 | 65.5 | 20 | 13 |
 | Sump, chem, greedy (89) | 32.3 | 45.4 | 54.6 | 20 | 13 |
 | Sump, fence, greedy (90) | 60.8 | 23.7 | 76.4 | 20 | 13 |
 | Sump, farm, greedy (91) | 33.2 | 44.7 | 55.4 | 20 | 13 |
-| Foundry, water, careful (92) | 4.7 | 22.8 | 77.3 | 43: 4.1 / 23.6 | 42: 4.1 / 34.7 |
+| Foundry, water, careful (92) | 4.7 | 22.8 | 77.3 | 43: 4.1 / 23.6 | 42: 5.4 / 33.5 |
 | Foundry, ranch, careful (93) | 6.5 | 22.2 | 77.8 | 43 | 42 |
 | Foundry, chem, careful (94) | 4.5 | 22.4 | 77.6 | 43 | 42 |
 | Foundry, fence, careful (95) | 3.2 | 19.7 | 80.3 | 43 | 42 |
@@ -367,7 +370,7 @@ extracted, %):
 | Foundry, chem-dust, careful (98) | 4.5 | 22.4 | 77.6 | 43 | 42 |
 
 - **The tools alone leave a knife a knife:** in the Sump the knife-armed trades clear 15.2% to 24.8% careful with
-  about 16% knocked out, against the handmade pistol's 50.2% / 11.4%. The keys open rooms (a quiet vent, a labelled
+  about 16% knocked out, against the handmade pistol's 58.8% / 8.4%. The keys open rooms (a quiet vent, a labelled
   vial, a gift for a stranger) but do not win fights.
 - **The rancher gains most** (24.8% careful clear against the knife's 17.5%), and not from one tool: the cleaver
   (its facts estimated, see [Testing](testing.md)) gives about +4 pp alone, and nutrifruit as food and the rats as
@@ -403,8 +406,8 @@ the book and the upgrade make the same trade as the start. At 4000 runs per row 
 | Foundry, chemist, careful (107, base 94) | 4.5 / 22.4 | 4.7 / 22.6 | +0.2 / +0.2 |
 | Foundry, chemist with dust, careful (109, base 98) | 4.5 / 22.4 | 5.1 / 22.3 | +0.6 / -0.1 |
 
-Beside them: Sump careful knife (`runs[10]`) 17.5 / 16.0, handmade (`runs[3]`) 50.2 / 11.4, SMG (`runs[4]`) 83.6 / 2.6;
-Foundry careful `smg-5med` (`runs[8]`) 27.9 / 25.5, handmade (`runs[42]`) 4.1 / 34.7, knife (`runs[43]`) 4.1 / 23.6.
+Beside them: Sump careful knife (`runs[10]`) 17.5 / 16.0, handmade (`runs[3]`) 58.8 / 8.4, SMG (`runs[4]`) 83.6 / 2.6;
+Foundry careful `smg-5med` (`runs[8]`) 27.9 / 25.5, handmade (`runs[42]`) 5.4 / 33.5, knife (`runs[43]`) 4.1 / 23.6.
 
 - **Small, and never a cost:** a twin plays its seed's first runs as its base row does, then the first edge changes a
   draw and every later run is on other dice, so each pair differs by about a point either way from that alone. The
@@ -425,7 +428,7 @@ Foundry careful `smg-5med` (`runs[8]`) 27.9 / 25.5, handmade (`runs[42]`) 4.1 / 
   rows (22.2% to 22.8%) already are: tight rooms, and then cover that no longer helps against a close blow, cost a gun
   more than a knife and raised the SMG row's knockouts ([Tight rooms](#tight-rooms), [Cover and guard](#cover-and-guard)),
   so the twins now sit 2.7 to 4.1 points under it, more than the noise of two 4000-run rows. The floor is far off: the
-  Sump careful twins clear 16% to 26% with 15% to 17% knocked out, against the handmade pistol's 50.2 / 11.4. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
+  Sump careful twins clear 16% to 26% with 15% to 17% knocked out, against the handmade pistol's 58.8 / 8.4. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
 
 ### The other six trades
 
@@ -443,7 +446,7 @@ twin (121) exactly, 17.8 / 16.4. At 4000 runs per row (cleared / knocked out, %)
 | Foundry, hydroponic farmer, careful (125, base 96) | 4.6 / 22.4 | 5.3 / 22.3 | +0.7 / -0.1 |
 | Sump, fence, careful (126, base 85) | 13.7 / 1.5 | 13.8 / 1.5 | +0.1 / 0.0 |
 | Foundry, fence, careful (127, base 95) | 3.2 / 19.7 | 3.1 / 19.5 | -0.1 / -0.2 |
-| Sump, gunsmith, handmade careful (128, base 3) | 50.2 / 11.4 | 50.2 / 11.4 | 0.0 / 0.0 |
+| Sump, gunsmith, handmade careful (128, base 3) | 58.8 / 8.4 | 58.8 / 8.4 | 0.0 / 0.0 |
 | Foundry, gunsmith, `smg-5med` careful (129, base 8) | 27.9 / 25.5 | 27.9 / 25.5 | 0.0 / 0.0 |
 
 - **Gunsmith:** the count of guns is a line and nothing else, so both twins play as their base rows exactly.
@@ -467,7 +470,7 @@ twin (121) exactly, 17.8 / 16.4. At 4000 runs per row (cleared / knocked out, %)
   not from being safer than a gun, which is what the ceiling guards. Odds of three quarters instead of half for the
   locker's owner were tried and moved the Foundry twin only to 20.6%, inside noise, so the owner stays half as likely.
   The floor is still far off: the Sump careful twins clear 14% to 18% (the gunsmith's handmade row aside) against the
-  handmade pistol's 50.2 / 11.4.
+  handmade pistol's 58.8 / 8.4.
 
 Rows 0–98 and their digests are unchanged by the trade eye, and so are the lockdown rows 112–120.
 
@@ -478,13 +481,13 @@ Commissary. Tally `inquiry` is the share of nights that started one, at 4000 run
 
 | Row | Careful | Pushing |
 |---|---:|---:|
-| Annex, handmade (5, 15) | 11% | 11% |
+| Annex, handmade (5, 15) | 14% | 13% |
 | Annex, `smg-5med` (6, 16) | 26% | 26% |
 | Annex, shotgun (7, 17) | 26% | 26% |
 | Annex, knife (11, 21) | 1% | 1% |
 | Annex, `pack_baton` (28, 29) | 0% | 0% |
 | Annex, `pack_baton` finisher (30) | 2% | |
-| Annex, random bot (1) | 1% | |
+| Annex, random bot (1) | 2% | |
 | Commissary, `smg` (71, 72) | 12% | 48% |
 | Commissary, `smg-large` (80, 81) | 16% | 53% |
 
@@ -558,7 +561,7 @@ per night):
   spends up to 29 credits), not a safety gain.
 - **The ceiling** (a trader is never safer than a gun): each Deal row knocks out at least its area's SMG careful row
   (Sump 4: 83.6 / 2.6, Annex 6: 36.0 / 18.0, Foundry 8: 27.9 / 25.5) and clears no more; a Sump Deal row also clears at
-  most the handmade careful row's 50.2 + 10 and knocks out at least its 11.4 − 3.0. Five of the nine hold. The Annex
+  most the handmade careful row's 58.8 + 10 and knocks out at least its 8.4 − 3.0 (50.2 and 11.4 before the [dual attack](#dual-attack); the same rows hold). Five of the nine hold. The Annex
   water merchant and chemist (136, 137) knock out 16.9% and 16.1%, 1.1 and 1.9 under the Annex SMG row, within the
   noise of two 4000-run rows; the Foundry's (139, 140) knock out 22.4% and 21.5%, 3.1 and 4.0 under the Foundry SMG
   row, more than that noise: tight rooms, and then cover that no longer helps against a close blow, raised that row's
@@ -634,7 +637,7 @@ more than before (Sump 8.3 → 9.8, Annex 60.5 → 64.5, Foundry 73.7 → 78.1).
 | Row | Cleared | KO | Fights | Tight fights | Tight swings | Heard ahead | Plated met | Compare |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Sump, SMG, careful (147) | 64.5% | 3.5% | 2.36 | 1.71 | 6.65 | 2.71 | 0.24 | 4: 83.6 / 2.6 |
-| Sump, handmade, careful (148) | 52.8% | 12.7% | 2.34 | 1.69 | 6.43 | 2.71 | 0.23 | 3: 50.2 / 11.4 |
+| Sump, handmade, careful (148) | 55.3% | 10.4% | 2.36 | 1.72 | 6.63 | 2.70 | 0.24 | 3: 58.8 / 8.4 |
 | Sump, knife, careful (149) | 18.8% | 16.6% | 1.68 | 1.05 | 3.45 | 2.31 | 0.13 | 10: 17.5 / 16.0 |
 | Foundry, SMG, careful (150) | 11.4% | 34.5% | 1.62 | 1.49 | 9.02 | 2.48 | 0.23 | 8: 27.9 / 25.5 |
 | Foundry, knife, careful (151) | 5.3% | 22.6% | 1.27 | 1.01 | 3.69 | 2.09 | 0.12 | 43: 4.1 / 23.6 |
@@ -711,6 +714,9 @@ steady.
 **Since [cover and guard](#cover-and-guard):** the tables and figures above are from the run before it. In the final
 run the steadier rows keep 80% to 92% of their twins' knockouts (the smoke row 81%), still inside the band, and the
 steadier gap is +6.80 (+5.5 careful, +8.1 pushing) against the gate's +4.48.
+
+**Since the [dual attack](#dual-attack):** the handmade pair (3 → 156) reads 58.8 / 8.4 → 57.5 / 7.8 (93% of the
+knockouts kept, inside the band); the SMG rows and the steadier gap (+6.80) are unchanged, against the gate's +4.22.
 
 ## Margins
 
@@ -801,3 +807,57 @@ knife careful row, 0.30 / 0.05 on the Annex knife careful row, 0.58 / 0.09 avera
 has no blade (`fence`, `fence-lamp`, `smg-noblade`) or whose player has no guard rule (`shooter`, `lifter`,
 `163–166`). ButcherHunt's checks all pass; 18 of its 25 digests changed, and its gun rows lose most (the Butcher's
 blows ignore cover now): its re-measure belongs to that pack.
+
+## Dual attack
+
+[Two weapons](melee.md#two-weapons) in hand give one press with both: *Fire both* (two short guns, each shot -3),
+*Strike with both* (two blades, both swings at full odds) and *Strike and shoot* (the blade, then a shot at -3). Every
+named simulated player presses one first whenever it is offered ([Testing](testing.md)); `careful_nodual` is `careful`
+without them, the floor. Only a short gun and a blade, two short guns or two blades pair, so of rows `0–166` only the
+handmade family (`handmade`, `hm-dose`, `light`, `random1`, `random2`) and the random player can change: 31 rows.
+Every SMG and shotgun kit (reach 7) and every one-weapon kit plays as before, table line and digest byte for byte.
+Staged at 4000 runs per row:
+
+| Run | Gate (points) | Rows moved | Largest KO moves (points) |
+|---|---:|---:|---|
+| Before | +4.48 | | |
+| `shoot` and `melee` split into shared pieces, no new button | +4.48 | 0 | |
+| The three buttons, pressed only by the random player | +4.45 | 13 | Sump random (23, 33, 0): 66.1 → 60.4, 65.3 → 60.0, 65.4 → 61.6 |
+| Named players press them first (final) | **+4.22** | 31 | Sump handmade pushing (13) 21.3 → 16.7; Sump handmade careful (3) 11.4 → 8.4 |
+| Rows `167–174` appended | +4.22 | 0 | |
+
+Mean KO move over the 31 rows −1.78 points. **Gate:** matched Foundry-over-Annex KO **+4.48 → +4.22** points at 4000
+runs per row (+4.55 → +4.07 at `sim.json`'s 2000); all 20 pairs: Annex KO 43.45, Foundry 47.67, cleared 22.19 and
+18.55. ButcherHunt's checks all pass; only its two random-player rows moved (its named players name no dual id yet).
+
+Rows `167–174` against their twins on the same seed (cleared / knocked out %, credits found a night; dual presses and
+second rolls a night):
+
+| Row | Twin | Twin | Row | Duals / second rolls |
+|---|---|---:|---:|---:|
+| Sump, two pistols, careful (167) | pistol and knife (3) | 58.8 / 8.4, 100 | 41.4 / 3.6, 80 | 3.55 / 2.83 |
+| Sump, two pistols, pushing (168) | pistol and knife (13) | 72.8 / 16.7, 121 | 59.6 / 25.8, 108 | 3.72 / 2.98 |
+| Foundry, two pistols, careful (169) | pistol and knife (42) | 5.4 / 33.5, 72 | 5.0 / 21.7, 73 | 3.68 / 3.34 |
+| Sump, two knives, careful (170) | one knife (10) | 17.5 / 16.0, 24 | 49.5 / 10.8, 75 | 5.49 / 4.80 |
+| Sump, two knives, pushing (171) | one knife (20) | 36.5 / 41.9, 51 | 79.2 / 14.2, 122 | 6.90 / 6.06 |
+| Foundry, two knives, careful (172) | one knife (43) | 4.1 / 23.6, 17 | 7.5 / 22.6, 42 | 4.58 / 4.27 |
+| Sump, pistol and knife, no dual (173) | with dual (3) | 58.8 / 8.4, 100 | 50.2 / 11.4, 89 | 0 |
+| Foundry, pistol and knife, no dual (174) | with dual (42) | 5.4 / 33.5, 72 | 4.1 / 34.7, 58 | 0 |
+
+- **Pistol and knife (*Strike and shoot*):** the handmade player gets the most from it in the Sump: careful, 8.6 points
+  more cleared and 3.0 fewer knocked out than the same player who never presses it (3 against 173), and 1.3 / 1.2 in
+  the Foundry (42 against 174). A close turn that was one shot is now a swing at full odds and a shot at -3. Rows 173
+  and 174 play rows 3 and 42 as they were before the dual attack, digit for digit: an offered button nobody presses
+  rolls nothing.
+- **Two pistols (*Fire both*):** against the pistol-and-knife twin, the pair clears less (Sump careful 58.8 → 41.4,
+  pushing 72.8 → 59.6): two rounds a press out of the kit's twelve, both at -3, empty it in half the presses, and a
+  dry pair has no blade to fall back on. The careful player's head-home rule counts rounds left (`val.shots_left`), so it
+  leaves sooner and is knocked out less (8.4 → 3.6 in the Sump, 33.5 → 21.7 in the Foundry); the pushing one fights on
+  and is knocked out more (16.7 → 25.8).
+- **Two knives (*Strike with both*):** the largest move: a second free swing doubles a knife's turn. Sump careful 17.5 /
+  16.0 → 49.5 / 10.8 and pushing 36.5 / 41.9 → 79.2 / 14.2, past the pistol and knife pushing (72.8 / 16.7); the
+  Foundry careful row gains less (4.1 / 23.6 → 7.5 / 22.6). Both swings at full odds is the ruled shape, so a pair of
+  blades is now the Sump's strongest cheap kit; if that needs answering, the swing side is where to look (a heavy tag
+  was ruled out for now).
+- **Second rolls:** 80% to 93% of dual presses roll their second weapon (`dual_seconds / duals` 0.80 to 0.93 in
+  `167–172`); the rest dropped the last enemy with the first roll, or left only someone at range for a blade.
