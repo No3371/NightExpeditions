@@ -1,6 +1,6 @@
 # Cover and guard: cover is for shots, a blade in hand turns blows aside
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request. User: "Also I think we should give melee weapons another uses, blocking melee attacks, while nerfing falling in cover against incoming melee attack."
