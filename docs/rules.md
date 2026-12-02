@@ -48,7 +48,18 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
   or less (5% per step). The odds shown on the button already include this penalty. Your load moves it too (see
   **Load** above), twice over in a tight room. It is 2 harder while anyone is close.
-- **Tight rooms:** everyone is close, there is no backing off or cover, aim stops at +3, a long gun rolls two dice and
+- **Cover:** *Duck into cover* is a d20 check against 6. For two enemy turns it gives +4 defense and +1 to your shots
+  against shots, and against anything from an enemy at range. Against a blow from an enemy close to you it gives
+  nothing: you defend as if standing in the open. The button says so, and the log warns when a brawler reaches you
+  behind cover.
+- **Guard:** with a melee weapon in hand while anyone is close, *Guard* takes the turn and rolls a d20 against the
+  weapon's length: **6** with a reach of 6 or more (crowbar, stun baton, combat machete) outside a tight room, **9**
+  with reach 5 (combat or kitchen knife, lead pipe, meat cleaver) or a long weapon in a tight room, **13** with anything
+  shorter or a d3 weapon. It steps you out of cover whether it holds or not. If it holds, every blow from a close enemy
+  in the coming enemy turn rolls against your defense +4 (+5 with a second melee weapon in hand). A blow the guard
+  turned, one that would have landed without it, leaves that enemy **opened up**: +3 to your next swing at it, through
+  its next turn. Guns and fists can't guard, and a shot is never a blow. See [Melee weapons](melee.md#guard).
+- **Tight rooms:** everyone is close, there is no backing off or cover (*Guard* is still offered), aim stops at +3, a long gun rolls two dice and
   keeps the worse (see [Margins](#margins)), a long blade is -1 to hit, and an unsuppressed shot is 2 alarm (see
   [Melee weapons](melee.md#tight-rooms) and [The room ahead](#the-room-ahead)).
 - **Melee rushing:** Rushing in costs 2 to hit, or 1 with a long weapon; it closes on that enemy only (see
@@ -63,8 +74,9 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   Stats and value drop with condition, as in the base game.
 - **Enemy weapons and lines:** Each enemy fights with its own weapons. A heavy blow prefers a `heavy` attack, an aimed
   shot a `single_shot` gun, and the sound reflects which fired. The combat line also uses the attack's own hit/miss
-  text, except that a heavy blow or aimed shot that lands uses Night Expeditions' dedicated line, and any miss while you
-  are in cover uses the cover-miss line (see [Extending](extending.md#adding-an-enemy-or-a-fight)).
+  text, except that a heavy blow or aimed shot that lands uses Night Expeditions' dedicated line, a shot that misses you
+  in cover uses the cover-miss line, and a blow your guard turns has its own line (see
+  [Extending](extending.md#adding-an-enemy-or-a-fight)).
 
 ## The room ahead
 
@@ -101,7 +113,7 @@ dice and the one kept. The status waits through any other action, room or fight;
   the mire*.
 - **Looking:** *Rummage around* (searching a room) and *Size up the boss*.
 
-Never on attacks (aiming is their own way to prepare), on aiming or taking cover, on talk (bribes, *Pass a smoke*,
+Never on attacks (aiming is their own way to prepare), on aiming, taking cover or guarding, on talk (bribes, *Pass a smoke*,
 talking someone down, bait), on the stranger, on the slot machine, or on a hazard that hits you without a button.
 **Nerve never applies to Deal, Buy them out or selling.**
 

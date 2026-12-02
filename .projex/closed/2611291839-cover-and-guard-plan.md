@@ -1,11 +1,15 @@
 # Cover and guard: cover is for shots, a blade in hand turns blows aside
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request. User: "Also I think we should give melee weapons another uses, blocking melee attacks, while nerfing falling in cover against incoming melee attack."
 > **Related Projex:** 2611291839-dual-attack-plan.md (NE sibling, lands after this: dual swing reads `opened`, guard reads a second blade) | 2611291839-dual-hand-items-plan.md (EF; not needed here) | 2611291839-guard-dual-rebalance-plan.md (ButcherHunt, downstream: re-measures his fight) | 2611291403-tight-rooms-plan.md (lands first: `cover` already not offered in tight rooms; guard is the tight-room defence) | 2611291818-steady-nerve-plan.md, 2611291759-margin-tiers-plan.md (land first or after: they leave attacks, `cover` and enemy attacks untouched) | 2611290350-melee-purpose-proposal.md (M10 "step inside the swing": a guard is its defensive twin) | 2611291649-per-enemy-distance-plan.md (closed into master 4350b97: `self.close` is what "up close" reads)
 > **Worktree:** Yes
+> **Log:** 2611291839-cover-and-guard-log.md
+> **Completed:** 2026-12-03
+> **Walkthrough:** 2611291839-cover-and-guard-walkthrough.md
+> **Auto-Close:** Yes
 
 ---
 

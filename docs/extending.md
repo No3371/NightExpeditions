@@ -186,8 +186,8 @@ read it keeps working.
 
 Night Expeditions' intents pick one of the enemy's `attacks`: a heavy blow prefers one tagged `heavy`, an aimed shot
 prefers one tagged `single_shot`, and when none has the tag any attack will do. The combat log shows the attack's `hit`
-or `miss` key — except a heavy blow or aimed shot that lands, and any miss into cover, use Night Expeditions' own line
-instead. Because Night Expeditions resolves unqualified keys in its own pack, qualify yours as
+or `miss` key — except a heavy blow or aimed shot that lands, a shot that misses into cover, and a blow a guard turns,
+use Night Expeditions' own lines instead. Because Night Expeditions resolves unqualified keys in its own pack, qualify yours as
 `"my_mod:my_smuggler_hit"` (Expedition Framework 1.2.0 or later looks such a key up in your pack; older versions show
 the key). Attack sounds follow tags: `full_auto` plays a burst; `projectile`, `beam`, or `spray`
 plays a shot; then on a hit `cut` slashes and `blunt` punches, while on a miss `heavy` + `blunt` plays a hammer smash
@@ -198,7 +198,7 @@ and other `blunt`/`cut` attacks whoosh; anything else plays a thud on a hit and 
 A move Night Expeditions has no intent for (two blows in one turn, a blow after a feint) is an intent in your own pack
 that makes Night Expeditions' attack roll with `{ "night_expeditions:enemy_attack": {} }` in its `do`, once per blow.
 Each call is one attack by the enemy in `self` with the attack its intent picked: the d20 plus its `attack` against
-the player's defense (cover included), its `dice_count` d `dice_sides` on a hit (doubled on a natural 20), the
+the player's defense (with cover and a guard, below), its `dice_count` d `dice_sides` on a hit (doubled on a natural 20), the
 attack's `hit` or `miss` line and sound, a chance to start bleeding when it `bleeds`, and the knock-out. `kind` is `0`
 for a plain blow (the default), `1` for a heavy one (+2 to hit, double damage, bleeds more often) and `2` for an aimed
 shot (+5 to hit, +2 damage). A `melee_style` enemy that is not on the player yet spends the call closing in instead,
@@ -224,6 +224,18 @@ Night Expeditions' as they change (`self.close`, which `melee_boss` reads too, i
 
 `interruptible` lets Night Expeditions' hits break it (a hit of 3 or more staggers an interruptible intent), and an
 action of yours can break any move with `{ "intent": { "who": "target", "id": "night_expeditions:staggered" } }`.
+
+Cover and the player's *Guard* ([Melee weapons](melee.md#guard)) apply inside `enemy_attack`, so an intent that calls it
+gets both. A call is a **blow** when the
+attack has no ranged delivery tag (`projectile`, `beam`, `spray`, `thrown`) and is a damage form (`blunt`, `cut`,
+`pierce`, `natural`) or comes from a `melee_style` enemy (`values.melee_blow`; an enemy without `attacks` is judged
+by its tag alone), and a **close blow** when that enemy is close (`close_blow`). The roll's DC is the player's
+defense, less cover's 4 against a close blow (`cover_blow`), plus the guard's 4 or 5 against one while the player is
+guarding (`guard_vs`, from `run.guard_def`). A blow the guard turned (`blocked`) gives the attacker the `opened`
+status, which `values.melee_mod` reads as +3 to the player's swing at it: a pack that replaces `melee_mod` keeps
+`+ (target.opened ? 3 : 0)` or loses the counter. An intent that rolls its own attack against `player.defense` keeps
+cover's flat +4 against everything and ignores a guard. Tag a thrown weapon's attack `thrown` and a shot's
+`projectile`, so cover still stops them.
 
 Each area's pools in `ExpeditionFramework/areas.json`:
 

@@ -205,13 +205,34 @@
     "long_gun_tight": "room.tight && item.reach >= 6 ? 1 : 0",
     "shot_mod": "(item.accuracy - 30) / 8 + (item.recoil - 40) / 20 + run.aim + player.shot_mod + player.hit_mod + val.sick - (val.heavy_gun && !target.close ? 1 : 0)",
     "gun_damage": "item.firepower <= 20 ? 1d6 + 2 : item.firepower <= 35 ? 1d8 + 2 : item.firepower <= 50 ? 1d10 + 2 : item.firepower <= 70 ? 2d6 + 3 : 2d8 + 3",
-    "melee_mod": "val.sick + player.hit_mod - (!target.close || run.rushing ? 2 : 0)",
+    // +3 at an enemy your guard opened (the opened status, given in enemy_attack): the counter is what makes a guard a
+    // melee job rather than a second cover, and it pays only on a swing, never a shot.
+    "melee_mod": "val.sick + player.hit_mod - (!target.close || run.rushing ? 2 : 0) + (target.opened ? 3 : 0)",
     // The die and the hit bonus come from the framework's melee model (the die and the bonus it reads from expedition_framework).
     // Rushing in costs 2 to hit (melee_mod). A weapon with reach 6 or more (crowbar, stun baton, machete) gets 1 of that
     // back, so a long weapon is half as hurt by closing in, not immune. In a tight room the same long weapon is 1 worse,
     // with no room to swing it. The rush term is left as it is: in a tight room everyone is close from the start
     // (the night kit's appeared hook, kit.json), so nobody is rushed and neither the penalty nor the refund fires.
     "melee_reach": "(run.rushing && item.reach >= 6 ? 1 : 0) - (room.tight && item.reach >= 6 ? 1 : 0)",
+    // A blow is an attack made in arm's reach: no ranged delivery tag, and a damage form or a melee-style enemy (an
+    // enemy of another pack with no attacks falls back on its tag). Read from the attack rather than the enemy, so a
+    // ranged boss's hook is a blow and a scavenger's zip gun is not.
+    "melee_blow": "!(attack.#projectile || attack.#beam || attack.#spray || attack.#thrown) && (self.#melee_style || attack.#blunt || attack.#cut || attack.#pierce || attack.#natural)",
+    "close_blow": "val.melee_blow && self.close",
+    // Cover stops shots, not a blow from someone on you: its +4 is gone, as if standing in the open. Taking 2 more was
+    // rejected: a crate against a brute is a wasted turn, not a trap on top.
+    "cover_blow": "player.in_cover && val.close_blow ? 4 : 0",
+    // What a held guard adds against a close blow, read when the guard comes up (run.guard_def keeps it for the enemies'
+    // turn). 4 is what cover gave against blows before; a second blade parries.
+    "guard_def": "4 + (carried(#melee+in_hand) >= 2 ? 1 : 0)",
+    // The roll to get the guard up, by the weapon's length: a bar (reach 6+) goes between you and a blow as surely as a
+    // crate covers (cover's DC 6), a knife's length less so, a short blade or a d3 weapon fails more often than not. A
+    // tight room takes the bar's edge as it takes the swing's. A guard that always held, with length in its bonus, was
+    // rejected: length decides whether the weapon gets there at all.
+    "guard_dc": "item.reach >= 6 && !room.tight ? 6 : item.reach >= 5 && val.expedition_framework.melee_sides > 3 ? 9 : 13",
+    "guard_vs": "player.guarding && val.close_blow ? run.guard_def : 0",
+    // The guard turned it: it would have landed without the guard. A natural 1 misses by itself.
+    "blocked": "val.guard_vs > 0 && run.natural > 1 && run.total >= player.defense - val.cover_blow",
     // A trade is what the save started as, the trade's network upgrade (the one that start is given, bought later by
     // anyone), or the trade's guide book carried tonight; the game itself counts a regular customer of a trade by start
     // or upgrade. Content reads only these values, never game.start or the upgrade, so an add-on can widen a trade by
@@ -1198,6 +1219,11 @@
     "steadied": { "name": "ne_status_steadied", "stats": { "steadied": 1 } },
     "cover": { "name": "ne_status_cover", "turns": 2, "stats": { "defense": 4, "shot_mod": 1, "in_cover": 1 } },
     "exposed": { "name": "ne_status_cover", "turns": 1, "stats": { "defense": -1 } },
+    // One enemies' turn: given on the player's turn, it ticks after the enemies act. Cover lasts two; a guard is a read
+    // of the coming blow, not a place to stay.
+    "guarding": { "name": "ne_status_guard", "turns": 1, "stats": { "guarding": 1 } },
+    // Given during the attacker's own move, so 2: it ticks once right after that move and lasts through your next action.
+    "opened": { "name": "ne_status_opened", "turns": 2, "stats": { "opened": 1 } },
     "braced": { "name": "ne_intent_brace", "turns": 2, "stats": { "armor": 2 } },
     "lost_move": { "name": "ne_intent_staggered", "intent": "staggered" },
     // Everyone met past a side passage is sealed in with you and fights like it (the appeared hook, kit.json).

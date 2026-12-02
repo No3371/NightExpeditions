@@ -282,6 +282,7 @@
             // longest gun in hand); the shoot button's own odds already show the two dice.
             { "when": "room.tight && best_item(#firearm+in_hand, item.reach, 0) >= 6", "text": "ne_status_tight_long", "tone": "bad" },
             { "when": "player.in_cover", "text": "ne_status_cover", "tone": "good" },
+            { "when": "player.guarding", "text": "ne_status_guard", "tone": "good" },
             { "when": "run.aim > 0", "text": "ne_status_aim", "args": ["run.aim"], "tone": "good" },
             { "when": "player.bleeding", "text": "ne_status_bleeding", "tone": "bad" },
             { "when": "player.sick", "text": "ne_status_sick", "tone": "bad" },

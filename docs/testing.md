@@ -62,6 +62,7 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
 | `147–155` | `2044–2052` | [Tight rooms](balance.md#tight-rooms): `147–153` pin `"traits": { "tight": 1 }`, so every room the pack decides is tight (the boss room never is): `147` Sump `smg`, `148` Sump `handmade`, `149` Sump `knife`, `150` Foundry `smg-5med`, `151` Foundry `knife`, all `careful`; `152` / `153` are `147` / `150` with `memory.ne_sim_foe` too (every room fight plated, to read how plated and tight stack against rows `66` and `69`). `154`: Foundry, kit `smg-noblade` (`smg-5med` without its knife), bot `wary` (`careful` plus one rule: head home on a heard tight room ahead with a long gun, no blade and a scratch), no pin: the warning read and acted on. `155`: Commissary `smg` `lifter`, tight pinned (both stock aisles). Tallies `tight_fights`, `tight_swings` and `heard_ahead`. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
 | `156–161` | `999`, `1030`, `1092`, `1029`, `1091` | [Nerve](balance.md#nerve): twins of rows `3`, `6`, `8` with bot `steadier` (`156` Sump `handmade`, `157` Annex `smg-5med`, `158` Foundry `smg-5med`) and of rows `16`, `18` with `steadier_p` (`159` Annex, `160` Foundry, `smg-5med`), on their twin's seed; `161`: Foundry, kit `smg-smokes` (`smg-5med` plus 2 `packet_red_cigarette`), `steadier`, seed `1092`. Tallies `steadies`, `steadied_used`, `calms`. The Annex rows `157` and `159` are in `matched.py`'s `EXCLUDED` and read in its steadier gap block. |
 | `162` | `2043` | [Margins](balance.md#margins): Foundry, kit `smg-5med`, bot `shooter` (no tight-room blade rule, so it keeps shooting), tight pinned: the long gun's two dice, keep the worse, measured on the `--checks` `shoot` line. Foundry only, so `matched.py` needs no new pair. |
+| `163–166` | `1092`, `999` | [Cover and guard](balance.md#cover-and-guard): twins of row `8` (Foundry `smg-5med` careful, 1092) with bot `careful_oldcover` (`163`) and `careful_noguard` (`164`), and of row `10` (Sump `knife` careful, 999) with the same two (`165`, `166`). `careful_oldcover` takes cover against heavy blows and aimed shots, as every named player did before guard, and never guards; `careful_noguard` takes cover against aimed shots only and never guards. With the final `careful` (rows `8`, `10`) they split the cover change from the guard. Tally `guards` and `blocks` are 0 in all four. Sump and Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 
@@ -136,6 +137,15 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
   both, so "the first option not listed" stays what it was; and `"random_never": ["steady", "calm"]` keeps the `random`
   bot off them before it draws. With those, rows `0–155` keep their table lines and digests byte for byte.
   `expect.offered` lists `steady` and `calm`.
+- **Cover and guard:** every named bot with a cover rule (`careful`, `shooter`, `coder`, `greedy`, `delver`,
+  `finisher`, `doser`, `doser_p`, `trader`, `wary`, `steadier`, `steadier_p`) takes cover only against an aimed shot
+  (`val.intent_ends.aimed_shot`), on its coin flip as before; cover no longer helps against a blow from someone close.
+  Right after that rule, every one of them but `shooter` (the gun-only control) has
+  `{ "when": "val.scene.combat && val.intent_ends.heavy > 0 && player.guarding == 0 && val.coin", "pick": ["guard"] }`:
+  *Guard* against a telegraphed heavy blow, on the same coin. `wary`'s guard rule never fires (its row's kit has no
+  blade), so it prints `WARN sim.json: bots.wary[6] never picked an option`. `careful_oldcover` and `careful_noguard`
+  (rows `163–166`) are `careful` without the guard rule, with the old cover rule (heavy blows and aimed shots) and the
+  new one; their copied rules that never fire in those rows print the same warning. `expect.offered` lists `guard`.
 - **The night round's camp on the forecast (`intel` rows):** the camp is in the Sump, Annex and Foundry event pools,
   and the forecast's rooms card picks from that pool by position, whatever its `when`, so an `intel` row can draw the
   camp as a card. With no sale behind them those rows have no regulars, and the camp is met closed (it buys nothing).
@@ -148,7 +158,7 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-four `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-six `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -171,7 +181,9 @@ sellers), measured by rows `131–146`; the deal counters are also read by `run_
 [tight rooms](melee.md#tight-rooms): `tight_fights` (fights in a tight room), `tight_swings` (melee swings there) and
 `heard_ahead` (warnings of a tight room ahead in the log), measured by rows `147–155`, and three for
 [Nerve](rules.md#nerve): `steadies` (times *Steel yourself* was pressed), `steadied_used` (rolls the status was
-spent on) and `calms` (smokes had for Nerve), measured by rows `156–161`. The drug counters
+spent on) and `calms` (smokes had for Nerve), measured by rows `156–161`, and two for [cover and guard](melee.md#guard):
+`guards` (times *Guard* was pressed) and `blocks` (blows a guard turned), 0 in every row whose kit has no blade or
+whose bot has no guard rule (`shooter`, `lifter`, rows `163–166`). The drug counters
   and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.

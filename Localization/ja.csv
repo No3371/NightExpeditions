@@ -1375,3 +1375,13 @@ ne_commissary_watch_clean,警備員は棚の前を二度通り過ぎたが、足
 ne_event_locker_open_clean,錠は音もなく外れた。持ち主が気づくのは朝になってからだ。
 ne_event_locker_hurt_loud,扉が跳ね返り、鐘のように鳴り響いた。体力を {0} 失い、フロア中に音が届いた。
 ne_status_tight_long,長物：ダイス2個、低い方
+ne_action_guard,構える
+ne_action_guard_info,{0}：この手番の近接攻撃を受け流す（+{1}）
+ne_guard_up,{0}を構え、足を踏みしめた。
+ne_guard_fail,{0}を構えるのが一瞬遅れた。
+ne_guard_block,{0}の一撃を{1}で受け止めた。隙ができた。
+ne_status_guard,構え中
+ne_status_opened,隙あり
+ne_info_opened,受け止めた隙：命中+3
+ne_action_cover_info,弾は防げるが、詰め寄られての一撃は防げない。
+ne_cover_pinned,{0}に物陰まで詰め寄られた。遮蔽物では一撃を防げない。

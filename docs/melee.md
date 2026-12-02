@@ -41,7 +41,7 @@ the ceiling. Whether the room ahead is tight is settled before you get there, an
 - **Everyone is close,** from the start and whoever joins later. Nobody is rushed, so the rush penalty and refund never
   come into it.
 - **No backing off and no cover:** *Break back to range* and *Duck into cover* are not offered. Aim builds to +3 at most,
-  not +5.
+  not +5. *Guard* is offered, and a long weapon guards at 9 here rather than 6 (see [Guard](#guard)).
 - **Long guns are awkward:** a gun with a reach of 6 or more (the SMG, the shotgun) rolls **two dice and keeps the
   worse** (at an even shot, 25% instead of 50%; the HUD says so, and the kept die also decides jams and crits); a
   pistol is unaffected (see [Margins](rules.md#margins)). An unsuppressed shot is **2** alarm, not 1: it rings down the pipe.
@@ -51,6 +51,29 @@ the ceiling. Whether the room ahead is tight is settled before you get there, an
 
 So a tight room rewards the pistol and the knife, and the warning before it is the time to draw one, or to turn back.
 Fists and a gun butt play as anywhere. See [Balance](balance.md#tight-rooms) for what it costs each kit.
+
+## Guard
+
+Cover stops shots, not blows: against a blow from an enemy close to you, cover gives nothing. The melee weapon's
+answer is **Guard**, a tactics action offered while you hold a melee weapon and anyone is close, tight rooms included.
+It takes the turn, steps you out of cover, and rolls a d20 against a DC set by the weapon's length (dice on the
+button; no Nerve edge and no clean or bad margins, as with cover):
+
+| Length | Guard DC | The game's weapons |
+|---|---:|---|
+| Reach 6 or more, outside a tight room | 6 | Crowbar, stun baton, combat machete |
+| Reach 5, or a long weapon in a tight room | 9 | Combat knife, kitchen knife, lead pipe, meat cleaver |
+| Shorter, or a d3 weapon | 13 | Glass shiv, box cutter, skinning knife, hatchet, tazer, stun gun |
+
+When it holds, every blow from a close enemy during the coming enemy turn rolls against your defense **+4** (+5 with a
+second melee weapon in hand). A blow the guard turned, one that would have landed without it, misses with its own line
+and a block sound and leaves that enemy **opened up** through its next turn: your next swing at it is **+3** to hit,
+shown on the swing's button. A shot is never a blow, so a guard does nothing against a gun, and fists or a gun butt
+can't guard. With two melee weapons in hand, the guard uses the one with the easiest DC.
+
+Guard is an action rather than a passive chance to parry: every gun kit carries a knife, so a passive parry would change
+every fight with nothing to decide. An enemy's heavy blow is telegraphed on its line, so the answer belongs on your turn,
+as cover answers an aimed shot. See [Balance](balance.md#cover-and-guard) for what it changed.
 
 ## Stun weapons
 
@@ -70,22 +93,22 @@ play.
 How the game's melee weapons play in Night Expeditions. Numbers are the framework's damage die and hit bonus (added to
 the d20 attack roll).
 
-| Weapon | Numbers | In Night Expeditions |
-|---|---|---|
-| Bare fists / gun butt | d3 -1 | Non-lethal |
-| Glass shiv | d3 -1 | Slashes |
-| Box cutter | d4 -2 | Slashes |
-| Skinning knife | d4 +1 | Slashes |
-| Kitchen knife | d5 +0 | Slashes |
-| Combat knife | d5 +1 | Slashes |
-| Lead pipe | d6 -1 | |
-| Crowbar | d6 +0 | Rush refund; -1 in tight rooms |
-| Hatchet | d8 +0 | Slashes |
-| Tazer | d4 +1 | Stuns, non-lethal |
-| Stun baton | d6 +1 | Stuns, non-lethal, rush refund; -1 in tight rooms |
-| Meat cleaver | d6 +0 | Slashes |
-| Combat machete | d9 +1 | Slashes, rush refund; -1 in tight rooms |
-| Stun gun | d3 +1 | Stuns, non-lethal |
+| Weapon | Numbers | Guard DC | In Night Expeditions |
+|---|---|---:|---|
+| Bare fists / gun butt | d3 -1 | – | Non-lethal |
+| Glass shiv | d3 -1 | 13 | Slashes |
+| Box cutter | d4 -2 | 13 | Slashes |
+| Skinning knife | d4 +1 | 13 | Slashes |
+| Kitchen knife | d5 +0 | 9 | Slashes |
+| Combat knife | d5 +1 | 9 | Slashes |
+| Lead pipe | d6 -1 | 9 | |
+| Crowbar | d6 +0 | 6 | Rush refund; -1 in tight rooms |
+| Hatchet | d8 +0 | 13 | Slashes |
+| Tazer | d4 +1 | 13 | Stuns, non-lethal |
+| Stun baton | d6 +1 | 6 | Stuns, non-lethal, rush refund; -1 in tight rooms |
+| Meat cleaver | d6 +0 | 9 | Slashes |
+| Combat machete | d9 +1 | 6 | Slashes, rush refund; -1 in tight rooms |
+| Stun gun | d3 +1 | 13 | Stuns, non-lethal |
 
 ## For modders
 
@@ -96,6 +119,10 @@ the d20 attack roll).
 - **Rush refund and tight rooms:** Defined as `values.melee_reach` in `ExpeditionFramework/rules.json` (`+1` when
   rushing in with `item.reach >= 6`, `-1` with the same reach in a tight room, `room.tight`). The long-gun term is in
   `values.shot_mod` (`-2` with `item.reach >= 6` in a tight room).
+- **Guard:** `values.guard_dc` (the DC by `item.reach`, `room.tight` and the melee die), `values.guard_def` (4, +1 with
+  two melee weapons in hand) and `values.melee_mod`'s `+3` against `target.opened`, in `ExpeditionFramework/rules.json`.
+  The blow side (`melee_blow`, `cover_blow`, `guard_vs`, `blocked`) is in
+  [Extending and patching Night Expeditions](extending.md#adding-an-enemy-or-a-fight).
 - **Tags:** Another mod's melee weapon tagged `non_lethal` knocks people out, `stun` adds the 50% stun chance (and
   also counts as soft), and the framework's `cut` tag plays the slash hit sounds. See
   [Extending and patching Night Expeditions](extending.md#items-no-patch-needed) for `item_stats` examples.

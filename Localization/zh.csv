@@ -1375,3 +1375,13 @@ ne_commissary_watch_clean,警卫两次从你藏身的货架前走过，脚步都
 ne_event_locker_open_clean,锁悄无声息地开了。它的主人要到天亮才会发现。
 ne_event_locker_hurt_loud,柜门猛地弹回，响得像敲钟。你失去 {0} 点生命，整层楼都听见了。
 ne_status_tight_long,长枪：掷两次，取低
+ne_action_guard,架势格挡
+ne_action_guard_info,{0}：本回合格挡近身攻击（+{1}）
+ne_guard_up,你举起{0}，稳住脚步。
+ne_guard_fail,你举起{0}，却慢了一拍。
+ne_guard_block,你用{1}架住了{0}的一击，对方露出了破绽。
+ne_status_guard,格挡中
+ne_status_opened,露出破绽
+ne_info_opened,格挡后的破绽：命中+3
+ne_action_cover_info,能挡子弹，挡不住近身的一击。
+ne_cover_pinned,{0}逼到你的掩体后，掩体挡不住这一击。

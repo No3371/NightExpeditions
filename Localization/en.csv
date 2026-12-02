@@ -1375,3 +1375,13 @@ ne_commissary_watch_clean,The guard walks past your shelf twice and never slows.
 ne_event_locker_open_clean,The lock gives without a sound. Whoever owns this will not know until morning.
 ne_event_locker_hurt_loud,The door kicks back and rings like a bell. You lose {0} health and the whole floor heard it.
 ne_status_tight_long,LONG GUN: two dice, keep the worse
+ne_action_guard,Guard
+ne_action_guard_info,{0}: turns blows aside this turn (+{1})
+ne_guard_up,You bring the {0} up and set your feet.
+ne_guard_fail,You bring the {0} up a moment too late.
+ne_guard_block,{0}'s blow meets your {1}, and leaves them open.
+ne_status_guard,GUARDING
+ne_status_opened,Opened up
+ne_info_opened,Open after your block: +3
+ne_action_cover_info,Stops shots, not a blow from someone on you.
+ne_cover_pinned,{0} is on you behind your cover: it won't stop a blow.
