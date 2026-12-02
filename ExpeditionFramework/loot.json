@@ -9,6 +9,8 @@
       { "item": "processed_meat", "weight": 40, "with": { "stolen": 25 } }, { "item": "water_ration", "weight": 20, "with": { "stolen": 25 } },
       { "item": "food_stamp", "weight": 10, "with": { "stolen": 25 } } ] },
     "ne_drop_commissary_guard": { "items": [ { "item": "processed_meat", "weight": 20, "with": { "stolen": 25 } }, { "item": "bandage_item", "weight": 10, "with": { "stolen": 25 } } ] },
+    // A medical shortage halves the dressings down here too (the Sump and the Annex, val.news_medicine); the twin
+    // entries keep the old weights exact on every other night.
     "ne_supplies": {
       "items": [
         {
@@ -29,15 +31,33 @@
         },
         {
           "item": "bandage_item",
-          "weight": 40
+          "weight": 40,
+          "when": "!val.news_medicine"
+        },
+        {
+          "item": "bandage_item",
+          "weight": 20,
+          "when": "val.news_medicine"
         },
         {
           "item": "topical_bandage_item",
-          "weight": 20
+          "weight": 20,
+          "when": "!val.news_medicine"
+        },
+        {
+          "item": "topical_bandage_item",
+          "weight": 10,
+          "when": "val.news_medicine"
         },
         {
           "item": "hemostatic_bandage_item",
-          "weight": 20
+          "weight": 20,
+          "when": "!val.news_medicine"
+        },
+        {
+          "item": "hemostatic_bandage_item",
+          "weight": 10,
+          "when": "val.news_medicine"
         },
         {
           "item": "gsx_ammo_10_reload",
@@ -707,6 +727,12 @@
           "loot": "ne_sump_water",
           "weight": 30
         },
+        // Plant down: the Sump's water finds double.
+        {
+          "loot": "ne_sump_water",
+          "weight": 30,
+          "when": "val.news_water"
+        },
         {
           "loot": "ne_sump_food",
           "weight": 20
@@ -753,6 +779,12 @@
           "weight": 30,
           "when": "run.area_no == 1"
         },
+        // Plant down: the Sump's water finds double.
+        {
+          "loot": "ne_sump_water",
+          "weight": 30,
+          "when": "val.news_water"
+        },
         {
           "loot": "ne_supplies",
           "weight": 90
@@ -760,6 +792,13 @@
         {
           "loot": "ne_arms",
           "weight": 30
+        },
+        // What walked out of the Precinct's evidence locker (val.news_evidence: the Annex): arms carrying its heat, 60.
+        {
+          "loot": "ne_arms",
+          "weight": 30,
+          "with": { "stolen": 60 },
+          "when": "val.news_evidence"
         }
       ]
     },
@@ -774,6 +813,17 @@
           "item": "metal_ingot",
           "weight": 30,
           "when": "run.area_no == 3"
+        },
+        // Builders buying scrap (val.news_scrap: the Foundry): its metal finds double.
+        {
+          "item": "scrap_metal",
+          "weight": 60,
+          "when": "val.news_scrap"
+        },
+        {
+          "item": "metal_ingot",
+          "weight": 30,
+          "when": "val.news_scrap"
         },
         {
           "table": "junkTable",
@@ -795,6 +845,13 @@
         {
           "loot": "ne_arms",
           "weight": 90
+        },
+        // What walked out of the Precinct's evidence locker (val.news_evidence: the Annex): arms carrying its heat, 60.
+        {
+          "loot": "ne_arms",
+          "weight": 30,
+          "with": { "stolen": 60 },
+          "when": "val.news_evidence"
         }
       ]
     },

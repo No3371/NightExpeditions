@@ -125,7 +125,10 @@
     "looter_bot": { "weight": 20, "enemies": ["ne_enemy_looter", "ne_enemy_slag_bot"], "when": "run.depth >= 4" },
     "welder_bot": { "weight": 20, "enemies": ["ne_enemy_welder", "ne_enemy_slag_bot"], "when": "run.depth >= 5" },
     "enforcer_welder": { "weight": 20, "enemies": ["ne_enemy_enforcer", "ne_enemy_welder"], "when": "run.depth >= 5" },
-    "slag_scraper": { "weight": 10, "enemies": ["ne_enemy_slag_scraper"], "when": "run.area_no == 3" }
+    "slag_scraper": { "weight": 10, "enemies": ["ne_enemy_slag_scraper"], "when": "run.area_no == 3" },
+    // Builders buying scrap (val.news_scrap): a crew cutting metal in the Foundry. Only on those days, so the Foundry's
+    // pool weights are as before on every other night.
+    "looter_crew": { "weight": 20, "enemies": ["ne_enemy_looter", "ne_enemy_looter"], "when": "val.news_scrap && run.depth >= 2" }
   },
 
   "templates": {
@@ -188,7 +191,12 @@
       // (word_cordon). kit.json schedules that card's event only while the card shows; below room tips, a day with a tip
       // or two would lose the sweep, peddler or stranger itself, not just the warning. At most two city cards apply in
       // any area (word_cordon stands down on a black-market day), never more than its intel_max, so a city card is never
-      // dropped.
+      // dropped by another city card.
+      //
+      // The paper's cards come first of all: the only cards with a cause the player can check in the game's own
+      // newspaper, absent on most days. They borrow pools to pick their areas, as word_cordon does: word_lower is
+      // non-empty only in the Sump, word_security only in the Annex, keypad in all three; their pick is never read. On
+      // the Sump (intel_max 2) a paper card can push a city card out. Not told: the paper already told the player.
       //
       // The event a card schedules sits in the area's pool of the same name, except word_cordon, which borrows
       // word_black's; a pool is left empty in areas the card does not belong to: an intel slot must name one of its
@@ -198,10 +206,40 @@
       // these three were not there; on a day one applies, its roll comes first and the later slots draw different
       // numbers.
       //
-      // Every slot is told: with Zoh Framework installed, ZohFramework/main.zoh hands the cards out through customers' small
+      // Every other slot is told: with Zoh Framework installed, ZohFramework/main.zoh hands the cards out through customers' small
       // talk instead of the day's roll (same budget, same intel_max, same counters); without it the day's roll puts
       // them up. The city cards are told too: "security is sweeping the Annex" is exactly what a customer would pass on.
       "intel": [
+        {
+          "id": "paper_sump", "pool": "word_lower", "tone": "mixed",
+          "when": "news(water_treatment_breakdown) || news(scheduled_treatment_maintenance) || news(badNutrifruitHarvest) || news(medicalSuppliesShortage) || news(oxymoreWave)",
+          "title": { "cases": [
+            { "when": "news(water_treatment_breakdown) || news(scheduled_treatment_maintenance)", "text": "ne_paper_water_title" },
+            { "when": "news(badNutrifruitHarvest)", "text": "ne_paper_hunger_title" },
+            { "text": "ne_paper_medicine_title" } ] },
+          "description": { "cases": [
+            { "when": "news(water_treatment_breakdown) || news(scheduled_treatment_maintenance)", "text": "ne_paper_water_desc" },
+            { "when": "news(badNutrifruitHarvest)", "text": "ne_paper_hunger_desc" },
+            { "text": "ne_paper_medicine_desc" } ] }
+        },
+        {
+          "id": "paper_annex", "pool": "word_security", "tone": "mixed",
+          "when": "news(evidenceLockerBreakIn) || news(medicalSuppliesShortage) || news(oxymoreWave)",
+          "title": { "cases": [ { "when": "news(evidenceLockerBreakIn)", "text": "ne_paper_evidence_title" }, { "text": "ne_paper_medicine_title" } ] },
+          "description": { "cases": [ { "when": "news(evidenceLockerBreakIn)", "text": "ne_paper_evidence_desc" }, { "text": "ne_paper_medicine_desc" } ] }
+        },
+        {
+          "id": "paper_city", "pool": "keypad", "tone": "mixed",
+          "when": "news(stationWideBlackout) || news(powerShortage) || news(powerPlantMaintenance) || news(construction_project)",
+          "title": { "cases": [
+            { "when": "news(stationWideBlackout)", "text": "ne_paper_blackout_title" },
+            { "when": "news(powerShortage) || news(powerPlantMaintenance)", "text": "ne_paper_power_title" },
+            { "text": "ne_paper_scrap_title" } ] },
+          "description": { "cases": [
+            { "when": "news(stationWideBlackout)", "text": "ne_paper_blackout_desc" },
+            { "when": "news(powerShortage) || news(powerPlantMaintenance)", "text": "ne_paper_power_desc" },
+            { "text": "ne_paper_scrap_desc" } ] }
+        },
         {
           "id": "word_security", "pool": "word_security", "chance": 50, "tone": "bad", "told": true, "when": "game.rep.security <= -50",
           "title": "ne_forecast_word_security_title", "description": "ne_forecast_word_security_desc", "effect": "ne_forecast_word_security_help"
@@ -241,9 +279,10 @@
         // without it. kit.json puts the keypad pool's locker on the way. The code is this area's own (events.json). A
         // customer who tells the card says the code (told_args); from then on the card shows told_description, which
         // leaves it out, so the conversation is the one place it is given. A card nobody told (no Zoh Framework, or an
-        // older one) keeps description with the digits, or the code would reach the player nowhere.
+        // older one) keeps description with the digits, or the code would reach the player nowhere. No card in a
+        // station-wide blackout: the keypads are dead, so there is no code to pass on (the paper card says so).
         {
-          "id": "keypad", "pool": "keypad", "chance": 25, "tone": "good", "told": true,
+          "id": "keypad", "pool": "keypad", "chance": 25, "tone": "good", "told": true, "when": "!news(stationWideBlackout)",
           "title": "ne_forecast_keypad_title",
           "description": { "text": "ne_forecast_keypad_desc", "args": ["code.$locker"] },
           "effect": "ne_forecast_keypad_help",
@@ -335,7 +374,10 @@
   // its own inquiry. Not scaled by the number of dead: the framework keeps the later end of two locks, so a count would
   // only matter on the first, and every fight in the Annex would push toward the cap.
   "values": {
-    "lockdown_days": "game.rep.security >= 50 ? 1 : game.rep.security <= -50 ? 3 : 2"
+    "lockdown_days": "game.rep.security >= 50 ? 1 : game.rep.security <= -50 ? 3 : 2",
+    // Seen on the Commissary job: read by the job's own costs (ne_commissary's run_end) and by the night's story
+    // (night_story, rules.json), which runs before them in the night kit.
+    "commissary_spotted": "run.fights > 0 || run.caught || run.commissary_seen"
   },
 
   "areas": {
@@ -377,7 +419,7 @@
         "run_start": [ { "if": { "when": "memory.commissary_day == game.day", "then": [ { "set": { "var": "memory.commissary_day", "value": 0 } } ] } },
           { "set": { "var": "memory.ne_commissary_test", "value": 0 } } ],
         "run_end": [
-          { "set": { "var": "run.commissary_spotted", "value": "run.fights > 0 || run.caught || run.commissary_seen" } },
+          { "set": { "var": "run.commissary_spotted", "value": "val.commissary_spotted" } },
           { "set": { "var": "run.commissary_fought", "value": "run.fights > 0" } },
           { "if": { "when": "run.commissary_spotted", "then": [
             { "reputation": { "faction": "security", "value_x100": "run.commissary_fought ? -150 : -75", "night_log": { "cases": [
@@ -492,7 +534,7 @@
       "unlocked_by": "ne_annex",
       "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
       "pools": {
-        "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder", "slag_scraper"],
+        "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder", "slag_scraper", "looter_crew"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],
         "events": ["stranger", "locker", "patrol_foundry", "dark", "barricade", "cooler", "peddler", "vent", "round_stop"],
         "word_security": [], "word_black": ["peddler"], "word_lower": [], "keypad": ["locker"],

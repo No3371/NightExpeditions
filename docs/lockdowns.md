@@ -54,12 +54,18 @@ inquiry shows only if the food thief books a night inside it: that night's card 
 lapses with the day. The thief's story can't see the inquiry, so it may still offer such a night
 ([The Commissary job](commissary.md)).
 
+The paper carries the Annex's inquiry: the next morning's story (**OFFICER DEAD IN ANNEX NINE**, or the count when
+there were more) runs for as long as the inquiry, and **ANNEX NINE REOPENS** is in the paper the morning the Annex opens
+again. A Commissary night that kills a guard files the Commissary's own story instead ([The paper](news.md#the-nights-story)).
+
 ## The blackout
 
 While the game's station-wide blackout runs (the `stationWideBlackout` news), Annex Nine's blast doors are down: the
 card reads **Blast doors down**, "today only" each day it runs, and the Annex opens again when the power comes back.
 Nothing you do starts or ends it. It is the only news that shuts an area: the Precinct's own martial law and patrol
-drives never run in an unmodded game, and the crackdown already keeps your shop door shut.
+drives never run in an unmodded game, and the crackdown already keeps your shop door shut. The paper's city card says
+so on the areas still open, the keypad card stays off (the keypads are dead), and hiding from a patrol is 2 easier
+([The paper](news.md)).
 
 ## The cordon card
 
@@ -70,6 +76,13 @@ the black-market card's does. It stands down on a day the black-market card appl
 night has one peddler at most and an area at most two city cards. With Zoh Framework installed, customers pass it on
 instead ([Customer rumors](rumours.md)). The Annex itself never shows it: a shut area has no cards. Like any city card
 it comes before the boss rumor and room tips, so on a crowded day it pushes out a room tip.
+
+## Where the people went
+
+While Annex Nine's inquiry runs, the Foundry's night watch is at the cordon. The watch post is empty ("a radio left on
+the cordon channel"): no talk, no payment, no smoke, no being walked to the gate; you search its locker once and move
+on. A watch hunting you (security -50 or less) is not the night watch and still comes. A shut Annex makes the Foundry a
+little easier rather than only the map smaller. The value is `val.watch_pulled` in `ExpeditionFramework/rules.json`.
 
 ## What a shut area does
 
@@ -97,7 +110,8 @@ leaves these two texts behind, and nothing reads them.
 - **`ef-sim`:** rows `112–120` (see [Testing](testing.md)): the inquiry's length by standing (`112–114`), the blackout
   (`115`), a booked Commissary night inside an inquiry (`116`), and the cordon card shown, withheld on a black-market
   day, and beside the stranger's card (`117–120`). Tally `inquiry` is the share of nights that started one
-  ([Balance](balance.md#lockdowns)).
+  ([Balance](balance.md#lockdowns)). Tally `watch_pulled` is above 0 only in `117` and `119`, the Foundry rows with a
+  stored inquiry.
 - **DevTools build of Expedition Framework:** the debug panel has "lock down AREA (REASON) 2 days" and "lift lockdowns
   on AREA" buttons for Annex Nine and the Commissary stores. A blackout stored by the button reads like an inquiry,
   with days left; "today only" shows only while the game's own blackout runs.

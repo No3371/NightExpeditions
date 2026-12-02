@@ -148,7 +148,9 @@
     // room pays if you win it, more than any bribe on the way down.
     "branch_toll": "run.jackpot * 3 / 10",
     "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0) + val.load",
-    "bait_dc": "10 + run.alarm / 2",
+    // A failed nutrifruit harvest (val.news_hunger: the Sump and the Commissary) makes bait 2 easier: hungry things
+    // come for food.
+    "bait_dc": "10 + run.alarm / 2 - (val.news_hunger ? 2 : 0)",
     "bribe": "all_enemies(target.bribe > 0) ? sum_enemies(target.bribe) : 0",
     // Who buys: a group of people (no boss, no rival, nobody come to claim what you took) outside the Commissary,
     // where the guards are on shift and the food is the job.
@@ -252,6 +254,19 @@
     "trade_apprentice": "game.start.apprentice",
     "trade_rock_bottom": "game.start.rock_bottom",
     "trade_gunsmith": "game.start.gunsmith || game.save.networkUpgrade.RETIRED_GUNSMITH",
+    // The game's news, read by tonight's run (docs/news.md). Each value carries its area test, so content reads only
+    // these and an add-on widens a story by patching one value. Map cards read news() directly: run.area_no is 0 on the
+    // map. Every one is 0 in a sim row without a news: pin, which keeps the balance rows as they were.
+    "news_water": "run.area_no == 1 && (news(water_treatment_breakdown) || news(scheduled_treatment_maintenance))",
+    "news_dark": "news(stationWideBlackout) || (run.area_no == 3 && (news(powerShortage) || news(powerPlantMaintenance)))",
+    "news_scrap": "run.area_no == 3 && news(construction_project)",
+    "news_medicine": "(run.area_no == 1 || run.area_no == 2) && (news(medicalSuppliesShortage) || news(oxymoreWave))",
+    "news_hunger": "(run.area_no == 1 || run.area_no == 4) && news(badNutrifruitHarvest)",
+    "news_evidence": "run.area_no == 2 && news(evidenceLockerBreakIn)",
+    // The Foundry's night watch is at the Annex cordon while the Precinct's inquiry runs; a hunting patrol (security
+    // -50 or less) is not the watch and still comes. The area is named with its pack, as word_cordon names it, so the
+    // value reads the same from another pack's area.
+    "watch_pulled": "lockdown(night_expeditions:ne_annex, investigation) > 0 && game.rep.security > -50",
     // What a trade knows, where two rooms read the same knowledge. eye_tainted: the rot gets in by the mouth, so a
     // failed wade burns but does not sicken. eye_unjumped: a group that never gets the first strike (meet_fight); a
     // boss is never in it. The rancher's is any group of animals; the aquafarmer's a water animal (tag aquatic: the
@@ -544,7 +559,9 @@
           { "when": "arg.outcome == 3", "do": [ { "add": { "var": "memory.rival_beaten", "value": 1 } } ] },
           { "when": "arg.outcome == 4", "do": [ { "add": { "var": "memory.rival_won", "value": 1 } } ] }
         ] },
-        { "set": { "var": "memory.rival_last", "value": "arg.outcome" } }
+        { "set": { "var": "memory.rival_last", "value": "arg.outcome" } },
+        // Tonight's meeting ended with him walking (ran, or let go): the night's story reads it.
+        { "set": { "var": "run.rival_walked", "value": "arg.outcome == 1 || arg.outcome == 2" } }
       ]
     },
     // A plain enforcer walked away from you. With no rival yet, that enforcer is him from now on.
@@ -672,6 +689,69 @@
         { "when": "run.ledger_noise >= 12", "text": "ne_ledger_log_noise" },
         { "when": "run.ledger_noise <= 3 && !run.outcome_knocked_out", "text": "ne_ledger_log_quiet" }
       ], "color": "8c8577" } }
+    ],
+
+    // A boss's first defeat in this save (docs/news.md): the story is written now, while the boss is known, and filed at
+    // run end if nothing outranks it. The flag is set on the first defeat whether or not the story is filed: boss stories
+    // are first kills only. A soft takedown still counts (a boss always goes down the kill branch) and gives the angle.
+    // The caller passes hit.soft as soft: arg. inside a shared effect names only its own params.
+    "news_boss_down": {
+      "params": { "$boss": "", "soft": 0 },
+      "do": [ { "if": { "when": "!memory.ne_news_boss_{arg.$boss}", "then": [
+        { "set": { "var": "memory.ne_news_boss_{arg.$boss}", "value": 1 } },
+        { "set": { "var": "run.news_boss", "value": 1 } },
+        { "set": { "var": "run.news_boss_soft", "value": "arg.soft" } },
+        { "set_text": { "var": "run.$news_boss_head", "line": "ne_news_boss_{arg.$boss}" } },
+        { "set_text": { "var": "run.$news_boss_lead", "line": "ne_news_boss_{arg.$boss}_body" } }
+      ] } } ]
+    },
+    // The night in tomorrow's paper: the first case that holds files one story, so a night prints at most one and an
+    // ordinary night prints none. The kit calls it last, before the area's own run_end, so the inquiry and the Commissary
+    // costs are read from their inputs (kills_security, val.commissary_spotted), not from what those hooks set. The angle
+    // is a cond on tonight's counts, never variants: a variant would draw from the run's dice. run.news_story is for
+    // ef-sim's tally: the case filed.
+    "night_story": [
+      { "set_text": { "var": "run.$news_angle", "line": { "cases": [
+        { "when": "run.kills_security > 0 && game.rep.security <= -50", "text": "ne_news_angle_close" },
+        { "when": "run.news_boss_soft || (run.kills_human == 0 && run.subdued > 0)", "text": "ne_news_angle_alive" },
+        { "when": "run.ledger_noise >= 12", "text": "ne_news_angle_loud" },
+        { "when": "run.ledger_greed >= 3", "text": "ne_news_angle_stripped" },
+        { "when": "run.ledger_noise <= 3 && !run.outcome_knocked_out", "text": "ne_news_angle_quiet" },
+        { "text": "ne_news_angle_plain" } ] } } },
+      { "cond": [
+        // The inquiry's two stories: sealed for as long as the lock (val.lockdown_days), and the reopening queued for the
+        // morning after it ends. A lock already running keeps the later end (EF), so the reopening reads it too.
+        { "when": "run.area_no == 2 && run.kills_security > 0", "do": [
+          { "set": { "var": "run.news_story", "value": 1 } },
+          { "news": { "id": "annex_dead", "importance": 7, "duration": "val.lockdown_days",
+            "headline": { "cases": [ { "when": "run.kills_security >= 2", "text": "ne_news_annex_dead_many", "args": ["run.kills_security"] }, { "text": "ne_news_annex_dead" } ] },
+            "body": { "text": "ne_news_annex_dead_body", "args": ["run.$news_angle"] } } },
+          { "news": { "id": "annex_reopens", "importance": 3, "days": "max(lockdown(night_expeditions:ne_annex, investigation) - 1, val.lockdown_days) + 1",
+            "headline": "ne_news_annex_reopens", "body": "ne_news_annex_reopens_body" } } ] },
+        { "when": "run.commissary && val.commissary_spotted", "do": [
+          { "set": { "var": "run.news_story", "value": 2 } },
+          { "news": { "id": "commissary_raid", "importance": 6, "duration": 2,
+            "headline": { "cases": [ { "when": "run.kills_security > 0", "text": "ne_news_commissary_guard" }, { "text": "ne_news_commissary_raid" } ] },
+            "body": { "text": "ne_news_commissary_raid_body", "args": ["run.$news_angle"] } } } ] },
+        { "when": "run.news_boss", "do": [
+          { "set": { "var": "run.news_story", "value": 3 } },
+          { "news": { "id": "boss_down", "importance": 5, "duration": 2,
+            "headline": { "text": "ne_news_head", "args": ["run.$news_boss_head"] },
+            "body": { "text": "ne_news_boss_body", "args": ["run.$news_boss_lead", "run.$news_angle"] } } } ] },
+        { "when": "run.commissary && run.found_items > 0", "do": [
+          { "set": { "var": "run.news_story", "value": 4 } },
+          { "news": { "id": "commissary_short", "importance": 4, "headline": "ne_news_commissary_short", "body": "ne_news_commissary_short_body" } } ] },
+        // Kade walked away on a night after the one he was born (rival_met counts that night too).
+        { "when": "run.rival_walked && memory.rival_met >= 2", "do": [
+          { "set": { "var": "run.news_story", "value": 5 } },
+          { "news": { "id": "kade", "importance": 4, "headline": "ne_news_kade", "body": "ne_news_kade_body" } } ] },
+        { "when": "run.outcome_knocked_out", "do": [
+          { "set": { "var": "run.news_story", "value": 6 } },
+          { "news": { "id": "found_alive", "importance": 3, "body": "ne_news_found_body", "headline": { "cases": [
+            { "when": "run.area_no == 1", "text": "ne_news_found_sump" }, { "when": "run.area_no == 2", "text": "ne_news_found_annex" },
+            { "when": "run.area_no == 3", "text": "ne_news_found_foundry" }, { "when": "run.area_no == 4", "text": "ne_news_found_commissary" },
+            { "text": "ne_news_found" } ] } } } ] }
+      ] }
     ],
 
     // Deal's counter, no roll yet: the buyers' purse its budget. The standoff stays open while it is up.

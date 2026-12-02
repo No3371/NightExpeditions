@@ -67,6 +67,7 @@ the pack.
 | `162` | `2043` | [Margins](balance.md#margins): Foundry, kit `smg-5med`, bot `shooter` (no tight-room blade rule, so it keeps shooting), tight pinned: the long gun's two dice, keep the worse, measured on the `--checks` `shoot` line. Foundry only, so `matched.py` needs no new pair. |
 | `163–166` | `1092`, `999` | [Cover and guard](balance.md#cover-and-guard): twins of row `8` (Foundry `smg-5med` careful, 1092) with bot `careful_oldcover` (`163`) and `careful_noguard` (`164`), and of row `10` (Sump `knife` careful, 999) with the same two (`165`, `166`). `careful_oldcover` takes cover against heavy blows and aimed shots, as every named player did before guard, and never guards; `careful_noguard` takes cover against aimed shots only and never guards. With the final `careful` (rows `8`, `10`) they split the cover change from the guard. Tally `guards` and `blocks` are 0 in all four. Sump and Foundry only, so `matched.py` needs no new pair. |
 | `167–174` | `999`, `998`, `1092` | [Dual attack](balance.md#dual-attack): kits `dual-hm` (`handmade` with its combat knife swapped for a second `gun`: two pistols) and `dual-knife` (`knife` plus a second `combat_knife`), each with `careful` in the Sump (`167`, `170`; 999) and the Foundry (`169`, `172`; 1092) and with `greedy` in the Sump (`168`, `171`; 998), on the seed of its one-weapon twin (`3`, `13`, `42`; `10`, `20`, `43`). `173` / `174`: `handmade` with bot `careful_nodual` in the Sump (999) and the Foundry (1092), which reproduce rows `3` and `42`. Tallies `duals` and `dual_seconds`. Sump and Foundry only, so `matched.py` needs no new pair. |
+| `175–188` | `999`, `1030`, `1092`, `6101–6105` | [The paper](news.md): one story pinned (`"game": { "news:ID": 1 }`) on a base row's kit, area, bot and seed: `175` water, `177` hunger, `178` medicine, `183` blackout in the Sump (base `3`); `176` the water merchant (`water` kit, bot `trader`, base `131`) with water news, where `expect.offered`'s `give_water` is met; `179` medicine and `180` evidence in Annex Nine (base `6`); `181` builders and `182` power in the Foundry (base `8`). `184–187`: 200 `intel` nights each with `expect`: the Sump's card with water news (`184`), the Annex's with the evidence story (`185`), the city card in the Foundry with builders (`186`), and the city card in a Sump blackout with no keypad card (`187`). `188`: 300 Sump nights in a row (`days`, `memory.carry`) whose `memory.expect` holds each Sump boss's first-kill flag at 1. Tallies `news_story` (the night's story filed, 1 to 6, 0 for none) and `watch_pulled`. `179`, `180` and `185` are in `matched.py`'s `EXCLUDED`. |
 
 ### Special row notes
 
@@ -199,8 +200,10 @@ spent on) and `calms` (smokes had for Nerve), measured by rows `156–161`, and 
 `guards` (times *Guard* was pressed) and `blocks` (blows a guard turned), 0 in every row whose kit has no blade or
 whose bot has no guard rule (`shooter`, `lifter`, rows `163–166`), and two for the [dual attack](melee.md#two-weapons):
 `duals` (two-weapon presses) and `dual_seconds` (second rolls that found someone), 0 in every row whose kit can't
-pair two weapons and in rows `173–174`. The drug counters
-  and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
+pair two weapons and in rows `173–174`, and two for [the paper](news.md): `news_story` (the night's story
+filed, 1 to 6 in the order of [The paper](news.md#the-nights-story), 0 for none; its mean is not a rate) and
+`watch_pulled` (nights the Foundry's watch post stood empty, above 0 only in rows `117` and `119`). The drug counters,
+  `inquiry`, `news_story` and `watch_pulled` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
 

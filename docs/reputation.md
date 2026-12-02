@@ -94,7 +94,9 @@ first. The upper level and the revolution have no card.
 
 The map shows at most half an area's rooms in cards a day, rounded down: two in the Sump, three in the Annex and the
 Foundry (`intel_max` in `areas.json`). When more come up, the city's cards stay first, then the boss rumor, then room
-tips, so a city card still shows on its 50% days and a crowded day loses a room tip first. At a standing of 0 only the
+tips, so a city card still shows on its 50% days and a crowded day loses a room tip first. Only
+[the paper's cards](news.md#the-papers-map-cards) come before the city's: on the Sump, two cards a day, a paper card can
+push a city card out. At a standing of 0 only the
 Sump ever has more, on about one day in ten (the boss rumor and two room tips); that day it shows one tip.
 
 ## Save memory

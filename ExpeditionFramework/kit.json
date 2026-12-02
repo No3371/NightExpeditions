@@ -349,6 +349,13 @@
             { "say": { "text": "ne_forecast_word_security_start", "tone": "bad" } },
             { "schedule": { "pool": "word_security", "at": "dice(1, run.rooms - 1)" } }
           ] } },
+          // The day after the Precinct's evidence locker was broken into (the game's day-7 news), Annex Nine is on alert
+          // (val.news_evidence): the alarm starts at 2, set directly as the sweep does so the city's alert adds no ledger
+          // noise. max keeps a sweep's 2.
+          { "if": { "when": "val.news_evidence", "then": [
+            { "set": { "var": "run.alarm", "value": "max(run.alarm, 2)" } },
+            { "say": { "text": "ne_paper_evidence_start", "tone": "bad" } }
+          ] } },
           { "if": { "when": "intel(word_black) > 0", "then": [ { "schedule": { "pool": "word_black", "at": "dice(1, run.rooms - 1)" } } ] } },
           { "if": { "when": "intel(word_cordon) > 0", "then": [ { "schedule": { "pool": "word_black", "at": "dice(1, run.rooms - 1)" } } ] } },
           { "if": { "when": "intel(word_lower) > 0", "then": [ { "schedule": { "pool": "word_lower", "at": "dice(1, run.rooms - 1)" } } ] } },
@@ -451,7 +458,9 @@
           // a press of the button to one night.
           { "set": { "var": "memory.ne_sim_branch", "value": 0 } },
           // memory.ne_sim_foe pins the plated enemy in every room fight for ef-sim (muster_room, rules.json) and is 0 in play; this is its only write.
-          { "set": { "var": "memory.ne_sim_foe", "value": 0 } }
+          { "set": { "var": "memory.ne_sim_foe", "value": 0 } },
+          // Last: the night's story reads the settled standing (the close-call angle) and the night's final counts.
+          { "night_story": {} }
         ]
       }
     }

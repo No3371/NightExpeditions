@@ -424,7 +424,11 @@ Key details when extending `night_area`:
   area's code (`tools/rumour_keys.py` checks it). Your area gets its own code: the locker code is rolled per area.
   While Annex Nine's inquiry runs, your area can also show the cordon card (`word_cordon`), which picks from your
   `word_black` pool, so an empty `word_black` keeps it off; with Zoh Framework it is told by
-  `rumour_<area>_word_cordon_<pick>`.
+  `rumour_<area>_word_cordon_<pick>`. The [paper's cards](news.md#the-papers-map-cards) borrow pools too: a non-empty
+  `word_lower` shows the Sump's paper card in your area, `word_security` the Annex's, and `keypad` the city's, each
+  only while its story runs and before every other card. Their effects on the night read `run.area_no` 1 to 4, so they
+  stay off in your area unless you patch the `news_*` values; your nights still file the night kit's stories (knocked
+  out, Kade), with the generic headline.
 - **Tight rooms (optional):** An area extending `night_area` has no [tight rooms](melee.md#tight-rooms) unless it sets
   `"tight"` in its `vars` (the percent chance of each room but the boss's) and adds `{area}_ahead_tight`, the log
   line warning of a tight room ahead. The room traits are named `tight` (the truth) and `heard_tight` (what the

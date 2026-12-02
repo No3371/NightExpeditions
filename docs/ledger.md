@@ -19,7 +19,7 @@ roll, DC, loot count, or alarm value ever reads them. (For how this keeps simula
 
 ## Where the ledger is read back
 
-Three places read the night back, each taking the first case that holds:
+Four places read the night back, each taking the first case that holds:
 
 - **Boss intro:** One line after the boss's own. Checked in priority order; a night matching none adds no line. Noise
   is skipped if the boss already heard you coming (alarm 8 or more).
@@ -27,6 +27,9 @@ Three places read the night back, each taking the first case that holds:
   at the end; a night matching none adds no line.
 - **Night log:** A line after the night's own, in the same order as the final room. A knocked-out night already says
   what was lost, so its ledger line only says how you played (never "quiet").
+- **Tomorrow's paper:** The closing sentence of the night's story, when one is filed: noise 12 or more (gunfire),
+  greed 3 or more (stripped), noise 3 or less on a night not knocked out (nobody heard), after the close-call and
+  left-alive cases ([The paper](news.md#the-nights-story)).
 
 ### Priority and repeat thresholds
 

@@ -1393,3 +1393,68 @@ ne_action_dual_mixed,Strike and shoot
 ne_action_dual_mixed_info,A blow and a one-handed shot
 ne_dual_then,Then the {0}.
 ne_dual_none,The {0} finds no one left in reach.
+# The paper: map cards while a story runs, the night's story in tomorrow's paper (headline, then body; {0} is the angle sentence or a count)
+ne_paper_water_title,The paper: treatment plant down
+ne_paper_water_desc,Plant's down. Everyone with a jug is in the Sump tonight, and any clean bottle down there is worth carrying.
+ne_paper_hunger_title,The paper: nutrifruit harvest failed
+ne_paper_hunger_desc,People are hungry enough to come down here for it. Food you carry goes further with anyone you meet.
+ne_paper_medicine_title,The paper: no dressings in the city
+ne_paper_medicine_desc,Clinics are out of bandages, and so are the rooms below. Anyone down here will take medicine gladly.
+ne_paper_evidence_title,The paper: Precinct evidence locker broken into
+ne_paper_evidence_desc,The Precinct lost something last night and is looking hard. Annex Nine starts on alert, and some of what's in there is hot.
+ne_paper_blackout_title,The paper: station-wide blackout
+ne_paper_blackout_desc,No lights below either. Keypads are dead, and patrols can't see much better than you can.
+ne_paper_power_title,The paper: power rationed
+ne_paper_power_desc,The Foundry's banked and dark tonight. Its watch is working blind.
+ne_paper_scrap_title,The paper: builders buying metal
+ne_paper_scrap_desc,Builders are paying for scrap, so everyone's cutting it in the Foundry tonight: more metal, more crews.
+ne_paper_evidence_start,Lamps on every landing. The Precinct is turning the Annex over for whatever walked out of its locker.
+ne_event_stranger_water,Share your water
+ne_event_stranger_water_info,Hand over your {0}
+ne_event_stranger_water_tip,They drink half the {0} in one go and keep the rest close. "They want a week's pay for a jug up there." They show you a way through that only the thirsty use.
+ne_event_stranger_water_thanks,They hug the {0} to their chest and press a few warm credits into your hand.
+ne_event_patrol_foundry_pulled,The watch post on the gantry is empty: a mug gone cold, a radio left on the cordon channel. Annex Nine has every lamp the Precinct could borrow.
+ne_news_head,{0}
+ne_news_boss_body,{0} {1}
+ne_news_angle_close,Officers questioned a shopkeeper from the lower market about ammunition sales. He was not detained.
+ne_news_angle_alive,Those found were alive and bound, and declined to describe who did it.
+ne_news_angle_loud,Residents report gunfire for the better part of an hour.
+ne_news_angle_stripped,The place had been stripped to the pipework.
+ne_news_angle_quiet,No one heard anything. A maintenance crew found the scene at shift change.
+ne_news_angle_plain,The Precinct asks anyone with information to come forward.
+ne_news_annex_dead,OFFICER DEAD IN ANNEX NINE
+ne_news_annex_dead_many,{0} OFFICERS DEAD IN ANNEX NINE
+ne_news_annex_dead_body,Precinct seals the sector pending inquiry. No arrests. A spokesman declined to say what the officers were guarding. {0}
+ne_news_annex_reopens,ANNEX NINE REOPENS
+ne_news_annex_reopens_body,The Precinct has lifted its cordon on Annex Nine. Its inquiry names no suspect.
+ne_news_commissary_raid,COMMISSARY STORES RAIDED; STAFF DESCRIBE A MAN
+ne_news_commissary_guard,COMMISSARY GUARD KILLED IN STORES RAID
+ne_news_commissary_raid_body,Night staff at the Commissary stores interrupted a thief. Management puts the loss at several cases. {0}
+ne_news_commissary_short,STOCK COUNT SHORT AT COMMISSARY
+ne_news_commissary_short_body,Management blames rats. Staff asked what kind of rat takes tinned meat by the case were told to return to work.
+ne_news_kade,ROGUE ENFORCER STILL AT LARGE
+ne_news_kade_body,A former enforcer the Precinct no longer claims was seen again on the lower levels. Officers say he is not their concern. Residents disagree.
+ne_news_found_sump,MAN FOUND IN SUMP OUTFLOW, ALIVE
+ne_news_found_annex,MAN FOUND OUTSIDE ANNEX NINE, ALIVE
+ne_news_found_foundry,MAN FOUND BELOW THE FOUNDRY, ALIVE
+ne_news_found_commissary,MAN FOUND BEHIND THE COMMISSARY STORES, ALIVE
+ne_news_found,MAN FOUND ON THE LOWER LEVELS, ALIVE
+ne_news_found_body,He had no papers and no explanation. A clinic released him this morning.
+ne_news_boss_pump_warden,PUMP HALL RUNNING UNATTENDED
+ne_news_boss_pump_warden_body,Lower-level residents say the man known as the Warden, who kept the main intake turbine, has not been seen since last night. Water pressure is normal. The utility has no record of employing him.
+ne_news_boss_brood_mother,SUMP NEST CLEARED
+ne_news_boss_brood_mother_body,Maintenance crews report the rat nest in the Sump's last chamber is gone, and the thing that kept it. Nobody has claimed the work order.
+ne_news_boss_sluice_boss,SLUICE TOLLS GO UNCOLLECTED
+ne_news_boss_sluice_boss_body,The crew that charged residents to pass the floodgate did not collect today. The gate stands open.
+ne_news_boss_lockdown,ANNEX SECURITY UNIT FOUND WRECKED
+ne_news_boss_lockdown_body,The automated unit at Annex Nine's armory bulkhead was found in pieces. The Precinct says it was decommissioned years ago and will not say who kept it running.
+ne_news_boss_riot_captain,RIOT CAPTAIN DOWN IN ANNEX NINE
+ne_news_boss_riot_captain_body,The man in riot plate who held the Annex armory long after his unit left was found at his post. The Precinct says he has not been one of theirs for years.
+ne_news_boss_drone_swarm,HUMMING IN ANNEX CEILINGS STOPS
+ne_news_boss_drone_swarm_body,Residents above Annex Nine report the sentry drones in the ceiling racks have gone quiet. The Precinct has no record of any drones.
+ne_news_boss_foreman,FOUNDRY NIGHT FOREMAN STOOD DOWN
+ne_news_boss_foreman_body,The night foreman of the old works did not come up at shift change. The upper-level firm that owns the site describes him as a contractor.
+ne_news_boss_crane_operator,FOUNDRY CRANE SILENT
+ne_news_boss_crane_operator_body,The crane over the casting floor has not moved since last night. Its operator could not be reached.
+ne_news_boss_slag_leader,SLAG HOUND PACK SCATTERED
+ne_news_boss_slag_leader_body,The pack that ran the Foundry's lower yards broke up after losing its leader. Revolution organisers in the area declined to comment.

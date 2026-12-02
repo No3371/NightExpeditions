@@ -26,6 +26,9 @@ EXCLUDED = {  # Annex row -> reason
     145: "trade row (black lamp): own information block, not a gate row",
     157: "steadier row (Nerve): steadier gap information block, not a gate row",
     159: "steadier row (Nerve): steadier gap information block, not a gate row",
+    179: "news pin: medical shortage in the Annex, own information block, not a gate row",
+    180: "news pin: evidence locker break-in (Annex on alert), own information block, not a gate row",
+    185: "news pin: the Annex's paper card (intel), own checks, not a gate row",
 }
 # (base row, twin row): a trade kit's row with no trade, and the same kit, area, bot, seed and runs with the trade's
 # start (or its guide book, or its network upgrade) making val.trade_X read 1. Information only: a trade's numbers are a

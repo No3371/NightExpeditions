@@ -193,9 +193,10 @@
     "patrol_wait": {
       "id": "wait", "label": "ne_event_patrol_wait", "info": [ { "text": "ne_event_patrol_wait_info" } ], "group": "tactics",
       // Security's standing moves the hide DC: 12 when they are looking for you, 5 when they look away, 8 otherwise;
-      // what you carry moves it by val.load, as for every other hide.
+      // what you carry moves it by val.load, as for every other hide. In the dark (a blackout, or the Foundry on
+      // rationed power: val.news_dark) the patrol sees no better than you: 2 easier.
       "check": {
-        "die": 20, "dc": "(game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8) + val.load", "adv": "val.steady",
+        "die": 20, "dc": "(game.rep.security <= -50 ? 12 : game.rep.security >= 50 ? 5 : 8) + val.load - (val.news_dark ? 2 : 0)", "adv": "val.steady",
         "success": [ { "win_cue": {} },
           { "say": { "text": "ne_event_patrol_pass", "tone": "good" } },
           { "alarm": -4 },
@@ -650,7 +651,8 @@
           "uses": { "select": "#medicine", "order": "item.heal_count * item.heal_sides", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
-            "die": 20, "dc": "8 - 2 * val.trade_apprentice",
+            // A medical shortage in the city (val.news_medicine: the Sump and the Annex) makes medicine the gift that counts: 2 easier.
+            "die": 20, "dc": "8 - 2 * val.trade_apprentice - 2 * val.news_medicine",
             // Someone you helped may know a way in nobody uses (a side passage), and does not sell you to a crew: never a lure.
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_tip", "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
@@ -663,7 +665,8 @@
           "uses": { "select": "#food", "each": false, "consume": 1 },
           "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
           "check": {
-            "die": 20, "dc": "10 - 2 * val.trade_apprentice",
+            // A failed nutrifruit harvest (val.news_hunger) makes food the gift that counts: 2 easier.
+            "die": 20, "dc": "10 - 2 * val.trade_apprentice - 2 * val.news_hunger",
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_food_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_food_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
@@ -681,6 +684,19 @@
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_seeds_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
               { "branch_offer": { "percent": 25, "lure": 0 } } ],
             "failure": [ { "say": { "text": "ne_event_stranger_seeds_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
+          }
+        },
+        // While the treatment plant is down (val.news_water: the Sump), water is the gift that counts: DC 8 as medicine.
+        {
+          "id": "give_water", "label": "ne_event_stranger_water", "info": [ { "icon": "item" }, { "text": "ne_event_stranger_water_info", "args": [ "item.name" ] } ], "group": "supplies",
+          "when": "val.news_water && game.rep.lower_level > -50 && game.rep.lower_level < 50",
+          "uses": { "select": "#water", "each": false, "consume": 1 },
+          "do": [ { "set": { "var": "run.stranger_fate", "value": 1 } }, { "add": { "var": "run.ledger_mercy", "value": 1 } } ],
+          "check": {
+            "die": 20, "dc": "8 - 2 * val.trade_apprentice",
+            "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_stranger_water_tip", "args": ["item.name"], "tone": "good" } }, { "set": { "var": "run.searches", "value": 3 } },
+              { "branch_offer": { "percent": 25, "lure": 0 } } ],
+            "failure": [ { "say": { "text": "ne_event_stranger_water_thanks", "args": ["item.name"] } }, { "find_credits": { "amount": "dice(1, run.tip)" } } ]
           }
         },
         {
@@ -931,24 +947,29 @@
     // stay; refusing brings one foundryman at you with his torch. A smoke slips you off as the hired patrol's does. A
     // hide was rejected here: they have already seen you. At security -50 or less they hunt you without asking, as
     // the Annex's patrol does; at 50 or more the talk is 3 easier.
+    // While the Precinct's inquiry keeps Annex Nine shut, the watch is at the cordon (val.watch_pulled): the post is
+    // empty, its locker unwatched (one search). The closure names where the people went, so a shut Annex makes the
+    // Foundry easier rather than only the map smaller. run.watch_pulled is for ef-sim's tally.
     "patrol_foundry": {
       "text": { "cases": [
+        { "when": "val.watch_pulled", "text": "ne_event_patrol_foundry_pulled" },
         { "when": "game.rep.security <= -50", "text": "ne_event_patrol_intro" },
         { "text": "ne_event_patrol_foundry_intro" }
       ] },
       "enter": [
         { "sound": { "sounds": [ { "audio": "night_expeditions:footsteps" } ], "until": "action", "fade": 0.4, "volume": 0.7 } },
+        { "if": { "when": "val.watch_pulled", "then": [ { "set": { "var": "run.watch_pulled", "value": 1 } }, { "set": { "var": "run.searches", "value": 1 } } ] } },
         { "set": { "var": "run.watch_talked", "value": 0 } },
-        { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } },
+        { "if": { "when": "!val.watch_pulled", "then": [ { "hint": { "missing": "#smoke", "text": "ne_hint_smoke" } } ] } },
         { "if": { "when": "game.rep.security <= -50", "then": [ { "say": { "text": "ne_event_patrol_foundry_hunting", "tone": "bad" } } ] } },
-        { "if": { "when": "game.rep.security >= 50", "then": [ { "say": { "text": "ne_event_patrol_foundry_lax", "tone": "hint" } } ] } }
+        { "if": { "when": "game.rep.security >= 50 && !val.watch_pulled", "then": [ { "say": { "text": "ne_event_patrol_foundry_lax", "tone": "hint" } } ] } }
       ],
       "choices": [
-        { "use": "patrol_smoke" },
+        { "use": "patrol_smoke", "when": "!val.watch_pulled" },
         { "use": "patrol_wait", "when": "game.rep.security <= -50" },
         {
           "id": "watch_talk", "label": "ne_event_patrol_foundry_talk", "info": [ { "text": "ne_event_patrol_foundry_talk_info" } ], "group": "tactics",
-          "when": "game.rep.security > -50 && !run.watch_talked",
+          "when": "game.rep.security > -50 && !run.watch_talked && !val.watch_pulled",
           "check": {
             "die": 20, "dc": "(game.rep.security >= 50 ? 7 : 10) + val.load",
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_event_patrol_foundry_talk_ok", "tone": "good" } } ],
@@ -962,7 +983,7 @@
         },
         {
           "id": "watch_pay", "label": "ne_event_patrol_foundry_pay", "info": [ { "text": "ne_event_patrol_foundry_pay_info", "args": [ "run.tip" ] } ], "group": "tactics",
-          "when": "game.rep.security > -50 && run.credits >= run.tip",
+          "when": "game.rep.security > -50 && run.credits >= run.tip && !val.watch_pulled",
           "do": [
             { "add": { "var": "run.ledger_debts", "value": 1 } },
             { "add": { "var": "run.rep_paid", "value": 1 } },
@@ -972,7 +993,7 @@
         },
         {
           "id": "refuse", "label": "ne_event_patrol_foundry_refuse", "info": [ { "text": "ne_event_patrol_foundry_refuse_info", "tone": "bad" } ], "group": "attack",
-          "when": "game.rep.security > -50",
+          "when": "game.rep.security > -50 && !val.watch_pulled",
           "do": [
             { "say": { "text": "ne_event_patrol_foundry_refused", "tone": "bad" } },
             { "alarm": 2 },
@@ -982,9 +1003,10 @@
         },
         {
           "id": "comply", "label": "ne_event_patrol_foundry_comply", "info": [ { "text": "ne_event_patrol_foundry_comply_info" } ], "group": "move",
-          "when": "game.rep.security > -50 && (!run.branched || run.cleared || run.branch_paid)",
+          "when": "game.rep.security > -50 && (!run.branched || run.cleared || run.branch_paid) && !val.watch_pulled",
           "do": [ { "say": { "text": "ne_event_patrol_foundry_complied", "tone": "good" } }, { "leave": "extracted" } ]
         },
+        { "use": "move_on", "when": "val.watch_pulled" },
         { "use": "move_on", "when": "game.rep.security <= -50" }
       ]
     },

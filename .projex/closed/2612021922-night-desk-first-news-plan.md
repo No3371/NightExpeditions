@@ -1,6 +1,9 @@
 # The Night Desk, first news: paper cards, the night's story, the lockdown in the paper, day 7
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-12-03
+> **Walkthrough:** 2612021922-night-desk-first-news-walkthrough.md
+> **Log:** 2612021922-night-desk-first-news-log.md
 > **Author:** Claude Opus 5.5 (plan-projex subagent, news orchestration)
 > **Parent:** 2611300248-night-desk-news-links-imagine.md
 > **Source:** 2611300248-night-desk-news-links-imagine.md (N1, N2, N3, N5; Questions Q1–Q9 answered 2026-12-02) | 2611302101-decisions-to-review-memo.md § Rulings → "Order of work (approved)", item 5
@@ -48,15 +51,15 @@ NE uses none of the news surface EF already ships (`news(ID)` read, `news` effec
 
 ### Success Criteria
 
-- [ ] C1 Steps 1–2 leave every pre-existing sim row's digest and table line byte-identical to the base (news reads 0 in every old row).
-- [ ] C2 Step 3 changes only the Foundry rows that store an Annex inquiry; Step 4 changes digests only (published stories), never a table line.
-- [ ] C3 The three paper cards show only where and when ruled: water/hunger/medicine on the Sump, evidence/medicine on the Annex, blackout/power/scrap on every open area; the keypad card never shows in a blackout.
-- [ ] C4 Each of the seven stories changes its run as D5 says (twin rows differ from their base rows only in the expected direction; `give_water` offered).
-- [ ] C5 A night files at most one story by D7's order, the inquiry also queues `annex_reopens`; every story renders (`ef-sim run` fails a run whose story body is empty); a boss's flag is set after its first defeat.
-- [ ] C6 The Foundry's night watch is absent (`run.watch_pulled` > 0) only while the Annex inquiry runs and security > −50.
-- [ ] C7 Gate `matched.py` ≥ +3.0 pp and equal to the base's; ButcherHunt lint clean and digests identical.
-- [ ] C8 `lint --strict` errors 0, warnings equal to the base's; all three CSVs and `sim.json` stay CRLF UTF-8; `rumour_keys.py` exit 0.
-- [ ] C9 Docs: `docs/news.md` new and linked; lockdowns, reputation, ledger, extending, testing, balance updated; no unshipped references in sources.
+- [x] C1 (174 of 175 rows; row 115 pins the blackout and moved by design, see log) Steps 1–2 leave every pre-existing sim row's digest and table line byte-identical to the base (news reads 0 in every old row).
+- [x] C2 Step 3 changes only the Foundry rows that store an Annex inquiry; Step 4 changes digests only (published stories), never a table line.
+- [x] C3 The three paper cards show only where and when ruled: water/hunger/medicine on the Sump, evidence/medicine on the Annex, blackout/power/scrap on every open area; the keypad card never shows in a blackout.
+- [x] C4 (water, evidence, scrap, medicine move their twins; hunger, power and blackout twins play their base rows exactly: these players never reach those reads, see log) Each of the seven stories changes its run as D5 says (twin rows differ from their base rows only in the expected direction; `give_water` offered).
+- [x] C5 A night files at most one story by D7's order, the inquiry also queues `annex_reopens`; every story renders (`ef-sim run` fails a run whose story body is empty); a boss's flag is set after its first defeat.
+- [x] C6 The Foundry's night watch is absent (`run.watch_pulled` > 0) only while the Annex inquiry runs and security > −50.
+- [x] C7 Gate `matched.py` ≥ +3.0 pp and equal to the base's; ButcherHunt lint clean and digests identical.
+- [x] C8 `lint --strict` errors 0, warnings equal to the base's; all three CSVs and `sim.json` stay CRLF UTF-8; `rumour_keys.py` exit 0.
+- [x] C9 Docs: `docs/news.md` new and linked; lockdowns, reputation, ledger, extending, testing, balance updated; no unshipped references in sources.
 
 ### Out of Scope
 

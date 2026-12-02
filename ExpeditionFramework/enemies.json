@@ -209,6 +209,7 @@
     },
     "ne_enemy_pump_warden": {
       "name": "ne_enemy_pump_warden",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "pump_warden", "soft": "hit.soft" } } ] },
       "tags": [
         "melee_style",
         "human",
@@ -264,6 +265,7 @@
     },
     "ne_enemy_brood_mother": {
       "name": "ne_enemy_brood_mother",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "brood_mother", "soft": "hit.soft" } } ] },
       "tags": [
         "melee_style",
         "animal",
@@ -320,6 +322,7 @@
     },
     "ne_enemy_sluice_boss": {
       "name": "ne_enemy_sluice_boss",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "sluice_boss", "soft": "hit.soft" } } ] },
       "tags": [
         "ranged_style",
         "human",
@@ -625,6 +628,7 @@
     },
     "ne_enemy_lockdown": {
       "name": "ne_enemy_lockdown",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "lockdown", "soft": "hit.soft" } } ] },
       "tags": [
         "ranged_style",
         "boss",
@@ -681,6 +685,7 @@
     },
     "ne_enemy_riot_captain": {
       "name": "ne_enemy_riot_captain",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "riot_captain", "soft": "hit.soft" } } ] },
       "tags": [
         "melee_style",
         "human",
@@ -737,7 +742,8 @@
     },
     "ne_enemy_drone_swarm": {
       "name": "ne_enemy_drone_swarm",
-      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "channel": "drone_wake", "volume": 0.6 } } ] },
+      "on": { "appeared": [ { "sound": { "sounds": [ { "audio": "night_expeditions:drone_wake" } ], "channel": "drone_wake", "volume": 0.6 } } ],
+        "defeated": [ { "news_boss_down": { "$boss": "drone_swarm", "soft": "hit.soft" } } ] },
       "tags": [
         "ranged_style",
         "boss"
@@ -1053,6 +1059,7 @@
     },
     "ne_enemy_foreman": {
       "name": "ne_enemy_foreman",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "foreman", "soft": "hit.soft" } } ] },
       "tags": [
         "melee_style",
         "human",
@@ -1109,6 +1116,7 @@
     },
     "ne_enemy_crane_operator": {
       "name": "ne_enemy_crane_operator",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "crane_operator", "soft": "hit.soft" } } ] },
       "tags": [
         "ranged_style",
         "human",
@@ -1165,6 +1173,7 @@
     },
     "ne_enemy_slag_leader": {
       "name": "ne_enemy_slag_leader",
+      "on": { "defeated": [ { "news_boss_down": { "$boss": "slag_leader", "soft": "hit.soft" } } ] },
       "tags": [
         "melee_style",
         "animal",

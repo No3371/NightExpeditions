@@ -502,7 +502,8 @@ Commissary. Tally `inquiry` is the share of nights that started one, at 4000 run
 - **The Commissary:** a pushing job ambushes every guard it meets, so about one in two starts an inquiry; careful, about
   one in eight. The lock shows only when the thief books a night inside it.
 - **The cordon card:** rows 117 and 118 are the Foundry with `intel` on one seed, with and without a stored Annex
-  inquiry: 32.7 / 24.8 against 35.2 / 24.8 (cleared / knocked out, %). The card is a city card, so on its days it comes
+  inquiry: 32.8 / 23.5 against 35.2 / 24.8 (cleared / knocked out, %; 32.7 / 24.8 before the Foundry's watch went to
+  the cordon, [below](#the-paper)). The card is a city card, so on its days it comes
   before the room tips and, three cards being the most, pushes one out; its peddler doesn't make up for the lost tip.
   Information only: the card shows only while an inquiry runs.
 - **Neutrality:** the inquiry is written at the end of a night and draws no dice, and no existing row reads a lock in
@@ -861,3 +862,56 @@ second rolls a night):
   was ruled out for now).
 - **Second rolls:** 80% to 93% of dual presses roll their second weapon (`dual_seconds / duals` 0.80 to 0.93 in
   `167–172`); the rest dropped the last enemy with the first roll, or left only someone at range for a blade.
+
+## The paper
+
+[The paper](news.md): the game's news on the map, in tonight's run, and the night's story in tomorrow's paper. Staged at
+4000 runs per row:
+
+| Run | Gate (points) | Rows moved (table line) | Digests moved |
+|---|---:|---|---|
+| Before | +4.22 | | |
+| The `news_*` values and the paper's cards | +4.22 | none | none |
+| What a story does to the night | +4.22 | `115` | `115` |
+| The Foundry's watch at the cordon | +4.22 | `117`, `119` | `117`, `119` |
+| The night's story filed | +4.22 | none | all 175 (the digest hashes published stories) |
+| Rows `175–188` appended (final) | **+4.22** | none | none |
+
+**Gate:** matched Foundry-over-Annex KO **+4.22** points at 4000 runs per row, as before (+4.07 at `sim.json`'s 2000, as
+before); all 20 pairs unchanged, since no paired row pins a news story or stores an Annex inquiry. ButcherHunt's
+digests are identical (it uses the fighting and consumables kits, not the night kit).
+
+- **Neutrality:** every effect reads a `news_*` value that is 0 without a `news:` pin, and every gated loot entry or
+  encounter is left out before the weighted roll, so rows without a pin play as before, digest for digest. Row `115`
+  (Annex Nine in a blackout, the one existing row with a pin) moved: the Annex patrol's hide is 2 easier in the dark,
+  35.2 / 18.6 → 36.2 / 18.6 (cleared / knocked out, %). In play the Annex is shut in a blackout, so the effect matters
+  on the other two areas, where only a hunting watch offers the hide.
+- **The watch at the cordon:** rows `117` and `119` (the Foundry with a stored Annex inquiry) meet the empty post on
+  12% of nights (tally `watch_pulled` 0.12): 32.7 / 24.8 → 32.8 / 23.5 and 31.8 / 24.5 → 33.0 / 24.0.
+- **The night's story** draws no dice: its angle is a `cond` on the night's counts, never `variants`, so every table
+  line stayed and only the digests moved.
+
+Rows `175–183` against their base row on the same seed (cleared / knocked out %, mean finds a night, credits found):
+
+| Story | Row | Base | Base | Row |
+|---|---|---|---:|---:|
+| Water, Sump | 175 | 3 | 58.8 / 8.4, 8.38, 100 | 56.4 / 9.3, 8.33, 97 |
+| Water, Sump, the water merchant | 176 | 131 | 17.1 / 17.2, deals 0.41 | 17.0 / 16.8, deals 0.43 |
+| Hunger, Sump | 177 | 3 | 58.8 / 8.4 | the same, digest too |
+| Medicine, Sump | 178 | 3 | 58.8 / 8.4 | the same; digest differs |
+| Medicine, Annex Nine | 179 | 6 | 36.0 / 18.0 | the same; digest differs |
+| Evidence, Annex Nine | 180 | 6 | 36.0 / 18.0, 218 | 29.0 / 20.6, 196 |
+| Builders, Foundry | 181 | 8 | 27.9 / 25.5, 8.15, 265 | 25.8 / 24.4, 8.08, 262 |
+| Power, Foundry | 182 | 8 | 27.9 / 25.5 | the same, digest too |
+| Blackout, Sump | 183 | 3 | 58.8 / 8.4 | the same, digest too |
+
+- **Water** gives the Sump more water and less of everything else a find could have been, so the careful handmade
+  player clears a little less (58.8 → 56.4). The water merchant offers the stranger water (`give_water`).
+- **Evidence** is the one story that bites: the alarm at 2 from the first room costs the careful `smg-5med` player 7
+  points of clears and 2.6 more knocked out in Annex Nine (`180`).
+- **Builders** bring the looter crew from the second floor; the Foundry's numbers barely move.
+- **Medicine** changes which item a supplies find is (fewer bandages), not how many finds there are, so the table line
+  holds while the digest moves.
+- **Hunger, power and the blackout** change nothing for these players: the careful handmade player carries no food to
+  give or lure with, and at security 0 the Sump's and the Foundry's watch offer no hide. They are reached by other
+  players and standings (a hunting watch at -50 or less, the trades' food kits).

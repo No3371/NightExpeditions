@@ -1070,9 +1070,29 @@
     { "area": "ne_sump", "kit": "dual-knife", "bot": "greedy", "runs": 2000, "seed": 998 },
     { "area": "ne_foundry", "kit": "dual-knife", "bot": "careful", "runs": 2000, "seed": 1092 },
     { "area": "ne_sump", "kit": "handmade", "bot": "careful_nodual", "runs": 2000, "seed": 999 },
-    { "area": "ne_foundry", "kit": "handmade", "bot": "careful_nodual", "runs": 2000, "seed": 1092 }
+    { "area": "ne_foundry", "kit": "handmade", "bot": "careful_nodual", "runs": 2000, "seed": 1092 },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 999, "game": { "news:water_treatment_breakdown": 1 } },
+    { "area": "ne_sump", "kit": "water", "bot": "trader", "runs": 2000, "seed": 999, "game": { "start.water_merchant": 1, "news:water_treatment_breakdown": 1 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 999, "game": { "news:badNutrifruitHarvest": 1 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 999, "game": { "news:medicalSuppliesShortage": 1 } },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1030, "game": { "news:medicalSuppliesShortage": 1 } },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1030, "game": { "news:evidenceLockerBreakIn": 1 } },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "news:construction_project": 1 } },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 2000, "seed": 1092, "game": { "news:powerShortage": 1 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 2000, "seed": 999, "game": { "news:stationWideBlackout": 1 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 200, "seed": 6101, "intel": true, "game": { "news:water_treatment_breakdown": 1 },
+      "expect": { "intel.paper_sump": { "min": 200 }, "intel.paper_annex": 0, "intel.paper_city": 0 } },
+    { "area": "ne_annex", "kit": "smg-5med", "bot": "careful", "runs": 200, "seed": 6102, "intel": true, "game": { "news:evidenceLockerBreakIn": 1 },
+      "expect": { "intel.paper_annex": { "min": 200 }, "intel.paper_sump": 0, "intel.paper_city": 0 } },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "careful", "runs": 200, "seed": 6103, "intel": true, "game": { "news:construction_project": 1 },
+      "expect": { "intel.paper_city": { "min": 200 }, "intel.paper_sump": 0, "intel.paper_annex": 0 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 200, "seed": 6104, "intel": true, "game": { "news:stationWideBlackout": 1 },
+      "expect": { "intel.paper_city": { "min": 200 }, "intel.keypad": 0 } },
+    { "area": "ne_sump", "kit": "handmade", "bot": "careful", "runs": 300, "seed": 6105, "days": true,
+      "memory": { "carry": true,
+                  "expect": { "ne_news_boss_pump_warden": 1, "ne_news_boss_brood_mother": 1, "ne_news_boss_sluice_boss": 1 } } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled", "deal_units", "lamp_calls", "tight_fights", "tight_swings", "heard_ahead", "steadies", "steadied_used", "calms", "guards", "blocks", "duals", "dual_seconds"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled", "deal_units", "lamp_calls", "tight_fights", "tight_swings", "heard_ahead", "steadies", "steadied_used", "calms", "guards", "blocks", "duals", "dual_seconds", "news_story", "watch_pulled"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "guard", "fall_back", "flash", "flashbang", "switch_target",
@@ -1086,7 +1106,8 @@
       "decoy", "seeds", "med_card", "eng_card", "test_water", "dose",
       "deal", "buy_out", "sell", "lamp", "lamp_browse",
       "steady", "calm",
-      "dual_shoot", "dual_swing", "dual_mixed"
+      "dual_shoot", "dual_swing", "dual_mixed",
+      "give_water"
     ],
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },
