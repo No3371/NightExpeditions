@@ -17,8 +17,8 @@ Three rule changes, all pack data:
    defend as if standing in the open (user ruling 2026-12-02: 0 extra; ~~−2 on top~~ superseded). Against shots, and
    against anything from an enemy at range, cover is unchanged (+4 defence, +1 to your shots, 2 enemy turns).
 2. **Guard** (new tactics action, takes the turn): with a melee weapon in hand while anyone is close, you **roll to
-   set yourself** (user ruling 2026-12-02): d20 vs a DC set by the weapon's length — reach 6+ **DC 6**, reach 5
-   **DC 8**, shorter or a d3 weapon **DC 11**; a long weapon in a tight room counts as reach 5 — dice shown on the
+   set yourself** (user ruling 2026-12-02): d20 vs a DC set by the weapon's length — reach 6+ **DC 6** (75%, the cap), reach 5
+   **DC 9** (60%), shorter or a d3 weapon **DC 13** (40%) (user follow-up 2026-12-02; ~~6 / 8 / 11~~ superseded); a long weapon in a tight room counts as reach 5 — dice shown on the
    button. On a pass, until the enemies' turn is over, every blow from a close enemy rolls against your defence **+4**
    (+1 more with a second melee weapon in hand). ~~+5 long weapon; +3 d3 weapon~~ (superseded: length sets the DC).
    Guarding steps out of cover, pass or fail. Guns and fists can't guard.
@@ -44,7 +44,7 @@ gate (≥ +3.0 pp).
 | Cover against a close blow | **+4 lost, nothing more** (`val.cover_blow` = 4 taken off; user ruling 2026-12-02: "cover just stops helping"). ~~+4 lost and −2 more (6 taken off)~~ superseded | The user: "a close melee enemy ignores cover… might even be worse". The user ruled 0 (the plan's own fallback, now the design). Cover against a brute on you is still a wasted +4 the player can see coming (the `charge` label and the pinned line) and answer with Guard. ~~Worse rather than nothing; L1 softens it to 0~~ (superseded: L1 retired) |
 | Cover's `turns: 2` | **Kept** | Cover is now a shot-only tool; ranged enemies never move, so two turns still pays for a turn spent at DC 6. The second turn is where the new risk sits (a brute arrives): cover stops helping there, telegraphed by `charge`. One turn was rejected: a turn of +4 against one shooter rarely beats shooting |
 | Guard values | Base 4; a second melee weapon in hand +1. ~~reach ≥ 6 +1 (not in a tight room); melee die ≤ 3 −1~~ (superseded 2026-12-02: length sets the roll's DC, next row) | 4 matches what cover gave against blows before, so a blade-holder whose guard holds is where a cover-taker was; two blades parry with the off hand |
-| Guard roll (user ruling 2026-12-02: "melee length should be factored in") | d20, no mod, vs `val.guard_dc`: reach ≥ 6 outside a tight room **DC 6** (75%); reach 5 **DC 8** (65%); reach ≤ 4 or a d3 weapon **DC 11** (50%). Proposed default; the user may overturn the numbers | Longer weapon, easier to get between you and a blow. DC 6 is cover's, so a bar guards as surely as a crate covers; the combat knife every gun kit carries (reach 5) sits in the middle; a shiv, stun gun or short blade is a coin flip. A tight room takes the bar's edge as it takes the swing's (NE's reach-6 long-weapon line). A guard that always held, with length in its bonus (first draft), was overruled |
+| Guard roll (user ruling 2026-12-02: "melee length should be factored in") | d20, no mod, vs `val.guard_dc`: reach ≥ 6 outside a tight room **DC 6** (75%, the cap); reach 5, or a long weapon in a tight room, **DC 9** (60%); reach ≤ 4 or a d3 weapon **DC 13** (40%) (user follow-up 2026-12-02: "Spread it more, with long 75% as the cap"). ~~DC 8 (65%) / DC 11 (50%), proposed default~~ superseded | Longer weapon, easier to get between you and a blow. DC 6 is cover's, so a bar guards as surely as a crate covers; the combat knife every gun kit carries (reach 5) sits in the middle, a little better than a coin flip; a shiv, stun gun or short blade fails more often than it holds. A tight room takes the bar's edge as it takes the swing's (NE's reach-6 long-weapon line). A guard that always held, with length in its bonus (first draft), was overruled |
 | Where it's offered | `any_enemy(target.close)`, a melee weapon in hand; in every room, tight ones included | Nobody close, no blow can land. Tight rooms take `cover` away, so Guard is the cramped room's defence (and pistols and knives its weapons) |
 | Steps out of cover | Guard clears `cover`, before its roll (a failed guard has still stood up) | Guard and cover can't stack, and cover's lost +4 against a blow is answered by standing up to meet them |
 | Nerve, tiers, advantage | None on Guard's roll (preparation, like `cover`: no `steady` edge keys, stays binary); cover keeps no edge. ~~(no check)~~ superseded | Steady-nerve: preparation actions take no edge. Margin-tiers: enemy attacks stay binary |
@@ -57,7 +57,7 @@ gate (≥ +3.0 pp).
 | `heavy` / `interruptible` tells | A heavy blow (+2 to hit, double damage) is the bots' and the player's main reason to guard. Guard does not interrupt; `after_hit` stagger (hit of 3+) still does |
 | Butcher (ButcherHunt) | His two blows each roll against the guard; each block opens him. `bh_inside` (step inside the swing) is the attacking answer and keeps its numbers; it reads `night_expeditions:melee_mod`, so an opened Butcher is +3 to it too. His fight is re-measured in `2611291839-guard-dual-rebalance-plan.md` |
 | Plated enemies | Their blows are weak (+0 / +2, d2); guarding them is a waste of a turn and the bots never do (they don't telegraph `heavy`) |
-| Tight rooms | No cover; everyone close; Guard offered; a long weapon guards at DC 8, not 6 |
+| Tight rooms | No cover; everyone close; Guard offered; a long weapon guards at DC 9, not 6 |
 | `exposed` (−1 defence after a swing) | Unchanged; you can't swing and guard in one turn |
 | Dual attack (sibling; Escalated for rewrite 2026-12-02) | Two melee weapons in hand: Guard +1; an opened enemy is +3 to every swing of a dual (mixed gun + blade pairs now allowed: their one swing) |
 
@@ -102,7 +102,7 @@ defensive job. The user wants blocking with a melee weapon and cover weakened ag
 - Player defence 12 (`areas.json:130`). Enemy attack 0-6, so a plain blow lands 40-75%, a heavy one 50-85%.
 - HUD third row (`areas.json:251`): `player.in_cover` → `ne_status_cover`.
 - Turn order (EF `docs/run-flow.md` § The enemies' turn): player acts → each enemy acts, its `turns` statuses tick → **then** the player's `turns` statuses tick → new intents. So a 1-turn player status given on the player's turn covers exactly the next enemies' turn; a status given to an enemy during its own move needs `turns: 2` to reach the player's next action (as `braced`).
-- Bots (`sim.json:193-433`): 8 bots (`careful` `shooter` `coder` `greedy` `delver` `finisher` `doser` `doser_p`) each have `val.intent_ends.heavy + val.intent_ends.aimed_shot > 0 && player.in_cover == 0 && val.coin → cover` (lines 199, 227, 254, 283, 311, 342, 377, 412). Every gun kit carries a combat knife in hand (cells 5, reach 5: guard DC 8). NE branch `projex/2611300304-trade-deal` (Deal; merges before this plan) adds a 9th bot, `trader`, with the same cover, plated and combat rules.
+- Bots (`sim.json:193-433`): 8 bots (`careful` `shooter` `coder` `greedy` `delver` `finisher` `doser` `doser_p`) each have `val.intent_ends.heavy + val.intent_ends.aimed_shot > 0 && player.in_cover == 0 && val.coin → cover` (lines 199, 227, 254, 283, 311, 342, 377, 412). Every gun kit carries a combat knife in hand (cells 5, reach 5: guard DC 9). NE branch `projex/2611300304-trade-deal` (Deal; merges before this plan) adds a 9th bot, `trader`, with the same cover, plated and combat rules.
 - Gate: `tools/matched.py` +3.72 pp (post-distance, `docs/balance.md:57`). Annex rows must be paired or `EXCLUDED`; appended Sump/Foundry rows need nothing.
 - `hurt` has a param `blow` (marks an enemy's blow for the painkiller): values here are named `melee_blow` / `close_blow` to stay apart.
 - Attack tags (planning dump of `enemies.json`): every `ranged_style` attack carries a delivery tag except the crane operator's `hook` (`blunt`, `heavy`); every `melee_style` attack has a damage form or `burn` (welder, scrap boss lance: covered by the `melee_style` fallback).
@@ -196,10 +196,10 @@ bots (M2) and guard (M3). Step 6 text, 7 docs.
 // turn). 4 is what cover gave against blows before; a second blade parries.
 "guard_def": "4 + (carried(#melee+in_hand) >= 2 ? 1 : 0)",
 // The roll to get the guard up, by the weapon's length: a bar (reach 6+) goes between you and a blow as surely as a
-// crate covers (cover's DC 6), a knife's length less so, a short blade or a d3 weapon is a coin flip. A tight room
+// crate covers (cover's DC 6), a knife's length less so, a short blade or a d3 weapon fails more often than not. A tight room
 // takes the bar's edge as it takes the swing's. A guard that always held, with length in its bonus, was rejected:
 // length decides whether the weapon gets there at all.
-"guard_dc": "item.reach >= 6 && !room.tight ? 6 : item.reach >= 5 && val.expedition_framework.melee_sides > 3 ? 8 : 11",
+"guard_dc": "item.reach >= 6 && !room.tight ? 6 : item.reach >= 5 && val.expedition_framework.melee_sides > 3 ? 9 : 13",
 "guard_vs": "player.guarding && val.close_blow ? run.guard_def : 0",
 // The guard turned it: it would have landed without the guard. A natural 1 misses by itself.
 "blocked": "val.guard_vs > 0 && run.natural > 1 && run.total >= player.defense - val.cover_blow",
@@ -378,7 +378,8 @@ run, `M<n> gate <G> pp; largest KO moves <row: a → b>, ...`.
 - `tally` += `guards`, `blocks`. `expect.offered` += `guard`.
 - **M3:** run; `matched.py` gate. Ladder if < +3.0, in order, re-measuring after each, stopping on PASS:
   ~~L1 `cover_blow` 6 → 4~~ (retired 2026-12-02: 4 is now the design; never back above 4). L1 guard DCs one step
-  (6/8/11 → 5/7/10, or 7/9/12 if the knife rows gained); L2 `guard_def` base 4 → 3; L3 status `Escalated` with M0-M3
+  (6/9/13 → 6/8/12: long stays DC 6, the user's 75% cap; or 7/10/14 if the knife rows gained; ~~6/8/11 → 5/7/10, or
+  7/9/12~~ superseded 2026-12-02); L2 `guard_def` base 4 → 3; L3 status `Escalated` with M0-M3
   and L1-L2 numbers.
 
 **Rationale:** bots play the rule a reader of the docs would; `shooter` stays the gun-only control; the info rows split the nerf from the guard.
@@ -428,8 +429,8 @@ CSV quoting: no en line has a comma (`ne_cover_pinned` a colon only); write ever
 
 **Changes:**
 
-- `rules.md` § Fighting, new bullets: **Cover** (DC 6, two enemy turns, +4 defence and +1 to shots against shots and anything from range; against a blow from an enemy close to you, no help at all); **Guard** (melee weapon in hand, someone close; roll d20 vs DC 6 with a reach-6+ weapon outside tight rooms, 8 with reach 5, 11 with shorter or a d3 weapon; on a pass, this enemy turn: +4, +1 with a second melee weapon; steps out of cover either way; a turned blow opens the attacker: +3 to your next swing at it).
-- `melee.md` § Guard: the rule, why it is an action, and the weapon table (guard DC next to the die/bonus table, by A9's reach: crowbar 6, stun baton 6, combat machete 6, combat knife 8, glass shiv 11, stun gun 11, the rest by their reach; ~~guard values shiv 3 … stun gun 3~~ superseded 2026-12-02).
+- `rules.md` § Fighting, new bullets: **Cover** (DC 6, two enemy turns, +4 defence and +1 to shots against shots and anything from range; against a blow from an enemy close to you, no help at all); **Guard** (melee weapon in hand, someone close; roll d20 vs DC 6 with a reach-6+ weapon outside tight rooms, 9 with reach 5 or a long weapon in a tight room, 13 with shorter or a d3 weapon; on a pass, this enemy turn: +4, +1 with a second melee weapon; steps out of cover either way; a turned blow opens the attacker: +3 to your next swing at it).
+- `melee.md` § Guard: the rule, why it is an action, and the weapon table (guard DC next to the die/bonus table, by A9's reach: crowbar 6, stun baton 6, combat machete 6, combat knife 9, glass shiv 13, stun gun 13, the rest by their reach; ~~guard values shiv 3 … stun gun 3~~ superseded 2026-12-02).
 - `extending.md` § enemy_attack contract: which attacks are blows (`val.melee_blow`), that cover and guard apply through `enemy_attack` only (an intent rolling its own attack against `player.defense` keeps cover's flat +4), the `opened` term in `melee_mod` for packs replacing it, and the named values.
 - `balance.md`: new `## Cover and guard` (M0→M3 table: gate and the largest moves; the four info rows; tally guards/blocks per night); every existing table refreshed from the final run (as the distance plan did); the gate sentence.
 - `testing.md`: the 4 rows, 2 bots, 2 tally names; the bot rule change.
@@ -493,14 +494,15 @@ Run from the EF repo (`ef` = `dotnet run -c Release --no-build --project tools/E
 ## Revision Log
 
 - **2026-12-02:** Cover vs close blows: `cover_blow` 6 → 4 (no −2; ladder L1 retired, renumbered). Guard rolls d20 vs new `val.guard_dc` (6 / 8 / 11 by reach band, tight room drops a bar to 8; dice on the button); length and die size moved out of `guard_def`; +1 key `ne_guard_fail`; cover lines reworded; `trader` bot conditional in Step 5. Sections: Summary, Estimated Changes, Settled decisions, Interactions, C1/C2/C5, Out of Scope, Context (state, files, A8-A9), Steps 1/4/5/6/7, V8, J3, Risks, Open Questions. "Opened up" +3 kept — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md): "Cover vs close blows: 0", "Guard: roll to guard … its difficulty set by the melee weapon's length", "Opened up: +3 (Rec)".
+- **2026-12-02 (second pass):** Guard DCs 6 / 8 / 11 (75 / 65 / 50%) → **6 / 9 / 13** (75 / 60 / 40%, d20 meet-or-beat); long weapon in a tight room = medium (DC 9); ladder L1 keeps long at DC 6 (cap). Sections: Summary, Settled decisions, Interactions, Context (bots), Step 1 `val.guard_dc`, Step 5 ladder, Step 7 docs, Risks, Open Questions — trigger: user follow-up ruling 2026-12-02 after the decisions interview (2611302101-decisions-to-review-memo.md): "75% long (reach 6+) / 60% medium (reach 5) / 40% short or small", "Spread it more, with long 75% as the cap".
 
 ## Notes
 
 ### Risks
 
-- Every row moves (bots change): the M0-M3 split shows what moved why; the ladder protects the gate. Expected direction (arithmetic, not measured): the old policy took cover on half the heavy blows and kept +4 for a second turn; the new guard matches the first turn and adds the counter, so knife-carrying rows should move little, `shooter` rows (no guard, cover only vs aimed) lose most. Revised 2026-12-02: the knife's guard now holds on a DC 8 roll (65%), so knife rows may lose more than first thought; cover's lost +4 (no −2) softens the nerf.
+- Every row moves (bots change): the M0-M3 split shows what moved why; the ladder protects the gate. Expected direction (arithmetic, not measured): the old policy took cover on half the heavy blows and kept +4 for a second turn; the new guard matches the first turn and adds the counter, so knife-carrying rows should move little, `shooter` rows (no guard, cover only vs aimed) lose most. Revised 2026-12-02: the knife's guard now holds on a DC 9 roll (60%; ~~DC 8, 65%~~ superseded by the follow-up), so knife rows may lose more than first thought; cover's lost +4 (no −2) softens the nerf.
 - ~~The −2 behind cover may feel unfair in a mixed fight (a shooter and a brute): the `charge` label, the pinned line and cover's info line are the warnings; L1 is the soft rung.~~ Superseded 2026-12-02: no −2 (cover gives nothing against a close blow).
-- A failed guard wastes the turn (35% with the knife): bots guard on a coin against heavy blows, so M3 may sit below M2 in knife rows; L1 is the lever.
+- A failed guard wastes the turn (40% with the knife, 60% with a short blade): bots guard on a coin against heavy blows, so M3 may sit below M2 in knife rows; L1 is the lever.
 - Packs that read `player.defense` in their own attack rolls keep cover's old flat +4 (documented, not changed).
 
 ### Step strategies
@@ -512,4 +514,4 @@ Run from the EF repo (`ef` = `dotnet run -c Release --no-build --project tools/E
 
 ~~For the user: how much worse cover is against a close blow (−2 chosen; 0 is L1); whether Guard should also roll a check (chosen: no roll).~~ Answered (user ruling 2026-12-02): cover 0; Guard rolls, DC by length.
 
-None blocking. For the user (defaults chosen, overturn freely): the guard DCs 6 / 8 / 11 by reach band (Settled decisions); whether a second melee weapon should lower the DC instead of adding +1 to the guard.
+None blocking. For the user (defaults chosen, overturn freely): ~~the guard DCs 6 / 8 / 11 by reach band~~ (answered, user follow-up 2026-12-02: 6 / 9 / 13, long 75% the cap); whether a second melee weapon should lower the DC instead of adding +1 to the guard.
