@@ -1,6 +1,6 @@
 # Margins: beating or missing a roll by a lot means something, and long guns in tight rooms roll twice
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Fable 5.2 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief, user: "The dice roll feels like a description, not a mechanic"). NE adoption of directions 1 (margin matters) and 3 (advantage).
