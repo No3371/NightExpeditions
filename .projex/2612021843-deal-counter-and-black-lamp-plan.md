@@ -1,6 +1,6 @@
 # Deal opens a counter, the camp sells at one, and the black lamp calls sellers
 
-> **Status:** Draft (ready to execute on the defaults below once the user answers Q1–Q4, or accepts them; blocked on 2612021843-cart-buys-and-sim-sale-plan.md closing in EF)
+> **Status:** Blocked (finalized 2026-12-02 with the user's answers to Q1–Q4; Ready when 2612021843-cart-buys-and-sim-sale-plan.md closes in EF)
 > **Author:** Claude Opus 5.5 (plan-projex subagent, trade-window orchestration)
 > **Parent:** 2612021843-cart-buys-and-sim-sale-plan.md (ExpeditionFramework)
 > **Source:** user ruling 1d and "Black lamp" (2611302101-decisions-to-review-memo.md § Rulings: "build the trade window"; "goes into the trade-window follow-up, as the fence's way to call sellers"); 2611291852-trades-after-dark-imagine.md T3; 2611300304-trade-deal-plan.md (closed; D2–D6 stand)
@@ -11,7 +11,7 @@
 
 ## Summary
 
-Deal stops being a one-click sale of one unit. The check stays where it is (bribe's DC, regulars' lower DC, "never easier than a bribe"); on success the buyers open a **counter** — a cart that buys only Deal's goods (a trade's own goods at 150%, other stock at 100%), with their purse as its budget — and the player sells what they choose. Each item sold fills or places orders as a sold unit did; closing with a sale ends the standoff as a Deal did, closing with none leaves the standoff open without Deal. The night round's camp sells through the same counter. The fence's (anyone's) **black lamp** gets a use: lit once a night in a room, it raises the alarm by one and, on a roll that standing with the black market improves, calls sellers who open a counter of stolen goods at the fence's price and buy nothing from you.
+Deal stops being a one-click sale of one unit. Pressing Deal opens the buyers' **counter** at once — a cart that buys only Deal's goods (a trade's own goods at 150%, other stock at 100%), with their purse as its budget — and the player puts down what they choose. Closing a sale rolls Deal's check as it stands (bribe's DC, regulars' lower DC, "never easier than a bribe"): on a pass the sale stands as one Deal and the standoff ends; on a failure they keep what was put down, take back what the counter paid, and fight. Closing with nothing sold rolls nothing and leaves the standoff open without Deal. Orders are filled or placed once per Deal that stands; lower-level standing grows with the Deal's value on the game's trade scale (+0.25 per 100 credits). The night round's camp sells through the same counter (no roll). The fence's (anyone's) **black lamp** gets a use: lit once a night in a room, it raises the alarm by one and, on a roll that standing with the black market improves, calls sellers who open a counter of stolen goods at the fence's price and buy nothing from you.
 
 **Scope:** NE only — `ExpeditionFramework/events.json`, `rules.json`, `kit.json`, `loot.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `tools/matched.py`, `docs/{rules,balance,testing,reputation,ledger}.md`. No C#.
 **Estimated Changes:** ~14 files; 2 carts, 1 loot table family (3), 1 event, 1 kit interaction, ~6 effects, ~3 values, ~12 text keys × 3 languages, 3 sim rows, 1 sim kit.
@@ -24,22 +24,23 @@ Deal stops being a one-click sale of one unit. The check stays where it is (brib
 
 The user ruled (1d) that Deal opens a real trade window as the next plan after Deal, and that the black lamp belongs to this work as the fence's way to call sellers. EF's cart buys (the parent plan) supply the counter: `buys` lines, `on_sold`, `run.trade_sold`, and a sale in ef-sim priced by `bridge.trade.value_stat`.
 
-### Decisions (defaults; Q1–Q4 ask the user about N1, N5, N6, N7)
+### Decisions (the user's answers of 2026-12-02 applied: Q1 → N1, N4, N8; Q2 → N7; Q3 → N6; Q4 → N5)
 
 | # | Decision | Rejected alternative and why |
 |---|---|---|
-| N1 | **Deal = check, then counter.** On the press, Deal's DC is rolled as today. Success: the counter opens with the purse as budget. Failure: they grab the dearest unit Deal would have sold (the unit the select picks) and fight — the old Deal's loss on failure, so a failed Deal still costs as a failed bribe does | Counter first, check after (H): the player would sell, then roll, and a failure after a sale needs the sale undone or kept (a free sale before a fight). No check at all: Deal becomes a safe way out of any human standoff, easier than a bribe (Deal plan's ceiling) |
-| N2 | **Deal is offered only when a unit can sell at its counter price:** the select's `when` becomes `val.deal_unit <= val.deal_purse` (was `item.stock_price <= val.deal_purse`, with pay capped at the purse). The counter refuses an item worth more than the budget left, so the old cap has no counter equivalent | Keeping the old `when`: an own-goods unit priced 150% above the purse would pass the check and open a counter that can't buy it |
+| N1 | **Deal = counter, then check (user, Q1).** The press opens the buyers' counter at once (`deal_cart`, the purse its budget; no roll yet) and the player puts down what they choose. Closing a sale rolls Deal's DC (`val.deal_dc` as before, shown on the button). Pass: the sale stands (the counter paid) and the standoff ends (N4). Failure: they keep what was put down and take back what the counter paid (`credits: -run.deal_paid`, the sum of `arg.price`), then fight. Closing with nothing sold rolls nothing (N4). The user: "If you hand over something, shouldn't that be the one that gets grabbed?" | Check first, then counter (this plan's first default, superseded 2026-12-02): a failure grabbed the dearest unit the select picked, not what the player chose to hand over. Paying only on a passed roll (a cart that pays 0, credits added after): the counter would show no prices and its budget would not bound the sale; taking back on failure keeps the game's own prices and budget, with no EF change. No check at all: Deal becomes a safe way out of any human standoff, easier than a bribe (Deal plan's ceiling) |
+| N2 | **Deal is offered only when a unit can sell at its counter price:** the select's `when` becomes `val.deal_unit <= val.deal_purse` (was `item.stock_price <= val.deal_purse`, with pay capped at the purse). The select only gates the button now: nothing reads or consumes its item (N1). The counter refuses an item worth more than the budget left, so the old cap has no counter equivalent | Keeping the old `when`: an own-goods unit priced 150% above the purse would open a counter that can't buy it. Dropping `uses`: `carried()` counts by tag, not by price, so the button could show with nothing the purse covers |
 | N3 | **One cart for Deal and the camp** (`deal_cart`): `buys` = own goods (`val.deal_own`) at 150, then `#trade_stock` at the cart's 100; `asks_percent` 150 (no line pays above it); no stock; budget `run.deal_budget`, set before each `new_cart`. Own goods follow Deal D2–D4: water and food only for the water merchant and apprentice (as `val.deal_own` already reads), one premium everywhere | Separate carts per trade: the same lines four times; a cart per place: same goods, same prices |
-| N4 | **Closing:** a counter that sold anything ends the standoff (`end_event`) and books one Deal (`run.deals`, standing, ledger), its units in `run.deal_units` and its credits in `run.deal_credits`. One that sold nothing leaves the standoff open with Deal gone for this standoff (`run.deal_passed`); the other choices remain. Credits come from the counter itself (the game pays at the counter; the sim adds them), so no `credits` effect | Ending the standoff on an empty counter: Deal would be a free escape with a check no harder than a bribe's and no cost |
-| N5 | **Standing counts per Deal (per counter that sold), not per unit:** `run.rep_dealt` +1 per Deal and per camp sale session; `ledger_dealt` likewise | Per unit: a sack of water would buy lower-level standing by the bottle |
-| N6 | **The camp sells at the counter too:** `round_sell` opens `deal_cart` with the camp's purse; closing takes what was spent off the purse; a counter that sold nothing closes the camp for the night (`run.round_idle`) | Keeping the camp one-click: two ways to sell the same goods to the same people |
-| N7 | **The black lamp (default; Q2):** a room action for anyone carrying `black_lamp` (the trade-tool rule: only the bag decides), once a night, not in the Commissary. Lighting it: alarm +1; then a roll, `clamp(40 + game.rep.black_market / 2, 5, 95)` %, calls sellers (event `lamp_sellers`): a cart of stolen goods from the night's tier (3, `stolen 40`) asking 60% of value from the fence (`val.trade_fence`), 85% from anyone else, buying nothing (`buys: []`). On a miss, nobody comes (the alarm stands) | The locker-owner reading of the T1 imagine (a hidden roll made known): the user's ruling names calling sellers. A seller who also buys: Deal and the camp are the selling side; the lamp is the fence's buying side, as in the shop |
+| N4 | **Closing:** a counter that sold anything rolls (N1). Pass: `end_event`, one Deal booked (`run.deals`, standing per N5, ledger), its units in `run.deal_units` and its credits (`run.deal_paid`) in `run.deal_credits`, orders once (N8). Failure: nothing booked; the take-back and the fight. A counter that sold nothing rolls nothing and leaves the standoff open with Deal gone for this standoff (`run.deal_passed`); the other choices remain. Credits come from the counter itself (the game pays at the counter; the sim adds them), so the only `credits` effect is the failure's take-back | Ending the standoff on an empty counter, or rolling on one: a free escape attempt with nothing handed over |
+| N5 | **Standing scales with the Deal's value, as the store's (user, Q4):** once per Deal that stood and per camp sale, `run.rep_dealt` adds the credits the counter paid (`run.deal_paid`); `kit.json` lower-level `rep_book` reads `run.rep_dealt / 4` (hundredths: 25 per 100 credits, the trade scale's "a 200-credit sale is +0.5"; division drops the remainder) in place of `25 * run.rep_dealt`. A failed Deal books none; an order's bonus is not a counter sale and counts none. `ledger_dealt` stays +1 per Deal and per camp sale | A flat +0.25 per counter that sold (this plan's first default, superseded 2026-12-02): a 5-credit Deal would weigh as much as a 300-credit one. Per unit: a sack of water would buy standing by the bottle |
+| N6 | **The camp sells at the counter too (user, Q3):** `round_sell` opens `deal_cart` with the camp's purse, with no roll (the one-click camp had none: regulars); closing takes what was paid off the purse; a counter that sold nothing closes the camp for the night (`run.round_idle`) | Keeping the camp one-click: two ways to sell the same goods to the same people |
+| N7 | **The black lamp (user, Q2: this design as written):** a room action for anyone carrying `black_lamp` (the trade-tool rule: only the bag decides), once a night, not in the Commissary. Lighting it: alarm +1; then a roll, `clamp(40 + game.rep.black_market / 2, 5, 95)` %, calls sellers (event `lamp_sellers`): a cart of stolen goods from the night's tier (3, `stolen 40`) asking 60% of value from the fence (`val.trade_fence`), 85% from anyone else, buying nothing (`buys: []`). On a miss, nobody comes (the alarm stands) | The locker-owner reading of the T1 imagine (a hidden roll made known): the user's ruling names calling sellers. A seller who also buys: Deal and the camp are the selling side; the lamp is the fence's buying side, as in the shop |
+| N8 | **Orders run once per Deal, on a passed roll:** `on_sold` only records — `run.deal_paid` += `arg.price`; `run.deal_code`/`$deal_item` from the first item sold, or from a later one that fills tonight's order (`val.order_here`) — and `deal_order` runs once in the pass branch: it fills the order if any sold unit matched, else places one for the first sold | `deal_order` per item in `on_sold` (this plan's first default): `on_sold` runs before `on_close`'s roll, so a failed Deal would still fill orders and pay their bonus, and one counter could fill an order and place another |
 
 ### Success Criteria
 
-- [ ] C1 Deal: check as today; success opens `deal_cart` (budget = the purse) and the standoff stays open while it does; on close, a sale ends the standoff and books Deal (N4, N5), no sale removes Deal from this standoff; failure loses the dearest unit and fights (N1). Offered only when a unit fits the purse at its price (N2).
-- [ ] C2 Each item sold sets `run.deal_code`/`$deal_item` from it and runs `deal_order` (orders filled and placed as before).
+- [ ] C1 Deal: the press opens `deal_cart` (budget = the purse; no roll) and the standoff stays open while it is up; closing a sale rolls `val.deal_dc`: a pass ends the standoff and books one Deal (N4, N5), a failure takes back what the counter paid and fights, the goods staying with the buyers (N1); closing with nothing sold rolls nothing and removes Deal from this standoff. Offered only when a unit fits the purse at its price (N2); the button shows the purse and the DC.
+- [ ] C2 Each item sold adds `arg.price` to `run.deal_paid` and records the order code (N8); `deal_order` runs once on a passed roll (orders filled and placed as before).
 - [ ] C3 Camp: `round_sell` opens the counter with the camp's purse; spending lowers it; an empty sale closes the camp for the night (N6).
 - [ ] C4 Black lamp as N7; `docs/rules.md` moves it from "Not keys (yet)" to the trade tools table.
 - [ ] C5 Text: every new or changed key in en, ja and zh (CRLF kept).
@@ -47,6 +48,7 @@ The user ruled (1d) that Deal opens a real trade window as the next plan after D
 - [ ] C7 Safety: the Deal plan's ceiling holds on every trader row and lamp row (§ Verification V10), using the Deal plan's tuning ladder if not.
 - [ ] C8 Builds (Release, SelfTests) 0 errors; ZF ScanCheck clean; `lint --strict` adds no warning.
 - [ ] C9 Docs: rules.md § Dealing and § Trade tools, balance.md § Trade nights: dealing, testing.md rows, reputation.md, ledger.md.
+- [ ] C10 Standing (N5): lower-level `rep_book` reads `run.rep_dealt / 4`, `run.rep_dealt` the credits of Deals that stood and of camp sales; a failed Deal books none; BH `--with NE` digest identical (V6).
 
 ### Out of Scope
 
@@ -69,13 +71,20 @@ The user ruled (1d) that Deal opens a real trade window as the next plan after D
 
 `buys` lines (first taking line prices), `"buys": []` = buys nothing; `trade.on_sold` per sold item (`item.`, `arg.price`) before `on_close`; `run.trade_sold`; ef-sim sells the kit's units the lines take, dearest first within the budget, priced `value_stat` × percent, and adds the credits; a cart with stock draws the usual purchase stand-in.
 
+**Counter-first Deal (Q1) on this API**, checked against the EF plan: `on_sold` runs once per sale with `arg.price` before `on_close` (EF D6, C3; `FinishTrade` in its Step 1), so the counter's total is known when `on_close` rolls; `check`, `credits` (negative takes, if the player has enough), `fight_now` and `end_event` are effects (EF `docs/effects.md`), so `on_close` can roll, take back and fight; ef-sim's sale adds each price to the kit's credits (EF D8), so a sim failure takes back credits the sale really paid. **EF change needed: none.** Not offered by EF and not needed: holding payment until the roll (the take-back reaches the same end with the game's own prices and budget). Game-side timing (the standoff still open and fightable when `on_close` runs) is B2, confirmed by J1.
+
+### Dependencies
+
+- **Requires:** 2612021843-cart-buys-and-sim-sale-plan.md closed on EF `main` (Step 0). This plan is finalized and waits only on that close (Status `Blocked`, then `Ready`).
+- **Blocks:** none.
+
 ### Key Files
 
 | File | Change Summary |
 |---|---|
 | `ExpeditionFramework/events.json` | `deal_cart`, `lamp_cart`; Deal choice; `round_sell`; `round_stop` reset; `lamp_sellers` event |
 | `ExpeditionFramework/rules.json` | effects `deal_open`, `deal_sold_item`, `deal_closed`, `round_closed`, `lamp_closed`; `deal_sold` and value `deal_pay` removed; value `lamp_chance` |
-| `ExpeditionFramework/kit.json` | night interaction `lamp` |
+| `ExpeditionFramework/kit.json` | night interaction `lamp`; `run_end` lower-level `rep_book` term `run.rep_dealt / 4` |
 | `ExpeditionFramework/loot.json` | `ne_lamp_goods0..2` |
 | `Localization/en.csv`, `ja.csv`, `zh.csv` | new and changed lines |
 | `sim.json`, `tools/matched.py` | value_stat, kit, bot, rows, tally, offered; Annex lamp row excluded |
@@ -90,10 +99,11 @@ The user ruled (1d) that Deal opens a real trade window as the next plan after D
 
 ### Assumptions
 
-- B1 A check branch can `consume` the choice's `uses` item (the item stays in scope through the check). Verify in Step 2 with lint and a sim row; if not, consume in `do` and give it back on success with `give_item` — record which.
-- B2 In a standoff, `trade` + `stay` keeps the standoff open while the counter is up, and `end_event` from `on_close` ends it as a choice would (ExpeditionRun: a choice ends the event unless `stay`; `end_event` → `EndEvent`). J1 confirms in game.
+- B1 Superseded 2026-12-02 (N1, counter first): was "a check branch can `consume` the choice's `uses` item"; the choice now consumes nothing, the counter takes the goods.
+- B2 In a standoff, `trade` + `stay` keeps the standoff open while the counter is up, and `on_close` (run in the choice's scope, EF `FinishTrade`) can `check`, `end_event` and `fight_now` on the standoff as the choice's own check could (ExpeditionRun: a choice ends the event unless `stay`; `end_event` → `EndEvent`). J1 confirms in game.
 - B3 `game.rep.black_market` reads 0 in sim rows with no `game` pin, so lamp rows roll 40%.
 - B4 The game's counter value for stock equals `stock_price` for undamaged stock; condition and stolen heat may lower it in game (the sim reads `stock_price`). J1 notes any gap.
+- B5 What the counter paid is still in hand when `on_close` rolls (`deal_cart` has no stock, so nothing is bought in between), so `credits: -run.deal_paid` takes back exactly the sum of `arg.price` (`credits` takes only if the player has enough). Items bought back before closing are not in `on_sold` (EF D6, net), so they are neither booked nor taken back. J1 confirms.
 
 ---
 
@@ -171,72 +181,85 @@ Match the file's existing table shape (`"items"` vs a weighted list) at executio
 
 ### Step 2: Deal opens the counter
 
-**Objective:** C1, C2.
-**Confidence:** Medium (B1, B2)
+**Objective:** C1, C2, C10.
+**Confidence:** Medium (B2, B5)
 **Depends on:** Step 1
-**Files:** `events.json` (`standoff`), `rules.json` (values, effects)
+**Files:** `events.json` (`standoff`), `rules.json` (values, effects), `kit.json` (`run_end`)
 
 `standoff.enter`: prepend `{ "set": { "var": "run.deal_passed", "value": 0 } }` (a new standoff offers Deal again).
 
-Deal choice — before → after (comment rewritten; `uses.select` first clause unchanged):
+Deal choice — before → after (comment rewritten; the check moves to `deal_closed`; `uses.select` first clause unchanged):
 
 ```json
-        // Deal: on bribe's DC the people in front of you open their purse and you sell them what you choose, at a
-        // counter that takes only stock (a trade's own goods at 150%). On a failure they grab the dearest unit and it
-        // is a fight, as a failed bribe keeps the credits. The check comes first: a counter before it would let a
-        // sale stand before a fight. Nerve never steadies it.
+        // Deal: the people in front of you open their purse at a counter that takes only stock (a trade's own goods at
+        // 150%). What goes on it is handed over: closing a sale rolls bribe's DC, and on a failure they keep the goods,
+        // take back what they paid, and it is a fight. Rolling before the counter would make a failure grab a unit the
+        // player never put down. Nerve never steadies it.
         {
           "id": "deal", "label": "ne_action_deal", "group": "tactics",
-          "info": [ { "text": "ne_action_deal_info", "args": [ "val.deal_purse" ] } ],
+          "info": [ { "text": "ne_action_deal_info", "args": [ "val.deal_purse", "val.deal_dc" ] } ],
           "when": "val.deal_buyers && val.deal_purse > 0 && !run.deal_passed",
           "uses": {
-            // Offered only when one unit fits the purse at what the counter would pay for it; the dearest is the one
-            // they grab on a failure.
+            // Offered only when one unit fits the purse at what the counter would pay for it. Nothing reads or takes the
+            // item: the counter is where goods change hands.
             "select": { "all": [
               { "any": [ "#trade_stock", { "all": [ "#water", { "when": "val.trade_water_merchant" } ] }, { "all": [ "#food", { "when": "val.trade_apprentice" } ] } ] },
               { "when": "item.stock_price > 0 && val.deal_unit <= val.deal_purse" }
             ] },
             "each": false, "order": "-val.deal_unit"
           },
-          "do": [ { "set_text": { "var": "run.$deal_item", "value": "item.name" } } ],
-          "check": {
-            "die": 20, "dc": "val.deal_dc",
-            "success": [ { "win_cue": {} }, { "deal_open": {} } ],
-            "failure": [ { "fail_cue": {} }, { "consume": 1 }, { "say": { "text": "ne_deal_fail", "args": ["run.$deal_item"], "tone": "bad" } }, { "fight_now": {} } ]
-          }
+          "do": [ { "deal_open": {} } ]
         },
 ```
 
 `rules.json`: remove value `deal_pay` and effect `deal_sold` (grep for other users first; V12). Add effects before `deal_order`:
 
 ```json
-    // A Deal that passed its check: the buyers' counter, their purse its budget. The standoff stays open while it is up.
+    // Deal's counter, no roll yet: the buyers' purse its budget. The standoff stays open while it is up.
     "deal_open": [
       { "set": { "var": "run.deal_budget", "value": "val.deal_purse" } },
+      { "set": { "var": "run.deal_paid", "value": 0 } },
+      { "set": { "var": "run.deal_code", "value": 0 } },
       { "new_cart": "deal_cart" },
       { "say": { "text": "ne_deal_open", "args": ["run.deal_budget"] } },
       { "trade": { "cart": "deal_cart", "on_sold": [ { "deal_sold_item": {} } ], "on_close": [ { "deal_closed": {} } ] } },
       { "stay": {} }
     ],
-    // Each item they bought: orders read its code, as a sold unit's.
+    // Each item they bought: what it fetched, and the code orders read (the first sold, unless a later one fills
+    // tonight's order). Orders run once, on a passed roll (deal_closed): running them here, before the roll, would pay an
+    // order's bonus on a Deal that ends in a fight.
     "deal_sold_item": [
-      { "set": { "var": "run.deal_code", "value": "item.stock_code" } },
-      { "set_text": { "var": "run.$deal_item", "value": "item.name" } },
-      { "deal_order": {} }
+      { "add": { "var": "run.deal_paid", "value": "arg.price" } },
+      { "if": { "when": "run.deal_code == 0 || (val.order_here > 0 && item.stock_code == val.order_here)", "then": [
+        { "set": { "var": "run.deal_code", "value": "item.stock_code" } },
+        { "set_text": { "var": "run.$deal_item", "value": "item.name" } }
+      ] } }
     ],
-    // Closing Deal's counter. A sale is one Deal however many units it took (standing and the ledger count Deals, so a
-    // sack of bottles buys no more standing than one); the counter already paid. No sale: the standoff goes on
-    // without Deal, which would otherwise be a free way out on a passed check.
+    // Closing Deal's counter. What was put down is handed over, so a sale rolls: a pass stands as one Deal however many
+    // units it took (the counter already paid; standing grows with what it paid); a failure keeps the goods with them,
+    // takes back what they paid, and it is a fight. No sale rolls nothing and the standoff goes on without Deal: a roll
+    // on an empty counter would be a free escape attempt.
     "deal_closed": [ { "cond": [
-      { "when": "run.trade_sold > 0", "do": [
-        { "add": { "var": "run.deals", "value": 1 } },
-        { "add": { "var": "run.deal_units", "value": "run.trade_sold" } },
-        { "add": { "var": "run.deal_credits", "value": "run.trade_cash" } },
-        { "add": { "var": "run.rep_dealt", "value": 1 } },
-        { "add": { "var": "run.ledger_dealt", "value": 1 } },
-        { "say": { "text": "ne_deal_ok", "args": ["run.trade_sold", "run.trade_cash"], "tone": "good" } },
-        { "end_event": {} }
-      ] },
+      { "when": "run.trade_sold > 0", "do": [ { "check": {
+        "die": 20, "dc": "val.deal_dc",
+        "success": [
+          { "win_cue": {} },
+          { "add": { "var": "run.deals", "value": 1 } },
+          { "add": { "var": "run.deal_units", "value": "run.trade_sold" } },
+          { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
+          { "add": { "var": "run.rep_dealt", "value": "run.deal_paid" } },
+          { "add": { "var": "run.ledger_dealt", "value": 1 } },
+          { "say": { "text": "ne_deal_ok", "args": ["run.trade_sold", "run.deal_paid"], "tone": "good" } },
+          { "deal_order": {} },
+          { "end_event": {} }
+        ],
+        "failure": [
+          { "fail_cue": {} },
+          { "credits": "-run.deal_paid" },
+          { "say": { "text": "ne_deal_fail", "args": ["run.trade_sold", "run.deal_paid"], "tone": "bad" } },
+          { "fight_now": {} }
+        ]
+      } } ] },
       { "do": [
         { "set": { "var": "run.deal_passed", "value": 1 } },
         { "say": { "text": "ne_deal_passed", "tone": "bad" } }
@@ -244,11 +267,13 @@ Deal choice — before → after (comment rewritten; `uses.select` first clause 
     ] } ],
 ```
 
-`deal_order` is unchanged (it reads `run.deal_code` and `run.$deal_item`; its credits for a filled order still go through `credits`). Comments that say "sold unit" in `deal_order`/`deal_remember` stay true.
+`deal_order` is unchanged (it reads `run.deal_code` and `run.$deal_item`; its credits for a filled order still go through `credits`); it now runs once per Deal, on a passed roll (N8). Comments that say "sold unit" in `deal_order`/`deal_remember` stay true.
 
-**Rationale:** N1, N2, N4, N5.
-**Verification:** V1, V9, V12; J1.
-**If this fails:** B1 false → consume in `do` + `give_item` back in `deal_open` (record); B2 false → stop, report (needs EF).
+`kit.json` `run_end`, lower-level `rep_book` `n` (N5): `25 * run.rep_dealt` → `run.rep_dealt / 4`; its comment gains: dealing's standing sits on the game's trade scale, 25 hundredths per 100 credits the counter paid (a 200-credit sale is +0.5), from each Deal that stood and each camp sale; a flat amount per sale would weigh a 5-credit Deal as a 300-credit one.
+
+**Rationale:** N1, N2, N4, N5, N8.
+**Verification:** V1, V9, V12, V13; J1.
+**If this fails:** B2 or B5 false in game (`on_close` can't roll, take back, fight or end the standoff) → stop, report (needs EF).
 
 ---
 
@@ -264,8 +289,8 @@ Deal choice — before → after (comment rewritten; `uses.select` first clause 
 `round_sell` → after:
 
 ```json
-    // The night round's camp: Deal's counter with the camp's purse. A counter that sold nothing closes the camp for
-    // the night, as an empty sale at the standoff takes Deal away.
+    // The night round's camp: Deal's counter with the camp's purse, and no roll (regulars; the one-click camp had none).
+    // A counter that sold nothing closes the camp for the night, as an empty sale at the standoff takes Deal away.
     "round_sell": {
       "id": "sell", "label": "ne_round_sell", "group": "supplies",
       "info": [ { "text": "ne_round_sell_info", "args": [ "run.round_purse" ] } ],
@@ -273,8 +298,9 @@ Deal choice — before → after (comment rewritten; `uses.select` first clause 
       "turn": false,
       "do": [
         { "set": { "var": "run.deal_budget", "value": "run.round_purse" } },
+        { "set": { "var": "run.deal_paid", "value": 0 } },
         { "new_cart": "deal_cart" },
-        { "trade": { "cart": "deal_cart", "on_close": [ { "round_closed": {} } ] } },
+        { "trade": { "cart": "deal_cart", "on_sold": [ { "add": { "var": "run.deal_paid", "value": "arg.price" } } ], "on_close": [ { "round_closed": {} } ] } },
         { "stay": {} }
       ]
     },
@@ -283,17 +309,17 @@ Deal choice — before → after (comment rewritten; `uses.select` first clause 
 `rules.json` effect:
 
 ```json
-    // Closing the camp's counter: what they spent leaves the purse. One sale session is one sale for standing and the
-    // ledger; the camp places and fills no order (as before).
+    // Closing the camp's counter: what they paid leaves the purse. One sale session is one sale for the ledger, and
+    // standing grows with what they paid, as a Deal's; the camp places and fills no order (as before).
     "round_closed": [ { "cond": [
       { "when": "run.trade_sold > 0", "do": [
-        { "add": { "var": "run.round_purse", "value": "-min(run.round_purse, run.trade_cash)" } },
+        { "add": { "var": "run.round_purse", "value": "-min(run.round_purse, run.deal_paid)" } },
         { "add": { "var": "run.round_sales", "value": 1 } },
         { "add": { "var": "run.deal_units", "value": "run.trade_sold" } },
-        { "add": { "var": "run.deal_credits", "value": "run.trade_cash" } },
-        { "add": { "var": "run.rep_dealt", "value": 1 } },
+        { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
+        { "add": { "var": "run.rep_dealt", "value": "run.deal_paid" } },
         { "add": { "var": "run.ledger_dealt", "value": 1 } },
-        { "say": { "text": "ne_round_sold", "args": ["run.trade_sold", "run.trade_cash"], "tone": "good" } },
+        { "say": { "text": "ne_round_sold", "args": ["run.trade_sold", "run.deal_paid"], "tone": "good" } },
         { "if": { "when": "run.round_purse <= 0", "then": [ { "say": "ne_round_dry" } ] } }
       ] },
       { "do": [ { "set": { "var": "run.round_idle", "value": 1 } } ] }
@@ -302,14 +328,14 @@ Deal choice — before → after (comment rewritten; `uses.select` first clause 
 
 **Rationale:** N6. `round_sales` now counts sessions, not units (tally reading changes; noted in balance.md).
 **Verification:** V1, V9 (row 142 sells at the camp).
-**If this fails:** revert to the one-click camp (N6 is Q3).
+**If this fails:** stop and report; the one-click camp is no fallback without the user (Q3 chose the counter).
 
 ---
 
 ### Step 4: The black lamp
 
 **Objective:** C4.
-**Confidence:** Medium (design is Q2's default)
+**Confidence:** Medium (design kept by the user, Q2; numbers untested)
 **Depends on:** Step 1
 **Files:** `kit.json`, `rules.json`, `events.json`
 
@@ -374,11 +400,11 @@ Deal choice — before → after (comment rewritten; `uses.select` first clause 
 
 | Key | en | Status |
 |---|---|---|
-| `ne_action_deal_info` | `Their purse: {0} credits` | changed |
+| `ne_action_deal_info` | `Their purse: {0} credits. When you close a sale: DC {1}` | changed (args: purse, DC) |
 | `ne_deal_open` | `They loosen up and count what they have: {0} credits. Show them what you've got.` | new |
 | `ne_deal_ok` | `They take {0} of your goods and pay {1}. Nobody reaches for anything.` | changed (args: units, credits) |
 | `ne_deal_passed` | `You close the bag. Nobody's buying now, and nobody's leaving either.` | new |
-| `ne_deal_fail` | unchanged text (`They take the {0} and want the rest.`) | — |
+| `ne_deal_fail` | `They keep the {0} you put down, take back their {1} credits, and want the rest.` | changed (args: units, credits) |
 | `ne_deal_cart_name` | `Buyers` | new |
 | `ne_round_sell_info` | `They have {0} credits between them` | changed |
 | `ne_round_sold` | `{0} of your goods for {1}.` | changed (args: units, credits) |
@@ -408,6 +434,7 @@ ja and zh: translate in the register of the neighbouring `ne_deal_*` / `ne_trade
 - `bridge.trade`: add `"value_stat": "stock_price"`.
 - `kits`: `"fence-lamp"` = the `fence` kit plus `{ "id": "black_lamp", "count": 2 }` (the fence start's two).
 - `bots.trader`: before `{ "pick": ["search"] }` insert `{ "pick": ["lamp"] }`; the event `sell` rule becomes `"pick": ["sell", "lamp_browse"]`. Neither is offered without a lamp, so other trader rows keep their choices.
+- Deal needs no bot change: the bot's `deal` press opens the counter; ef-sim's sale (EF D8) sells every unit the lines take, dearest first, within the purse; then `on_close` rolls. The sim so measures the largest stake (a real player may put down less) and never closes a Deal counter empty (the select guarantees a unit at `val.deal_unit`, which is the sim's own price, `stock_price` × the line's percent); the empty-counter branch is J1's.
 - `runs` append (144–146): `{ "area": "ne_sump", "kit": "fence-lamp", "bot": "trader", "runs": 2000, "seed": 999, "game": { "start.fence": 1 } }`, the same with `ne_annex` / seed 1030 and `ne_foundry` / seed 1092 (the fence trader rows 135, 138, 141 are their no-lamp references).
 - `tally` append `"deal_units", "lamp_calls"`; `expect.offered` append `"lamp", "lamp_browse"`.
 - `tools/matched.py` `EXCLUDED`: `145: "trade row (black lamp): own information block, not a gate row"`.
@@ -426,11 +453,11 @@ ja and zh: translate in the register of the neighbouring `ne_deal_*` / `ne_trade
 1. `$sim run <NE> --digest --tally > <S>/new.txt`; V3–V6.
 2. Safety (V10) at `--runs 4000` for rows 131–146 and their references (4, 6, 8, 126, 127, 143, the handmade careful Sump row): if a Deal row breaks the ceiling, step the Deal plan's ladder — `deal_dc` 6 → 7 → 8, then regulars' DC 3 → 5, then a cap of 2 Deals a night (`run.deals < 2` in the Deal `when`) — re-running after each; report the step reached. A lamp row must not knock out less than its fence trader row (135/138/141) by more than 1.0 point (the lamp only adds alarm).
 3. Docs:
-   - `docs/rules.md` § Dealing: Deal = check, then the buyers' counter (purse, prices, what they take, closing with or without a sale, the failure's lost unit); the camp's counter; standing per Deal. § Trade tools: row `| #— | `black_lamp` (fence) | Any room, once a night | Alarm +1; 40% + black market / 2 (5–95) calls sellers: three stolen goods from the night's tier at 60% (the fence) or 85% |`; remove "the black lamp" from "Not keys (yet)".
-   - `docs/balance.md` § Trade nights: dealing: new table (rows 131–146: cleared/KO, Deals, units, credits, buy-outs, lamp calls), the ceiling paragraph with the new numbers, and that `round_sales` now counts camp sessions.
+   - `docs/rules.md` § Dealing: Deal = the buyers' counter at once (purse, prices, what they take); closing a sale rolls bribe's DC (shown on the button): a pass stands as one Deal, a failure keeps the goods with them, takes back the credits and fights; closing with nothing sold rolls nothing and Deal is gone for the standoff; the camp's counter (no roll); standing by the sale's value. § Trade tools: row `| #— | `black_lamp` (fence) | Any room, once a night | Alarm +1; 40% + black market / 2 (5–95) calls sellers: three stolen goods from the night's tier at 60% (the fence) or 85% |`; remove "the black lamp" from "Not keys (yet)".
+   - `docs/balance.md` § Trade nights: dealing: new table (rows 131–146: cleared/KO, Deals, units, credits, buy-outs, lamp calls), the ceiling paragraph with the new numbers, that `round_sales` now counts camp sessions, and the Deal's failure (goods kept, credits taken back).
    - `docs/testing.md`: rows 131–143 description (Deal opens the counter; `value_stat`), rows 144–146 (lamp), tally names.
-   - `docs/reputation.md` line "Sold below": "+0.25 each Deal or camp sale (a counter that sold, however many units)".
-   - `docs/ledger.md` Dealt row: "a Deal in a standoff or a sale at the night round's camp (one per counter that sold)".
+   - `docs/reputation.md` row "Sold below" → `| Sold below ([Dealing](rules.md#dealing): a Deal in a standoff that stood, a sale at the night round's camp) | Lower level | +0.25 per 100 credits the counter paid, once per Deal or camp sale (a 200-credit Deal is +0.5, the trade scale below); a failed Deal books nothing |`.
+   - `docs/ledger.md` Dealt row: "a Deal in a standoff that stood (a failed one is no sale) or a sale at the night round's camp (one per counter that sold)".
 
 **Verification:** V10, V11.
 **If this fails:** ladder exhausted → stop, report numbers (user decision).
@@ -457,12 +484,13 @@ ja and zh: translate in the register of the neighbouring `ne_deal_*` / `ne_trade
 | V10 | C7 | python `<S>/ceiling.py` on a 4000-run output: each Deal row KO ≥ its area's SMG careful row KO and cleared ≤ it; Sump Deal rows cleared ≤ handmade careful + 10 and KO ≥ its − 3.0; fence rows (135, 138, 141, 144–146) KO ≥ their no-dealing row (126, 143, 127) − 0.0; lamp rows KO ≥ fence trader row − 1.0 | all hold (after the ladder) | a trader safer than a gun |
 | V11 | C9 | `git grep -c -e "counter" -e "black_lamp" -- docs/rules.md docs/balance.md docs/testing.md`; `git grep -n "Not keys (yet)" docs/rules.md` shows no `black lamp` | ≥ 1 each; lamp gone from "Not keys" | stale docs |
 | V12 | C1 | `git grep -n -e "deal_sold\"" -e "deal_pay\"" -e "val.deal_pay" -- ExpeditionFramework docs` | no output | dangling references |
+| V13 | C10 | `git grep -n -e "rep_dealt" -- ExpeditionFramework/kit.json ExpeditionFramework/rules.json ExpeditionFramework/events.json` | kit.json shows `run.rep_dealt / 4` and no `25 * run.rep_dealt`; every `rep_dealt` add reads `run.deal_paid` (in `deal_closed` success and `round_closed`) | flat standing left behind; standing booked on a failed Deal |
 
 ### Judgment Checks
 
 | Check | Covers | Why not deterministic |
 |-------|--------|-----------------------|
-| J1 In game (user installs): a water merchant Deal — check passes, the counter opens titled "Buyers" with the purse as budget; bottles show +50%, other stock at value, a knife greyed out; sell two, close: standoff ends, "2 of your goods for N", credits up by N, an order placed or filled; again with nothing sold: standoff stays, Deal gone; a failed Deal loses one bottle and fights | C1 C2, B1 B2 B4 | the game's counter UI |
+| J1 In game (user installs): a water merchant Deal — the button shows the purse and the DC; the counter opens titled "Buyers" with the purse as budget; bottles show +50%, other stock at value, a knife greyed out; sell two, close: the roll is logged; on a pass the standoff ends, "2 of your goods for N", credits up by N, an order placed or filled; on a failure the two bottles stay gone, credits drop back by N, a fight; again with nothing sold: no roll, the standoff stays, Deal gone | C1 C2, B2 B4 B5 | the game's counter UI |
 | J2 In game: the camp's counter on a regulars night; the purse falls by what they spent; an empty close closes the camp | C3 | same |
 | J3 In game, fence start with her lamps: "Light the black lamp" in a room, once; alarm +1; sellers' counter at 60%, three goods, nothing of yours taken; non-fence with a lamp sees 85% | C4 | same |
 | J4 Text read-through in ja/zh (tone matches neighbours) | C5 | language judgment |
@@ -480,6 +508,7 @@ ja and zh: translate in the register of the neighbouring `ne_deal_*` / `ne_trade
 | C7 | V10 |
 | C8 | V1, V7, V8 |
 | C9 | V11 |
+| C10 | V6, V13 |
 
 ---
 
@@ -489,22 +518,30 @@ Ephemeral branch; abandon with `projex-abandon --worktree`. After close: `git re
 
 ---
 
+## Revision Log
+
+- **2026-12-02:** Applied the user's answers to Q1–Q4. Q1: N1 superseded, Deal opens the counter on the press and rolls on closing a sale (failure: goods kept, credits taken back, fight; empty counter: no roll); orders moved to the passed roll (new N8); N2, N4, C1, C2 rewritten; B1 superseded, B2 widened, B5 added; Step 2 and Step 3 code; text rows `ne_action_deal_info`, `ne_deal_fail`; Step 6 sim note; J1; risk "the player picks the stake". Q4: N5 rewritten, standing scales with the counter's credits (`rep_book` term `run.rep_dealt / 4`), new C10 and V13, reputation.md and ledger.md planned rows. Q2, Q3: N7, N6 kept as written. EF feasibility checked against 2612021843-cart-buys-and-sim-sale-plan.md (D6, D8, `FinishTrade`): no EF change needed (§ After the parent plan). Status Draft → Blocked (finalized; Ready when the EF plan closes) — trigger: user answers 2026-12-02 relayed by the orchestrator ("If you hand over something, shouldn't that be the one that gets grabbed?"; Q4 "match the store").
+
+---
+
 ## Notes
 
 ### Risks
 
 - **Credits per Deal rise** (every affordable unit instead of one): the purse (twice the drops' credits) still caps them; balance.md reports the new figure. If the ceiling holds, money is not a safety bound; if the user finds it too rich, halve the purse for the counter (one value).
-- **Lamp farming:** once a night, three goods, at 60% of value with heat 40; resold at home through the fence's own shop this is a small margin. Q2 lets the user set price, count and heat.
+- **The player picks the stake** (N1): one cheap unit on the counter buys the same roll as a full sale, and a failure then costs only that unit. The escape odds are the old Deal's (same DC); only the loss on failure is now the player's choice, which is the user's ruling. The sim sells every unit that fits, so it measures the largest stake, not this probe. If play shows Deal used as a cheap escape: a floor (a sale under N credits closes as an empty counter, no roll) is one `when` in `deal_closed`, a user call not taken here.
+- **Standing from a big Deal** (N5): a full purse is the night's largest lower-level gain from dealing (+0.25 per 100 credits); the ±1.5 nightly cap and the 2.0 weekly budget bound it. balance.md's `deal_credits` per row shows what a Deal row books.
+- **Lamp farming:** once a night, three goods, at 60% of value with heat 40; resold at home through the fence's own shop this is a small margin. The user kept these numbers (Q2); price, count and heat are one value each if play says otherwise.
 - **Sim vs game value** (B4): the sim prices at `stock_price`; the game's counter at the item's negotiated value. J1 notes the gap.
 - **`round_sales` meaning changes** (sessions, not units): balance.md says so; `deal_units` carries units.
 
 ### Split decision
 
-`No split — heuristic tripped (~8 steps; > 400 lines) but one scene family on one cart: Deal, the camp and the lamp share the carts, text and one sim re-measure; splitting the lamp out would cost a second baseline and safety run for three rows.` The lamp (Step 4 and its rows) can be dropped without touching the rest if Q2 is undecided at execution.
+`No split — heuristic tripped (~8 steps; > 400 lines) but one scene family on one cart: Deal, the camp and the lamp share the carts, text and one sim re-measure; splitting the lamp out would cost a second baseline and safety run for three rows.` The lamp (Step 4 and its rows) can still be dropped without touching the rest (Step 4's If this fails).
 
 ### Open Questions (for the user)
 
-- [ ] **Q1 Deal's flow (N1):** check first, then the counter; a failure loses the dearest unit and fights. Alternative: counter first, check after (a failure keeps what was sold? or takes it back?). Default: check first.
-- [ ] **Q2 What the black lamp does at night (N7):** default — any carrier, once a night, alarm +1, 40% + black market / 2 (5–95) calls sellers with three stolen goods of the night's tier at 60% for the fence (85% for others), heat 40, buying nothing. Alternatives: fence only; the lamp count raises the chance (as the shop's lamp); sellers who also buy; the imagine's owner-mark reading instead.
-- [ ] **Q3 The camp (N6):** the counter too (default), or keep the one-click sale.
-- [ ] **Q4 Standing per Deal (N5):** +0.25 lower-level per counter that sold (default), or per unit.
+- [x] **Q1 Deal's flow (N1):** answered 2026-12-02: counter first, then the roll on closing; a failure keeps what was put down, unpaid (credits taken back), and fights; an empty counter rolls nothing (N1, N4, N8).
+- [x] **Q2 What the black lamp does at night (N7):** answered 2026-12-02: the default design, as written.
+- [x] **Q3 The camp (N6):** answered 2026-12-02: the counter too.
+- [x] **Q4 Standing (N5):** answered 2026-12-02: match the store, scaled by the Deal's value on the trade scale (+0.25 per 100 credits), once per Deal, not a flat +0.25.
