@@ -1,6 +1,6 @@
 # Dual attack: two guns or two blades in hand, one press, two rolls
 
-> **Status:** Ready
+> **Status:** Escalated (rewrite via /plan-projex)
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request. User: "I also want a new EF?NE? feature: Duel attack option for dual melee or dual guns. Less accurate, but rolls both attack."
@@ -11,27 +11,51 @@
 
 ## Summary
 
+> **Superseded in part (2026-12-02).** User rulings changed who qualifies, the penalty, the odds display and the row
+> identity this plan rests on. Revisable parts are revised below; the rest is struck through or marked in place. The
+> core reasoning (no mixed pair → every existing row identical, flat −3 / −5) no longer holds: **escalate to
+> /plan-projex** for a rewrite before execution.
+
+### Ruled shape (user ruling, decisions interview 2026-12-02, 2611302101-decisions-to-review-memo.md)
+
+| Rule | Ruling | What it breaks here |
+|---|---|---|
+| Pairs | Any two weapons in hand: two guns, two blades, **or a gun + a blade** | Every sim kit (gun + combat knife) gains a dual button: every row moves. C5 identity, "no mixed dual", Out of Scope line |
+| Penalty | A **swing** in a dual: **no penalty** ("no aim penalty, so free extra roll"); a **shot**: **−3** | `dual_pen` = `item.#firearm ? 3 : 0`; the −5 long-weapon term and the arithmetic row go |
+| Long guns | **No dual with a gun of reach 6+** (SMG, shotgun) | a filter, not −5 |
+| Long melee | Out only if **heavy**: NE adds `item_tags.heavy` (proposed `crowbar`, `stun_baton`; not the combat machete; user approves the list) | a filter, not −5 |
+| Odds | **Both weapons' odds on the button** | needs EF's `odds` info piece (`2611291839-dual-hand-items-plan.md` Step 4b, added 2026-12-02) |
+| Guard / cover (sibling, revised) | Guard rolls d20 vs a DC by reach (6 / 8 / 11); cover gives nothing against a close blow | Interactions |
+| Bots | Every plan that edits bots also updates the sim `trader` bot (Deal merges first) | Step 4 |
+
+Open for the rewrite: two blades — both swings free (a strict upgrade over one blade) or the off hand only?; a mixed
+pair at a far enemy — shot only, swing rushes, or no button?; which roll leads (the gun, so the swing can finish its
+target?); the mixed button's label and text; the gate (Foundry-over-Annex ≥ +3.0 pp) and a ladder now that every row
+moves; whether bots press the mixed dual every turn.
+
+**Original summary (superseded where the table above says):**
+
 With **two guns** in hand (both loaded) a *Fire both* button shoots each once; with **two melee weapons** in hand a
 *Strike with both* button swings each once at an enemy close to you. Every roll is the ordinary shot or swing, each
 **−3 to hit** (a long weapon, reach 6+: **−5**). Each gun spends its own round, can jam and wear, and raises alarm as a
 shot does (two unsuppressed guns: +2). Aim steadies the first shot only. Both rolls go at the focused enemy; if the
 first drops it, the second goes to the next focused enemy (a blade only if that one is close).
 
-A gun and a blade together get no dual button: they keep *Fire* and *Strike* as today. No existing sim kit holds two
+~~A gun and a blade together get no dual button: they keep *Fire* and *Strike* as today. No existing sim kit holds two
 guns or two blades, so **every existing row keeps its table line and digest**; six new rows on twin seeds measure what
-dual is worth.
+dual is worth.~~ (superseded: mixed pairs allowed, every row moves)
 
 **Scope:** NE repo: `ExpeditionFramework/{combat,rules}.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `docs/{rules,melee,balance,testing,extending}.md`.
-**Estimated Changes:** 2 pack files (2 actions, 5 shared effects of which 2 are extracted from `shoot`, 1 value), 6 text keys × 3 locales, `sim.json` (2 kits, 6 rows, 1 tally name, 9 bot pick lists, `expect.offered`), 5 docs.
+**Estimated Changes:** (superseded: the rewrite re-estimates; adds `item_tags.heavy`, a mixed-pair action, `trader` lists, a gate run) 2 pack files (2 actions, 5 shared effects of which 2 are extracted from `shoot`, 1 value), 6 text keys × 3 locales, `sim.json` (2 kits, 6 rows, 1 tally name, 9 bot pick lists, `expect.offered`), 5 docs.
 
 ### Settled decisions
 
 | Decision | Choice | Why |
 |---|---|---|
-| Who qualifies | Two `#firearm #in_hand` (both `loaded > 0`), or two `#melee #in_hand`. Mixed gun + blade: **no** | The user named dual melee and dual guns. Every sim kit and most real kits are a gun and a knife: a mixed dual would change every row and the default play of every night. Firing while slashing is a different move from either |
-| The penalty | −3 per roll; −5 for a weapon with reach 6+ (SMG, shotgun, crowbar, baton, machete) | A one-handed pistol or knife pairs well, a long gun or bar badly: the same reach-6 line NE already uses for long weapons (rush refund, tight rooms). Per weapon, so a pistol with a crowbar rolls −3 and −5 |
+| Who qualifies | Two `#firearm #in_hand` (both `loaded > 0`), or two `#melee #in_hand`. Mixed gun + blade: **no**. **Superseded 2026-12-02:** mixed pairs allowed; no gun of reach 6+; no `#heavy` melee | ~~The user named dual melee and dual guns. Every sim kit and most real kits are a gun and a knife: a mixed dual would change every row and the default play of every night. Firing while slashing is a different move from either~~ (overruled 2026-12-02) |
+| The penalty | ~~−3 per roll; −5 for a weapon with reach 6+ (SMG, shotgun, crowbar, baton, machete)~~ **Superseded 2026-12-02:** shot −3, swing 0; reach-6+ guns and `#heavy` melee get no dual | A one-handed pistol or knife pairs well, a long gun or bar badly: the same reach-6 line NE already uses for long weapons (rush refund, tight rooms). Per weapon, so a pistol with a crowbar rolls −3 and −5 |
 | Why flat, not advantage | Flat | Disadvantage (two dice, keep the worse) costs about −5 at even odds and −25 pp: a dual press at 55% would land 2 × 30%, worse than one plain shot. It also suits rare named situations (upstream plan), not a button pressed every turn |
-| What it's worth (arithmetic) | Handmade pistol (mod +1) at defence 10: one shot 60% → two at 45% = 0.9 hits a turn for 2 rounds, against 0.6 for 1. Combat knife (+1) at 10, close: 60% → 2 × 45% | Faster, not more efficient: a gun spends rounds 50% faster per hit (45% against 60%); a blade spends nothing but its other hand (no gun, no guard bonus lost: two blades guard +1) |
+| ~~What it's worth (arithmetic)~~ (superseded: swings take no penalty; redo in the rewrite) | Handmade pistol (mod +1) at defence 10: one shot 60% → two at 45% = 0.9 hits a turn for 2 rounds, against 0.6 for 1. Combat knife (+1) at 10, close: 60% → 2 × 45% | Faster, not more efficient: a gun spends rounds 50% faster per hit (45% against 60%); a blade spends nothing but its other hand (no gun, no guard bonus lost: two blades guard +1) |
 | Ammo | Each gun its own `loaded` round; the button needs both loaded; reloading stays one gun per press | A dry second gun means the player uses *Fire* with the loaded one |
 | Noise | Each shot its own `alarm` (`item.suppressed ? 0 : 1`; tight rooms +2 each); swings none | Two shots are two shots |
 | Targets | Both at the focus; the second re-aims at the new focus if the first dropped the enemy; a blade's second blow only at a close enemy, else "finds no one" | One button per fight, no target pairs (a target per roll would be enemies² buttons). Re-aiming uses EF's own rule (focus moves to the next standing enemy) |
@@ -39,7 +63,7 @@ dual is worth.
 | Aim | The first shot reads `run.aim`; it is cleared before the second | Aim steadies one gun |
 | Plated | No special case: two shots lose plating twice; two blades work as one blade does, twice | The bots' plated rule tries the dual swing first |
 | Sound | First gun: its own sound through EF `item_sound`; second gun: the same, held back 0.45 s by EF | One button can't use the action-level `"sound": "item"` for two guns |
-| Odds on the button | The first roll's (the action's `check`); the info line says "two shots, each less sure" | EF shows one check per button; the second weapon's odds differ only if the guns differ |
+| Odds on the button | **Superseded 2026-12-02:** both weapons' odds (EF `odds` info piece, one per weapon). ~~The first roll's (the action's `check`); the info line says "two shots, each less sure"~~ | ~~EF shows one check per button; the second weapon's odds differ only if the guns differ~~ |
 
 ### Interactions
 
@@ -47,11 +71,11 @@ dual is worth.
 |---|---|
 | Per-enemy distance | Heavy-gun terms read the shot enemy (`target.close`): unchanged per shot. Swing only close |
 | Tight rooms | Long weapon terms stack: two SMGs in a tight room roll −5 and the tight long-gun term each (−2, or disadvantage after margin-tiers), +2 alarm each |
-| Guard (cover-and-guard) | Two blades: guard +1. An `opened` enemy is +3 to both swings (`melee_mod`) |
+| Guard (cover-and-guard) | Two blades: guard +1. An `opened` enemy is +3 to both swings (`melee_mod`). Revised there 2026-12-02: Guard rolls vs a DC by reach; cover gives nothing against a close blow |
 | Steady (Nerve) | No edge on attacks (steady-nerve's list): unchanged |
 | Margin tiers | Attacks stay binary; if `shoot.check` carries `adv`, both dual shots copy it |
 | `steady` status (+2 shots, events) | `player.shot_mod`: both shots |
-| Butcher | Two blades: two swings a turn at 50 hp, no armor. Re-measured downstream |
+| Butcher | Two blades: two swings a turn at 50 hp, no armor (now unpenalized; a pistol + knife kit duals too). Re-measured downstream |
 
 ---
 
@@ -64,17 +88,20 @@ a time. The user wants a dual attack: less accurate, both roll.
 
 ### Success Criteria
 
-- [ ] C1: `dual_shoot` offered exactly when two guns are in hand and both are loaded; `dual_swing` exactly when two melee weapons are in hand and the focused enemy is close; never for a gun and a blade.
-- [ ] C2: Each dual press makes two rolls with `mod` = the single attack's `mod` − `val.dual_pen`; each gun spends a round, rolls jam/wear, raises its alarm; aim only on the first; the second re-aims as specified.
+> C1, C2, C5, C6 superseded in part 2026-12-02; the rewrite restates them. Added: C8.
+
+- [ ] C1: `dual_shoot` offered exactly when two guns are in hand and both are loaded; `dual_swing` exactly when two melee weapons are in hand and the focused enemy is close; ~~never for a gun and a blade~~. Superseded: a gun + blade pair is offered too; never with a reach-6+ gun or a `#heavy` melee weapon.
+- [ ] C2: Each dual press makes two rolls with `mod` = the single attack's `mod` − `val.dual_pen` (now 3 for a shot, 0 for a swing); each gun spends a round, rolls jam/wear, raises its alarm; aim only on the first; the second re-aims as specified.
 - [ ] C3: `shoot` refactored to `shot_prep` / `shot_miss` with no behavior change.
 - [ ] C4: 6 keys in en, ja, zh, same line numbers; lint `0 error(s)`, warnings unchanged.
-- [ ] C5: Every pre-existing row: table line and digest byte-identical to Step 0's reference (`matched.py` with refs, exit 0); gate unchanged.
-- [ ] C6: 6 new rows run; tally `duals` > 0 in them and 0.00 elsewhere; `expect.offered` includes both ids.
+- [ ] ~~C5~~ (superseded: every gun + knife kit gains the mixed dual, so every row moves; the rewrite replaces identity with a gate check, Foundry-over-Annex ≥ +3.0 pp, and the Foundry-over-Annex margin watch): Every pre-existing row: table line and digest byte-identical to Step 0's reference (`matched.py` with refs, exit 0); gate unchanged.
+- [ ] C6: 6 new rows run; tally `duals` > 0 in them and ~~0.00 elsewhere~~ (superseded: > 0 in every gun + knife row too); `expect.offered` includes both ids.
+- [ ] C8 (added 2026-12-02): every dual button shows both weapons' odds (EF `odds` piece, one per weapon).
 - [ ] C7: Docs: rules.md, melee.md (§ Two blades), balance.md (§ Dual attack, twin table), testing.md (rows, kits), extending.md (the dual effects, `dual_pen`).
 
 ### Out of Scope
 
-- Mixed gun + blade dual (open question for the user).
+- ~~Mixed gun + blade dual (open question for the user).~~ In scope (user ruling 2026-12-02).
 - Reloading both guns in one press; an off-hand that is not a weapon.
 - EF changes (upstream plan).
 - The Butcher's numbers (ButcherHunt plan).
@@ -105,7 +132,7 @@ a time. The user wants a dual attack: less accurate, both roll.
 
 ### Dependencies
 
-- **Requires:** EF `2611291839-dual-hand-items-plan.md` closed (ef-sim built from it); NE `2611291839-cover-and-guard-plan.md` closed; NE `2611291759-margin-tiers-plan.md` and `2611291403-tight-rooms-plan.md` closed (so the copied check is final). If margin-tiers has not landed, copy `shoot.check` as it is and record it.
+- **Requires:** EF `2611291839-dual-hand-items-plan.md` closed (ef-sim built from it; its Step 4b `odds` piece for C8); NE `2611291839-cover-and-guard-plan.md` closed; NE `2611291759-margin-tiers-plan.md` and `2611291403-tight-rooms-plan.md` closed (so the copied check is final). If margin-tiers has not landed, copy `shoot.check` as it is and record it.
 - **Blocks:** ButcherHunt `2611291839-guard-dual-rebalance-plan.md`.
 
 ### Constraints
@@ -200,6 +227,11 @@ Step 5 docs.
 
 **Files:** `ExpeditionFramework/rules.json`, `ExpeditionFramework/combat.json`
 
+> **Superseded in part (2026-12-02):** `dual_pen` becomes `item.#firearm ? 3 : 0` (below); `dual_shoot`'s `uses` (main
+> and `with`) filter out guns with `reach >= 6`; `dual_swing`'s filter out `#heavy`; `rules.json` `item_tags` gains
+> `"heavy": ["crowbar", "stun_baton"]` (ids checked at Step 0; list for the user); a third shape (gun + blade) is
+> needed; each button gets two `odds` info pieces. The action shapes below are the old design, kept for the rewrite.
+
 **Changes:**
 
 ```json
@@ -207,7 +239,10 @@ Step 5 docs.
 // Each roll of a dual attack, by its own weapon: a one-handed pistol or knife pairs well, a long gun or bar (reach 6+,
 // NE's long-weapon line) badly. Disadvantage was rejected: at even odds it costs about 5 and two such rolls land less
 // than one plain one.
-"dual_pen": "item.reach >= 6 ? 5 : 3",
+// Superseded 2026-12-02: "dual_pen": "item.reach >= 6 ? 5 : 3",
+// A shot beside another weapon is a gun fired one-handed: -3. A swing is not aimed, so it costs nothing: the second
+// weapon is a free blow. A long gun or a heavy bar gets no dual at all (filtered in uses), not a bigger penalty.
+"dual_pen": "item.#firearm ? 3 : 0",
 ```
 
 ```json
@@ -305,6 +340,9 @@ Step 5 docs.
 
 **Files:** `Localization/{en,ja,zh}.csv` (append after the last line, same order)
 
+> **Superseded in part (2026-12-02):** the swing info line's "each less sure" is wrong now (swings take no penalty);
+> the rewrite adds a mixed-pair label and info line. en lines stay bare (no comma here).
+
 | Key | en | ja | zh |
 |---|---|---|---|
 | `ne_action_dual_shoot` | Fire both | 二丁で撃つ | 双枪齐射 |
@@ -331,6 +369,10 @@ Step 5 docs.
 **Changes:**
 
 - Kits: `dual-hm` = `handmade` with the combat knife replaced by a second `gun` (same props) — 3 ammo, 3 bandages, medium backpack (20 + 54 = 74 cells, the free load band); `dual-knife` = `knife` plus a second `combat_knife` in hand (10 + 54 = 64, free band).
+> **Superseded in part (2026-12-02):** with mixed pairs every gun + knife kit has a dual button, so every pre-existing
+> row moves: twin identity (C5) is gone; the rewrite measures M0 → M1 with `matched.py`'s gate and a ladder.
+
+- If `trader` exists in `sim.json` (Deal merged): apply the same pick-list changes to it (its combat and plated rules match `careful`'s).
 - Bot pick lists: combat rule `["dual_shoot", "shoot", "reload", "dual_swing", "melee", "gun_butt", "flee"]` in the 8 bots; plated rule `["dual_swing", "melee", "gun_butt"]` in the 7 that have it; `lifter` `["dual_shoot", "shoot", "reload", "dual_swing", "melee"]`. (Steady-nerve's `first_except` lists: unchanged.)
 - Rows appended (twins: same area, bot and seed as the named row; Sump and Foundry only, so `matched.py` needs no pair):
 
@@ -363,8 +405,8 @@ Step 5 docs.
 
 **Changes:**
 
-- `rules.md` § Fighting: **Two guns, two blades** bullet (the rule, −3 / −5, rounds and alarm per gun, aim first shot only, re-aim, swing only close, no mixed dual).
-- `melee.md` § Two blades: dual swing and the guard +1; table row "two combat knives: two d5 +1 −3 rolls".
+- `rules.md` § Fighting: **Two guns, two blades** bullet (the rule, −3 / −5, rounds and alarm per gun, aim first shot only, re-aim, swing only close, ~~no mixed dual~~ mixed pairs allowed, no long gun, no heavy bar — 2026-12-02).
+- `melee.md` § Two blades: dual swing and the guard +1; table row "two combat knives: two d5 +1 rolls" (no penalty since 2026-12-02; was −3).
 - `balance.md` § Dual attack: D1-D6 against their twins (KO, cleared, credits, `duals` per night, rounds spent where the tally has them), one paragraph each for pistols and blades; "every row above is unchanged" (C5).
 - `testing.md`: kits, rows D1-D6, tally `duals`.
 - `extending.md`: `shot_prep` / `shot_miss` / `gun_sound` are where `shoot`'s pieces live now (a patch of `interactions.shoot.do` patches `effects.shot_prep`); `dual_pen`.
@@ -376,6 +418,8 @@ Step 5 docs.
 ## Verification Plan
 
 ### Deterministic Suite
+
+> V2 (row identity) and V4's "0.00 in the rest" rest on C5: superseded 2026-12-02; the rewrite swaps in a gate check (`matched.py` PASS, ≥ +3.0 pp) and expects `duals` > 0 in gun + knife rows.
 
 `ef` = `dotnet run -c Release --no-build --project tools/EfSim --` from the EF repo.
 
@@ -419,11 +463,16 @@ Step 5 docs.
 
 ---
 
+## Revision Log
+
+- **2026-12-02:** Status Ready → Escalated. Added Summary § Ruled shape; struck in place: no mixed dual, −3/−5 penalty, the arithmetic row, lead-weapon-only odds, C5 identity, mixed-dual Out of Scope line; revised `dual_pen` (shot 3, swing 0), Interactions (guard roll, cover 0, Butcher), C1/C2/C6, new C8 (both odds), Requires (EF Step 4b), Steps 2-5 notes, `trader` conditional in Step 4, Risks, Open Questions. Core reasoning no longer holds → /plan-projex — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md): Dual wield (mixed pairs, free swing, gun −3, no long gun, heavy tag, both odds), "Guard: roll to guard", "Cover vs close blows: 0", Order of work 4 ("dual and cover/guard plans rewritten; each plan also updates the sim `trader` bot").
+
 ## Notes
 
 ### Risks
 
 - The second gun's sound depends on EF's hold-back (upstream J1); without it both shots overlap (cosmetic).
+- Since 2026-12-02 every gun + knife bot is offered the mixed dual each close turn (a free swing): expect KO drops in most rows and a gate move; the rewrite measures it.
 - Bots press dual whenever offered; a player might save rounds. D1-D3 measure the eager policy, the upper bound of ammo spend.
 
 ### Step strategies
@@ -433,4 +482,6 @@ Step 5 docs.
 
 ### Open Questions
 
-None blocking. For the user: allow a mixed gun + blade dual later (not planned: it would change every default kit's options)? Show the second weapon's odds on the button (needs an EF per-item check)?
+~~For the user: allow a mixed gun + blade dual later? Show the second weapon's odds on the button?~~ Answered 2026-12-02: yes to both.
+
+**Blocking (Escalated):** rewrite via /plan-projex (Summary § Ruled shape, open list). For the user: approve the `heavy` list (proposed `crowbar`, `stun_baton`; not the combat machete; lead pipe, hatchet, meat cleaver only if their reach is 6+?).
