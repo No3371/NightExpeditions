@@ -5,7 +5,7 @@
 > **Parent:** User
 > **Seed:** "imagine EF or NE expansion to increase playability for non-gunsmith profession."
 > **Type:** Extension
-> **Related Projex:** 2611290350-melee-purpose-proposal.md (M4, M8: blades as tools — generalised here) | 2611270440-ne-content-expansion-a-imagine.md (Jobs, Conditions — built on, not repeated) | 2611270430-ne-content-expansion-b-imagine.md (threshold, errands — built on) | 2611291818-steady-nerve-plan.md, 2611291759-margin-tiers-plan.md, 2611291403-tight-rooms-plan.md, 2611291839-cover-and-guard-plan.md, 2611291839-dual-attack-plan.md, 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (NE queue) | ExpeditionFramework: 2611291403-room-traits-ahead-plan.md, 2611291759-check-tiers-advantage-plan.md, 2611291800-night-insert-plan.md, 2611291839-dual-hand-items-plan.md | ZohFramework: 2611291749-ps-perk-verb-patch.md (`/ps.perk`) | ButcherHunt: 2611291809-butcher-ambush-plan.md (add-on precedent) | Plans from this doc: 2611300305-trade-tools-keys-plan.md (T1, done: 2611300305-trade-tools-keys-walkthrough.md), 2611300304-trade-eye-first-three-plan.md (T2 phase 1, done: 2611300304-trade-eye-first-three-walkthrough.md) + 2611300304-trade-eye-other-six-plan.md (T2 phase 2, done: 2611300304-trade-eye-other-six-walkthrough.md), 2611300304-trade-deal-plan.md (T3), ExpeditionFramework 2611300256-game-start-reads-plan.md (E1/E3/E5)
+> **Related Projex:** 2611290350-melee-purpose-proposal.md (M4, M8: blades as tools — generalised here) | 2611270440-ne-content-expansion-a-imagine.md (Jobs, Conditions — built on, not repeated) | 2611270430-ne-content-expansion-b-imagine.md (threshold, errands — built on) | 2611291818-steady-nerve-plan.md, 2611291759-margin-tiers-plan.md, 2611291403-tight-rooms-plan.md, 2611291839-cover-and-guard-plan.md, 2611291839-dual-attack-plan.md, 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (NE queue) | ExpeditionFramework: 2611291403-room-traits-ahead-plan.md, 2611291759-check-tiers-advantage-plan.md, 2611291800-night-insert-plan.md, 2611291839-dual-hand-items-plan.md | ZohFramework: 2611291749-ps-perk-verb-patch.md (`/ps.perk`) | ButcherHunt: 2611291809-butcher-ambush-plan.md (add-on precedent) | Plans from this doc: 2611300305-trade-tools-keys-plan.md (T1, done: 2611300305-trade-tools-keys-walkthrough.md), 2611300304-trade-eye-first-three-plan.md (T2 phase 1, done: 2611300304-trade-eye-first-three-walkthrough.md) + 2611300304-trade-eye-other-six-plan.md (T2 phase 2, done: 2611300304-trade-eye-other-six-walkthrough.md), 2611300304-trade-deal-plan.md (T3), ExpeditionFramework 2611300256-game-start-reads-plan.md (E1/E3/E5) | 2611302101-decisions-to-review-memo.md (user rulings 2026-12-02 on the Questions)
 
 **Why this repo:** every idea below is content-led (events, tags, loot, text, sim rows); EF's share is three small reads. The user's rule is that framework grows only when content needs it, so the vision lives with the content and names the EF pieces it would ask for.
 
@@ -96,7 +96,7 @@ None of them had to become a gunman. Each of them went down as what they are, ca
 | What a find is | Guns, ammo, meds, scrap, modules | Trade stock | breeding stock | samples | orders | recipes |
 | Why you go | Loot + boss | A customer of your trade asked | a seam only you can work | a sales round |
 | Where it pays | Credits at the counter | Your own machines (tanks, cages, trays, lab) | a standing order | a regular |
-| Packaging | In NE | One add-on pack per trade, as The Butcher Hunt | a "Trades" pack for all |
+| Packaging | In NE (ruled 2026-12-02, Q4: T1–T4 in NE; T5 commissions and T10 places as own packs; infra in EF) | One add-on pack per trade, as The Butcher Hunt | a "Trades" pack for all |
 
 Fixed: three areas as base; d20 and Nerve; gun maths; the gate; optional deps stay optional; no reflection.
 
@@ -137,7 +137,7 @@ The burglar's tag list widens to the shop's. Each is one `item_tags` line plus o
 - **Size:** XS–S each; ship in batches of three.
 - **Gate risk:** none by construction. No sim kit carries these ids, so no existing row sees a new button; the hint lines (`missing`) are text. Verify digests with `matched.py`.
 - **Reads the trade:** the bag only.
-- **Add-on fit:** either. Tags add up across packs, so a "Trades" add-on can ship them by `patch`; but they are small and fix real gaps (`chem_scanner`, the keycards), so NE itself is the natural home.
+- **Add-on fit:** either. Tags add up across packs, so a "Trades" add-on can ship them by `patch`; but they are small and fix real gaps (`chem_scanner`, the keycards), so NE itself is the natural home. **Ruled 2026-12-02 (Q4): in NE.**
 
 #### T2. The trade eye (ranked 2)
 
@@ -162,7 +162,7 @@ Each trade gets **Read the room**: a free look in rooms that touch its work, sho
 - **Size:** M for all nine; S for the first three (water merchant, rancher, chemist).
 - **Gate risk:** low. Effects are information, alarm and hazard hurt, not attack rolls. The start reads 0 in the sim; twin rows with `"game": { "start.rancher": 1 }` measure each. Watch: "never jumped by an animal" removes first strikes, which is health; measure it or make it `adv` on the first-strike roll instead.
 - **Reads the trade:** `val.trade_X` (start, then network key).
-- **Add-on fit:** poor as an add-on (it edits the inside of NE's events; a patch per event is brittle). Belongs in NE.
+- **Add-on fit:** poor as an add-on (it edits the inside of NE's events; a patch per event is brittle). Belongs in NE. **Ruled 2026-12-02 (Q4): in NE.**
 
 #### T3. The counter comes with you (ranked 3)
 
@@ -180,7 +180,7 @@ Two halves of one idea: **sell your way past**, and **go down to sell**.
 - **Size:** M.
 - **Gate risk:** medium. A skipped fight is health. Kept off the gate by the trigger: Deal shows only when carrying `#trade_stock`, which no existing sim kit carries, so no existing row can press it. The real question is the new rows: a trader should clear less than a gun and be knocked out less. Target to set with the user (see Questions). Economy risk: a premium is a money pump; the purse caps it, as it caps the peddler.
 - **Reads the trade:** the bag (`#trade_stock`); the trade eye (T2) adds the premium for your own goods.
-- **Add-on fit:** good. An add-on adds the action to `standoff` by patch and owns its carts and stops.
+- **Add-on fit:** ~~good. An add-on adds the action to `standoff` by patch and owns its carts and stops.~~ Superseded 2026-12-02 (Q4): T3 ships in NE.
 
 #### T4. Seams: finds only a trade can see, and things only a trade can take (ranked 4)
 
@@ -201,7 +201,7 @@ Rules: a seam is a `when` on a loot entry or a `search` branch (`val.trade_X` or
 - **Size:** M.
 - **Gate risk:** none on knockouts (loot only). Economy: a trade's night should be worth about a gunsmith's in credits-equivalent (Foundry careful finds are about 340 a night, `docs/balance.md`). Draw risk: a `when`-false loot entry must not change anyone else's roll; confirm with digests.
 - **Reads the trade:** `val.trade_X` to *see*, the bag to *take*.
-- **Add-on fit:** very good. Loot is the documented patch surface (`docs/extending.md` § Adding to loot), exactly as Gunsmith Expansion's ammo and crates join today.
+- **Add-on fit:** very good, but **ruled 2026-12-02 (Q4): T4 ships in NE.** Loot is the documented patch surface (`docs/extending.md` § Adding to loot), exactly as Gunsmith Expansion's ammo and crates join today.
 
 #### T5. Commissions: your customers send you down (ranked 5)
 
@@ -224,7 +224,7 @@ Pay is trade stock, standing with the trade's faction, and a regular.
 - **Size:** M–L. One job is S.
 - **Gate risk:** low: jobs pay outside the run. Rows that set a start need a `first_except`-style pin so jobs don't appear in plain rows.
 - **Reads the trade:** `val.trade_X` on the offer; the bag during the night.
-- **Add-on fit:** very good. One add-on per trade is exactly The Butcher Hunt's shape: a job, a night, a payout.
+- **Add-on fit:** very good. One add-on per trade is exactly The Butcher Hunt's shape: a job, a night, a payout. **Ruled 2026-12-02 (Q4): T5 ships as its own pack(s);** the EF pieces it asks for (E1, E4) stay in EF.
 
 #### T6. Trade nerve
 
@@ -255,16 +255,16 @@ At the entrance: pay 40 / 100 / 160 credits for a hand who walks the night with 
 
 - **EF infra:** `game.perk.ID` (E2). **NE content:** ~12 terms and lines. **Size:** S.
 - **Gate risk:** none for existing rows; perks with health effects (`alert`) get a twin row.
-- **Reads:** perks. Not a trade, but it is the cheapest way to make a non-gun build feel seen. **Add-on fit:** fair.
+- **Reads:** perks. Not a trade, but it is the cheapest way to make a non-gun build feel seen. **Add-on fit:** fair. **Ruled 2026-12-02 (Q7): later.**
 
 #### T9. Setting out without a weapon
 
 *Fantasy:* "I'm not going down to fight anyone."
 
-`packing.needs` accepts a weapon **or a way out**: trade stock, a smoke, a hand hired. Five starts can then go on night 1, with fists. The card names it: "Going unarmed".
+~~`packing.needs` accepts a weapon **or a way out**: trade stock, a smoke, a hand hired.~~ **Ruled 2026-12-02 (Q2): yes, with no requirement.** `packing.needs` stops demanding a `#weapon`, and asks for nothing in its place (no trade stock, smoke or hand): any player may set out unarmed. Timing not set. Five starts can then go on night 1, with fists. The card names it: "Going unarmed".
 
 - **EF infra:** none (`needs` is a filter list). **Size:** XS. **Gate risk:** none (no row is unarmed); a new unarmed row documents how bad it is.
-- A rule change to the first line of `docs/rules.md`; a user decision more than a build.
+- A rule change to the first line of `docs/rules.md`. ~~A user decision more than a build~~: decided (Q2); the build is unscheduled.
 
 #### T10. A place per trade
 
@@ -286,15 +286,15 @@ A thrown flask strips plating; a net tangles; a cleaver gets advantage on animal
 | 2 | T2 The trade eye | All 10 | E1 | M | Low | The identity: the one idea that makes a trade *feel* different. Carries the shared read |
 | 3 | T3 The counter comes with you | Sellers of water, food, meat, drugs; fence | None (verify) | M | Medium | The only idea that is about being a shopkeeper. A new way through a room |
 | 4 | T4 Seams | All | None (verify) | M | None (economy) | The reward side: without it a trade survives the night and brings home ammo it can't use |
-| 5 | T5 Commissions | All | E1 (+E4) | M–L | Low | The reason to go; needs 2 and 4 to be worth doing; natural add-on packs |
-| 6 | T8 Perks as night traits | Any build | E2 | S | None | Cheap, wide; not trade-specific |
+| 5 | T5 Commissions | All | E1 (+E4) | M–L | Low | The reason to go; needs 2 and 4 to be worth doing; natural add-on packs (ruled: own packs) |
+| 6 | T8 Perks as night traits | Any build | E2 | S | None | Cheap, wide; not trade-specific; ruled later (Q7) |
 | 7 | T6 Trade nerve | All | — | S | None | Waits for steady-nerve |
-| 8 | T9 Unarmed setting out | 5 starts | None | XS | None | A decision, not a build |
+| 8 | T9 Unarmed setting out | 5 starts | None | XS | None | ~~A decision, not a build~~ Decided (Q2): yes, no requirement; timing not set |
 | 9 | T7 Hire a hand | The rich and unarmed | None | M | Medium | Good, but it buys the gunsmith's night instead of making a new one |
-| 10 | T10 A place per trade | One each | None | L × n | None | Best add-on shape, most work |
+| 10 | T10 A place per trade | One each | None | L × n | None | Best add-on shape, most work; ruled: own packs (Q4) |
 | 11 | T11 Fight verbs | — | — | M | High | Wrong question |
 
-Order of work that follows: T1 (no dependencies) → E1 + T2 for three trades → T4 → T3 → T5 as the first add-on.
+Order of work that follows: T1 (no dependencies) → E1 + T2 for three trades → T4 → T3 → T5 as the first add-on. (Q4 ruled 2026-12-02: T1–T4 in NE; T5 and T10 as their own packs.)
 
 ### Directions Noted but Not Explored
 
@@ -379,14 +379,14 @@ T2 alone is about 40 keys × 3. The ideas that are cheapest in logic are the dea
 - What a mod-registered start (`StartType.MODDED`) should count as: nothing, unless its pack sets `val.trade_X`.
 
 ### Questions for the user
-1. **What is a trade:** the start only, or what the shop has become (start + network upgrade + a carried guide)? The doc assumes the wider one.
-2. **Unarmed setting out (T9):** may a player go down with no weapon if they carry trade stock or a smoke?
-3. **How safe may a trade night be?** Proposed: Sump careful about the handmade pistol's 47.5% clear / 8% knocked out; deeper areas survive like a gun, clear less. Or should a trade be able to take the boss room at all?
-4. **In NE or as add-ons?** Proposed: T1 and T2 in NE (they fix NE's own events); T4 onward as a "Trades" add-on or one pack per trade, as The Butcher Hunt.
-5. **Which trades first?** Proposed: water merchant, rancher, chemist (most distinct kits, clearest Sump hooks). The generalist is the new-player start and has the least; should it go first instead?
-6. **Deal vs. the "talk and trade stay as they are" ruling** made for Nerve: is a new standoff action that opens a trade window inside that ruling or outside it?
-7. **Perks (T8):** wanted, or a distraction from trades?
-8. **E1's name:** `game.start.chemist` (the scenario id) or `game.start.drug_dealer` (the game's enum)? The doc uses the scenario id, because mods register scenarios by id.
+1. **What is a trade:** the start only, or what the shop has become (start + network upgrade + a carried guide)? The doc assumes the wider one. → **Answered 2026-12-02: the wide reading.**
+2. **Unarmed setting out (T9):** may a player go down with no weapon if they carry trade stock or a smoke? → **Answered 2026-12-02: yes, with no requirement** (no stock or smoke needed); timing not set. T9 revised.
+3. **How safe may a trade night be?** Proposed: Sump careful about the handmade pistol's 47.5% clear / 8% knocked out; deeper areas survive like a gun, clear less. Or should a trade be able to take the boss room at all? → Not ruled as asked. Ruling 1b (2026-12-02) accepts the Sump trade rows' miss of the 47.5% clear floor and lets T4 carry the reward side.
+4. **In NE or as add-ons?** Proposed: T1 and T2 in NE (they fix NE's own events); T4 onward as a "Trades" add-on or one pack per trade, as The Butcher Hunt. → **Answered 2026-12-02: split at T5.** T1–T4 content in NE; T5 commissions and T10 places ship as their own packs; infra stays in EF.
+5. **Which trades first?** Proposed: water merchant, rancher, chemist (most distinct kits, clearest Sump hooks). The generalist is the new-player start and has the least; should it go first instead? → **Confirmed 2026-12-02: those three first, then six.**
+6. **Deal vs. the "talk and trade stay as they are" ruling** made for Nerve: is a new standoff action that opens a trade window inside that ruling or outside it? → **Confirmed 2026-12-02: outside.** Nerve never helps Deal.
+7. **Perks (T8):** wanted, or a distraction from trades? → **Answered 2026-12-02: later.**
+8. **E1's name:** `game.start.chemist` (the scenario id) or `game.start.drug_dealer` (the game's enum)? The doc uses the scenario id, because mods register scenarios by id. → **Confirmed 2026-12-02: the scenario id** (`game.start.<scenario id>`).
 
 ---
 
@@ -396,7 +396,7 @@ T2 alone is about 40 keys × 3. The ideas that are cheapest in logic are the dea
 - A proposal or plan for T1 (tags and choices; NE only).
 - An EF plan for E1 + E2 (`game.start.ID`, `game.perk.ID`), with T2's first three trades as the NE consumer.
 - A preplan for T3 (can a standoff open a cart) and T4 (fill, live cargo).
-- A first trade add-on pack (T4 + T5 for one trade).
+- ~~A first trade add-on pack (T4 + T5 for one trade).~~ A first trade pack: T5 commissions for one trade (T4 seams ship in NE, Q4 ruling 2026-12-02). T10 places as their own packs.
 
 ### Draws From
 - The game's `StartingScenario`, `NewGameData.HandleInitialItem`, `StartingPerk` (decompile).
@@ -413,3 +413,9 @@ T2 alone is about 40 keys × 3. The ideas that are cheapest in logic are the dea
 - **A hound pup, raised:** T4's top find as a store-side story.
 - **The apprentice's night:** the new-player start as the tutorial night NE lacks, taught by the Mentor's contract already in the dossier.
 - **What the organ trader sees** in a room with a body in it.
+
+---
+
+## Revision Log
+
+- **2026-12-02:** Recorded the user's answers in Questions for the user (Q1 wide reading; Q2 unarmed with no requirement; Q4 split at T5; Q5, Q6, Q8 confirmed; Q7 later; Q3 noted against ruling 1b). T9 rewritten for Q2 (old "weapon or a way out" struck through). Q4 marked on Dimensions, T1–T5 add-on fit lines, T8, Ranking, order of work, Feeds Into (old "T4 + T5 add-on" struck through). Header links the memo. — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md).
