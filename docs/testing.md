@@ -28,7 +28,11 @@ Expedition Framework that has `run.hands_cells` and `run.bag_space`; an older `e
 for area lockdowns ([Lockdowns](lockdowns.md)): the areas' `lockdowns`, the `lockdown` effect and `lockdown()` read,
 and the rows' `lockdowns` and `expect.locked`. [Tight rooms](melee.md#tight-rooms) need an Expedition Framework with
 room traits: the `traits` effect, the `next.` and `room.` reads (in the pack and in the bots' rules) and the rows'
-`traits` pin; an older one fails to load the pack.
+`traits` pin; an older one fails to load the pack. [Nerve](rules.md#nerve) needs one with check tiers and advantage:
+`adv` on the 21 checks that take the edge, `"odds": "dice"` on `night_base` and `random_never` in `sim.json`; an older
+one fails to load the pack. From that Expedition Framework on, the area luck rule's rerolls are lines in the log by
+default, so they are part of every digest; `--checks` prints its per-row block after the tally, and `matched.py`
+stops reading the tally there.
 
 ## What `sim.json` rows check
 
@@ -54,6 +58,7 @@ room traits: the `traits` effect, the `next.` and `room.` reads (in the pack and
 | `143` | `1030` | [Dealing](rules.md#dealing): the Annex fence reference, `fence` kit, bot `careful`, fence start pinned: the no-dealing twin of `138` (the Sump's and the Foundry's are `126` and `127`), the row the Annex Buy them out row is judged by in [Balance](balance.md#trade-nights-dealing). In `matched.py`'s `EXCLUDED`. |
 | `144–146` | `999`, `1030`, `1092` | [Trade tools](rules.md#trade-tools): the black lamp. Kit `fence-lamp` (`fence` plus the fence start's two `black_lamp`), bot `trader`, fence start pinned, in the Sump, Annex Nine and the Foundry: the lamp beside the fence trader rows `135`, `138` and `141`. Tally `lamp_calls` (nights the lamp called sellers); `expect.offered` includes `lamp` and `lamp_browse`. `145` is in `matched.py`'s `EXCLUDED`. |
 | `147–155` | `2044–2052` | [Tight rooms](balance.md#tight-rooms): `147–153` pin `"traits": { "tight": 1 }`, so every room the pack decides is tight (the boss room never is): `147` Sump `smg`, `148` Sump `handmade`, `149` Sump `knife`, `150` Foundry `smg-5med`, `151` Foundry `knife`, all `careful`; `152` / `153` are `147` / `150` with `memory.ne_sim_foe` too (every room fight plated, to read how plated and tight stack against rows `66` and `69`). `154`: Foundry, kit `smg-noblade` (`smg-5med` without its knife), bot `wary` (`careful` plus one rule: head home on a heard tight room ahead with a long gun, no blade and a scratch), no pin: the warning read and acted on. `155`: Commissary `smg` `lifter`, tight pinned (both stock aisles). Tallies `tight_fights`, `tight_swings` and `heard_ahead`. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
+| `156–161` | `999`, `1030`, `1092`, `1029`, `1091` | [Nerve](balance.md#nerve): twins of rows `3`, `6`, `8` with bot `steadier` (`156` Sump `handmade`, `157` Annex `smg-5med`, `158` Foundry `smg-5med`) and of rows `16`, `18` with `steadier_p` (`159` Annex, `160` Foundry, `smg-5med`), on their twin's seed; `161`: Foundry, kit `smg-smokes` (`smg-5med` plus 2 `packet_red_cigarette`), `steadier`, seed `1092`. Tallies `steadies`, `steadied_used`, `calms`. The Annex rows `157` and `159` are in `matched.py`'s `EXCLUDED` and read in its steadier gap block. |
 
 ### Special row notes
 
@@ -117,6 +122,17 @@ room traits: the `traits` effect, the `next.` and `room.` reads (in the pack and
   or a doser kit carrying stock) and never pressed, and no other row writes regulars. Copied rules that never fire in
   these rows print `WARN sim.json: bots.trader[i] never picked an option`; only `bots.trader[10]` and `[15]` have to
   fire. `expect.offered` lists `deal`, `buy_out` and `sell`.
+- **`steadier` and `steadier_p` (rows `156–161`):** four rules, then every rule of `careful` (`steadier`) or `greedy`
+  (`steadier_p`): *Have a smoke* in any quiet room (`calm`), then `steady` at half health or less in any scene, fights
+  included, or in a standoff with 3 shots or fewer left, or in an event once a smoke has made it 2 Nerve. So the bot
+  keeps the night's point for the way out and spends a second point on an entry; a hurt bot whose next eligible roll is a
+  search spends it there, and `--checks` shows how often. `steadier_p[0]` and `[3]` never fire (its rows carry no
+  smokes); the other never-picked warnings are copied rules `careful` and `greedy` leave unpicked too. **Identity
+  guards:** no other bot names `steady` or `calm`; every `first_except` list (the event rule of `careful`, `shooter`,
+  `coder`, `greedy`, `delver`, `finisher`, `doser`, `doser_p`, `trader` and `wary`, and `lifter`'s last rule) lists
+  both, so "the first option not listed" stays what it was; and `"random_never": ["steady", "calm"]` keeps the `random`
+  bot off them before it draws. With those, rows `0–155` keep their table lines and digests byte for byte.
+  `expect.offered` lists `steady` and `calm`.
 - **The night round's camp on the forecast (`intel` rows):** the camp is in the Sump, Annex and Foundry event pools,
   and the forecast's rooms card picks from that pool by position, whatever its `when`, so an `intel` row can draw the
   camp as a card. With no sale behind them those rows have no regulars, and the camp is met closed (it buys nothing).
@@ -129,7 +145,7 @@ room traits: the `traits` effect, the `next.` and `room.` reads (in the pack and
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-one `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-four `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -150,7 +166,9 @@ and at the camp), `deal_credits` (credits they and the camp paid, order bonuses 
 (counters that sold at the night round's camp), `orders_filled` and `lamp_calls` (nights the black lamp called
 sellers), measured by rows `131–146`; the deal counters are also read by `run_end` (regulars), and three for
 [tight rooms](melee.md#tight-rooms): `tight_fights` (fights in a tight room), `tight_swings` (melee swings there) and
-`heard_ahead` (warnings of a tight room ahead in the log), measured by rows `147–155`. The drug counters
+`heard_ahead` (warnings of a tight room ahead in the log), measured by rows `147–155`, and three for
+[Nerve](rules.md#nerve): `steadies` (times *Steel yourself* was pressed), `steadied_used` (rolls the status was
+spent on) and `calms` (smokes had for Nerve), measured by rows `156–161`. The drug counters
   and `inquiry` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
@@ -159,12 +177,13 @@ sellers), measured by rows `131–146`; the deal counters are also read by `run_
 
 Every Annex row is paired with one Foundry row whose config differs only in `area`, `seed`, and `expect` blocks. The 20
 pairs (`runs[Annex]` / `runs[Foundry]`): `1/2`, `5/42`, `6/8`, `7/9`, `11/43`, `15/44`, `16/18`, `17/19`, `21/45`,
-`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`. Ten Annex rows are
+`24/46`, `25/47`, `27/48`, `28/49`, `29/50`, `30/51`, `31/52`, `32/53`, `35/54`, `37/55`, `38/56`. Twelve Annex rows are
 in `EXCLUDED` instead: `59`, the pinned side passage night, a coverage row with no balance meaning; `112–115`, the
 [lockdown](lockdowns.md) rows (the inquiry's length by standing, the blackout), which carry their own checks; and
 `136–138`, `143` and `145`, the Annex [dealing](rules.md#dealing) rows, the fence reference and the Annex black lamp
 row, read in
-[Balance](balance.md#trade-nights-dealing) rather than in the gate.
+[Balance](balance.md#trade-nights-dealing) rather than in the gate; and `157` and `159`, the Annex [Nerve](balance.md#nerve)
+rows, read in the steadier gap block.
 
 From the `ExpeditionFramework` folder (in PowerShell, pipe to `Set-Content -Encoding utf8` rather than using `>` —
 Windows PowerShell 5.1 writes UTF-16LE for `>`, which `matched.py`'s UTF-8 reader will reject):
@@ -188,7 +207,10 @@ python ../NightExpeditions/tools/matched.py <sim.json> <run.txt> [<ref_table> [<
 - **Trade eye twins:** after the gate line, `trade eye twins (information)` prints each `EYE_TWINS` pair (base row,
   twin row; see rows `99–111` and `121–130`) with both rows' cleared and KO and the twin's difference. Information only: it never
   changes the exit code.
-- **Positional coupling:** `PAIRS`, `FIRST_NEW = 42` and `EYE_TWINS` in `tools/matched.py` index `sim.json` rows by
+- **Steadier gap:** `steadier gap (information)` prints each `INFO_PAIRS` pair (`157/158` `steadier`, `159/160`
+  `steadier_p`) as the gate pairs are, and their mean: the Foundry-over-Annex gap when the player uses Nerve. Information
+  only: the gate is defined on the rows that never steady.
+- **Positional coupling:** `PAIRS`, `EXCLUDED`, `FIRST_NEW = 42`, `EYE_TWINS` and `INFO_PAIRS` in `tools/matched.py` index `sim.json` rows by
   position; adding or reordering rows in `sim.json` requires updating them. `tools/` is never installed into `Mods/NightExpeditions`.
 
 ## Customer rumor key check (`tools/rumour_keys.py`)

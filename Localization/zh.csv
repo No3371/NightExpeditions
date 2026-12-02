@@ -1358,3 +1358,13 @@ ne_forecast_round_stop_help,建议携带：要卖的货。他们只跟以前在�
 rumour_ne_sump_rooms_round_stop,集水坑岛上那帮棚户今晚生了火。说是在等他们的卖货人。
 rumour_ne_annex_rooms_round_stop,九号附楼牢房区里还住着的那几户人家，今晚熬着夜在等人。听说是个卖货的。
 rumour_ne_foundry_rooms_round_stop,铸造厂渣堆后面罢工工人的伙房今晚开着火。他们给某个卖货的留了座。
+# Nerve: Steel yourself and Have a smoke
+ne_status_nerve,胆气 {0}
+ne_status_steadied,定神 下次冒险判定
+ne_action_steady,定一定神
+ne_action_steady_info,消耗 1 点胆气（现有 {0}），不花时间。持续到下一次冒险判定：脱身、闯入、通过、搜索
+ne_action_steady_rule,该次判定掷两个骰子：任意一个达到目标即可
+ne_steady_ok,你缓缓吐出一口气，让双手静下来。
+ne_action_calm,抽一根
+ne_action_calm_info,{0}：胆气 +1（每晚一次）
+ne_calm_ok,你在暗处抽完一根{0}，夜色仿佛退远了些。

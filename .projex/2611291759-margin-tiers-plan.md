@@ -4,7 +4,7 @@
 > **Author:** Claude Fable 5.2 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request (orchestrator brief, user: "The dice roll feels like a description, not a mechanic"). NE adoption of directions 1 (margin matters) and 3 (advantage).
-> **Related Projex:** 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream: `strong` / `bad`, `adv`, `run.margin`, `--checks`) | 2611291818-steady-nerve-plan.md (NE, lands first: its identity proof needs the rows unmoved; its edge shifts these tiers) | 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (the deferred hidden rolls) | 2611291403-tight-rooms-plan.md (NE, lands first: Step 3 rewrites its long-gun term) | 2611291649-per-enemy-distance-plan.md (NE, lands first)
+> **Related Projex:** 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream: `strong` / `bad`, `adv`, `run.margin`, `--checks`) | 2611291818-steady-nerve-plan.md, 2611291818-steady-nerve-walkthrough.md (NE, closed 2026-12-02; lands first: its identity proof needs the rows unmoved; its edge shifts these tiers) | 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (the deferred hidden rolls) | 2611291403-tight-rooms-plan.md (NE, lands first: Step 3 rewrites its long-gun term) | 2611291649-per-enemy-distance-plan.md (NE, lands first)
 > **Worktree:** Yes
 
 ---

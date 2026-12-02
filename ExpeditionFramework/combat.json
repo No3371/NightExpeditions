@@ -188,7 +188,7 @@
       "once": true,
       "turn": false,
       "check": {
-        "die": 20, "mod": "val.read_mod", "dc": 11,
+        "die": 20, "mod": "val.read_mod", "dc": 11, "adv": "val.steady",
         "success": [ { "win_cue": {} },
           { "say": { "text": "ne_weak_read_ok", "args": ["target.name"], "tone": "good" } },
           { "say": { "text": "{target.$weak}_tell", "tone": "hint" } },
@@ -197,7 +197,8 @@
           { "say": { "text": "ne_weak_exposed", "args": ["target.name"], "tone": "good" } }
         ],
         "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_weak_read_fail", "args": ["target.name"] } } ]
-      }
+      },
+      "after": [ { "unsteady": {} } ]
     },
     // The shot. The kit gives it two buttons, split on item.suppressed, because an action's own sound can't depend on
     // the item: an unsuppressed gun plays its own sound ("sound": "item", whole, before the do); a suppressed one plays
@@ -341,13 +342,14 @@
           // fall_back_dc counts the melee-style enemies on you. Not in a tight room: there is nowhere to back off to.
           "when": "any_enemy(target.close) && !room.tight",
           "check": {
-            "die": 20, "mod": "val.ergo", "dc": "val.fall_back_dc", "fail_at": 1, "pass_at": 21,
+            "die": 20, "mod": "val.ergo", "dc": "val.fall_back_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
             "success": [ { "win_cue": {} },
               { "for_each": { "do": [ { "set": { "var": "target.close", "value": 0 } } ] } },
               { "say": { "text": "ne_fall_back_ok", "tone": "good" } }
             ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_fall_back_fail", "tone": "bad" } } ]
-          }
+          },
+          "after": [ { "unsteady": {} } ]
         },
         {
           "id": "flashbang",
@@ -395,13 +397,19 @@
             { "end_fight": { "won": false } }
           ]
         },
+        // Steel yourself (kit.json, steady) edges 21 checks: getting away (flee, fall_back, the standoff's sneak, the
+        // Commissary's hide and bolt, the patrol's wait, head_home), getting in or through (the locker, barricade, door,
+        // vent, dark, sunken and tainted rolls) and looking (search, read_boss). Each reads "adv": "val.steady" and runs
+        // unsteady in its after, so the status waits for one of them. Attacks (shoot, melee, gun_butt) are left out: aim
+        // is already their commit-before-the-roll, and a second would make Nerve a damage resource. Aim and cover are
+        // preparation themselves.
         {
           "id": "flee",
           "label": "ne_action_flee",
           "group": "move", "in": "combat",
           "when": "!run.no_escape",
           "check": {
-            "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21,
+            "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
             "success": [ { "win_cue": {} },
               { "alarm": 2 },
               { "say": { "text": "ne_flee_ok", "tone": "good" } },
@@ -409,7 +417,8 @@
               { "end_fight": { "won": false } }
             ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_flee_fail", "tone": "bad" } } ]
-          }
+          },
+          "after": [ { "unsteady": {} } ]
         }
       ],
       "on": {

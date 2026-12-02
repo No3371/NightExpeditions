@@ -139,6 +139,9 @@
       "player": { "hp": "max(10, 30 - game.wounds * 2)", "defense": 12, "search_mod": 0, "shot_mod": 0, "sick_mod": 0 },
       "groups": ["explore", "attack", "tactics", "supplies", "move"],
       "luck": { "value": "game.luck", "low": 5, "high": 16 },
+      // Dice, not percentages, beside every die check's button ("11+ on d20"): the player rolls a d20, so the need is
+      // said as the number on it. Display only: labels are drawn without rolling and are not in the log.
+      "odds": "dice",
       // Text keys here name their pack. A template's fields are read as the extending area's own, so an unprefixed
       // "ne_roll" in another pack's area on night_base would look for that pack's ne_roll and show the key.
       "texts": {
@@ -265,6 +268,8 @@
           ] },
           { "parts": [
             { "text": "ne_status_alarm", "args": [ { "bar": ["run.alarm", 10] }, "run.alarm", 10 ] },
+            // Always shown, 0 included: a resource the player cannot see is not a decision (Steel yourself, kit.json).
+            { "text": "ne_status_nerve", "args": ["run.nerve"] },
             // Shown only where a find can go deeper: not in the Foundry, whose table is the top one (find_loot's
             // min(2, …)), nor on the Commissary job, whose shelves roll their own table.
             { "when": "val.deeper > 0 && run.loot_tier < 2 && !run.commissary", "text": "ne_status_deeper", "args": ["val.deeper"], "tone": "good" }
@@ -279,6 +284,7 @@
             { "when": "player.sick", "text": "ne_status_sick", "tone": "bad" },
             { "when": "player.shaky", "text": "ne_status_shaky", "tone": "bad" },
             { "when": "player.steady", "text": "ne_status_steady", "args": ["player.steady"], "tone": "good" },
+            { "when": "player.steadied", "text": "ne_status_steadied", "tone": "good" },
             { "when": "player.wired", "text": "ne_status_wired", "tone": "good" },
             { "when": "player.surge", "text": "ne_status_surge", "tone": "good" },
             { "when": "player.crash", "text": "ne_status_crash", "tone": "bad" },

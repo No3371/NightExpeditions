@@ -180,7 +180,7 @@
           "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:search_drawer" }, { "audio": "night_expeditions:search_metal" } ], "window": 3 } },
             { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
           "check": {
-            "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21,
+            "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
             "success": [
               { "say": { "text": "ne_search_ok", "variants": 3, "tone": "good" } },
               { "find_loot": { "count": "run.natural >= 16 ? 2 : 1" } },
@@ -218,7 +218,8 @@
                 { "say": { "text": "ne_search_fail", "variants": 3 } }
               ] }
             ] } ]
-          }
+          },
+          "after": [ { "unsteady": {} } ]
         },
         // The black lamp: lit in a room once a night, a sign to anyone selling stolen goods. The light is seen (alarm
         // +1) whether or not anyone answers. Anyone carrying one can light it; the fence gets the better price.
@@ -247,6 +248,34 @@
             { "clear_status": { "to": "player", "id": "sick" } }
           ]
         },
+        // Steel yourself: one point of Nerve, spent before the roll. The next of the 21 get-away, entry and search checks
+        // (those whose check reads val.steady) rolls two dice and keeps the better; that action's after spends the status.
+        // Free: no enemy turn and no after_action (turn false); Nerve is the whole price. A turn's cost was rejected: two
+        // dice keep-the-better passes as often as rolling twice, so steadying then fleeing would cost two enemy turns for
+        // what fleeing twice gets, a trap. One button rather than a steadied twin beside each of the 21: that would be up
+        // to 21 more buttons a night.
+        { "id": "steady", "label": "ne_action_steady", "group": "tactics",
+          "in": ["room", "event", "standoff", "combat"], "turn": false,
+          "when": "run.nerve > 0 && !player.steadied",
+          "info": [ { "text": "ne_action_steady_info", "args": ["run.nerve"] }, { "text": "ne_action_steady_rule" } ],
+          "do": [
+            { "add": { "var": "run.nerve", "value": -1 } },
+            { "status": { "to": "player", "id": "steadied" } },
+            { "add": { "var": "run.steadies", "value": 1 } },
+            { "say": { "text": "ne_steady_ok", "tone": "good" } }
+          ] },
+        // A smoke calms you down ahead of time: +1 Nerve, to 2 if the night's one is unspent. Once a night: smokes are
+        // cheap, and without the limit Nerve would be bought with credits and stop being scarce. Quiet rooms only (the
+        // kit's default scene), not in a fight, a standoff or an event.
+        { "id": "calm", "label": "ne_action_calm", "group": "supplies",
+          "info": [ { "icon": "item" }, { "text": "ne_action_calm_info", "args": ["item.name"] } ],
+          "when": "!run.calms",
+          "uses": { "select": "#smokes", "each": false, "consume": 1 },
+          "do": [
+            { "add": { "var": "run.calms", "value": 1 } },
+            { "add": { "var": "run.nerve", "value": 1 } },
+            { "say": { "text": "ne_calm_ok", "args": ["item.name"], "tone": "good" } }
+          ] },
         { "use": "heal", "in": ["room", "standoff", "combat"] },
         { "use": "reload", "in": ["room", "standoff"], "turn": false },
         { "use": "reload", "in": "combat" },
@@ -260,7 +289,7 @@
           // open it too (branch_bought, rules.json).
           "when": "!run.branched || run.cleared || run.branch_paid",
           "check": {
-            "die": 20, "dc": "run.caught ? min(val.home_dc, 2) : val.home_dc",
+            "die": 20, "dc": "run.caught ? min(val.home_dc, 2) : val.home_dc", "adv": "val.steady",
             "success": [
               { "say": { "text": "ne_home_clear", "tone": "good" } },
               { "leave": "extracted" }
@@ -284,11 +313,15 @@
                 ] }
               ] }
             ]
-          }
+          },
+          "after": [ { "unsteady": {} } ]
         }
       ],
       "on": {
         "run_start": [
+          // Nerve: one point a night for Steel yourself, flat (not tied to luck or kit). Set here rather than as an area
+          // var: an area's vars replace a template's whole vars, and every NE area sets its own.
+          { "set": { "var": "run.nerve", "value": 1 } },
           { "say": { "text": "{area}_intro", "tone": "heading" } },
           { "cond": [
             { "when": "intel(boss) > 0", "do": [

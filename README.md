@@ -37,6 +37,9 @@ which until you are standing in front of them, unless someone tells you first.
   reach and its make, including the ones other mods add.
 - **Some rooms are tight, and you'll usually hear it before you go in.** A pipe that narrows to a crawl leaves no
   room for a long gun or a long blade, and nobody backs off: the pistol and the knife are what work there.
+- **Steel yourself before the roll that matters.** The buttons tell you the number to roll on the d20. One point of
+  Nerve a night, two with a smoke, turns the next risky roll (running, getting in, searching) into the better of two
+  dice. Which roll gets it is up to you.
 - **Drugs help, at a price.** Pills, dust and injectors from your shop work down there: a sharper eye, a dulled blow,
   a gamble, a choking cloud, a second wind, a flush. Most wear off, the white stim crashes hard, and smelling salts
   only pull you up once a night.

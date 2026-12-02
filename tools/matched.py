@@ -2,8 +2,8 @@
 # Matched-set comparison of the Foundry against the Annex: every Annex row is paired with one Foundry row of the same
 # config (kit, bot, runs, memory start/carry, days, intel, game; only area, seed and expect blocks may differ), or
 # listed in EXCLUDED with a reason. Prints per-pair cleared/KO and gaps (Foundry - Annex), the matched-set means, the
-# plain-config subset (information), the trade eye twins beside their base rows (information) and the appended
-# rows' tally (information).
+# plain-config subset (information), the trade eye twins beside their base rows (information), the steadier gap
+# (information) and the appended rows' tally (information).
 # With ref files: checks the first len(ref) table rows (and digest lines) are byte-identical to the reference.
 # Exit 0: gate met and refs identical | 1: KO gap < 3.0 pp or a ref line differs | 2: structural error.
 import json
@@ -24,6 +24,8 @@ EXCLUDED = {  # Annex row -> reason
     138: "trade row (dealing): own information block, not a gate row",
     143: "trade row (dealing): fence reference, own information block",
     145: "trade row (black lamp): own information block, not a gate row",
+    157: "steadier row (Nerve): steadier gap information block, not a gate row",
+    159: "steadier row (Nerve): steadier gap information block, not a gate row",
 }
 # (base row, twin row): a trade kit's row with no trade, and the same kit, area, bot, seed and runs with the trade's
 # start (or its guide book, or its network upgrade) making val.trade_X read 1. Information only: a trade's numbers are a
@@ -33,6 +35,11 @@ EYE_TWINS = [
     (97, 108), (98, 109), (97, 110), (83, 111),
     (10, 121), (10, 122), (10, 123), (86, 124), (96, 125), (85, 126), (95, 127), (3, 128), (8, 129), (10, 130),
 ]
+# (Annex row, Foundry row) of the steadier bots, which press Steel yourself: careful's rules (steadier) and greedy's
+# (steadier_p). Information only: the gate is defined on the rows whose players never steady, so the Foundry-over-Annex
+# gap with Nerve in use is printed beside it and never changes the exit code. A gate pair was rejected: it would let a
+# change to Nerve move the gate that the named rows hold steady.
+INFO_PAIRS = [(157, 158), (159, 160)]
 GATE_PP = 3.0
 FIRST_NEW = 42  # rows from here on are the appended Foundry rows
 SAME_EXCEPT = ("area", "seed", "expect")
@@ -79,6 +86,9 @@ if len(table) != len(sim) or len(digest) != len(sim):
 names = out[cut + 1].split()[5:]
 tally = {}
 for l in out[cut + 2:]:
+    # --checks prints its block after the tally, also one "runs[i]" line per row and check: the tally ends there.
+    if l.startswith("checks:"):
+        break
     if l.startswith("runs["):
         f = l.split()
         tally[int(f[0][5:-1])] = dict(zip(names, f[-len(names):]))
@@ -156,6 +166,16 @@ if all(b < len(sim) and w < len(sim) for b, w in EYE_TWINS):
         why = ",".join(sim[w].get("game", {})) or "kit " + sim[w]["kit"]
         print(f"{'runs[' + str(b) + ']':10}{'runs[' + str(w) + ']':10}{sim[w]['area'] + ' ' + label(sim[w]) + ' ' + why:68}"
               f"{B['clr']:7.1f}{B['ko']:7.1f}{T['clr']:7.1f}{T['ko']:7.1f}{T['clr'] - B['clr']:+8.1f}{T['ko'] - B['ko']:+7.1f}")
+
+if all(a < len(sim) and f < len(sim) for a, f in INFO_PAIRS):
+    print()
+    print("steadier gap (information)")
+    print(f"{'annex':10}{'foundry':10}{'config':52}{'A clr':>7}{'A KO':>7}{'F clr':>7}{'F KO':>7}{'d clr':>8}{'d KO':>7}")
+    for a, f in INFO_PAIRS:
+        A, F = rows[a], rows[f]
+        print(f"{'runs[' + str(a) + ']':10}{'runs[' + str(f) + ']':10}{label(sim[a]):52}"
+              f"{A['clr']:7.1f}{A['ko']:7.1f}{F['clr']:7.1f}{F['ko']:7.1f}{F['clr'] - A['clr']:+8.1f}{F['ko'] - A['ko']:+7.1f}")
+    means(INFO_PAIRS, "steadier set (information)")
 
 new = [f for _, f in PAIRS if f >= FIRST_NEW]
 if new and all(f in tally for f in new):

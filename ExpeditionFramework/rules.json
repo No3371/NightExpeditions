@@ -237,7 +237,12 @@
     // eye_dive: the aquafarmer reads still water and silt as a fish tank's. eye_smell: the hydroponic farmer smells rot,
     // steam and hot metal before she reaches them; +2, a little less than knowing a room (+3), since she only smells it.
     "eye_dive": "val.trade_aquafarmer ? 3 : 0",
-    "eye_smell": "val.trade_hydroponic_farmer ? 2 : 0"
+    "eye_smell": "val.trade_hydroponic_farmer ? 2 : 0",
+
+    // The edge a steadied player carries into the next roll that takes it: two dice, keep the better (the check's adv).
+    // Only the 21 get-away, entry and search checks read it (the rule is beside flee, combat.json); a check that does
+    // not read it can never spend the status.
+    "steady": "player.steadied ? 1 : 0"
   },
 
   "effects": {
@@ -1145,6 +1150,15 @@
     // it noise.
     "win_cue": [
       { "sound": { "sounds": [ { "audio": "night_expeditions:success" } ], "channel": "win" } }
+    ],
+
+    // Spends the steadied status. Called from the after of every action whose check reads val.steady, so the status
+    // waits for such a roll through any other action, room or fight; run.steadied_used counts the rolls it was spent on.
+    "unsteady": [
+      { "if": { "when": "player.steadied", "then": [
+        { "clear_status": { "to": "player", "id": "steadied" } },
+        { "add": { "var": "run.steadied_used", "value": 1 } }
+      ] } }
     ]
   },
 
@@ -1170,6 +1184,11 @@
     "sick": { "name": "ne_status_sick", "rooms": 1, "stats": { "sick_mod": -1, "sick": 1 } },
     "shaky": { "name": "ne_status_shaky", "rooms": 2, "stats": { "search_mod": -2, "shaky": 1 } },
     "steady": { "name": "ne_status_steady", "rooms": 2, "stats": { "shot_mod": 2, "steady": 2 } },
+    // What Steel yourself gives (kit.json, steady). No length: it waits for the next roll that takes it (val.steady),
+    // and that action's after clears it (unsteady). A length in turns or rooms was rejected: turns count only in
+    // fights, and a room length would expire unused, so the player would pay a point for nothing. Shown like shaky and
+    // cover: the stat is the flag the HUD part and the checks read. Not "steady": that id is the +2 shots status above.
+    "steadied": { "name": "ne_status_steadied", "stats": { "steadied": 1 } },
     "cover": { "name": "ne_status_cover", "turns": 2, "stats": { "defense": 4, "shot_mod": 1, "in_cover": 1 } },
     "exposed": { "name": "ne_status_cover", "turns": 1, "stats": { "defense": -1 } },
     "braced": { "name": "ne_intent_brace", "turns": 2, "stats": { "armor": 2 } },

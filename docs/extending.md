@@ -446,6 +446,16 @@ what to pack:
   and reload buttons in your kit.
 - **A fight nobody runs from:** set `run.no_escape` to 1 and the fighting kit's `flee` and `smoke_run` are not offered;
   set it back to 0 after the fight. Night Expeditions never sets it.
+- **Nerve (optional):** the fighting kit's `flee` and `fall_back` (and a boss's `read_boss`) take the
+  [Nerve](rules.md#nerve) edge: their checks carry `"adv": "val.steady"` and their `after` runs `unsteady`. *Steel yourself* and *Have a
+  smoke* are in the `night` kit, so an area of your own without it never gives the `steadied` status: those checks
+  roll one die as before, and your rows' digests stay as they were. To offer Nerve, set `run.nerve` from your kit's
+  `run_start` (Night Expeditions sets 1 there rather than as an area var, since an area's `vars` replace a template's
+  whole `vars`) and give the player a button of your own that does what the night kit's `steady` does: Nerve -1 and
+  `{ "status": { "to": "player", "id": "night_expeditions:steadied" } }`. A check of yours takes the edge with
+  `"adv": "val.night_expeditions.steady"` and `"after": [ { "night_expeditions:unsteady": {} } ]`; a check without
+  the pair never spends it. Areas extending `night_area` get all of it with the `night` kit. A `random` row of yours
+  needs `"random_never": ["steady", "calm"]` in your `sim.json` to keep its digest when it offers the buttons.
 - **Ending the night:** three shared effects are what Night Expeditions' own nights do at the end, and the `night`
   kit calls them too, so calling them keeps your area in step when Night Expeditions retunes them:
   - `{ "night_expeditions:knocked_out_cue": {} }` from your kit's `knocked_out`: the thud and the knocked-out sound.

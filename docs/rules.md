@@ -46,7 +46,7 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **First strikes:** Enemies in a room can spot you first and attack before you act: 15% chance, plus 2% per point of
   alarm.
 - **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
-  or less (5% per step). The percentage shown on the button already includes this penalty. Your load moves it too (see
+  or less (5% per step). The odds shown on the button already include this penalty. Your load moves it too (see
   **Load** above), twice over in a tight room. It is 2 harder while anyone is close.
 - **Tight rooms:** everyone is close, there is no backing off or cover, aim stops at +3, a long gun is -2 and a long
   blade -1 to hit, and an unsuppressed shot is 2 alarm (see [Melee weapons](melee.md#tight-rooms) and
@@ -81,6 +81,35 @@ QUARTERS** while you are in one.
 
 A [side passage](side-passages.md) leads into rooms nobody has mapped: the first is decided as you take it, with no
 warning, and the rest as usual.
+
+## Nerve
+
+Buttons show the number to roll, not a percentage: *Make a run for it* reads "11+ on d20", the modifier and DC
+already counted.
+
+You start each night with **1 Nerve**, shown beside the alarm. ***Steel yourself*** spends it before a roll, in a quiet
+room, an event, a standoff or a fight, and takes no time: in a fight the enemies do not act, and bleeding does not tick.
+You are then **STEELED** (the status row says so) until your next risky roll, which is made with two dice: either one
+reaching the number is enough. While you are steeled those buttons read "11+ on either of 2d20", and the log shows both
+dice and the one kept. The status waits through any other action, room or fight; only one of these rolls spends it:
+
+- **Getting away:** *Make a run for it*, *Break back to range*, *Ghost past* in a standoff, the Commissary guard's *Get
+  behind the pallets* and *Make for the door*, the patrol's *Melt into the dark*, and *Pull out* (heading home).
+- **Getting in or through:** the locker (*Jimmy the door*, *Shear the hasp*, *Work the tumblers*, *Wrench it open*),
+  the barricade (*Wedge it apart*, *Put your shoulder into it*), the bulkhead's *Jump the relays*, the vent (*Time
+  the pulses and sprint*, *Wrench the valve shut*), *Feel your way blind*, *Hold your breath and dive* and *Slog through
+  the mire*.
+- **Looking:** *Rummage around* (searching a room) and *Size up the boss*.
+
+Never on attacks (aiming is their own way to prepare), on aiming or taking cover, on talk (bribes, *Pass a smoke*,
+talking someone down, bait), on the stranger, on the slot machine, or on a hazard that hits you without a button.
+**Nerve never applies to Deal, Buy them out or selling.**
+
+With one point a night, the decision is which roll gets it. Two dice keep-the-better turn 50% into 75%, 20% into 36%
+and 90% into 99%. Luck works on each die.
+
+***Have a smoke*** (a pack of smokes, in a quiet room, once a night) gives +1 Nerve: smoked first it takes you to 2,
+smoked after steadying it gives back the point you spent.
 
 ## Ammo
 

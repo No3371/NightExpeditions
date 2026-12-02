@@ -1358,3 +1358,13 @@ ne_forecast_round_stop_help,Bring: stock to sell. They buy only from a trader wh
 rumour_ne_sump_rooms_round_stop,The squatters on the Sump island have a fire going tonight. Waiting on their trader, they said.
 rumour_ne_annex_rooms_round_stop,The families still living in Annex Nine's cell block are waiting up for someone tonight. A trader, I heard.
 rumour_ne_foundry_rooms_round_stop,The strikers' kitchen behind the Foundry slag heap is open tonight. They're keeping a seat for somebody who sells.
+# Nerve: Steel yourself and Have a smoke
+ne_status_nerve,Nerve {0}
+ne_status_steadied,STEELED: next risky roll
+ne_action_steady,Steel yourself
+ne_action_steady_info,Costs 1 Nerve (you have {0}), takes no time. Lasts until your next risky roll: getting away, getting in or through, searching
+ne_action_steady_rule,That roll is made with two dice: either one reaching the number is enough
+ne_steady_ok,You breathe out slowly and let your hands go still.
+ne_action_calm,Have a smoke
+ne_action_calm_info,{0}: +1 Nerve, once a night
+ne_calm_ok,You burn through a {0} in the dark. The night feels a little further away.

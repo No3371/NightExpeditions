@@ -5,7 +5,7 @@
 > **Parent:** 2611291759-margin-tiers-plan.md
 > **Source Type:** Deferred
 > **Origin:** Out of Scope of 2611291759-margin-tiers-plan.md; the user asked for a memo (orchestrator relay, 2026-11-29)
-> **Related Projex:** 2611291759-margin-tiers-plan.md | 2611291818-steady-nerve-plan.md | 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework)
+> **Related Projex:** 2611291759-margin-tiers-plan.md | 2611291818-steady-nerve-plan.md (closed: 2611291818-steady-nerve-walkthrough.md) | 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework)
 
 ---
 

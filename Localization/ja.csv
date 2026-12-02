@@ -1358,3 +1358,13 @@ ne_forecast_round_stop_help,有効な品：売り物。ここで前に売って�
 rumour_ne_sump_rooms_round_stop,集水層の島に住みついた連中が、今夜は焚き火を焚いてる。馴染みの売り手を待ってるんだとさ。
 rumour_ne_annex_rooms_round_stop,第9別館の監房棟にまだ住んでる家族が、今夜は誰かを待って起きてるらしい。売り手だって聞いたよ。
 rumour_ne_foundry_rooms_round_stop,旧鋳造所のスラグの山の裏、スト中の連中の炊き出し場が今夜は開いてる。売りに来る誰かのために席を空けてるそうだ。
+# Nerve: Steel yourself and Have a smoke
+ne_status_nerve,胆力 {0}
+ne_status_steadied,集中 次の危険な判定
+ne_action_steady,呼吸を整える
+ne_action_steady_info,胆力 1 消費（所持 {0}）、時間はかからない。次の危険な判定まで続く：逃走・侵入・突破・探索
+ne_action_steady_rule,その判定はダイス2個：どちらかが目標に届けば成功
+ne_steady_ok,ゆっくり息を吐き、手の震えを止めた。
+ne_action_calm,一服する
+ne_action_calm_info,{0}：胆力 +1（一晩に一度）
+ne_calm_ok,暗がりで{0}を一本吸い切った。夜が少し遠のいた気がする。

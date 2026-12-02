@@ -645,3 +645,51 @@ more than before (Sump 8.3 → 9.8, Annex 60.5 → 64.5, Foundry 73.7 → 78.1).
   rare (`tight_fights` 0.01): it takes a guard finding you in the second stockroom. A tight aisle's failed search
   (alarm +2) brings the guards a little sooner: spotted 0.25 → 0.27 a night careful (row 71) and 0.45 → 0.49 pushing
   (72), fought 0.11 → 0.13 and 0.45 → 0.49; cleared and knocked out move 0.1 points at most.
+
+## Nerve
+
+[Nerve](rules.md#nerve) is one point a night (two with a smoke) that makes the next get-away, entry or search roll the
+better of two d20s. The named simulated players never press *Steel yourself* or *Have a smoke*, so every row above, and
+the gate, plays as before: rows `0–155` keep their table lines and digests byte for byte at 4000 runs and at
+`sim.json`'s 2000, and the gate stays **+3.65** points at 4000 (+3.81 at 2000). ButcherHunt's 25 digests are unchanged.
+The cost of that neutrality: a player who steadies has an easier night than the table shows, by the amounts below.
+
+Rows `156–161` measure it. The `steadier` bot is `careful` (`steadier_p`: `greedy`) with four rules first: a smoke in
+any quiet room, then *Steel yourself* at half health or less (fights included), in a standoff with 3 shots or fewer, or in
+an event only with a second point. Each plays on its twin's seed; the first steadied roll draws a second die, so the two
+rows part from there.
+
+| Twin pair (4000 runs) | Twin clear / KO | Steadier clear / KO | KO kept | Steadies / used a night |
+|---|---:|---:|---:|---:|
+| Sump handmade careful (3 → 156) | 53.4 / 9.5 | 51.2 / 8.0 | 84% | 0.49 / 0.25 |
+| Annex SMG careful (6 → 157) | 36.7 / 18.9 | 35.5 / 16.5 | 87% | 0.67 / 0.42 |
+| Foundry SMG careful (8 → 158) | 29.7 / 23.4 | 30.0 / 20.5 | 88% | 0.72 / 0.48 |
+| Annex SMG pushing (16 → 159) | 53.1 / 32.7 | 54.7 / 29.0 | 89% | 0.80 / 0.45 |
+| Foundry SMG pushing (18 → 160) | 43.9 / 39.0 | 45.2 / 35.7 | 92% | 0.79 / 0.51 |
+| Foundry SMG careful with 2 smokes (158 → 161) | 30.0 / 20.5 | 35.0 / 19.3 | 94% | 1.35 / 0.93 |
+
+The steadier rows keep 84% to 92% of their twins' knockouts: one point a night takes away about one knockout in eight
+for a player who keeps it for the way out. That is inside the band set for it (70% to 97%: felt, but not a third of the
+knockouts gone), so the pool stays at 1 and every one of the 21 checks stays on the list. The smoke row keeps 94% of the
+Foundry steadier row's knockouts: this bot spends the second point on an event's entry roll (`steadied_used` 0.93 a
+night), which helps clears (+5.0) more than survival. The steadies the bot never uses (0.2 to 0.4 a night) are nights
+that ended before an eligible roll.
+
+Where the point goes (`--checks`, pass % twin → steadier):
+
+| Twin pair | `flee` | `sneak` | `head_home` | `search` |
+|---|---:|---:|---:|---:|
+| 3 → 156 | 43.5 → 56.7 | 38.1 → 55.1 | 83.4 → 85.4 | 72.8 → 73.4 |
+| 6 → 157 | 44.1 → 58.0 | 48.6 → 41.5 | 82.4 → 83.2 | 62.0 → 63.6 |
+| 8 → 158 | 46.0 → 64.4 | 38.3 → 37.2 | 81.4 → 82.4 | 72.8 → 74.5 |
+| 16 → 159 | 43.5 → 54.0 | 50.5 → 49.2 | 84.7 → 86.9 | 62.3 → 63.1 |
+| 18 → 160 | 42.4 → 53.5 | 46.6 → 52.5 | 83.7 → 85.5 | 73.0 → 74.3 |
+
+Running from a fight carries most of it: a hurt bot steadies and its next roll is usually *Make a run for it*. `sneak`
+is rolled 100 to 350 times a row and moves both ways (few rolls, other dice). `head_home` gains 1 to 2 points: at DC 4
+it passes 85% of the time anyway, and the bot steadies only when hurt. A hurt bot whose next eligible roll is a search
+spends the point there (`search` up 1 to 2 points), a limit of the bot rather than of the rule.
+
+**Steadier gap (information, `matched.py`):** with Nerve in use the Foundry stays harder than the Annex: +4.0 KO
+points careful (157 / 158) and +6.7 pushing (159 / 160), +5.35 together, against the gate's +3.65 on the rows that never
+steady.

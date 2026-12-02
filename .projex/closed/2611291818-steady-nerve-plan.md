@@ -1,11 +1,14 @@
 # Nerve: steady yourself before a roll, and the next one keeps the better of two dice
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Author:** Claude Fable 5.2 (plan-projex subagent)
 > **Parent:** 2611291759-nerve-pushes-plan.md
 > **Source:** Supersedes 2611291759-nerve-pushes-plan.md. User (orchestrator relay): "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me."
 > **Related Projex:** 2611291759-check-tiers-advantage-plan.md (ExpeditionFramework, upstream: `adv`, odds on the button, `--checks`, `random_never`) | 2611291759-margin-tiers-plan.md (NE, lands after this) | 2611291759-nerve-pushes-plan.md (NE, abandoned: the post-roll version) | 2611291759-check-push-plan.md (ExpeditionFramework, abandoned with it) | 2611291403-tight-rooms-plan.md, 2611291649-per-enemy-distance-plan.md (NE, land first) | 2611291818-hidden-percent-rolls-as-visible-checks-memo.md (follow-ups)
 > **Worktree:** Yes
+> **Log:** 2611291818-steady-nerve-log.md
+> **Completed:** 2026-12-02
+> **Walkthrough:** 2611291818-steady-nerve-walkthrough.md
 
 ---
 
