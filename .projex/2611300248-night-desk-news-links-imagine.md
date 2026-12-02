@@ -5,7 +5,7 @@
 > **Parent:** User
 > **Seed:** "imagine for potentially useful in-game news to link with EF/NE"
 > **Type:** Extension
-> **Related Projex:** 2611270440-ne-content-expansion-a-imagine.md (Night Conditions, "The paper hears": built on, not repeated) | 2611270430-ne-content-expansion-b-imagine.md (the paper blaming "vandals") | 2611291852-trades-after-dark-imagine.md (`game.start.ID`, trade rooms: news gives them their busy days) | ExpeditionFramework: 2611261835-game-news-and-events-integration-surface-explore.md, 2611261930-newspaper-stories-and-news-read-plan.md, 2611262252-news-settled-rules-patch.md (the `news` effect and `news(ID)` read), 2611300245-area-lockdown-ground-truth-explore.md (lockdown, in flight) | ZohFramework: 2611261949-news-events-ps-verbs-plan.md (`/ps.news`, `/ps.news_active`) | ButcherHunt: 2611291809-butcher-ambush-plan.md (add-on that could file its own story)
+> **Related Projex:** 2611270440-ne-content-expansion-a-imagine.md (Night Conditions, "The paper hears": built on, not repeated) | 2611270430-ne-content-expansion-b-imagine.md (the paper blaming "vandals") | 2611291852-trades-after-dark-imagine.md (`game.start.ID`, trade rooms: news gives them their busy days) | ExpeditionFramework: 2611261835-game-news-and-events-integration-surface-explore.md, 2611261930-newspaper-stories-and-news-read-plan.md, 2611262252-news-settled-rules-patch.md (the `news` effect and `news(ID)` read), 2611300245-area-lockdown-ground-truth-explore.md (lockdown, in flight) | ZohFramework: 2611261949-news-events-ps-verbs-plan.md (`/ps.news`, `/ps.news_active`) | ButcherHunt: 2611291809-butcher-ambush-plan.md (add-on that could file its own story) | 2611302101-decisions-to-review-memo.md (user rulings 2026-12-02 on the Questions)
 
 **Why this repo:** almost every idea is content (a `when`, a card, a story, text in three languages). EF's share is four small pieces, each named beside the scene that needs it.
 
@@ -17,10 +17,10 @@
 
 Must survive:
 
-- **Deeper or home** stays the only question. News changes what a room costs or what an area holds. It may close one door; it never leaves the player with no night worth taking.
+- **Deeper or home** stays the only question. News changes what a room costs or what an area holds. It may close one door, the Sump's included (ruled 2026-12-02, Q6); it never leaves the player with no night worth taking.
 - **People, not monsters.** A story is about a crew, a shift, a precinct, a queue for water. News sends people somewhere: that is all a "condition" is.
-- **The paper never names you.** It prints what the precinct told it: "persons unknown", "a man found alive in the outflow". The player knows better. That gap is the voice.
-- **The game's economy is not NE's to move by accident.** Stories are articles first. A story that changes a price, a queue of customers or a faction is a separate, explicit decision.
+- ~~**The paper never names you.**~~ **The paper never names you outright, but may come close** (ruled 2026-12-02, Q4: "a shopkeeper was questioned"). It prints what the precinct told it: "persons unknown", "a man found alive in the outflow". The player knows better. That gap is the voice.
+- **The game's economy is not NE's to move by accident.** Stories are articles first. A story that changes a price, a queue of customers or a faction is a separate, explicit decision. **Made 2026-12-02 (Q1): economy in; stories may change prices and customers.** Factions (the dials) stay parked (Q2).
 - **Numbers stay honest.** Every news read is 0 in every existing sim row, so the Foundry-over-Annex gate (`tools/matched.py`, bar +3.0 pp, margin under 1 pp per `docs/balance.md`) cannot move by accident.
 - **No reflection.** Every game member named below is public and reached through code compiled against the game.
 
@@ -143,7 +143,7 @@ That is the loop. The paper tells you where the city's people are tonight. You g
 | Whose version | — | The precinct's | the street's (rumour says otherwise) | nobody's (a quiet night prints nothing) |
 | How often | — | A first, once per save | every notable night | never twice running |
 
-Fixed: three areas as base; d20 and Nerve; the gate; optional deps stay optional; no reflection; three languages.
+Fixed: three areas as base; d20 and Nerve; the gate; optional deps stay optional; no reflection; three languages (English first for a play test, then ja/zh: Q9, 2026-12-02).
 
 ### Directions explored
 
@@ -191,7 +191,7 @@ The ledger stays narrative: the story changes no roll. But it stops being privat
 
 **Serials.** One id, replaced each time (EF replaces by id). `kade` is a running story: at large, sighted again, then expansion-a's ending for him printed as the last entry. The Sump after its Warden: unattended, then a new crew, then "pumps restored".
 
-**Add-ons file their own.** The Butcher Hunt publishes `butcher_hunt:butcher_dead`; NE's rumour pool or a customer line reads `news(butcher_hunt:butcher_dead)`. Neither pack depends on the other: the paper is the bus. Other mods already read ids this way (`gunsmith_expansion` reads `bm_gang_war`).
+**Add-ons file their own.** The Butcher Hunt publishes `butcher_hunt:butcher_dead`; NE's rumour pool or a customer line reads `news(butcher_hunt:butcher_dead)`. Neither pack depends on the other: the paper is the bus. **Ruled 2026-12-02 (Q8): BH files its own story.** Other mods already read ids this way (`gunsmith_expansion` reads `bm_gang_war`).
 
 #### 3. A story with a clock: the lockdown reports itself
 
@@ -209,6 +209,8 @@ The lockdown mechanism is being designed elsewhere. What news can give it:
 | `stationWideBlackout` | The game (rare) | Annex Nine: bulkheads fail shut | Dark Sump and Foundry |
 | `evidenceLockerBreakIn` | The game (day 7) | Nothing: too early and too certain to punish | — |
 
+**Ruled 2026-12-02 (Q6): news may shut the Sump too.** No driver above does yet; one that does follows the same rule and the Essence line (another night stays worth taking).
+
 Rule for all of them: **a closure names where the people went.** The cordon needs bodies; they came from somewhere; that place is easier tonight. Otherwise a lockdown is only a smaller game.
 
 **What could report one**
@@ -221,7 +223,7 @@ Rule for all of them: **a closure names where the people went.** The cordon need
 
 #### 4. The paper comes into the shop (ZF, no framework)
 
-- **They read it too.** A small-talk line keyed on `/ps.news_active "night_expeditions:ID"`, said by the same locals who pass rumours (`ZohFramework/customer_lists.txt`). One or two lines per story. With Zoh Framework absent, the paper and the cards still carry the link.
+- **They read it too.** A small-talk line keyed on `/ps.news_active "night_expeditions:ID"`, said by the same locals who pass rumours (`ZohFramework/customer_lists.txt`). One or two lines per story. With Zoh Framework absent, the paper and the cards still carry the link. **Confirmed 2026-12-02 (Q7):** without ZF, paper and cards only; with ZF, customers too.
 - **Someone comes because of it.** The `schedule` moment, on a morning an NE story runs: `/ps.inspect` after officers die (the precinct checks who sells 9 mm nearby); a scrap buyer `/ps.queue`d after a Foundry clear; the food thief the morning after the Commissary, pleased or furious. Customers the game already has, sent on the right day.
 - **The street's version.** A rumour that contradicts the paper: the paper says vandals, the customer says one man with a pistol and a satchel, and looks at your satchel.
 
@@ -236,7 +238,7 @@ Night → day, as information:
 
 The night moves the five dials. Bribes and peddler trade raise `blackMarketPower`; dead officers lower `secPower` and raise unrest; mercy in the Sump lowers unrest; the Slag Hound leader's death lowers `revPower`. Then the game's dormant operations start to happen, and they happen *because of a month of your nights*: you fed the black market until the precinct cracked down and your own door stayed shut for two days.
 
-It is the most alive version of the seed and the one with the least ground under it: it wakes code no unmodded save has run, it changes prices for players who never go out at night, nothing in the game ever lowers the dials again, and other mods may be writing the same numbers. A direction to probe, not to plan.
+It is the most alive version of the seed and the one with the least ground under it: it wakes code no unmodded save has run, it changes prices for players who never go out at night, nothing in the game ever lowers the dials again, and other mods may be writing the same numbers. A direction to probe, not to plan. **Ruled 2026-12-02 (Q2): parked.**
 
 ### Directions noted, not explored
 
@@ -264,9 +266,9 @@ Cost counts EF pieces, sim rows and text keys (× 3 languages). T0 = no framewor
 | N8 | The duty sheet / the tip (direction 5) | Medium: information as loot | I4 | 2 finds | ~6 | Loot table entry behind a `when` |
 | N9 | Add-on stories (Butcher dead) read by NE | Low-medium; nearly free | None | 1 story in ButcherHunt, 1 rumour line in NE | ~4 | None |
 | N10 | Dormant-operation nights (gang war, strike, raid aftermath) | High *if* they ever fire | None to read; I5 to cause | 4–6 conditions | ~25 | None |
-| N11 | The dials (direction 6) | Highest ceiling, least certain | I5 | Balance work across the whole game | ~8 | NE rows none; the base game's economy: real |
+| N11 | The dials (direction 6) | Highest ceiling, least certain | I5 | Balance work across the whole game | ~8 | NE rows none; the base game's economy: real. Parked (Q2) |
 
-**Top five: N1, N2, N3, N4, N5.** All five need no framework work. Together about 80 keys, 240 lines of text.
+**Top five: N1, N2, N3, N4, N5.** All five need no framework work. Together about 80 keys, 240 lines of text. **Approved 2026-12-02: N1, N2, N3 become a plan, English text first.**
 
 ---
 
@@ -282,7 +284,7 @@ Wire copy. Short declaratives, passive where the precinct would hide behind it, 
 
 > **MAN FOUND IN SUMP OUTFLOW, ALIVE.** He had no papers and no explanation. A clinic released him this morning.
 
-The last one is the player, and the only time the paper gets close.
+The last one is the player, ~~and the only time the paper gets close~~. Close calls are allowed (Q4, 2026-12-02): after a bad week the paper may hint at a shopkeeper ("a shopkeeper was questioned"), never by name.
 
 ### One slot, one line of JSON each
 
@@ -304,12 +306,13 @@ Shapes only: the slot and pool fields follow `areas.json`'s existing intel entri
 
 ### Cards are scarce: where the paper card sits
 
-`intel_max` is 2 in the Sump, 3 in the Annex and Foundry; the city's standing cards come first, then the boss rumour, then room tips (`docs/reputation.md`). The paper card should go **first of all**: it is the only card with a cause the player can check, and it is absent on most days, so it costs a room tip only on days there is something better to say.
+`intel_max` is 2 in the Sump, 3 in the Annex and Foundry; the city's standing cards come first, then the boss rumour, then room tips (`docs/reputation.md`). The paper card should go **first of all** (confirmed 2026-12-02, Q5): it is the only card with a cause the player can check, and it is absent on most days, so it costs a room tip only on days there is something better to say.
 
 ### Twice is noise
 
 - At most one NE story per night; none on most nights.
 - A boss story is once per boss per save (a memory flag). Second kill prints nothing.
+- Confirmed 2026-12-02 (Q3): one story a night; boss stories on first kill only.
 - NE importance 3–7. The game's own story news uses up to 9 and must win.
 - The paper holds four. On a day with three real events and an NE story at 4, NE's may not show. Acceptable: the story is still running, customers still read it, `news()` still reads 1.
 
@@ -324,7 +327,7 @@ Content-driven: none of these is built until the named scene is being written.
 | I0 | Nothing | `news(ID)`, the `news` effect, `/ps.news_active`, `/ps.queue`, `/ps.inspect` ship today | N1–N6, N9, N10 | 0 |
 | I1 | `news_in(ID)` read | Days until a **known** queued event with that id starts; 0 when none or unknown. Reads the public `futurEvents` / `futurEventsDay` lists and `IsKnown`. Sim: `bridge.game` `news_in:ID` | N7; also lets the Commissary booking avoid a night the door will be shut | One read beside `news(ID)` |
 | I2 | `news` field `"notice": true` | Publishes the story as a non-cosmetic, known event with no prices and no actions: red "[ends in N days]" in the paper, an entry on the calendar. `duration` cap raised for notices (to 14?) | N3's clock; the lockdown plan, if it wants the story to be the timer | One branch in `GameNews.Publish`; the settled-rules patch's range checks extended |
-| I3 | `news` field `prices` | A list of `{ type, percent }` over a fixed list of the game's item-type names | Nothing in the top ten. Listed so it is not rediscovered | Deferred |
+| I3 | `news` field `prices` | A list of `{ type, percent }` over a fixed list of the game's item-type names | Nothing in the top ten. Listed so it is not rediscovered. Economy is in (Q1, 2026-12-02): the piece a price-moving story would need, built when one is written | Deferred |
 | I4 | `tip_off` effect | Two forms, each one public call: mark queued faction operations of one faction known; or call the game's `PickRumorEvent()` | N8 | Small; in-game check needed |
 | I5 | `game.station.NAME` read + `station` effect | Five names in a compiled switch over `storeOperationManager`'s public fields; the effect adds a clamped amount | N10 (to cause), N11 | Small to build, large to balance |
 
@@ -344,7 +347,7 @@ Not needed: a `game.lockdown` read (`news(sec_martial_law)` and `news(crackdown)
 
 ### The paper lies, and the player must still connect the dots
 
-A story that never names the player is the right voice and a real risk: kill → headline → sealed Annex has to read as cause and effect. Three anchors carry it: the night log line the same morning ("Somebody will write this up"), the card on the sealed area naming the same event, and a customer who says it plainly. Without Zoh Framework there are two anchors, not three.
+A story that never names the player outright (close calls allowed, Q4) is the right voice and a real risk: kill → headline → sealed Annex has to read as cause and effect. Three anchors carry it: the night log line the same morning ("Somebody will write this up"), the card on the sealed area naming the same event, and a customer who says it plainly. Without Zoh Framework there are two anchors, not three.
 
 ### An article is not an event
 
@@ -357,6 +360,8 @@ A story keeps the language it was written in. A player who switches language mid
 ### Three languages
 
 `Localization/en.csv`, `ja.csv`, `zh.csv`; `en.csv` is 1,252 lines today. The top five add about 80 keys, 240 lines: a fifth again. Newspaper register is its own skill in each: Japanese headline style (noun-stop, no です/ます) and Chinese headline compression both differ from the room text NE has. `tools/rumour_keys.py` checks key parity for rumours; stories and paper cards would want the same check extended, or a sibling.
+
+**Ruled 2026-12-02 (Q9): English first for a play test, then ja/zh.** The parity check runs when ja/zh land, not before.
 
 ### Other mods on the same paper
 
@@ -378,15 +383,15 @@ A story keeps the language it was written in. A player who switches language mid
 
 ## Questions for the user
 
-1. **Articles only, or may NE touch the game's economy?** The top five are articles and reads. Price events and the dials change the day game for everyone. In, out, or behind a setting?
-2. **The dials (N11):** worth an in-game probe now, or parked? It is the only idea that makes the dormant half of the game's news fire.
-3. **One story per night at most, and firsts only for bosses:** right amount, or should every clear print?
-4. **Does the paper ever get close to naming the player?** "A shopkeeper was questioned" after a bad week is a strong beat and breaks the rule above.
-5. **Paper card first in the `intel_max` order**, ahead of the city's standing cards?
-6. **Closing the Sump.** It is the starter area. Should any news ever shut it, or only change it?
-7. **Zoh Framework's share.** N4 needs it. Is "paper + cards without ZF, customers with" an acceptable split, as rumours are today?
-8. **Add-ons:** should The Butcher Hunt file its own story (N9), making "the paper as the bus between packs" a convention?
-9. **Text:** 240 lines of newspaper register in three languages. Write all three at once per the usual rule, or English first for a play pass?
+1. **Articles only, or may NE touch the game's economy?** The top five are articles and reads. Price events and the dials change the day game for everyone. In, out, or behind a setting? → **Answered 2026-12-02: in.** Stories may change prices and customers.
+2. **The dials (N11):** worth an in-game probe now, or parked? It is the only idea that makes the dormant half of the game's news fire. → **Answered 2026-12-02: parked.**
+3. **One story per night at most, and firsts only for bosses:** right amount, or should every clear print? → **Answered 2026-12-02: one a night; boss stories on first kill only.**
+4. **Does the paper ever get close to naming the player?** "A shopkeeper was questioned" after a bad week is a strong beat and breaks the rule above. → **Answered 2026-12-02: close calls OK.** The paper may hint at the player; the Essence line is revised.
+5. **Paper card first in the `intel_max` order**, ahead of the city's standing cards? → **Answered 2026-12-02: yes, first.**
+6. **Closing the Sump.** It is the starter area. Should any news ever shut it, or only change it? → **Answered 2026-12-02: news may shut the Sump.**
+7. **Zoh Framework's share.** N4 needs it. Is "paper + cards without ZF, customers with" an acceptable split, as rumours are today? → **Answered 2026-12-02: yes.** Without ZF, paper and cards only; with ZF, customers too.
+8. **Add-ons:** should The Butcher Hunt file its own story (N9), making "the paper as the bus between packs" a convention? → **Answered 2026-12-02: yes, BH files its own story.**
+9. **Text:** 240 lines of newspaper register in three languages. Write all three at once per the usual rule, or English first for a play pass? → **Answered 2026-12-02: English first for a play test, then ja/zh.**
 
 ---
 
@@ -394,11 +399,12 @@ A story keeps the language it was written in. A player who switches language mid
 
 ### Feeds into
 
-- A plan for **N1 + N5** (paper card, six stories, day 7): content only, one sim-digest check first.
-- A plan for **N2** (the night files its story), sharing its priority table with the ledger's read-back.
+- **Approved 2026-12-02: one plan for N1 + N2 + N3** (the paper card with six live stories, the night files its story, the lockdown in the paper), English first, one sim-digest check first; N2 shares its priority table with the ledger's read-back.
+- ~~A plan for **N1 + N5** (paper card, six stories, day 7): content only, one sim-digest check first.~~ N5 (day 7) later.
+- ~~A plan for **N2** (the night files its story), sharing its priority table with the ledger's read-back.~~ Folded into the N1–N3 plan.
 - The lockdown plan: direction 3's driver and reporter tables, and I2 as an option for its clock.
 - A ZF-side patch for **N4** once N2's ids exist.
-- An explore or in-game probe for the dials before anything is proposed.
+- ~~An explore or in-game probe for the dials before anything is proposed.~~ Parked (Q2, 2026-12-02).
 
 ### Draws from
 
@@ -415,3 +421,9 @@ A story keeps the language it was written in. A player who switches language mid
 - **The correction.** Publishing the same id replaces the story: the paper prints a retraction two days later when the street's version wins.
 - **A reporter.** One recurring customer who asks what you heard, and whose next story depends on what you tell her.
 - **News the night prevents.** A queued event the player's night removes: the weapon shipment that never arrived because you took the crate.
+
+---
+
+## Revision Log
+
+- **2026-12-02:** Recorded the user's answers to all 9 Questions (Q1 economy in; Q2 dials parked; Q3 one story a night, boss first kill only; Q4 close calls OK; Q5 paper card first; Q6 news may shut the Sump; Q7 ZF split confirmed; Q8 BH files its own story; Q9 English first, then ja/zh). Revised the Essence lines "never names you" (struck through, now "never outright") and economy, the door-closing line (Sump included), the voice note, the connect-the-dots tension, Fixed dimensions, direction 2 (BH), 3 (Sump closure), 4 (ZF), 6 (parked), Twice is noise, I3, Three languages, Ranking, Feeds into. N1 + N2 + N3 approved as one plan (old N1 + N5 and N2 plan lines struck through). — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md).
