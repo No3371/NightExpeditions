@@ -1311,3 +1311,32 @@ ne_eye_fence_peddler,闇商人は、こちらが自分と同じ目で品を見�
 ne_eye_shop_stranger,こういう相手にはカウンター越しに何百回も物を売ってきた。言われる前に、何が欲しいか分かる。
 ne_eye_bottom_known,連中はこちらの上着と靴に目をやり、同類だと見なした。誰も先には動かない。
 ne_eye_gun_read,銃を持っているのは {0} 人。握り方を見れば、どれがしばらく手入れされていないか分かる。
+# Dealing: selling stock below, in a standoff and at the night round ({0} is the item, {1} credits)
+ne_action_deal,商売を持ちかける
+ne_action_deal_info,{0}を{1}クレジットで
+ne_deal_ok,連中は{0}を受け取り、{1}クレジットを払った。誰も武器に手を伸ばさない。
+ne_deal_fail,連中は{0}を受け取ると、残りも全部よこせと言ってきた。
+ne_deal_regular,連中はこちらの顔を覚えていた。荷を解く前に、もう腰を下ろしている。
+ne_deal_regular_order,連中はこちらの顔を覚えていた。開口一番、{0}は持ってきたかと聞かれた。
+ne_deal_order_asked,次は{0}を持ってきてくれ、と頼まれた。金は払うという。
+ne_deal_order_done,頼まれていた{0}だ。覚えていてくれた礼にと、{1}クレジット上乗せしてくれた。
+ne_action_buy_out,持ち物ごと買い取る
+ne_action_buy_out_info,持ち物を{0}クレジットで
+ne_buy_out_ok,{0}クレジットを数えて渡すと、連中はポケットの中身を置いて去っていった。
+ne_buy_out_fail,連中は買い取りより、こちらから奪うほうを選んだ。
+ne_round_intro_sump,コンクリートの島に住みついた連中の、焚き火の煙が見える。誰かが手を振った。あの売り手がまた来たぞ、と。
+ne_round_intro_annex,監房棟には、ここを出ていかなかった家族が残っている。こちらを待っていたようだ。
+ne_round_intro_foundry,スラグの山の裏に、スト中の連中の炊き出し場がある。こちらの席を空けておいてくれた。
+ne_round_sell,売る
+ne_round_sell_info,{0}を{1}クレジットで
+ne_round_sold,{0}が{1}クレジットで売れた。
+ne_round_dry,もう払える者は誰もいない。
+ne_ledger_log_dealt,あの夜は下層区画で品物を売った。その値段を覚えている者もいるだろう。
+ne_round_closed,野営の連中は、通り過ぎるこちらを黙って見送った。今夜は何も売り買いされない。
+ne_forecast_round_stop_name,売り手を待つ野営地
+ne_forecast_round_stop_title,野営地が馴染みの売り手を待っている
+ne_forecast_round_stop_desc,上の店まで行けない者たちが焚き火で煮炊きしながら、馴染みの売り手のためにクレジットを取り置いている。
+ne_forecast_round_stop_help,有効な品：売り物。ここで前に売ってくれた売り手からしか買わない
+rumour_ne_sump_rooms_round_stop,集水層の島に住みついた連中が、今夜は焚き火を焚いてる。馴染みの売り手を待ってるんだとさ。
+rumour_ne_annex_rooms_round_stop,第9別館の監房棟にまだ住んでる家族が、今夜は誰かを待って起きてるらしい。売り手だって聞いたよ。
+rumour_ne_foundry_rooms_round_stop,旧鋳造所のスラグの山の裏、スト中の連中の炊き出し場が今夜は開いてる。売りに来る誰かのために席を空けてるそうだ。

@@ -1311,3 +1311,32 @@ ne_eye_fence_peddler,He sees you looking at his stock the way he looks at it, an
 ne_eye_shop_stranger,You've sold to people like this across a counter a hundred times. You know what they want before they say it.
 ne_eye_bottom_known,They look at your coat and your boots and decide you're one of theirs. Nobody moves first.
 ne_eye_gun_read,{0} of them carrying. You can tell by how they hold them which guns haven't been cleaned in a while.
+# Dealing: selling stock below, in a standoff and at the night round ({0} is the item, {1} credits)
+ne_action_deal,Deal
+ne_action_deal_info,{0}, for {1} credits
+ne_deal_ok,They take the {0} and pay {1}. Nobody reaches for anything.
+ne_deal_fail,They take the {0} and want the rest.
+ne_deal_regular,They know your face. They sit back down before you've opened the bag.
+ne_deal_regular_order,They know your face. First thing they ask: did you bring {0}?
+ne_deal_order_asked,Bring {0} next time, they say. They'll pay for it.
+ne_deal_order_done,{0}, as they asked. They add {1} for remembering.
+ne_action_buy_out,Buy them out
+ne_action_buy_out_info,{0} credits for what they carry
+ne_buy_out_ok,You count out {0}. They empty their pockets and go.
+ne_buy_out_fail,They'd rather take it off you.
+ne_round_intro_sump,Smoke from the squatters' island. Someone waves: the trader, back again.
+ne_round_intro_annex,In the cell block, families who never left. They've been waiting for you.
+ne_round_intro_foundry,The strikers' kitchen, behind the slag heap. They kept a seat for you.
+ne_round_sell,Sell
+ne_round_sell_info,{0}, for {1} credits
+ne_round_sold,{0} for {1}.
+ne_round_dry,Nobody has anything left to pay with.
+ne_ledger_log_dealt,You sold below that night. Some of them will remember the price.
+ne_round_closed,The camp watches you pass. Nothing changes hands tonight.
+ne_forecast_round_stop_name,a night-round camp
+ne_forecast_round_stop_title,A camp is waiting for its trader
+ne_forecast_round_stop_desc,People who can't get up to the shops are cooking by a fire, with credits put by for a trader they know.
+ne_forecast_round_stop_help,Bring: stock to sell. They buy only from a trader who has sold to them here before
+rumour_ne_sump_rooms_round_stop,The squatters on the Sump island have a fire going tonight. Waiting on their trader, they said.
+rumour_ne_annex_rooms_round_stop,The families still living in Annex Nine's cell block are waiting up for someone tonight. A trader, I heard.
+rumour_ne_foundry_rooms_round_stop,The strikers' kitchen behind the Foundry slag heap is open tonight. They're keeping a seat for somebody who sells.

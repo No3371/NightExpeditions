@@ -143,6 +143,36 @@
       "do": [ { "roll": { "die": 20, "do": [ { "say": { "text": "ne_event_leave", "variants": 2 } } ] } } ]
     },
 
+    // One sale at the night round's camp: repeats until the stock or the camp's purse runs out.
+    "round_sell": {
+      "id": "sell", "label": "ne_round_sell", "group": "supplies",
+      "info": [ { "icon": "item" }, { "text": "ne_round_sell_info", "args": [ "item.name", "min(run.round_purse, val.deal_unit)" ] } ],
+      "when": "run.round_purse > 0",
+      "uses": {
+        "select": { "all": [
+          { "any": [ "#trade_stock", { "all": [ "#water", { "when": "val.trade_water_merchant" } ] }, { "all": [ "#food", { "when": "val.trade_apprentice" } ] } ] },
+          { "when": "item.stock_price > 0 && item.stock_price <= run.round_purse" }
+        ] },
+        "each": false, "order": "-val.deal_unit"
+      },
+      "do": [
+        { "set": { "var": "run.deal_paid", "value": "min(run.round_purse, val.deal_unit)" } },
+        { "set_text": { "var": "run.$deal_item", "value": "item.name" } },
+        { "consume": 1 },
+        { "credits": "run.deal_paid" },
+        { "add": { "var": "run.round_purse", "value": "-run.deal_paid" } },
+        { "add": { "var": "run.round_sales", "value": 1 } },
+        { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
+        { "add": { "var": "run.rep_dealt", "value": 1 } },
+        { "add": { "var": "run.ledger_dealt", "value": 1 } },
+        { "say": { "text": "ne_round_sold", "args": ["run.$deal_item", "run.deal_paid"], "tone": "good" } },
+        { "cond": [
+          { "when": "run.round_purse > 0", "do": [ { "stay": {} } ] },
+          { "do": [ { "say": "ne_round_dry" } ] }
+        ] }
+      ]
+    },
+
     // A hired patrol's two ways past: the Annex patrol on every night, and the Sump's and the Foundry's when security
     // is hunting you (patrol_sump, patrol_foundry). One copy, so the hunting patrol is the same scene in all three areas.
     "patrol_smoke": {
@@ -200,6 +230,16 @@
     },
     "standoff": {
       "scene": "standoff",
+      // Regulars (a night with a sale here, before tonight) know you, and say what they asked for. The count is
+      // written at night's end, so the line starts the night after a first sale and never on a night that dealt nothing.
+      "enter": [ { "if": { "when": "val.regulars_here > 0 && val.deal_buyers && val.deal_stock > 0", "then": [
+        { "say": { "cases": [
+          { "when": "run.area_no == 1 && memory.ne_order_sump > 0", "text": "ne_deal_regular_order", "args": ["memory.$ne_order_sump"] },
+          { "when": "run.area_no == 2 && memory.ne_order_annex > 0", "text": "ne_deal_regular_order", "args": ["memory.$ne_order_annex"] },
+          { "when": "run.area_no == 3 && memory.ne_order_foundry > 0", "text": "ne_deal_regular_order", "args": ["memory.$ne_order_foundry"] },
+          { "text": "ne_deal_regular" }
+        ], "tone": "good" } }
+      ] } } ],
       "choices": [
         {
           "id": "ambush", "label": "ne_action_ambush", "info": [ { "text": "ne_action_ambush_info", "tone": "good" } ], "group": "attack",
@@ -229,6 +269,53 @@
             "die": 20, "dc": 6,
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_bribe_ok", "args": ["run.bribe_paid"], "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_bribe_fail", "args": ["run.bribe_paid"], "tone": "bad" } }, { "fight_now": {} } ]
+          }
+        },
+        // Deal: sell one unit of stock to the people in front of you. The unit is handed over on the press, as a bribe's
+        // credits are; on bribe's DC they pay and go, else they want the rest and it is a fight. Nerve never steadies it
+        // (talk and trade stay as they are).
+        {
+          "id": "deal", "label": "ne_action_deal", "group": "tactics",
+          "info": [ { "icon": "item" }, { "text": "ne_action_deal_info", "args": [ "item.name", "val.deal_pay" ] } ],
+          "when": "val.deal_buyers && val.deal_purse > 0",
+          "uses": {
+            // Only what they can afford at its value; the dearest of those, so one unit fetches the most it can.
+            "select": { "all": [
+              { "any": [ "#trade_stock", { "all": [ "#water", { "when": "val.trade_water_merchant" } ] }, { "all": [ "#food", { "when": "val.trade_apprentice" } ] } ] },
+              { "when": "item.stock_price > 0 && item.stock_price <= val.deal_purse" }
+            ] },
+            "each": false, "order": "-val.deal_unit"
+          },
+          "do": [
+            { "set": { "var": "run.deal_paid", "value": "val.deal_pay" } },
+            { "set": { "var": "run.deal_code", "value": "item.stock_code" } },
+            { "set_text": { "var": "run.$deal_item", "value": "item.name" } },
+            { "consume": 1 }
+          ],
+          "check": {
+            "die": 20, "dc": "val.deal_dc",
+            "success": [ { "win_cue": {} }, { "deal_sold": {} } ],
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_deal_fail", "args": ["run.$deal_item"], "tone": "bad" } }, { "fight_now": {} } ]
+          }
+        },
+        // Buy them out (the fence): she pays for what they carry and they walk off lighter. Paid on success only: she
+        // buys goods, she doesn't tip. It counts as paying people off (run.rep_paid), so the black market hears of it
+        // as it does of a bribe.
+        {
+          "id": "buy_out", "label": "ne_action_buy_out", "group": "tactics",
+          "info": [ { "text": "ne_action_buy_out_info", "args": [ "val.buyout_price" ] } ],
+          "when": "val.trade_fence && val.deal_buyers && run.credits >= val.buyout_price",
+          "check": {
+            "die": 20, "dc": 6,
+            "success": [ { "win_cue": {} },
+              { "set": { "var": "run.buyout_paid", "value": "val.buyout_price" } },
+              { "credits": "-run.buyout_paid" },
+              { "for_each": { "do": [ { "give_loot": { "drops_of": "target" } } ] } },
+              { "add": { "var": "run.buyouts", "value": 1 } },
+              { "add": { "var": "run.rep_paid", "value": 1 } },
+              { "say": { "text": "ne_buy_out_ok", "args": ["run.buyout_paid"], "tone": "good" } }
+            ],
+            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_buy_out_fail", "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
         {
@@ -1398,6 +1485,33 @@
         },
         { "use": "move_on" }
       ]
+    },
+
+    // The night round: people who can't come up to the shop wait for the trader who sold to them before. Possible only
+    // with regulars in this area from an earlier night (run_end writes them) and stock carried, so a save that never
+    // dealt here never meets it, the night of a first sale doesn't either, and the area's other events keep their odds.
+    "round_stop": {
+      "when": "val.round_open",
+      "enter": [ { "cond": [
+        { "when": "val.round_open", "do": [
+          { "set": { "var": "run.round_done", "value": 1 } },
+          { "set": { "var": "run.round_purse", "value": "run.tip * 2" } },
+          { "say": { "cases": [
+            { "when": "run.area_no == 2", "text": "ne_round_intro_annex" },
+            { "when": "run.area_no == 3", "text": "ne_round_intro_foundry" },
+            { "text": "ne_round_intro_sump" }
+          ] } }
+        ] },
+        // A camp the map forecast can be met by anyone: the rooms card names it whatever the player's regulars, and a
+        // scheduled event starts without its when. Its people buy only from a trader they know who carries stock, once
+        // a night; opening the purse here would let a first night sell at the round. The purse is emptied too: a round
+        // left early tonight keeps what it didn't spend, and a second camp would otherwise buy with it.
+        { "do": [
+          { "set": { "var": "run.round_purse", "value": 0 } },
+          { "say": "ne_round_closed" }
+        ] }
+      ] } ],
+      "choices": [ { "use": "round_sell" }, { "use": "move_on" } ]
     }
   }
 }

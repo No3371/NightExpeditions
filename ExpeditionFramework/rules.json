@@ -29,6 +29,19 @@
     "water": ["small_bottled_water", "bottled_water", "large_bottled_water", "water_ration_small", "water_ration"],
     "antitoxin": ["green_injector"],
     "lottery": ["lottery_ticket"],
+    // Trade stock: what people below buy from a trader who carries it down (the Deal standoff action, the night
+    // round's camp; rules.md § Dealing). Leaves out the pocket goods a usual night kit already holds (a bottle of
+    // water, cup noodles): listing them would put Deal on every player with the usual bottle, the random-player
+    // balance rows included, and move them. Those sell only as a trade's own goods (val.deal_own). Smokes stay the
+    // standoff's smokes action; medicine and injectors are not stock.
+    "trade_stock": [
+      "small_bottled_water", "large_bottled_water", "water_ration_small", "water_ration",
+      "cat_bar", "li_eat_snackbar", "processed_meat", "processed_cheese", "ribwich",
+      "raw_meat", "small_raw_meat", "fat_meat", "meat_scrap",
+      "caffeine_pill", "fanta_pill", "dream_dust", "nightmare_dust"
+    ],
+    "trade_meat": ["raw_meat", "small_raw_meat", "fat_meat", "meat_scrap"],
+    "trade_drug": ["caffeine_pill", "fanta_pill", "dream_dust", "nightmare_dust"],
     "tool": [
       "flashlight", "crowbar", "wire_cutter", "screwdriver", "metal_scanner", "xray_scanner", "sec_keycard",
       "cup_noodle", "cat_bar", "li_eat_snackbar", "processed_meat", "processed_cheese", "ribwich", "raw_meat", "small_raw_meat", "fat_meat", "meat_scrap", "morsel", "small_morsel",
@@ -63,7 +76,18 @@
     "handmade_pistol": { "sound": "night_expeditions:pistol_shot" },
     "heavy_handmade_pistol": { "sound": "night_expeditions:pistol_1911" },
     "smg": { "tags": ["burst_fire"], "sound": "night_expeditions:smg_burst" },
-    "gsx_compact_smg": { "tags": ["burst_fire"], "sound": "night_expeditions:smg_burst" }
+    "gsx_compact_smg": { "tags": ["burst_fire"], "sound": "night_expeditions:smg_burst" },
+    // stock_price: what one unit is worth to people below, in credits: the game's own value for the item (unitValue;
+    // a plain bottle also counts its water, full). EF reads a game price only for weapons (items.md, What the game
+    // reports), so the pack copies the value here. Pricing below it would make a Deal hand over a 159-credit raw meat
+    // for 16, a bribe that costs stock. stock_code: a number per item, so an order is for the item, not its kind.
+    "small_bottled_water": { "stock_price": 8, "stock_code": 1 }, "bottled_water": { "stock_price": 12, "stock_code": 2 }, "large_bottled_water": { "stock_price": 29, "stock_code": 3 },
+    "water_ration_small": { "stock_price": 15, "stock_code": 4 }, "water_ration": { "stock_price": 30, "stock_code": 5 },
+    "cup_noodle": { "stock_price": 20, "stock_code": 6 }, "cat_bar": { "stock_price": 15, "stock_code": 7 }, "li_eat_snackbar": { "stock_price": 17, "stock_code": 8 },
+    "processed_meat": { "stock_price": 25, "stock_code": 9 }, "processed_cheese": { "stock_price": 20, "stock_code": 10 }, "ribwich": { "stock_price": 150, "stock_code": 11 },
+    "raw_meat": { "stock_price": 159, "stock_code": 12 }, "small_raw_meat": { "stock_price": 65, "stock_code": 13 }, "fat_meat": { "stock_price": 40, "stock_code": 14 }, "meat_scrap": { "stock_price": 12, "stock_code": 15 },
+    "morsel": { "stock_price": 30, "stock_code": 16 }, "small_morsel": { "stock_price": 15, "stock_code": 17 }, "nutrifruit": { "stock_price": 12, "stock_code": 18 },
+    "caffeine_pill": { "stock_price": 10, "stock_code": 19 }, "fanta_pill": { "stock_price": 12, "stock_code": 20 }, "dream_dust": { "stock_price": 18, "stock_code": 21 }, "nightmare_dust": { "stock_price": 36, "stock_code": 22 }
   },
 
   "values": {
@@ -113,6 +137,30 @@
     "sneak_dc": "10 + run.alarm / 2 + count_enemies() - 1 + (run.hunted ? 2 : 0) + val.load",
     "bait_dc": "10 + run.alarm / 2",
     "bribe": "all_enemies(target.bribe > 0) ? sum_enemies(target.bribe) : 0",
+    // Who buys: a group of people (no boss, no rival, nobody come to claim what you took) outside the Commissary,
+    // where the guards are on shift and the food is the job.
+    "deal_buyers": "count_enemies() > 0 && all_enemies(target.#human) && !any_enemy(target.#boss) && !any_enemy(target.#rival) && !run.claimant && !run.commissary",
+    // Their purse: twice what they would drop, so a lookout has 8, a scav 20, an Annex looter 60, a welder 100.
+    "deal_purse": "sum_enemies(target.drop_credits) * 2",
+    // A trade's own goods fetch 150% of their value: people pay for water the water merchant tested, the apprentice's
+    // shelf, the rancher's meat, the chemist's cook. One premium in every area (no area demand table): the purse cap
+    // already sets what each area can pay. Read through val.trade_X only.
+    "deal_own": "(val.trade_water_merchant && item.#water) || (val.trade_apprentice && item.#food) || (val.trade_rancher && item.#trade_meat) || (val.trade_chemist && item.#trade_drug)",
+    "deal_unit": "item.stock_price * (val.deal_own ? 150 : 100) / 100",
+    "deal_pay": "min(val.deal_purse, val.deal_unit)",
+    "deal_stock": "carried(#trade_stock) + (val.trade_water_merchant ? carried(#water) : 0) + (val.trade_apprentice ? carried(#food) : 0)",
+    // Regulars and orders read memory, which only run_end writes (deal_remember): a sale tonight counts from the next
+    // night. Writing memory at the sale instead would make every later Deal that night DC 3, easier than a bribe.
+    "regulars_here": "run.area_no == 1 ? memory.ne_regulars_sump : run.area_no == 2 ? memory.ne_regulars_annex : run.area_no == 3 ? memory.ne_regulars_foundry : 0",
+    "order_here": "run.area_no == 1 ? memory.ne_order_sump : run.area_no == 2 ? memory.ne_order_annex : run.area_no == 3 ? memory.ne_order_foundry : 0",
+    // Bribe's DC: Deal pays where a bribe costs, so it must not also be likelier. Regulars from an earlier night: 3.
+    "deal_dc": "val.regulars_here > 0 ? 3 : 6",
+    "order_bonus": "20",
+    // The night round's camp can be met (round_stop): regulars here from an earlier night, stock carried, not met
+    // tonight yet.
+    "round_open": "val.regulars_here > 0 && val.deal_stock > 0 && !run.round_done",
+    // The fence pays 40% of a group's street value, a drop being worth about twice its drop_credits.
+    "buyout_price": "max(5, sum_enemies(target.drop_credits) * 2 * 40 / 100)",
     // Running is harder hurt: 1 at half health or less, where the health bar turns red, and 2 at a quarter or less.
     // Two steps of 5% each rather than a slope on every point lost, so a scratch costs nothing and the odds on the
     // button drop only once the bar already reads as trouble.
@@ -563,10 +611,60 @@
         { "when": "run.ledger_mercy >= 1 && run.ledger_greed >= 3", "text": "ne_ledger_log_mixed" },
         { "when": "run.ledger_greed >= 3", "text": "ne_ledger_log_greed" },
         { "when": "run.ledger_mercy >= 1", "text": "ne_ledger_log_mercy" },
+        { "when": "run.ledger_dealt >= 1", "text": "ne_ledger_log_dealt" },
         { "when": "run.ledger_debts >= 1", "text": "ne_ledger_log_debts" },
         { "when": "run.ledger_noise >= 12", "text": "ne_ledger_log_noise" },
         { "when": "run.ledger_noise <= 3 && !run.outcome_knocked_out", "text": "ne_ledger_log_quiet" }
       ], "color": "8c8577" } }
+    ],
+
+    // A Deal that went through: run.deal_paid, run.deal_code and run.$deal_item are set by the choice before the unit
+    // is handed over.
+    "deal_sold": [
+      { "credits": "run.deal_paid" },
+      { "add": { "var": "run.deals", "value": 1 } },
+      { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
+      { "add": { "var": "run.rep_dealt", "value": 1 } },
+      { "add": { "var": "run.ledger_dealt", "value": 1 } },
+      { "say": { "text": "ne_deal_ok", "args": ["run.$deal_item", "run.deal_paid"], "tone": "good" } },
+      { "deal_order": {} }
+    ],
+    // An order is for one item (stock_code), placed by regulars from an earlier night. Filling it clears memory at
+    // once, so a second unit tonight can't fill it again. A new order waits in run.order_new until run_end, so it
+    // can't be asked and filled on the same night.
+    "deal_order": [ { "cond": [
+      { "when": "val.order_here > 0 && val.order_here == run.deal_code", "do": [
+        { "credits": "val.order_bonus" },
+        { "add": { "var": "run.deal_credits", "value": "val.order_bonus" } },
+        { "add": { "var": "run.orders_filled", "value": 1 } },
+        { "say": { "text": "ne_deal_order_done", "args": ["run.$deal_item", "val.order_bonus"], "tone": "good" } },
+        { "deal_clear_order": {} }
+      ] },
+      { "when": "val.order_here == 0 && val.regulars_here > 0 && run.order_new == 0", "do": [
+        { "set": { "var": "run.order_new", "value": "run.deal_code" } },
+        { "set_text": { "var": "run.$order_new", "value": "run.$deal_item" } },
+        { "say": { "text": "ne_deal_order_asked", "args": ["run.$deal_item"] } }
+      ] }
+    ] } ],
+    // Memory names are fixed, so each area writes its own.
+    "deal_clear_order": [ { "cond": [
+      { "when": "run.area_no == 1", "do": [ { "set": { "var": "memory.ne_order_sump", "value": 0 } } ] },
+      { "when": "run.area_no == 2", "do": [ { "set": { "var": "memory.ne_order_annex", "value": 0 } } ] },
+      { "when": "run.area_no == 3", "do": [ { "set": { "var": "memory.ne_order_foundry", "value": 0 } } ] }
+    ] } ],
+    // run_end: a night with a sale here adds one to the area's regulars, and a placed order is written down. Both
+    // are skipped on a night without a sale, so no other night writes these names.
+    "deal_remember": [
+      { "if": { "when": "run.deals + run.round_sales > 0", "then": [ { "cond": [
+        { "when": "run.area_no == 1", "do": [ { "add": { "var": "memory.ne_regulars_sump", "value": 1 } } ] },
+        { "when": "run.area_no == 2", "do": [ { "add": { "var": "memory.ne_regulars_annex", "value": 1 } } ] },
+        { "when": "run.area_no == 3", "do": [ { "add": { "var": "memory.ne_regulars_foundry", "value": 1 } } ] }
+      ] } ] } },
+      { "if": { "when": "run.order_new > 0", "then": [ { "cond": [
+        { "when": "run.area_no == 1", "do": [ { "set": { "var": "memory.ne_order_sump", "value": "run.order_new" } }, { "set_text": { "var": "memory.$ne_order_sump", "value": "run.$order_new" } } ] },
+        { "when": "run.area_no == 2", "do": [ { "set": { "var": "memory.ne_order_annex", "value": "run.order_new" } }, { "set_text": { "var": "memory.$ne_order_annex", "value": "run.$order_new" } } ] },
+        { "when": "run.area_no == 3", "do": [ { "set": { "var": "memory.ne_order_foundry", "value": "run.order_new" } }, { "set_text": { "var": "memory.$ne_order_foundry", "value": "run.$order_new" } } ] }
+      ] } ] } }
     ],
 
     // Night reputation. rep_settle turns one faction's pending change (n, in hundredths) into run.rep_out, the amount

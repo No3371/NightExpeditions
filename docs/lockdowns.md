@@ -26,7 +26,8 @@ sergeant, out cold), though that still counts as a kill elsewhere ([Non-lethal t
 riot frame or the Lockdown Unit opens nothing: scrap files no report, and counting it would shut the Annex after every
 clear the Unit guards, however quietly it was won. Drones, the drone swarm, the Riot Captain, looters and
 [Kade](rival.md) are not the Precinct's. An enforcer killed in the Foundry starts nothing: the Foundry is the upper
-level's turf, not the Precinct's.
+level's turf, not the Precinct's. A [Deal or a buy-out](rules.md#dealing) that goes through kills nobody, so it
+opens nothing; one that fails is a fight, and its deaths count as any fight's.
 
 ## The inquiry
 

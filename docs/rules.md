@@ -149,6 +149,57 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   standing -50 or below, he sells at full price, pays 60%, and his purse is halved.
 - **Leaving:** after the first time you close the counter, he packs up 30% of the time.
 
+## Dealing
+
+A trader can sell their way past people. Everything here is a sale by hand: the game's trade window is not opened.
+
+- **Who buys (Deal):** a standoff whose people are all human, with no boss, no Kade, nobody come to claim what you
+  took, and not the Commissary's guards (they are on shift, and the food is the job).
+- **What sells:** trade stock (`#trade_stock`): small and large bottled water, water rations, cat bars, Li-Eat bars,
+  processed meat and cheese, ribwiches, raw, small raw and fat meat, meat scraps, caffeine and fanta pills, dream and
+  nightmare dust. A plain bottle of water and cup noodles are not stock: they are in a usual night kit, so listing them
+  would put Deal before nearly every player. They sell only as a trade's own goods (below). Smokes stay the standoff's
+  own action; medicine and injectors are not stock.
+- **Price:** the game's own value for the item (a bottle counts its water, priced full), at 100%. A trade's own goods
+  fetch 150%: the water merchant's water (every `#water`, plain bottles included), the apprentice's food (every
+  `#food`, cup noodles included), the rancher's meat (raw, small raw, fat meat and scraps), the chemist's drugs (the
+  pills and dusts). One premium in every area.
+- **Purse:** twice what the group would drop (a lookout 8, a scav 20, an Annex looter 60, a welder 100). A unit sells
+  only if they can pay its value, so a sale never pays less than what you hand over; dear meat (raw meat, 159) sells
+  only to a group that can pay for it. They pay the unit's price, up to the purse.
+- **Deal:** one button, for the dearest unit they can pay for; the unit is handed over on the press, as a bribe's
+  credits are. d20 against 6, bribe's odds (3 with regulars, below); on a success they pay and go, on a failure they
+  keep the unit, want the rest, and it is a fight. Deal pays where a bribe costs, takes bag space where a bribe takes
+  credits, and leaves someone who remembers, so it is never likelier than a bribe on a first meeting.
+- **Regulars:** a night with a sale in an area (a Deal or the night round) makes that area's people regulars, counted
+  at the night's end (`memory.ne_regulars_<area>`), so they know you from the **next** night: a standoff there opens
+  with their greeting and Deal is DC 3. Nothing a sale does tonight eases tonight.
+- **Orders:** regulars may ask for one item: the first Deal with regulars, with no order open, places an order for the
+  item you sold, written down at the night's end (so it can't be asked and filled the same night). Selling that same
+  item to them on a later night pays 20 credits more and clears it; the greeting names it. One order per area, kept
+  in `memory.ne_order_<area>` (the item's `stock_code`) and `memory.$ne_order_<area>` (its name), `<area>` being
+  `sump`, `annex` or `foundry`.
+- **The night round:** once an area has regulars from an earlier night, their camp is one of that area's room events,
+  as long as you carry stock and have not met it tonight: squatters on the Sump's island, families in the Annex's cell
+  block, the strikers' kitchen in the Foundry. Sell one unit at a time until your stock or their purse (twice the
+  area's tip: 50, 120, 160) runs out; a unit sells only if the purse still covers its value. The camp's sales count
+  for regulars and standing but fill no order (an order is the standoff's). The camp is in the forecast's room cards
+  and the customers' rumours like any room event, whoever is asking, so a card can name it for a player its people
+  don't know: met without regulars there, without stock, or after tonight's round, the camp watches you pass and buys
+  nothing. The card's help line says who it buys from.
+- **Buy them out (the fence):** pay 40% of a group's street value (a drop being worth about twice its credits; at
+  least 5), when you carry that much; d20 against 6. On a success you pay and take what each of them carries (their
+  drop roll), with no fight; on a failure nothing is paid and it is a fight. It counts as paying people off, as a
+  bribe does: the black market hears of it.
+- **Standing and the ledger:** each sale (a Deal, a sale at the camp) is +0.25 to the lower level, through the night's
+  usual settle ([The city hears](reputation.md)); Buy them out is +0.25 to the black market. The night log says you
+  sold below ([Ledger](ledger.md)).
+- **Other odds:** Deal and Buy them out are buttons of their own; talking down, smokes, bribes and the peddler's
+  prices are unchanged.
+- **No kill:** a Deal or a buy-out that goes through ends the standoff with nobody hurt, so it never counts toward the
+  Precinct's [inquiry](lockdowns.md) in Annex Nine; a failed one is a fight like any other. An area shut by an inquiry
+  keeps its regulars and its order for when it opens again.
+
 ## Patrols
 
 Each area has its own patrol among its room events. Only the Annex's is hostile by default.

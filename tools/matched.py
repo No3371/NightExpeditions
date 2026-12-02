@@ -19,6 +19,10 @@ EXCLUDED = {  # Annex row -> reason
     113: "lockdown row: inquiry length or blackout, own checks, not a gate row",
     114: "lockdown row: inquiry length or blackout, own checks, not a gate row",
     115: "lockdown row: inquiry length or blackout, own checks, not a gate row",
+    136: "trade row (dealing): own information block, not a gate row",
+    137: "trade row (dealing): own information block, not a gate row",
+    138: "trade row (dealing): own information block, not a gate row",
+    143: "trade row (dealing): fence reference, own information block",
 }
 # (base row, twin row): a trade kit's row with no trade, and the same kit, area, bot, seed and runs with the trade's
 # start (or its guide book, or its network upgrade) making val.trade_X read 1. Information only: a trade's numbers are a
