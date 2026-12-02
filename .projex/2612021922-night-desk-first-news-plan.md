@@ -1,6 +1,6 @@
 # The Night Desk, first news: paper cards, the night's story, the lockdown in the paper, day 7
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent, news orchestration)
 > **Parent:** 2611300248-night-desk-news-links-imagine.md
 > **Source:** 2611300248-night-desk-news-links-imagine.md (N1, N2, N3, N5; Questions Q1–Q9 answered 2026-12-02) | 2611302101-decisions-to-review-memo.md § Rulings → "Order of work (approved)", item 5
