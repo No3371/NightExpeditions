@@ -1,11 +1,17 @@
 # Dual attack: two guns or two blades in hand, one press, two rolls
 
-> **Status:** Escalated (rewrite via /plan-projex)
+> **Status:** Abandoned (Superseded)
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** Orchestrator
 > **Source:** Direct request. User: "I also want a new EF?NE? feature: Duel attack option for dual melee or dual guns. Less accurate, but rolls both attack."
 > **Related Projex:** 2611291839-dual-hand-items-plan.md (ExpeditionFramework, upstream: `with` never itself, `bind` item/with, `item_sound`, ef-sim two hands; **Requires**) | 2611291839-cover-and-guard-plan.md (NE, lands first: `opened`, second blade +1 guard) | 2611291839-guard-dual-rebalance-plan.md (ButcherHunt, downstream) | 2611291759-margin-tiers-plan.md (NE, lands first: its `adv` on `shoot` is copied onto both dual shots) | 2611291403-tight-rooms-plan.md (NE, lands first: long-weapon terms stack) | 2611291818-steady-nerve-plan.md (no edge on attacks; unchanged)
 > **Worktree:** Yes
+
+---
+
+## Superseded (2026-12-03)
+
+Never executed. Superseded by 2612030254-dual-attack-ruled-plan.md, a rewrite to the user's rulings of 2026-12-02 (2611302101-decisions-to-review-memo.md): gun + blade pairs allowed, swings free, a shot −3, no dual with a long gun (reach 6+), no heavy tag, both weapons' odds on the button. Kept from this plan: the `shot_prep` / `shot_miss` extraction (proved neutral), `dual_second` / `dual_roll` under EF `bind`, a round, alarm and sound per gun, aim on one shot, the second roll's re-aim, the D1-D6 twin rows, most text drafts. Replaced: who qualifies; the penalty (`dual_pen` → `dual_shot_pen` 3, shots only); a third button for the mixed pair (`dual_mixed`, the blade leads); row identity (→ isolation: only the 31 dual-capable rows may move, then the gate and a ladder that keeps every ruling); lead-weapon odds (→ two EF `odds` pieces). The text below is kept as written for the record; do not execute it.
 
 ---
 
@@ -470,6 +476,7 @@ Step 5 docs.
 
 - **2026-12-02:** Status Ready → Escalated. Added Summary § Ruled shape; struck in place: no mixed dual, −3/−5 penalty, the arithmetic row, lead-weapon-only odds, C5 identity, mixed-dual Out of Scope line; revised `dual_pen` (shot 3, swing 0), Interactions (guard roll, cover 0, Butcher), C1/C2/C6, new C8 (both odds), Requires (EF Step 4b), Steps 2-5 notes, `trader` conditional in Step 4, Risks, Open Questions. Core reasoning no longer holds → /plan-projex — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md): Dual wield (mixed pairs, free swing, gun −3, no long gun, heavy tag, both odds), "Guard: roll to guard", "Cover vs close blows: 0", Order of work 4 ("dual and cover/guard plans rewritten; each plan also updates the sim `trader` bot").
 - **2026-12-02 (second pass):** Two blades: both swings free. `#heavy` tag and the long-melee dual block dropped (every melee weapon may dual); reach-6+ gun block kept. Guard DCs now 6 / 9 / 13. Status stays Escalated. Sections: Summary § Ruled shape (Penalty, Long melee, Guard, open list), Estimated Changes, Settled decisions (Who qualifies, Penalty), C1, Step 2 note and `dual_pen` comment, Step 5 rules.md, Open Questions — trigger: user follow-up ruling 2026-12-02 after the decisions interview (2611302101-decisions-to-review-memo.md): "two blades: both swings free of penalty"; crowbar, baton, lead pipe, hatchet and cleaver "not heavy", heavy reserved for a truly heavy weapon later.
+- **2026-12-03:** Status Escalated → Abandoned (Superseded); § Superseded added; moved to `abandoned/`. Superseded by 2612030254-dual-attack-ruled-plan.md — trigger: /plan-projex rewrite to the 2026-12-02 rulings (2611302101-decisions-to-review-memo.md).
 
 ## Notes
 
