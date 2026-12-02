@@ -1,6 +1,6 @@
 # Dual attack, as ruled: any two short weapons in hand, a free swing, a shot at −3
 
-> **Status:** Ready
+> **Status:** In Progress
 > **Author:** Claude Opus 5.5 (plan-projex subagent)
 > **Parent:** 2611291839-dual-attack-plan.md
 > **Source:** 2611291839-dual-attack-plan.md (Escalated: § Ruled shape, both 2026-12-02 Revision Log entries) + user rulings, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md § Rulings → Dual wield, Opened up, Order of work 4; § Revision follow-ups). Original request: "Duel attack option for dual melee or dual guns. Less accurate, but rolls both attack."
