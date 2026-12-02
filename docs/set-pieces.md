@@ -12,7 +12,7 @@ fourth floor (never the first), and at most one per night. The map never hints a
 | Set piece | Effect | Notes |
 |---|---|---|
 | **Dry ledge** | Takes 2 off the alarm and gives 1 search, but adds +2 to the next plain floor's room roll because the water carries sound ahead. | On the last floor before the boss it is a plain rest (the boss room never rolls the floor table). |
-| **Rising water** | Triggers the Sump's hazard at +1 DC; clearing the hazard by 5 or more on the **natural** d20 roll (`natural >= dc + 5`) grants 1 search. | Uses the area's hazard die and bleeding-on-1 rule (see [Core rules](rules.md)). |
+| **Rising water** | Triggers the Sump's hazard at +1 DC; clearing the hazard by 5 or more (a clean roll, modifiers counted: see [Margins](rules.md#margins)) grants 1 search. | Uses the area's hazard die and bleeding-on-1 rule (see [Core rules](rules.md)). |
 | **Rat warren** | Immediate fight that skips the standoff (rats, or rats and a scav from the third room on), followed by 2 searches of their hoard if you win. | You act first; no ambush turn. |
 
 ## Precedence with map cards and carried-over rooms

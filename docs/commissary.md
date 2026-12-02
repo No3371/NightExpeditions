@@ -61,7 +61,7 @@ per point of alarm. He is a tired night guard, and you choose:
 
 | Choice | Check | Success | Failure |
 |---|---|---|---|
-| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC, 2 lower in the stockroom (the stock is stacked high), plus your [load](rules.md#setting-out-and-coming-home) | He passes; alarm -2 | Found: alarm +2, then a standoff with the guards |
+| Get behind the pallets (`commissary_hide`) | d20 + your gun's handling (as when sneaking) vs. the sneak DC, 2 lower in the stockroom (the stock is stacked high), plus your [load](rules.md#setting-out-and-coming-home) | He passes; alarm -2 (-3 on a clean hide, by 5: see [Margins](rules.md#margins)) | Found: alarm +2, then a standoff with the guards |
 | Make for the door (`commissary_bolt`) | d20 vs. the head-home DC (your load counts) | Out the service door: you get home with what you carry | Found: a standoff with the guards |
 
 **The alarm.** At alarm 6 or more, a shop floor room opens with whistles and torches: the guards are waiting, and it is
@@ -81,7 +81,7 @@ for two). Being found still counts as seen, however it ends.
 **The guards** (`ne_enemy_commissary_guard`): 10 health, defense 10, attack +2 and a baton for 1d6, no armor, bribe 60;
 `drop_chance` 50 and `drop_credits` 8, with items from his own table (below). In room 5 two of them can come together.
 
-Searches use DC 9; a natural 16 or more finds two things. Nobody bleeds in the Commissary's stockroom: the job has no
+Searches use DC 9; a total of 16 or more finds two things ([Margins](rules.md#margins)). Nobody bleeds in the Commissary's stockroom: the job has no
 body finds.
 
 ## The loot

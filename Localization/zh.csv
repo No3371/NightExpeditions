@@ -1368,3 +1368,10 @@ ne_steady_ok,你缓缓吐出一口气，让双手静下来。
 ne_action_calm,抽一根
 ne_action_calm_info,{0}：胆气 +1（每晚一次）
 ne_calm_ok,你在暗处抽完一根{0}，夜色仿佛退远了些。
+# Margins: clean and bad rolls
+ne_flee_clean,没等有人喊出声，你已不见踪影。身后一片寂静。
+ne_sneak_clean,你近得能数清他们的牙，却没有一个人回头。
+ne_commissary_watch_clean,警卫两次从你藏身的货架前走过，脚步都没慢一下。
+ne_event_locker_open_clean,锁悄无声息地开了。它的主人要到天亮才会发现。
+ne_event_locker_hurt_loud,柜门猛地弹回，响得像敲钟。你失去 {0} 点生命，整层楼都听见了。
+ne_status_tight_long,长枪：掷两次，取低

@@ -938,7 +938,8 @@
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "steadier", "runs": 2000, "seed": 1092 },
     { "area": "ne_annex", "kit": "smg-5med", "bot": "steadier_p", "runs": 2000, "seed": 1029 },
     { "area": "ne_foundry", "kit": "smg-5med", "bot": "steadier_p", "runs": 2000, "seed": 1091 },
-    { "area": "ne_foundry", "kit": "smg-smokes", "bot": "steadier", "runs": 2000, "seed": 1092 }
+    { "area": "ne_foundry", "kit": "smg-smokes", "bot": "steadier", "runs": 2000, "seed": 1092 },
+    { "area": "ne_foundry", "kit": "smg-5med", "bot": "shooter", "runs": 2000, "seed": 2043, "traits": { "tight": 1 } }
   ],
   "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled", "deal_units", "lamp_calls", "tight_fights", "tight_swings", "heard_ahead", "steadies", "steadied_used", "calms"],
   "expect": {

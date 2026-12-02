@@ -48,9 +48,9 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 - **Running away:** A d20 check whose DC rises by 1 at half health or less (red health bar) and by 2 at a quarter health
   or less (5% per step). The odds shown on the button already include this penalty. Your load moves it too (see
   **Load** above), twice over in a tight room. It is 2 harder while anyone is close.
-- **Tight rooms:** everyone is close, there is no backing off or cover, aim stops at +3, a long gun is -2 and a long
-  blade -1 to hit, and an unsuppressed shot is 2 alarm (see [Melee weapons](melee.md#tight-rooms) and
-  [The room ahead](#the-room-ahead)).
+- **Tight rooms:** everyone is close, there is no backing off or cover, aim stops at +3, a long gun rolls two dice and
+  keeps the worse (see [Margins](#margins)), a long blade is -1 to hit, and an unsuppressed shot is 2 alarm (see
+  [Melee weapons](melee.md#tight-rooms) and [The room ahead](#the-room-ahead)).
 - **Melee rushing:** Rushing in costs 2 to hit, or 1 with a long weapon; it closes on that enemy only (see
   [Melee weapons](melee.md)).
 - **Plated enemies:** One regular in each area turns rounds: the Sump's snapping turtle, the Annex's riot frame and the
@@ -110,6 +110,38 @@ and 90% into 99%. Luck works on each die.
 
 ***Have a smoke*** (a pack of smokes, in a quiet room, once a night) gives +1 Nerve: smoked first it takes you to 2,
 smoked after steadying it gives back the point you spent.
+
+## Margins
+
+Some rolls care how far you beat or missed the number. Their buttons show the extra range under the number to roll,
+"16+ clean" in green or "3 or less badly" in red, and the log adds the tier to the roll ("[by 5: clean]", "[short 8:
+badly]"):
+
+| Roll | Clean | Badly |
+|---|---|---|
+| *Draw a bead* | by 11 (a natural 15 or more): +5 aim instead of +3 | |
+| *Rummage around* | a total of 16 or more: two finds instead of one | |
+| A hazard stretch (no button) | by 5: you find something on the way through | |
+| *Feel your way blind* | | short by 8 (a natural 2 or less): the cut also bleeds |
+| *Hold your breath and dive* | | short by 8 (a natural 3 or less; only a 1 with a light): the cut also bleeds |
+| *Make a run for it* | by 5: away without raising the alarm (a plain escape raises it 2) | |
+| *Ghost past* | by 5: nobody so much as turns (a line of its own) | |
+| *Get behind the pallets* | by 5: alarm -3 instead of -2 | |
+| *Work the tumblers* | by 5: the owner never finds out (no owner check) | |
+| *Wrench it open* | | short by 5: the usual hurt, and +2 alarm |
+
+The first five were there before as tests of the natural die (a natural 15 on aim, 16 on a search, and so on), which
+the button could not show and no modifier moved. At no modifier the ranges are the same numbers; now a light, a
+sickness, a stim or a trade's eye moves them like the rest of the roll. Natural 1s and 20s keep their own rules: a
+natural 1 is still a search blunder and a bleeding hazard, crits still need a natural 20 (less with a crit bonus), and
+a gun still jams on its lowest faces.
+
+[Nerve](#nerve)'s two dice help here too: at a DC of 10 with no modifier, a clean roll (by 5) goes from 30% to 51% and
+a 2 or less from 10% to 1%. Luck works on each die.
+
+**Long guns in tight rooms** roll two dice and keep the worse ("11+ on both of 2d20"; the HUD shows **LONG GUN: two
+dice, keep the worse**): at an even shot that is 25% where a flat -2 would leave 40%. The kept die also decides jams
+and crits, so a long gun in there jams more and crits less. A pistol rolls one die, as anywhere.
 
 ## Ammo
 

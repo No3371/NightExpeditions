@@ -240,7 +240,7 @@
         ] }
       ],
       "check": {
-        "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam",
+        "die": 20, "mod": "val.shot_mod", "dc": "val.defense", "fail_at": "val.jam", "adv": "-val.long_gun_tight",
         "success": [ { "shot_hit": {} } ],
         "failure": [ { "cond": [
           { "when": "run.natural <= val.jam", "do": [ { "say": { "text": "ne_shot_misfire", "args": ["item.name"], "tone": "bad" } } ] },
@@ -306,10 +306,12 @@
           "group": "tactics", "in": "combat", "targets": "focus",
           // A tight room caps aim at 3, not 5: there is no distance to settle a sight picture over.
           "when": "run.aim < (room.tight ? 3 : 5) && best_item(#firearm+in_hand, item.loaded, 0) > 0",
+          // A strong aim adds 5, not 3. Strong is a tier (by 11: a natural 15 or more, as aim has no mod) rather than a
+          // test of run.natural, which the button cannot show; 11 keeps the old natural-15 band exactly.
           "check": {
-            "die": 20, "dc": 4,
+            "die": 20, "dc": 4, "strong": 11,
             "success": [
-              { "set": { "var": "run.aim", "value": "min(room.tight ? 3 : 5, run.aim + (run.natural >= 15 ? 5 : 3))" } },
+              { "set": { "var": "run.aim", "value": "min(room.tight ? 3 : 5, run.aim + (run.tier == 2 ? 5 : 3))" } },
               { "say": { "text": "ne_aim_ok", "args": ["target.name", "run.aim"], "tone": "good" } }
             ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_aim_fail", "tone": "bad" } } ]
@@ -410,6 +412,13 @@
           "when": "!run.no_escape",
           "check": {
             "die": 20, "mod": "val.ergo", "dc": "val.flee_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
+            // A clean break (by 5) raises no alarm: nobody saw which way you went. It pays in alarm rather than health,
+            // so the fight's own odds are untouched; a bad tier is left out, as a failed flee already leaves them on you.
+            "strong": { "by": 5, "do": [ { "win_cue": {} },
+              { "say": { "text": "ne_flee_clean", "tone": "good" } },
+              { "rival_beat_you": {} },
+              { "end_fight": { "won": false } }
+            ] },
             "success": [ { "win_cue": {} },
               { "alarm": 2 },
               { "say": { "text": "ne_flee_ok", "tone": "good" } },

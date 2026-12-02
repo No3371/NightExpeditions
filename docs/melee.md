@@ -42,8 +42,9 @@ the ceiling. Whether the room ahead is tight is settled before you get there, an
   come into it.
 - **No backing off and no cover:** *Break back to range* and *Duck into cover* are not offered. Aim builds to +3 at most,
   not +5.
-- **Long guns are awkward:** a gun with a reach of 6 or more (the SMG, the shotgun) is **-2** to hit; a pistol is
-  unaffected. An unsuppressed shot is **2** alarm, not 1: it rings down the pipe.
+- **Long guns are awkward:** a gun with a reach of 6 or more (the SMG, the shotgun) rolls **two dice and keeps the
+  worse** (at an even shot, 25% instead of 50%; the HUD says so, and the kept die also decides jams and crits); a
+  pistol is unaffected (see [Margins](rules.md#margins)). An unsuppressed shot is **2** alarm, not 1: it rings down the pipe.
 - **Long blades are awkward:** a melee weapon with a reach of 6 or more (the crowbar, stun baton, and combat machete)
   is **-1** to hit. A knife is unaffected.
 - **Running pays the load twice:** your load's step on fleeing counts double (a heavy kit +2 or +4, a light one -2).

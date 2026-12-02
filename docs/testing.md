@@ -32,7 +32,9 @@ room traits: the `traits` effect, the `next.` and `room.` reads (in the pack and
 `adv` on the 21 checks that take the edge, `"odds": "dice"` on `night_base` and `random_never` in `sim.json`; an older
 one fails to load the pack. From that Expedition Framework on, the area luck rule's rerolls are lines in the log by
 default, so they are part of every digest; `--checks` prints its per-row block after the tally, and `matched.py`
-stops reading the tally there.
+stops reading the tally there. [Margins](rules.md#margins) use the same framework's `strong` / `bad` tiers and
+`run.tier` on ten checks and `shoot`'s `adv` for a long gun in a tight room; `--checks` gives each check's pass,
+clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](balance.md#margins).
 
 ## What `sim.json` rows check
 
@@ -59,6 +61,7 @@ stops reading the tally there.
 | `144–146` | `999`, `1030`, `1092` | [Trade tools](rules.md#trade-tools): the black lamp. Kit `fence-lamp` (`fence` plus the fence start's two `black_lamp`), bot `trader`, fence start pinned, in the Sump, Annex Nine and the Foundry: the lamp beside the fence trader rows `135`, `138` and `141`. Tally `lamp_calls` (nights the lamp called sellers); `expect.offered` includes `lamp` and `lamp_browse`. `145` is in `matched.py`'s `EXCLUDED`. |
 | `147–155` | `2044–2052` | [Tight rooms](balance.md#tight-rooms): `147–153` pin `"traits": { "tight": 1 }`, so every room the pack decides is tight (the boss room never is): `147` Sump `smg`, `148` Sump `handmade`, `149` Sump `knife`, `150` Foundry `smg-5med`, `151` Foundry `knife`, all `careful`; `152` / `153` are `147` / `150` with `memory.ne_sim_foe` too (every room fight plated, to read how plated and tight stack against rows `66` and `69`). `154`: Foundry, kit `smg-noblade` (`smg-5med` without its knife), bot `wary` (`careful` plus one rule: head home on a heard tight room ahead with a long gun, no blade and a scratch), no pin: the warning read and acted on. `155`: Commissary `smg` `lifter`, tight pinned (both stock aisles). Tallies `tight_fights`, `tight_swings` and `heard_ahead`. Sump, Foundry and Commissary only, so `matched.py` needs no new pair. |
 | `156–161` | `999`, `1030`, `1092`, `1029`, `1091` | [Nerve](balance.md#nerve): twins of rows `3`, `6`, `8` with bot `steadier` (`156` Sump `handmade`, `157` Annex `smg-5med`, `158` Foundry `smg-5med`) and of rows `16`, `18` with `steadier_p` (`159` Annex, `160` Foundry, `smg-5med`), on their twin's seed; `161`: Foundry, kit `smg-smokes` (`smg-5med` plus 2 `packet_red_cigarette`), `steadier`, seed `1092`. Tallies `steadies`, `steadied_used`, `calms`. The Annex rows `157` and `159` are in `matched.py`'s `EXCLUDED` and read in its steadier gap block. |
+| `162` | `2043` | [Margins](balance.md#margins): Foundry, kit `smg-5med`, bot `shooter` (no tight-room blade rule, so it keeps shooting), tight pinned: the long gun's two dice, keep the worse, measured on the `--checks` `shoot` line. Foundry only, so `matched.py` needs no new pair. |
 
 ### Special row notes
 

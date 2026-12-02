@@ -1368,3 +1368,10 @@ ne_steady_ok,You breathe out slowly and let your hands go still.
 ne_action_calm,Have a smoke
 ne_action_calm_info,{0}: +1 Nerve, once a night
 ne_calm_ok,You burn through a {0} in the dark. The night feels a little further away.
+# Margins: clean and bad rolls
+ne_flee_clean,You are gone before anyone thinks to shout. Nothing stirs behind you.
+ne_sneak_clean,You pass close enough to count their teeth. Nobody so much as turns.
+ne_commissary_watch_clean,The guard walks past your shelf twice and never slows.
+ne_event_locker_open_clean,The lock gives without a sound. Whoever owns this will not know until morning.
+ne_event_locker_hurt_loud,The door kicks back and rings like a bell. You lose {0} health and the whole floor heard it.
+ne_status_tight_long,LONG GUN: two dice, keep the worse

@@ -227,8 +227,13 @@
       "choices": [
         { "id": "commissary_hide", "label": "ne_commissary_watch_hide",
           "info": [ { "cases": [ { "when": "run.commissary_cover > 0", "text": "ne_commissary_watch_hide_info_stock" }, { "text": "ne_commissary_watch_hide_info" } ] } ], "group": "tactics",
-          "check": { "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc - run.commissary_cover", "adv": "val.steady",
-            "success": [ { "win_cue": {} }, { "say": { "text": "ne_commissary_watch_pass", "tone": "good" } }, { "alarm": -2 } ],
+          // A clean hide (by 5) lowers the alarm by 3, not 2: the round passes without a second look. It pays in alarm
+          // rather than health, so no fight's own odds change.
+          "check": { "die": 20, "mod": "val.ergo", "dc": "val.sneak_dc - run.commissary_cover", "adv": "val.steady", "strong": 5,
+            "success": [ { "win_cue": {} }, { "say": { "cases": [
+                { "when": "run.tier == 2", "text": "ne_commissary_watch_clean", "tone": "good" },
+                { "text": "ne_commissary_watch_pass", "tone": "good" }
+              ] } }, { "alarm": "run.tier == 2 ? -3 : -2" } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_commissary_watch_found", "tone": "bad" } }, { "set": { "var": "run.commissary_seen", "value": 1 } }, { "alarm": 2 }, { "muster": { "pool": "fights" } }, { "standoff": {} } ] },
           "after": [ { "unsteady": {} } ] },
         { "id": "commissary_bolt", "label": "ne_commissary_watch_bolt", "info": [ { "text": "ne_commissary_watch_bolt_info" } ], "group": "move",
@@ -262,6 +267,10 @@
           "id": "sneak", "label": "ne_action_sneak", "group": "tactics",
           "check": {
             "die": 20, "mod": "val.ergo + val.eye_sneak", "dc": "val.sneak_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
+            // A clean pass (by 5) has its own line: unseen, not just past. It lowers no alarm: an alarm -1 here was tried
+            // and cut the random player's knockouts beyond sampling noise (docs/balance.md, Margins). A bad tier is left
+            // out, as a failed sneak is already a fight at close range.
+            "strong": { "by": 5, "do": [ { "win_cue": {} }, { "say": { "text": "ne_sneak_clean", "tone": "good" } } ] },
             "success": [ { "win_cue": {} }, { "say": { "text": "ne_sneak_ok", "tone": "good" } } ],
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_sneak_fail", "tone": "bad" } }, { "fight_now": { "close": 1, "act": 1 } } ]
           },
@@ -788,11 +797,16 @@
         {
           "id": "pick", "label": "ne_event_locker_pick", "info": [ { "text": "ne_event_locker_pick_info", "args": [ "run.lock_tries" ] } ], "group": "explore",
           "check": {
-            "die": 20, "dc": 12, "adv": "val.steady",
+            // A clean pick (by 5) skips the owner's roll: nobody knows until morning. The quiet tool is rewarded in
+            // risk, not in loot, which would move the loot curve.
+            "die": 20, "dc": 12, "adv": "val.steady", "strong": 5,
             "success": [ { "win_cue": {} },
-              { "say": { "text": "ne_event_locker_open", "tone": "good" } },
+              { "say": { "cases": [
+                { "when": "run.tier == 2", "text": "ne_event_locker_open_clean", "tone": "good" },
+                { "text": "ne_event_locker_open", "tone": "good" }
+              ] } },
               { "find_loot": { "count": 2 } },
-              { "locker_owner": 15 }
+              { "if": { "when": "run.tier != 2", "then": [ { "locker_owner": 15 } ] } }
             ],
             "failure": [ { "fail_cue": {} },
               { "add": { "var": "run.lock_tries", "value": -1 } },
@@ -808,6 +822,14 @@
           "id": "force", "label": "ne_event_locker_force", "info": [ { "text": "ne_info_loud", "tone": "bad" } ], "group": "explore",
           "check": {
             "die": 20, "dc": 7, "adv": "val.steady",
+            // A bad force (short by 5) is loud as well as painful: +2 alarm on top of the hurt. The harm die is drawn
+            // first, as in failure, so a failed force draws its dice in the same order whichever tier it reaches.
+            "bad": { "by": 5, "do": [
+              { "set": { "var": "run.harm", "value": "dice(1, 3)" } },
+              { "say": { "text": "ne_event_locker_hurt_loud", "args": ["run.harm"], "tone": "bad" } },
+              { "alarm": 2 },
+              { "hurt": "run.harm" }
+            ] },
             "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_locker_forced", "tone": "good" } },
               { "alarm": 3 },
@@ -983,7 +1005,9 @@
         {
           "id": "feel", "label": "ne_event_dark_feel", "group": "explore",
           "check": {
-            "die": 20, "dc": 10, "adv": "val.steady",
+            // A bad failure (short by 8: a natural 2 or less, as feel has no mod) also bleeds. A tier rather than a test
+            // of run.natural, which the button cannot show; 8 keeps the old band exactly.
+            "die": 20, "dc": 10, "adv": "val.steady", "bad": 8,
             "success": [ { "win_cue": {} },
               { "say": "ne_event_dark_feel_ok" },
               { "dark_body": { "percent": 20 } }
@@ -992,7 +1016,7 @@
               { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
               { "say": { "text": "ne_event_dark_feel_fail", "args": ["run.harm"], "tone": "bad" } },
               { "hurt": "run.harm" },
-              { "if": { "when": "run.natural <= 2 && player.hp > 0", "then": [ { "start_bleeding": {} } ] } }
+              { "if": { "when": "run.tier == -2 && player.hp > 0", "then": [ { "start_bleeding": {} } ] } }
             ]
           },
           "after": [ { "unsteady": {} } ]
@@ -1025,7 +1049,10 @@
         {
           "id": "dive", "label": "ne_event_sunken_dive", "group": "explore",
           "check": {
-            "die": 20, "mod": "val.light + val.sick + 1 + val.eye_dive", "dc": 12, "adv": "val.steady",
+            // A bad failure (short by 8: a natural 3 or less without a light) also bleeds. A tier rather than a test of
+            // run.natural, so a light, a sickness or the aquafarmer's eye moves it and the button shows it; with no
+            // light and no eye it is the old natural band.
+            "die": 20, "mod": "val.light + val.sick + 1 + val.eye_dive", "dc": 12, "adv": "val.steady", "bad": 8,
             "success": [ { "win_cue": {} },
               { "say": { "text": "ne_event_sunken_dive_ok", "tone": "good" } },
               { "find_loot": { "count": 2 } }
@@ -1034,7 +1061,7 @@
               { "set": { "var": "run.harm", "value": "dice(1, 4)" } },
               { "say": { "text": "ne_event_sunken_dive_fail", "args": ["run.harm"], "tone": "bad" } },
               { "hurt": "run.harm" },
-              { "if": { "when": "run.natural <= 3 && player.hp > 0 && !val.trade_water_merchant", "then": [ { "start_bleeding": {} } ] } }
+              { "if": { "when": "run.tier == -2 && player.hp > 0 && !val.trade_water_merchant", "then": [ { "start_bleeding": {} } ] } }
             ]
           },
           "after": [ { "unsteady": {} } ]

@@ -180,10 +180,14 @@
           "do": [ { "sound": { "sounds": [ { "audio": "night_expeditions:search_drawer" }, { "audio": "night_expeditions:search_metal" } ], "window": 3 } },
             { "add": { "var": "run.searches", "value": -1 } }, { "add": { "var": "run.ledger_greed", "value": "val.heavy_bag" } } ],
           "check": {
+            // Two finds on a strong roll: a total of 16 or more, the old natural-16 band at no modifier. A tier rather
+            // than a test of run.natural, so a light, a sickness or a stim moves it and the button shows it. Every
+            // area's search_dc is 10 or less, so the threshold never falls below 1.
             "die": 20, "mod": "val.search_mod", "dc": "run.search_dc", "fail_at": 1, "pass_at": 21, "adv": "val.steady",
+            "strong": "16 - run.search_dc",
             "success": [
               { "say": { "text": "ne_search_ok", "variants": 3, "tone": "good" } },
-              { "find_loot": { "count": "run.natural >= 16 ? 2 : 1" } },
+              { "find_loot": { "count": "run.tier == 2 ? 2 : 1" } },
               // No stranger bleeds in the Commissary's stockroom, so the job never finds a body.
               { "if": { "when": "!run.commissary && run.depth >= 2 && dice(1, 100) <= 8", "then": [
                 { "say": "ne_search_body" },

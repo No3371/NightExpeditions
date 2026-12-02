@@ -1368,3 +1368,10 @@ ne_steady_ok,ゆっくり息を吐き、手の震えを止めた。
 ne_action_calm,一服する
 ne_action_calm_info,{0}：胆力 +1（一晩に一度）
 ne_calm_ok,暗がりで{0}を一本吸い切った。夜が少し遠のいた気がする。
+# Margins: clean and bad rolls
+ne_flee_clean,誰かが叫ぶより早く姿を消した。背後は静まり返っている。
+ne_sneak_clean,歯の数を数えられるほど近くを通り抜けた。誰ひとり振り向きもしない。
+ne_commissary_watch_clean,警備員は棚の前を二度通り過ぎたが、足を緩めもしなかった。
+ne_event_locker_open_clean,錠は音もなく外れた。持ち主が気づくのは朝になってからだ。
+ne_event_locker_hurt_loud,扉が跳ね返り、鐘のように鳴り響いた。体力を {0} 失い、フロア中に音が届いた。
+ne_status_tight_long,長物：ダイス2個、低い方

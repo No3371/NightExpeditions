@@ -309,8 +309,9 @@ An area that changes its `floors` should update its `intel_max` to match: half t
 A patch that replaces `values.shot_mod`, `values.melee_mod` or `effects.hurt` must keep what the drugs rely on:
 `player.hit_mod` in both values and their `target.close` terms (the heavy gun's range and the rush), and in `hurt` the
 `blow` param with the Numb soak and the Alert knockout save. Without them the drugs' to-hit, painkiller and smelling
-salts stop working. Likewise a patch replacing `values.shot_mod`, `values.melee_reach` or `values.flee_dc` drops its
-`room.tight` term (the long gun's -2, the long blade's -1, the load counted twice) unless it writes it back.
+salts stop working. Likewise a patch replacing `values.melee_reach` or `values.flee_dc` drops its `room.tight` term
+(the long blade's -1, the load counted twice) unless it writes it back; the long gun's two dice live in
+`values.long_gun_tight` and the `shoot` check's `adv`, so a `shot_mod` patch keeps them.
 
 To add a kit to every area, as in the last patch example above, define the kit in your pack: its actions then appear
 beside Night Expeditions' own in all three areas.
@@ -456,6 +457,11 @@ what to pack:
   `"adv": "val.night_expeditions.steady"` and `"after": [ { "night_expeditions:unsteady": {} } ]`; a check without
   the pair never spends it. Areas extending `night_area` get all of it with the `night` kit. A `random` row of yours
   needs `"random_never": ["steady", "calm"]` in your `sim.json` to keep its digest when it offers the buttons.
+- **Margins:** the shared checks your area uses through Night Expeditions' kits carry [tiers](rules.md#margins):
+  `search` (two finds on a total of 16), `hazard` (a find, by 5), `flee` (no alarm, by 5), `aim` (+5, by 11). Your
+  own check takes tiers with `strong` / `bad` and its outcomes read `run.tier` (2 clean, 1 pass, -1 fail, -2 badly)
+  and `run.margin`; keep `run.natural` for natural-1 and natural-20 rules. A shot check of yours gets the tight-room
+  long-gun rule with `"adv": "-val.night_expeditions.long_gun_tight"`.
 - **Ending the night:** three shared effects are what Night Expeditions' own nights do at the end, and the `night`
   kit calls them too, so calling them keeps your area in step when Night Expeditions retunes them:
   - `{ "night_expeditions:knocked_out_cue": {} }` from your kit's `knocked_out`: the thud and the knocked-out sound.
