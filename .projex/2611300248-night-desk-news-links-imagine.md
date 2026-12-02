@@ -268,7 +268,7 @@ Cost counts EF pieces, sim rows and text keys (× 3 languages). T0 = no framewor
 | N10 | Dormant-operation nights (gang war, strike, raid aftermath) | High *if* they ever fire | None to read; I5 to cause | 4–6 conditions | ~25 | None |
 | N11 | The dials (direction 6) | Highest ceiling, least certain | I5 | Balance work across the whole game | ~8 | NE rows none; the base game's economy: real. Parked (Q2) |
 
-**Top five: N1, N2, N3, N4, N5.** All five need no framework work. Together about 80 keys, 240 lines of text. **Approved 2026-12-02: N1, N2, N3 become a plan, English text first.**
+**Top five: N1, N2, N3, N4, N5.** All five need no framework work. Together about 80 keys, 240 lines of text. **Approved 2026-12-02: N1, N2, N3 and N5 become the first news plan, English text first** (N5 added by the user's follow-up 2026-12-02; ~~N1, N2, N3 only~~).
 
 ---
 
@@ -399,8 +399,8 @@ A story keeps the language it was written in. A player who switches language mid
 
 ### Feeds into
 
-- **Approved 2026-12-02: one plan for N1 + N2 + N3** (the paper card with six live stories, the night files its story, the lockdown in the paper), English first, one sim-digest check first; N2 shares its priority table with the ledger's read-back.
-- ~~A plan for **N1 + N5** (paper card, six stories, day 7): content only, one sim-digest check first.~~ N5 (day 7) later.
+- **Approved 2026-12-02: one plan for N1 + N2 + N3 + N5** (the paper card with six live stories, the night files its story, the lockdown in the paper, the day-7 evidence-locker night; N5 added by the follow-up 2026-12-02), English first, one sim-digest check first; N2 shares its priority table with the ledger's read-back.
+- ~~A plan for **N1 + N5** (paper card, six stories, day 7): content only, one sim-digest check first.~~ ~~N5 (day 7) later.~~ N5 joins the N1–N3 plan (user follow-up 2026-12-02).
 - ~~A plan for **N2** (the night files its story), sharing its priority table with the ledger's read-back.~~ Folded into the N1–N3 plan.
 - The lockdown plan: direction 3's driver and reporter tables, and I2 as an option for its clock.
 - A ZF-side patch for **N4** once N2's ids exist.
@@ -427,3 +427,4 @@ A story keeps the language it was written in. A player who switches language mid
 ## Revision Log
 
 - **2026-12-02:** Recorded the user's answers to all 9 Questions (Q1 economy in; Q2 dials parked; Q3 one story a night, boss first kill only; Q4 close calls OK; Q5 paper card first; Q6 news may shut the Sump; Q7 ZF split confirmed; Q8 BH files its own story; Q9 English first, then ja/zh). Revised the Essence lines "never names you" (struck through, now "never outright") and economy, the door-closing line (Sump included), the voice note, the connect-the-dots tension, Fixed dimensions, direction 2 (BH), 3 (Sump closure), 4 (ZF), 6 (parked), Twice is noise, I3, Three languages, Ranking, Feeds into. N1 + N2 + N3 approved as one plan (old N1 + N5 and N2 plan lines struck through). — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md).
+- **2026-12-02 (second pass):** N5 (day-7 evidence-locker night) included in the first news plan with N1, N2, N3; "N5 later" struck. Sections: Ranked (approval line), Feeds into — trigger: user follow-up ruling 2026-12-02 after the decisions interview (2611302101-decisions-to-review-memo.md): N5 is included in the first news plan.
