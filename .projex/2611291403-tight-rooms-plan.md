@@ -14,7 +14,7 @@
 Some rooms in the Sump, Annex Nine, the Foundry and the Commissary's stock aisles are **tight**: every enemy starts close, nobody can open distance, long guns and long blades lose to the walls, and a shot rings down the pipe. The pack decides each room's `tight` one room ahead with EF's `traits` effect and tells the player before they press on, through a line on "Push deeper" and a line in the log, so the player can weigh their kit (draw the knife, keep the pistol, or go home). The hint is honest about three times in four: `tight` is the truth, `heard_tight` is what the player hears.
 
 **Scope:** NE repo only: `ExpeditionFramework/{rules,combat,kit,areas}.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `docs/{melee,rules,balance,testing,commissary,extending}.md`, `README.md`.
-**Estimated Changes:** 4 pack files (~2 shared effects, 2 values, ~12 edited actions/values, 4 area vars), 7 text keys × 3 locales, `sim.json` (1 rule in 8 bots, 1 new bot, ~9 rows, 2 tally names), 6 docs + README.
+**Estimated Changes:** 4 pack files (~2 shared effects, 2 values, ~12 edited actions/values, 4 area vars), 7 text keys × 3 locales, `sim.json` (1 rule in 8 bots (9 if `trader` exists), 1 new bot, ~9 rows, 2 tally names), 6 docs + README.
 
 ### The user's review, applied
 
@@ -278,6 +278,7 @@ ja and zh: translate in the existing register of each file (see `ne_sump_ledge_e
 **Changes:**
 - Rule "tight → melee" in every bot with a combat rule except `shooter` (kept as the pure gun policy, as for plated enemies), right after the plated rule where there is one, else before the general combat rule: `{ "when": "val.scene.combat && room.tight && carried(#melee+in_hand) > 0", "pick": ["melee"] }`. (Gun-only kits keep shooting: a pistol is the right gun here, and fists are worse than either.)
 - New bot `wary` = `careful` plus, before its `head_home` rule, `{ "when": "next.heard_tight && carried(#melee) == 0 && best_item(#firearm, item.cells, 0) >= 6 && player.hp * 10 < player.max_hp * 9", "pick": ["head_home"] }` — a scratched player with only a long gun turns back on a cramped room.
+- If `trader` exists in `sim.json` (Deal merged; it lives on `projex/2611300304-trade-deal` until then): apply the same "tight → melee" rule to it, right after its plated rule. It is a combat bot (has the plated rule), so C5 covers it.
 - Gun kits: add `cells` props if A3 found them missing (game values per kit's gun).
 - `tally`: append `"tight_fights"`, `"tight_swings"`, `"heard_ahead"`.
 - Rows appended at index 74 on (seeds 2044-2052; renumber per A7). Sump, Foundry and Commissary only, so `matched.py` needs no pair:
@@ -378,6 +379,10 @@ Commands from `<EF>` = the ExpeditionFramework checkout (built with the EF trait
 2. If merged: revert the squash commit; EF traits stay (harmless unused).
 
 ---
+
+## Revision Log
+
+- **2026-12-02:** Step 6 + Estimated Changes: conditional step adds the "tight → melee" rule to the sim `trader` bot if present (Deal merges before this plan runs) — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md), order of work item 4 "each plan also updates the sim `trader` bot".
 
 ## Notes
 
