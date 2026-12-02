@@ -13,14 +13,14 @@
 
 The player starts each night with **1 Nerve**. *Steel yourself* spends it, ahead of time and at no cost in time: the next of 21 get-away, entry and search checks rolls two dice and keeps the better. Steadying is a **status on the player**, shown in the status row ("STEELED: next risky roll"); it waits until such a check is rolled, then it is gone. A pack of smokes, smoked in a quiet room, gives +1 Nerve once a night, so the most is 2. Nothing happens after the die: the resource is committed before the roll.
 
-NE shows dice, not percentages (EF `"odds": "dice"`, turned on by this plan's Step 0b together with the luck line). A button reads "11+ on d20"; once the status is on, each eligible check reads "11+ on either of 2d20", and the log shows both dice and the one kept. Before the point is spent no button shows a what-if: the *Steel yourself* button states the rule in dice terms. With the margin tiers of the sibling plan the same edge raises the clean chance and lowers the bad one.
+NE shows dice, not percentages (EF `"odds": "dice"`, turned on by this plan's Step 0b; the luck line is on by EF default since the tiers plan, so NE no longer opts in). A button reads "11+ on d20"; once the status is on, each eligible check reads "11+ on either of 2d20", and the log shows both dice and the one kept. Before the point is spent no button shows a what-if: the *Steel yourself* button states the rule in dice terms. With the margin tiers of the sibling plan the same edge raises the clean chance and lowers the bad one.
 
 EF needs nothing beyond 2611291759-check-tiers-advantage-plan.md: `adv` reads a run variable, the pack clears it in the action's `after`.
 
 The named sim players never steady or smoke, so **every existing row keeps its digest** and the Foundry-over-Annex gate cannot move. New `steadier` rows on twin seeds measure what Nerve is worth.
 
 **Scope:** NE repo: `ExpeditionFramework/{rules,combat,events,kit,areas}.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `tools/matched.py`, `docs/{rules,balance,testing,extending}.md`, `README.md`.
-**Estimated Changes:** 5 pack files (1 value, 1 effect, 2 actions, 21 checks × 2 keys, 1 status, 2 HUD parts, 1 var), 9 text keys × 3 locales, `sim.json` (2 bots, 6 rows, 3 tally names, 2 expected ids, `random_never`, 9 `first_except` lists), `matched.py` (information block), 4 docs + README.
+**Estimated Changes:** 5 pack files (1 value, 1 effect, 2 actions, 21 checks × 2 keys, 1 status, 2 HUD parts, 1 var), 9 text keys × 3 locales, `sim.json` (2 bots, 6 rows, 3 tally names, 2 expected ids, `random_never`, 9 `first_except` lists; 10 with `trader` once Deal has merged), `matched.py` (information block), 4 docs + README.
 
 ### Form: one action, one armed edge
 
@@ -51,11 +51,11 @@ The named sim players never steady or smoke, so **every existing row keeps its d
 | Looking | `search`, `read_boss` | **Yes** | The standing temptation to spend a point on loot |
 | Attacks | `shoot`, `melee`, `gun_butt` | No | `aim` is already their commit-before-the-roll (a turn for +3 or +5). A second one would make Nerve a damage resource and put it into the combat maths the gate measures |
 | `aim`, `cover` | | No | They *are* preparation; the night's one point on an 85% or 75% roll is a waste the button should not offer |
-| Talk and trade | `bribe`, `smokes`, `talk_down`, `bait` | No | Stay as they are (user) |
+| Talk and trade | `bribe`, `smokes`, `talk_down`, `bait`; once Deal has merged, `deal`, `buy_out`, `sell` | No | Stay as they are (user). Nerve never applies to Deal, Buy them out or selling (user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md), 1c-3 and the small defaults) |
 | The stranger, slots | `give`, `food`, `rob`; `pull10` `pull25` `pull50` `ticket` | No | Failing still pays, or the gamble is the point; an edge on a slot machine is a money pump |
 | Inline | enemy attack, flashbang resist, nightmare dust, `hazard` | No | Not a button: nothing the player can prepare for by name. (`adv` works inline; this is a design choice, revisit `hazard` later) |
 
-21 take the edge, 20 do not. An armed edge is never spent by a check outside the list.
+21 take the edge, 20 do not (Deal's checks, once merged, join the No side). An armed edge is never spent by a check outside the list.
 
 ### Pool and smokes
 
@@ -78,12 +78,12 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 - [ ] C3: The 21 checks carry `"adv": "val.steady"` and their action's `after` runs `unsteady`; the other 20 carry neither. The status survives any other action, room and fight until one of the 21 is rolled.
 - [ ] C4: `calm` (night kit, room scene): one `#smokes`, +1 Nerve, once a night.
 - [ ] C5: Text in en, ja, zh (9 keys), same line numbers, lint parity clean.
-- [ ] C6: Every pre-existing row: table line byte-identical to the Step 0 reference, digest byte-identical to the Step 0b reference (`matched.py` with refs); gate = reference gate G0.
+- [ ] C6: Every pre-existing row (`trader` rows included once Deal has merged): table line byte-identical to the Step 0 reference, digest byte-identical to the Step 0 reference (~~Step 0b reference~~: superseded 2026-12-02, Step 0b no longer moves digests) (`matched.py` with refs); gate = reference gate G0.
 - [ ] C7: Bots `steadier` / `steadier_p`, 6 appended rows on twin seeds; `steady` and `calm` offered; tally `steadies`, `steadied_used`, `calms` non-zero in those rows and 0 elsewhere.
 - [ ] C8: `docs/balance.md` § Nerve (twin table, `--checks` excerpt, band verdict); `matched.py` prints the steadier Annex/Foundry gaps as information.
-- [ ] C9: ButcherHunt (`run . --with ../NightExpeditions --digest`): table lines identical to base; digests identical to its Step 0b reference.
-- [ ] C10: Docs: rules.md, testing.md, extending.md, README.
-- [ ] C11: `night_base` has `"odds": "dice"` and `"luck": { …, "show": true }`; no NE text shows a percent for a `die` check; ButcherHunt's area inherits both through `extends`.
+- [ ] C9: ButcherHunt (`run . --with ../NightExpeditions --digest`): table lines identical to base; digests identical to its Step 0 reference (see C6).
+- [ ] C10: Docs: rules.md (§ Nerve states that Nerve never applies to Deal, Buy them out or selling), testing.md, extending.md, README.
+- [ ] C11: `night_base` has `"odds": "dice"` (~~and `"luck": { …, "show": true }`~~: superseded 2026-12-02, the luck line is EF's default; `night_base.luck` gets no `show` key); no NE text shows a percent for a `die` check; ButcherHunt's area inherits the odds key through `extends` and the luck line from EF's default.
 
 ### Out of Scope
 
@@ -104,8 +104,8 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 - `after_action` listeners: the `bleeding` status tick (`rules.json:822`) and `mending` (`rules.json:860`).
 - `night_base` (`areas.json:124+`): `vars` per area (`:322`, `:355`, `:392`, `:415`), HUD rows (`:230+`), `texts`.
 - `#smokes` = `packet_red_cigarette` (`rules.json:10`); one sim kit carries 2 (`sim.json:95`).
-- Sim: 82 rows, 9 bots, every named bot has `first_except` rules (`sim.json:215`…`:441`: "the first offered option not listed"); the `random` bot presses any offered button. `tools/matched.py`: `GATE_PP = 3.0`, ref files.
-- From EF's tiers plan: `adv` on a die check (any expression; only the sign counts), the button's odds and "Two dice, keep the better" line follow `adv` at draw time, `ef-sim` `--checks`, and `sim.json` `random_never`.
+- Sim: 82 rows, 9 bots, every named bot has `first_except` rules (`sim.json:215`…`:441`: "the first offered option not listed"); the `random` bot presses any offered button. `tools/matched.py`: `GATE_PP = 3.0`, ref files. Deal (2611300304-trade-deal-plan.md, branch `projex/2611300304-trade-deal`, merges before this plan) adds bot `trader` (one `first_except` rule, `["counter"]`; no final `{ "first_except": [] }`) and its rows; not on `master` at revision time.
+- From EF's tiers plan: `adv` on a die check (any expression; only the sign counts), the button's odds and "Two dice, keep the better" line follow `adv` at draw time, `ef-sim` `--checks`, and `sim.json` `random_never`; `luck.show` on by default (rerolls logged in every pack with a `luck` rule, `night_base.luck` included), luck per die under `adv`.
 
 ### Key Files
 
@@ -122,7 +122,7 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 
 ### Dependencies
 
-- **Requires:** 2611291759-check-tiers-advantage-plan.md closed, `ef-sim` rebuilt. NE: 2611291649-per-enemy-distance-plan.md closed; 2611291403-tight-rooms-plan.md closed or explicitly deferred (same files, same balance tables).
+- **Requires:** 2611291759-check-tiers-advantage-plan.md closed, `ef-sim` rebuilt. NE: 2611291649-per-enemy-distance-plan.md closed; 2611291403-tight-rooms-plan.md closed or explicitly deferred (same files, same balance tables); 2611300304-trade-deal-plan.md merged (approved order of work: Deal first). If Deal has not merged, the `trader` items are skipped.
 - **Blocks:** 2611291759-margin-tiers-plan.md (ordering: this plan's identity proof is taken before that plan moves every row).
 
 ### Constraints
@@ -134,12 +134,12 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 
 ### Assumptions (re-check in Step 0)
 
-- A1: EF has `adv`, `--checks`, `random_never` (`rg -n "random_never|\"adv\"" ../ExpeditionFramework/docs`).
+- A1: EF has `adv`, `--checks`, `random_never` (`rg -n "random_never|\"adv\"" ../ExpeditionFramework/docs`), and `luck.show` defaults to true (`rg -c "Luck:"` on a `--runs 1` NE log > 0).
 - A2: The 21 ids exist with a button-level `die` check and none already has `adv` (after tight-rooms: `shoot` may; it is not in the list).
 - A3: Which of the 21 actions already have `after`: append `unsteady` there, add `after` elsewhere.
 - A4: `after` runs when the outcome started a fight or an event, and is skipped only when the run ended (EF docs/effects.md: a list stops if the run ends). A `leave` in `head_home`'s success ends the run: the uncleared flag is then moot.
 - A5: A kit action offered in `event` and `standoff` scenes does not close the event when pressed (it is not the event's own choice): confirm with one `--runs 1` trace.
-- A6: Row count and twin indexes (3; 6 / 8; 16 / 18); bot names; the list of `first_except` rules.
+- A6: Row count and twin indexes (3; 6 / 8; 16 / 18); bot names; the list of `first_except` rules (`trader`'s included if `trader` exists in `sim.json`).
 - A7: Area `vars` inherit from `night_base`; else set `run.nerve` in `run_start`.
 
 ### Impact Analysis
@@ -154,7 +154,7 @@ The button shows exact odds, the die decides, the log explains: nothing the play
 
 ### Overview
 
-Step 0 binds and takes the reference. Step 0b turns on the dice display and the luck line and re-takes the digest reference. Step 1 adds Nerve, `steady`, `calm`. Step 2 puts the edge on the 21 checks. Step 3 adds text. Step 4 adds sim players, rows and the identity guards. Step 5 proves identity and measures. Step 6 documents. One commit per step.
+Step 0 binds and takes the reference. Step 0b turns on the dice display (digests unchanged; the luck line is EF's default, already in Step 0's reference; ~~and re-takes the digest reference~~, superseded 2026-12-02). Step 1 adds Nerve, `steady`, `calm`. Step 2 puts the edge on the 21 checks. Step 3 adds text. Step 4 adds sim players, rows and the identity guards. Step 5 proves identity and measures. Step 6 documents. One commit per step.
 
 ### Step 0: Bind and reference run
 
@@ -162,14 +162,14 @@ Step 0 binds and takes the reference. Step 0b turns on the dice display and the 
 **Confidence:** High
 **Depends on:** None
 **Files:** none in the repo.
-**Changes:** From the EF repo, `ef-sim` built from the merged upstream: `run ../NightExpeditions --runs 4000 --digest --tally` → `<scratch>/base-run.txt`, split into `ref-table.txt` / `ref-digest.txt`; `matched.py sim.json base-run.txt` → G0; ButcherHunt base run → `base-bh.txt`; `lint ../NightExpeditions` → warning count W0.
+**Changes:** From the EF repo, `ef-sim` built from the merged upstream: `run ../NightExpeditions --runs 4000 --digest --tally` → `<scratch>/base-run.txt`, split into `ref-table.txt` / `ref-digest.txt`; `matched.py sim.json base-run.txt` → G0; ButcherHunt base run → `base-bh.txt`; `lint ../NightExpeditions` → warning count W0. The build logs luck rerolls by default, so `ref-digest.txt` already carries them: it is the digest reference for every later step.
 **Rationale:** Same build for reference and measurement.
 **Verification:** V0.
 **If this fails:** Stop and report.
 
 ### Step 0b: Dice on the buttons, luck in the log
 
-**Objective:** C11; the digest reference the later steps compare against.
+**Objective:** C11. (~~the digest reference the later steps compare against~~: superseded 2026-12-02, Step 0's reference stands.)
 **Confidence:** High for identity, Medium for wording (judged in the game)
 **Depends on:** Step 0
 
@@ -179,15 +179,15 @@ Step 0 binds and takes the reference. Step 0b turns on the dice display and the 
 
 1. `night_base`: `"odds": "dice"`. Run as Step 0 → **table and digests byte-identical** to the base run, NE and ButcherHunt. This is the proof that the display is display only: labels and info lines are drawn without rolling and are not in the log.
 2. The three NE texts with a literal `{n}%` (`rg -n "\{[0-9]\}%" Localization/en.csv`: `ne_event_peddler_haggle`, `ne_status_haul`, `ne_event_peddler_counter_info`): only a label of a `die` check changes, to the `odds` arg (`… ({1} cr)  {0}` with `"args": ["odds", …]`); prices, haul and `chance` checks keep their percent. Lint's new warning (a `die` check's line naming `percent` in a dice area) must be 0.
-3. `night_base`: `"luck": { "value": "game.luck", "low": 5, "high": 16, "show": true }`. Run → **every non-digest line byte-identical** to base (same dice, same outcomes, same tallies); digests differ wherever luck fired (the sim pins luck at 50). Save this run's digests as the new `ref-digest.txt` (and ButcherHunt's as `ref-bh.txt`); Steps 1 to 5 compare digests against these and table lines against Step 0's.
+3. ~~`night_base`: `"luck": { "value": "game.luck", "low": 5, "high": 16, "show": true }`. Run → **every non-digest line byte-identical** to base (same dice, same outcomes, same tallies); digests differ wherever luck fired (the sim pins luck at 50). Save this run's digests as the new `ref-digest.txt` (and ButcherHunt's as `ref-bh.txt`); Steps 1 to 5 compare digests against these and table lines against Step 0's.~~ Superseded 2026-12-02 (user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md): the luck line is on by default in every pack): Step 0's run already carries it, `night_base.luck` needs no `show` key, no re-reference. Confirm only (A1): a `--runs 1` NE log has `Luck:` lines.
 4. No NE override of the new framework texts: `ef_luck_good` / `ef_luck_bad` and the `ef_need*` lines read well as they are; `ne_roll_vs` stays. An override is one `texts` entry if the user wants NE's own voice.
-5. ButcherHunt: its area `extends` `night_expeditions:night_base` (`hunt.json:38`), so it gets both keys with no change of its own. Confirm no `{n}%` on a die check in its texts.
+5. ButcherHunt: its area `extends` `night_expeditions:night_base` (`hunt.json:38`), so it gets the odds key with no change of its own, and the luck line from EF's default. Confirm no `{n}%` on a die check in its texts.
 
-Commit 1-2 and 3 separately, so the identical-digest proof and the re-reference are two commits.
+~~Commit 1-2 and 3 separately, so the identical-digest proof and the re-reference are two commits.~~ One commit (no change 3 any more).
 
-**Rationale:** The luck line changes the hashed log, so it cannot be byte-identical; splitting it from the display change keeps one exact proof (step 1) and one narrow, explained difference (step 3: digests only).
+**Rationale:** ~~The luck line changes the hashed log, so it cannot be byte-identical; splitting it from the display change keeps one exact proof (step 1) and one narrow, explained difference (step 3: digests only).~~ Superseded 2026-12-02: the luck line comes with the EF build, so this step has one exact proof (change 1) and nothing to re-reference.
 **Verification:** V9.
-**If this fails:** Digests differ after change 1 → the display drew a die or wrote a line: an EF defect, stop and report. A table line differs after change 3 → luck changed a result: an EF defect, stop and report.
+**If this fails:** Digests differ after change 1 → the display drew a die or wrote a line: an EF defect, stop and report. ~~A table line differs after change 3 → luck changed a result: an EF defect, stop and report.~~ (no change 3)
 
 ### Step 1: Nerve, *Steel yourself*, *Have a smoke*
 
@@ -325,6 +325,7 @@ Do-Projex: Encouraged
 1. Guards (these keep old rows identical):
    - Top level: `"random_never": ["steady", "calm"]`. The `random` bot never presses them, and draws the same numbers as before.
    - Every `first_except` list gains `"steady", "calm"` (9 rules at planning time, including the final `{ "first_except": [] }`), so "the first option not listed" stays the option it was.
+   - If `trader` exists in `sim.json` (Deal merged), apply the same change to it: its `first_except` list (`["counter"]`) gains `"steady", "calm"` (10 lists then). Its `pick` lists name neither id, so its rows keep their digests (C6). Not twinned: the steadier rows stay on `careful` / `greedy`.
    - No named bot's `pick` names either id.
 2. Bots `steadier` = the rules below, then every rule of `careful`; `steadier_p` = the same, then every rule of `greedy`:
 
@@ -386,7 +387,7 @@ Do-Projex: Encouraged
 **Confidence:** High
 **Depends on:** Step 5
 
-**Files:** `docs/rules.md` (§ Nerve: the pool, steadying, what takes the edge by group and what never does, that it takes no time, that one point a night makes the choice of roll the decision, smokes for a second), `docs/balance.md` (§ Nerve: twin table at 4000 runs, Nerve spent and used per night, `--checks` lines for `flee`, `sneak`, `head_home`, `search` in twin and steadier rows, band verdict, steadier gap, "Neutrality: rows 0-N and digests unchanged"), `docs/testing.md` (rows, bots, `random_never`, `first_except` lists, EF version), `docs/extending.md` (add-ons: `"adv": "night_expeditions:…"` value name, `unsteady`, `vars.nerve`, `random_never` for their own random rows), `README.md` (one feature line).
+**Files:** `docs/rules.md` (§ Nerve: the pool, steadying, what takes the edge by group and what never does, including the sentence "Nerve never applies to Deal, Buy them out or selling" (moved here from the Deal plan, user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md), 1c-3), that it takes no time, that one point a night makes the choice of roll the decision, smokes for a second), `docs/balance.md` (§ Nerve: twin table at 4000 runs, Nerve spent and used per night, `--checks` lines for `flee`, `sneak`, `head_home`, `search` in twin and steadier rows, band verdict, steadier gap, "Neutrality: rows 0-N and digests unchanged"), `docs/testing.md` (rows, bots, `random_never`, `first_except` lists incl. `trader`'s, EF version; luck lines in digests by EF default), `docs/extending.md` (add-ons: `"adv": "night_expeditions:…"` value name, `unsteady`, `vars.nerve`, `random_never` for their own random rows), `README.md` (one feature line).
 
 **Changes:** As listed, numbers from Step 5.
 **Rationale:** —
@@ -410,9 +411,9 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 | V4 | C6, C7 | `... -- run ../NightExpeditions --runs 4000 --digest --tally --checks` → `new-run.txt`; `python ../NightExpeditions/tools/matched.py ../NightExpeditions/sim.json new-run.txt ref-table.txt ref-digest.txt` | `all checks passed`; exit 0; every reference row and digest identical; gate = G0; tally `steadies` > 0 only in the 6 new rows, `calms` > 0 only in the smokes row | an old row moving; the feature unused |
 | V5 | C8 | `matched.py` output has the "steadier gap (information)" block | present, 2 pairs | tool edit missing |
 | V6 | C9 | ButcherHunt run → `new-bh.txt`; `git diff --no-index --stat base-bh.txt new-bh.txt` | no differences | add-on rows moved |
-| V7 | C10 | `rg -n "Nerve" docs/rules.md docs/balance.md docs/testing.md docs/extending.md README.md` (NE root) | ≥ 1 hit each | missing docs |
+| V7 | C10 | `rg -n "Nerve" docs/rules.md docs/balance.md docs/testing.md docs/extending.md README.md` (NE root); `rg -n "Nerve never applies" docs/rules.md` | ≥ 1 hit each; 1 hit in § Nerve | missing docs; the Deal exclusion unstated |
 | V8 | C3 (edge waits and is spent) | in `new-run.txt` tally: per steadier row `steadied_used` ≤ `steadies`, and `steadies` − `steadied_used` < 1.0 | holds | an edge spent by nothing, or cleared without a roll |
-| V9 | C11, Step 0b | after change 1: `git diff --no-index --stat base-run.txt odds-run.txt` (and ButcherHunt); after change 3: the same on the two files with digest lines removed, then `matched.py … ref-table.txt` | first diff empty; second diff empty with digests removed and non-empty with them; `matched.py` exit 0, gate = G0 | display touching dice or log; luck line changing an outcome |
+| V9 | C11, Step 0b | after change 1: `git diff --no-index --stat base-run.txt odds-run.txt` (and ButcherHunt); ~~after change 3: the same on the two files with digest lines removed, then `matched.py … ref-table.txt`~~ (superseded 2026-12-02: no change 3); `rg -c "Luck:"` on a `--runs 1` NE log | first diff empty; ~~second diff empty with digests removed and non-empty with them; `matched.py` exit 0, gate = G0~~; `Luck:` count > 0 | display touching dice or log; ~~luck line changing an outcome~~ EF default missing from the build |
 | V9 | builds | `dotnet build -c Release -p:InstallDir="<scratch>\\"` (NE root; plain and `-p:SelfTests=true`) | both succeed | packaging break |
 
 ### Judgment Checks
@@ -450,6 +451,7 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 - **2026-11-29:** Two user decisions. (1) "Nerve should starts at 1": the pool starts at 1, not 3; a smoke still gives +1 once a night in a quiet room, so the most is 2. (2) Steadying is free: `"turn": false`, no enemy turn and no `after_action`; Nerve is the whole cost. Changed: Summary, § Form (cost in time; the trap paragraph is now the reason it is free), § Pool and smokes, C1, C2, Step 1 (`"nerve": 1`, `"turn": false`, comments), Step 3 (`ne_action_steady_info` wording in en / ja / zh), Step 4 (steadier rules: hold the one point for the way out, steady when hurt in any scene including fights; only a smoke's second point goes to an event), Step 5 (band 70% to 97%; "lower the pool" removed, 1 is fixed; levers are the eligible list, a refill-only smoke, and a second smoke as a user option), Step 6, Risks, Decisions. Unchanged: the 21 eligible checks, the identity strategy, the rows, the open item on showing steadied odds before spending (held).
 - **2026-11-29:** User chose the status form. Steadying gives the player a real status `steadied` (shown as `ne_status_steadied` in the status row) instead of a run variable; `val.steady` and `unsteady` read and clear the status; the button gains a second info line with a rule of thumb; the per-button what-if is resolved as rejected (no EF addition). Found while doing this: NE already has a status `steady` ("STEADY +2 shots"), so the new id is `steadied` and the English texts are STEELED / *Steel yourself* (Decisions). Text keys 8 → 9. Checked the EF tiers plan: its `ef_roll_vs_adv` note already shows both dice and the kept one, so that plan is not revised. Unchanged: pool of 1, free steadying, smoke once a night, the 21 checks, bot rules (they never read the flag), band, rows, identity strategy (named bots never steady, so the status is never given in an old row).
 - **2026-11-29:** Follows the EF plan's two display additions (user: "Can we always show dice rolls?", "luck should be shown in 'it happened' style log"). New Step 0b turns on `"odds": "dice"` (digests proven identical) and `luck.show` (table identical, digests re-referenced), C11, V9; C6 and C9 now name which reference each part is compared with. The button's second info line is restated in dice terms and the percent rule of thumb is dropped. Steadied buttons read "N+ on either of 2d20". The user also confirmed the English name *Steel yourself* / STEELED: the plan's prose now uses it throughout (ids unchanged), and the naming decision is marked resolved. Unchanged: everything else.
+- **2026-12-02:** Rulings from the decisions interview. (1) Luck line **on by EF default** in every pack: the opt-in is redundant. Step 0b change 3, its separate commit, its Rationale and failure line marked superseded; Step 0's reference (already carrying luck lines) is the digest reference throughout (C6, C9, Overview, Step 0); C11 drops the `show` key; A1 confirms the default; V9 reworded. (2) Luck per die under `adv`: confirmed (Context, Decisions). (3) Nerve never applies to Deal, Buy them out or selling, moved here from the Deal plan: § Which checks (Talk and trade row, count line), C10, Step 6 `rules.md`, V7, Decisions. (4) Sim bot `trader` (Deal branch, merges first): conditional guard in Step 4 (its `first_except` list gains `steady`, `calm`), Estimated Changes, Current State, Dependencies, A6, C6, Step 6 `testing.md`, Risks. ja / zh tier words (大失敗 / 完美) are EF texts this plan does not override: no change here. Unchanged: pool, free steadying, smoke, the 21 checks, bots, rows, band, identity strategy. Trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md).
 
 ---
 
@@ -466,7 +468,7 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 - **Free in a fight is the strong form:** the edge is bought at the moment of need, so Nerve's worth concentrates on get-away rolls. Named sim players still never steady, so the gate rows are untouched; the steadier rows carry the whole effect.
 - **`head_home` steadied:** DC 4 goes from 85% to 98%. Intended: the point kept for the way out is the choice; Step 5 drops `head_home` from the list if it alone breaks the band. Measured in `--checks`.
 - **A forgotten `after`:** an eligible check without `unsteady` would keep the edge forever. V2 counts both keys; V8 checks spending.
-- **Random and `first_except` bots:** identity rests on the two guards in `sim.json`. An add-on's random rows need the same key.
+- **Random and `first_except` bots:** identity rests on the two guards in `sim.json` (`trader` included once Deal has merged: Step 4). An add-on's random rows need the same key.
 
 ### Decisions for the user (defaults chosen)
 
@@ -475,6 +477,8 @@ Run from the EF repo unless noted; `<scratch>` outside both repos; UTF-8 output 
 - Resolved (user): no "steadied: N%" what-if on the 21 buttons, and no EF addition for it. Rejected in favour of the status form: the rule lives on the status and on the *Steel yourself* button in dice terms; once steadied the buttons read "on either of 2d20".
 - Resolved (user): the English name is *Steel yourself* / STEELED. (Considered: COMPOSED, or renaming the old "STEADY +2 shots".)
 - The status has no info text of its own (EF has none for statuses). If the user wants hover text on statuses, that is an EF feature for a later plan, not this one.
+- Resolved (user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md)): luck works on each die of a steadied roll (EF); the luck line is on by EF default, so this plan no longer opts in (Step 0b change 3 superseded).
+- Resolved (same ruling, 1c-3): Nerve never applies to Deal, Buy them out or selling; `rules.md` § Nerve says so (Step 6), not the Deal plan.
 - Applied from the user's answers: Nerve pool accepted, starting at 1 (user); no luck scaling; hidden luck rule kept (follow-up in the memo); social checks unchanged.
 
 ### Open Questions
