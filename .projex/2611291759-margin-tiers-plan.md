@@ -57,7 +57,7 @@ NE's margins are hidden `run.natural` tests: the button cannot show them and mod
 - [ ] C2: After Step 1 alone, every row whose kit carries no light and gets no `search_mod` / `sick_mod` status plays the same outcomes: table lines identical to the reference for those rows (digests differ: roll notes now name the tier).
 - [ ] C3: The five new tiers are in place with their lines in en, ja, zh.
 - [ ] C4: If `room.tight` exists (tight-rooms landed): `shoot` carries `adv` for long guns in tight rooms and the flat −2 term is gone; else Step 3 is skipped and recorded.
-- [ ] C5: `matched.py` gate ≥ +3.0 pp at 4000 runs after Step 2 and again after Step 3; no pre-existing row's knockout rate moves more than 2.0 pp from the reference (the noise band the distance plan used), or the back-out ladder was applied and recorded.
+- [ ] C5: `matched.py` gate ≥ +3.0 pp at 4000 runs after Step 2 and again after Step 3; no pre-existing row's knockout rate (`trader` rows included once Deal has merged) moves more than 2.0 pp from the reference (the noise band the distance plan used), or the back-out ladder was applied and recorded.
 - [ ] C6: `docs/balance.md`: every table refreshed from one final run; new § Margins with the `--checks` table (pass / clean / badly per check and area).
 - [ ] C7: Docs: rules.md (§ Margins; tight-room long guns), melee.md, testing.md, extending.md.
 - [ ] C8: ButcherHunt rerun; its deltas reported (its docs are its repo's follow-up).
@@ -83,6 +83,8 @@ NE's margins are hidden `run.natural` tests: the button cannot show them and mod
 - `flee` (`combat.json:388-401`): success `alarm 2`, `ne_flee_ok`, `rival_beat_you`, `end_fight`. `sneak` (`events.json`, standoff choice 1): success `win_cue`, `ne_sneak_ok`. `commissary_hide`: success `alarm -2`. `pick`: success `find_loot 2`, `locker_owner 15`. `force`: failure `harm 1d3`.
 - `shoot` (`combat.json:203-247`): `mod val.shot_mod` (`rules.json:85`), `fail_at val.jam`. Tight-rooms (planned) adds to `shot_mod`: −2 for `item.cells >= 6` in a tight room.
 - Gate: +3.56 pp now; re-measured at Step 0 after whatever landed.
+- EF `luck.show` is on by default (2611291759-check-tiers-advantage-plan.md, user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md)): luck rerolls are already in Step 0's reference log; luck works on each die under `adv`, Step 3's two dice included.
+- Deal (2611300304-trade-deal-plan.md, merges before this plan) adds sim bot `trader` and its rows. `trader` presses `flee`, `sneak`, `pick`, `search`, `feel`, `dive`: Steps 1-2 reach its rows.
 
 ### Identity arithmetic (why the thresholds)
 
@@ -124,7 +126,7 @@ NE's margins are hidden `run.natural` tests: the button cannot show them and mod
 - A3: Whether tight-rooms landed: `rg -n "tight" ExpeditionFramework/rules.json`. If yes: the name of the trait read (`room.tight` or what it bound) and the exact long-gun term in `shot_mod`.
 - A4: Which sim kits carry `#light` items or statuses that touch `search_mod` / `sick_mod` (for C2's row list): grep `sim.json` kits for `flashlight`.
 - A5: `find_loot`'s `count` and `locker_owner` are as read; `alarm` takes negatives (it clamps 0-10).
-- A6: Reference gate G0 and row count at this base.
+- A6: Reference gate G0 and row count at this base (with the `trader` rows if `trader` exists in `sim.json`).
 
 ### Impact Analysis
 
@@ -267,7 +269,7 @@ Replace tight-rooms' text that says "−2" for long guns with `ne_status_tight_l
 
 Sim: if tight-rooms left a row that pins `tight` with bot `shooter` and a long gun in the Foundry, it is the measure; else append one (Foundry, `smg-5med`, `shooter`, the row key tight-rooms uses to pin the trait, seed 2043). Measure → `<scratch>/s3-run.txt`; `matched.py`.
 
-Expected: the named players swing a blade in tight rooms (tight-rooms' bot rule), so their rows move within noise; the pinned `shooter` row hits less (`--checks` `shoot` pass % in that row drops by roughly 20 points at mid odds) and should clear less than under −2. If the gate drops below +3.0 here, restore the flat term (this step only) and report.
+Expected: the named players swing a blade in tight rooms (tight-rooms' bot rule), so their rows move within noise (if `trader` exists in `sim.json` and lacks tight-rooms' blade rule, its rows may move more: read them against C5 and report; adding the rule is tight-rooms' bot change, not made here); the pinned `shooter` row hits less (`--checks` `shoot` pass % in that row drops by roughly 20 points at mid odds) and should clear less than under −2. If the gate drops below +3.0 here, restore the flat term (this step only) and report.
 
 **Rationale:** Disadvantage is the visible, named form of "wrong tool for this room"; it is too strong for graded costs like load, which stay flat.
 **Verification:** V1, V5, V6.
@@ -313,7 +315,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 
 | Check | Covers | Why not deterministic |
 |---|---|---|
-| ja / zh lines read as native game text | C3 | Phrasing |
+| ja / zh lines read as native game text; framework tier words NE does not override read with them (ja 会心 / 大失敗, zh 完美 / 糟糕, user ruling 2026-12-02) | C3 | Phrasing |
 | The `balance.md` prose matches its refreshed tables | C6 | Prose against numbers |
 | In the game, "15+ clean" beside "4+ on d20" reads as intended on `aim` and `search` | C1 | Needs the running game; not launched by this plan |
 
@@ -343,6 +345,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 - **2026-11-29:** Sibling plan replaced (2611291759-nerve-pushes-plan.md abandoned → 2611291818-steady-nerve-plan.md): header, Summary (what a steadied roll does to the tiers), the table's cross-reference, Dependencies, Step 0, balance strategy (steadier rows re-measured in the final run), Decisions (the user's answers recorded), memo link. No step, threshold or gate rule changed. Trigger: user, relayed by the orchestrator: "Not sure about smoking after the move instead of smoking ahead of time. Maybe it's a board game convention? I am not sure, gain nerve first to reduce worse outcome seems more reasonable to me." and their answers: computed thresholds kept; tight rooms ship flat first and this plan swaps in the long-gun term; write a memo for the hidden rolls.
 - **2026-11-29:** Sibling plan revised (Nerve starts at 1, steadying is free): the steadier band quoted in Notes is now 70% to 97%. Nothing else here depends on the pool size.
 - **2026-11-29:** NE shows dice, not percentages (EF `"odds": "dice"`; turned on in the Nerve plan's Step 0b, with the luck line). Tiers appear on buttons as ranges ("16+ clean", "3 or less badly"); the judgment check and one rationale are reworded. Thresholds, steps and measurements are unchanged: this plan's reference run is taken after that step, so the re-referenced digests are already its base.
+- **2026-12-02:** Rulings from the decisions interview. (1) EF luck line on by default (the Nerve plan's opt-in is superseded): Current State notes that Step 0's reference already carries luck lines; no step changes. (2) Luck per die: confirmed, also for Step 3's disadvantage (Current State, Decisions). (3) ja "badly" = 大失敗, zh "clean" = 完美: EF texts this plan does not override; Judgment Checks names them. (4) Sim bot `trader` (Deal, merges first): this plan edits no bot list; its rows count as pre-existing rows (Current State, C5, A6, Step 3 Expected, Balance strategy). Unchanged: thresholds, tiers, ladder, steps. Trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md).
 
 ---
 
@@ -359,6 +362,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 - Step 2 pays only in alarm and one skipped owner roll; gated by `matched.py` and a 2.0 pp per-row band; ordered back-out ladder that never compensates through enemy stats.
 - Step 3 touches only long guns in tight rooms, where the named players already swing a blade; measured on a pinned `shooter` row; reverts alone.
 - Nerve (sibling plan) is not in the gate rows at all: the named players never steady. The steadier rows, appended by that plan, move here like any row and are re-measured in Step 4's final run; their band (70% to 97% of the twin's knockouts; one free point of Nerve a night) is re-checked there.
+- Deal's `trader` rows (once merged) are pre-existing rows: inside the 2.0 pp band like any other; the `flee`, `sneak`, `pick` tiers reach them.
 
 ### Risks
 
@@ -373,6 +377,7 @@ Run from the EF repo; `<scratch>` outside both repos; UTF-8 output files.
 - Confirmed by the user: converted bands keep computed thresholds (11, 8, `16 - dc`); new tiers use 5.
 - Confirmed by the user: tight-rooms ships first with flat modifiers; this plan swaps in the long-gun term (Step 3).
 - Confirmed by the user: the hidden `dice(1, 100)` rolls go to a memo, not into this plan.
+- Resolved (user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md)): luck works on each die; under Step 3's disadvantage each of the long gun's two dice can be rerolled by luck, and the EF-default luck line says so.
 
 ### Open Questions
 
