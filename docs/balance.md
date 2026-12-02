@@ -18,11 +18,11 @@ costs nothing (see [Core rules](rules.md#setting-out-and-coming-home)).
 
 | Area and gun | Careful KO (%) | Careful clear (%) | Pushing KO (%) | Pushing clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, SMG | 2.0 | 89.5 | 2.0 | 97.0 |
-| Sump, handmade | 9.0 | 47.5 | 21.5 | 67.0 |
-| Annex, SMG | 16.5 | 40.0 | 31.0 | 57.0 |
-| Annex, shotgun | 15.5 | 44.5 | 27.5 | 62.0 |
-| Annex, handmade | 24.0 | 5.0 | 53.0 | 7.0 |
+| Sump, SMG | 2.0 | 91.0 | 2.5 | 96.5 |
+| Sump, handmade | 8.5 | 48.5 | 23.0 | 65.5 |
+| Annex, SMG | 15.5 | 40.5 | 32.5 | 55.0 |
+| Annex, shotgun | 14.0 | 47.0 | 27.0 | 62.5 |
+| Annex, handmade | 24.0 | 5.0 | 53.5 | 7.0 |
 | Foundry, SMG | 21.0 | 35.0 | 39.0 | 47.0 |
 | Foundry, shotgun | 18.0 | 40.0 | 33.5 | 55.5 |
 
@@ -32,69 +32,66 @@ knife-only player in the Sump clears 18% careful, and 38% pushing with 41% knock
 they never punch or use a gun butt, and a lethal knife blow is never soft.
 
 **Side passages, pushing** (rows `58–60`, the pushing player taking a [side passage](side-passages.md) offered in the
-first room of every night): Sump SMG 8.1% knocked out, 90.0% cleared; Annex SMG 62.9% knocked out, 28.9% cleared;
+first room of every night): Sump SMG 8.3% knocked out, 89.7% cleared; Annex SMG 60.5% knocked out, 30.8% cleared;
 Foundry SMG 73.7% knocked out, 19.4% cleared. Half of these passages are trappers' lures (tally `branch_trap` 0.50)
 and four in five end at a side-passage boss (`branch_new_boss` 0.80); the trappers are paid off on 2% of Sump
 nights, 11% of Annex nights and 10% of Foundry nights (`branch_paid`; the pushing player pays only at half health
 or less). Sealed in with no way out but the boss room, the deeper areas knock out far more than pushing on the known
-route (31% and 39% above).
+route (32% and 39% above).
 
-**How often a side passage is offered:** at least one offer goes up on **12.2%** of nights, the mean of tally
-`branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (11% to 15% per row; about 12% at the
+**How often a side passage is offered:** at least one offer goes up on **12.1%** of nights, the mean of tally
+`branch_offered` over the 16 named-player gun-kit rows `3–9`, `12–19` and `22` (10% to 14% per row; about 12% at the
 default 2000 runs too). The named players never take one, so these rows stay a like-for-like balance table.
 
 ## Deeper finds and credits by floor
 
 A search's find comes from the next table up (a deeper find) at `val.deeper` percent, and credits found pay
-`val.haul` percent more (see [What searches find](rules.md#what-searches-find)). Both used to be one straight 25 a
-floor: 100% on the fifth floor, where every Sump find was an Annex find and every Annex find a Foundry one, and credits
-with no top (+200% on the ninth floor). Now each is a curve that climbs fast and flattens:
+`val.haul` percent more (see [What searches find](rules.md#what-searches-find)). The deeper-find chance is
+`50 × (room ÷ rooms)²`, rooms being the night's route (5 in the Sump, 6 in the Annex): little on the first floors,
+most near the end, half in the boss room. It replaces `50 × (f − 1) / f`, which gave 25% on the second floor already and
+flattened from there. Credits keep their curve.
+
+| Room | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Sump, was `50 × (f − 1) / f` (%) | 0 | 25 | 33 | 37 | 40 (boss room) | |
+| Sump, `50 × (room ÷ 5)²` (%) | 2 | 8 | 18 | 32 | 50 (boss room) | |
+| Annex, was `50 × (f − 1) / f` (%) | 0 | 25 | 33 | 37 | 40 | 41 (boss room) |
+| Annex, `50 × (room ÷ 6)²` (%) | 1 | 5 | 12 | 22 | 34 | 50 (boss room) |
 
 | Floor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Deeper find, was 25 a floor (%) | 0 | 25 | 50 | 75 | 100 | 100 | 100 | 100 | 100 | 100 |
-| Deeper find, `50 × (f − 1) / f` (%) | 0 | 25 | 33 | 37 | 40 | 41 | 42 | 43 | 44 | 45 |
-| Credits bonus, was 25 a floor (%) | 0 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 | 225 |
 | Credits bonus, `100 × (f − 1) / (f + 1)` (%) | 0 | 33 | 50 | 60 | 66 | 71 | 75 | 77 | 80 | 81 |
 
-- **Why 50 for deeper finds:** a deeper find is the next area's stock, so its ceiling decides how much of an area's
-  character survives depth. Under half at any depth keeps most finds the area's own; the second floor keeps the 25%
-  it had, so the first step down is felt as before.
+- **Why the square:** a deeper find is a reward for going all the way. The first floors barely feel it, and the last
+  floor and the boss room carry most of it, so leaving early gives up more than it did when the second floor already
+  paid 25%.
+- **Why half at the end:** a deeper find is the next area's stock, so its ceiling decides how much of an area's
+  character survives depth. Half, even in the boss room, keeps most finds the area's own.
+- **Why the route, not the rooms ahead:** past a side passage `run.rooms` counts the passage's hidden length. Dividing by
+  it would drop the chance the moment a passage is taken, and the status line's figure would give away the length the
+  title hides, so the chance follows the known route (`val.route_rooms`) and holds at 50% past its end.
 - **Why credits get their own curve:** money changes no area's character, so credits can climb further (toward double)
-  while the table bump stays under half. On the known route they stay near the old 25 a floor: more on the second
-  floor, the same on the third, less on the fourth and fifth. The boss jackpot is an exact figure, outside the curve.
+  while the table bump stays at half or under. The boss jackpot is an exact figure, outside the curve.
 
-**Deeper finds a night** (tally of a scratch-instrumented copy, digests identical to the pack's; mean over the 9 Sump
-and the 9 Annex rows among `0–22`, at 4000 runs per row). The Foundry's table is the top one, so its finds never go
-deeper:
+**Deeper finds a night** (tally of a scratch-instrumented copy whose digests are identical to the pack's; mean over the
+8 Sump and the 8 Annex named-player rows among `0–22`, 4000 runs per row). The Foundry's table is the top one and the
+Commissary's shelves roll their own, so neither ever finds deeper:
 
-| Area | Before | Now | Floor 2 | Floor 3 | Floor 4 | Floor 5 | Final room |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Sump (4 floors) | 1.83 | 1.10 | 25% → 25% | 50% → 33% | 75% → 37% | — | 100% → 40% |
-| Annex (5 floors) | 1.93 | 1.06 | 25% → 25% | 50% → 33% | 76% → 37% | 100% → 40% | 100% → 41% |
+| Area | Rolls a night | Before | Now | Share before | Share now |
+|---|---:|---:|---:|---:|---:|
+| Sump (4 floors) | 4.8 | 1.19 | 0.83 | 24.9% | 17.4% |
+| Annex (5 floors) | 4.4 | 1.15 | 0.64 | 26.5% | 14.5% |
 
-Over a night's searches (about 4.4 finds in the Sump and 4.0 in the Annex), the deeper share drops from 41% to 25% in
-the Sump and from 48% to 26% in the Annex. The side passage rows lose about half: `58` (Sump) 6.53 → 3.37 a night, `59` (Annex) 6.02 → 3.01.
+The side passage rows lose less, since their long tail sits at 50%: `58` (Sump) 3.32 → 2.86 a night, `59` (Annex)
+3.00 → 2.15.
 
-**Credits a night** fall a little on the known route and more past a side passage, where the old bonus ran highest:
-
-| Row | Before | Now |
-|---|---:|---:|
-| Sump, SMG, careful (4) | 155 | 152 |
-| Annex, SMG, careful (6) | 256 | 243 |
-| Annex, shotgun, careful (7) | 284 | 267 |
-| Foundry, SMG, careful (8) | 338 | 325 |
-| Annex, SMG, pushing (16) | 332 | 319 |
-| Foundry, SMG, pushing (18) | 424 | 408 |
-| Side passage, Sump (58) | 293 | 276 |
-| Side passage, Annex (59) | 369 | 332 |
-| Side passage, Foundry (60) | 354 | 321 |
-
-**Outcomes** barely move. Every digest changed (a deeper find rolls another table, and credits decide what a player can
-pay), but items a night moved by 0.15 at most and no row moved by more than 2.0 points cleared or knocked out, within the
-noise of two 4000-run samples. The largest moves are the Annex `pack_baton` finisher row (`30`, knocked out 60.7% →
-62.7%), the Sump plated shooter row (`65`, cleared 57.8% → 59.5%) and the Annex shotgun careful row (`7`, knocked out
-14.1% → 15.5%). The Foundry-over-Annex gap went from +3.72 to **+3.65** points (gate passes).
+**Outcomes** barely move. Every Sump and Annex digest changed (85 of 144 rows); the Foundry and Commissary rows draw the
+same dice and are unchanged. Items a night moved by 0.21 at most. 18 rows moved by more than 1 point cleared or knocked
+out and 5 by more than 2, the largest the Annex side passage row (`59`, knocked out 62.9% → 60.5%, cleared 28.9% →
+30.8%), the Annex shotgun careful row (`7`, cleared 44.4% → 46.8%) and the Annex SMG pushing twin (`24`, knocked out
+31.1% → 33.3%), in both directions and of the size two 4000-run samples differ by. Credits a night move only through
+what players do with their finds (row `7` 267 → 275, row `59` 332 → 348, every other credits row above within 7).
+The Foundry-over-Annex gap went from +3.20 to **+3.18** points (gate passes).
 
 ## Patrols
 
@@ -126,22 +123,22 @@ ends early.
 ## Foundry against the Annex
 
 Compare the two areas row by row rather than averaging an unbalanced mix. Both areas have 20 matched rows — including
-five with the random player (about 78% knocked out in the Annex) and seven with weak kits (`handmade`, `knife`,
+five with the random player (about 77% knocked out in the Annex) and seven with weak kits (`handmade`, `knife`,
 `pack_baton`; 16% to 61%). The pinned side passage row `59` is left out (`EXCLUDED` in `tools/matched.py`). Over the 20 Annex rows and their 20 Foundry twins at 4000 runs per row:
 
 | Matched rows | Annex KO (%) | Foundry KO (%) | Annex clear (%) | Foundry clear (%) |
 |---|---:|---:|---:|---:|
 | All 20 pairs | 42.8 | 46.0 | 23.9 | 20.7 |
-| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 35.6 | 40.3 | 26.5 | 22.9 |
+| The 9 plain pairs (no memory, `days`, `intel`, or `game`) | 35.5 | 40.3 | 26.6 | 22.9 |
 
-The Foundry knocks out **3.20 percentage points** more (+3.2 in the rounded table) and clears 3.2 points less, passing
+The Foundry knocks out **3.18 percentage points** more (+3.2 in the rounded table) and clears 3.2 points less, passing
 the `+3.0 pp` Foundry-over-Annex KO gate enforced by `tools/matched.py` (see [Testing](testing.md#matched-annex-vs-foundry-check-toolsmatchedpy)).
 Per pair it knocks out more in 15 of the 20 rows, by 1.1 (random, `[memory]`) to 8.6 (handmade, careful). The five
-exceptions are `pack_baton` with `finisher` (59.3 against 62.7) and four of the five random-player rows (0.2 to 1.5
+exceptions are `pack_baton` with `finisher` (59.3 against 62.2) and four of the five random-player rows (level to 1.2
 less), where the random player sometimes walks out when the Foundry's night watch asks it to (see
 [Patrols](#patrols)). They and the smallest gaps sit within sampling noise (about 1.5 points per row at 2000 runs), so the matched mean is the reliable measure.
 The gap was +3.27 before the night round's camp joined the event pools ([Trade nights: dealing](#trade-nights-dealing)):
-the two `intel` pairs (`31/52`, `32/53`) draw other forecast cards since, and their gaps are now +3.7 and +4.5.
+the two `intel` pairs (`31/52`, `32/53`) draw other forecast cards since, and their gaps are now +3.1 and +3.8.
 
 ## Combat consumables
 
@@ -154,7 +151,7 @@ when bleeding or at half health or less, and the pink injector at 65% or less. A
 
 | Row (twin) | Twin KO (%) | Doser KO (%) | Twin clear (%) | Doser clear (%) |
 |---|---:|---:|---:|---:|
-| Sump, handmade, careful (61 vs 3) | 9.1 | 0.6 | 47.4 | 64.0 |
+| Sump, handmade, careful (61 vs 3) | 8.7 | 0.6 | 48.3 | 63.3 |
 | Foundry, SMG, careful (62 vs 8) | 21.1 | 4.5 | 35.0 | 62.0 |
 | Foundry, SMG, pushing (63 vs 18) | 39.1 | 12.6 | 46.9 | 79.0 |
 
@@ -207,20 +204,20 @@ which takes the knife to them; a knife-only kit is the third row. At 4000 runs p
 
 | Row | Area, kit, player | KO (%) | Clear (%) | Plated met a night | Rounds spent on them | Credits found |
 |---|---|---:|---:|---:|---:|---:|
-| `65` | Sump, SMG, shoots them | 2.0 | 59.2 | 1.63 | 6.38 | 96 |
-| `66` | Sump, SMG, knife on them | 1.4 | 84.0 | 1.43 | 0 | 125 |
-| `67` | Sump, knife only | 16.5 | 20.7 | 0.75 | 0 | 20 |
+| `65` | Sump, SMG, shoots them | 2.4 | 58.5 | 1.62 | 6.38 | 94 |
+| `66` | Sump, SMG, knife on them | 1.5 | 84.0 | 1.44 | 0 | 127 |
+| `67` | Sump, knife only | 16.4 | 21.2 | 0.76 | 0 | 21 |
 | `68` | Foundry, SMG, shoots them | 9.1 | 14.6 | 1.92 | 10.93 | 131 |
 | `69` | Foundry, SMG, knife on them | 10.1 | 39.6 | 1.85 | 0 | 297 |
 | `70` | Foundry, knife only | 19.4 | 8.1 | 0.93 | 0 | 21 |
 
 Shooting them costs about 4 rounds a turtle and 6 a scraper, against the kit's 16: the shooter goes home dry, and
-clears 24 to 25 points less than the same kit with the blade out. With the blade on them, the SMG player clears 84% of
-these Sump nights and 40% of these Foundry nights, close to or above the area's ordinary nights (90% and 35%, rows `4`
-and `8`), and knocks out less than on ordinary nights (1.4% against 2.1%, 10.1% against 21.1%): a plated enemy costs
+clears 25 to 25.5 points less than the same kit with the blade out. With the blade on them, the SMG player clears 84% of
+these Sump nights and 40% of these Foundry nights, close to or above the area's ordinary nights (91% and 35%, rows `4`
+and `8`), and knocks out less than on ordinary nights (1.5% against 1.8%, 10.1% against 21.1%): a plated enemy costs
 time, not health. The Foundry's knife-on-them row knocks out about as often as its shooter twin although it goes deeper. A
 knife-only kit still clears far less than a gun kit, because the boss and the events' fights are as usual; its
-knockouts on these nights are about those of its ordinary ones (16.5% against 15.5% in the Sump, 19.4% against 22.8%
+knockouts on these nights are about those of its ordinary ones (16.4% against 15.9% in the Sump, 19.4% against 22.8%
 in the Foundry, rows `10` and `43`).
 
 Per hit, an SMG shot (2d6 +3) does about 2.6 to the turtle and the frame and 2.0 to the scraper, and a handmade
@@ -305,7 +302,7 @@ large backpack, 94). At 4000 runs per row:
 
 | Row | Load | Cleared | KO | Extracted | Twin | Twin cleared / KO / extracted |
 |---|---:|---:|---:|---:|---|---|
-| Sump, light, careful (74) | −1 | 48.5% | 7.9% | 92.1% | 3 | 47.4 / 9.1 / 90.9 |
+| Sump, light, careful (74) | −1 | 48.0% | 8.7% | 91.3% | 3 | 48.3 / 8.7 / 91.3 |
 | Foundry, light, careful (75) | −1 | 4.3% | 29.8% | 70.2% | 42 | 4.4 / 32.8 / 67.2 |
 | Foundry, light, greedy (76) | −1 | 6.2% | 52.9% | 47.1% | 44 | 6.4 / 57.1 / 42.9 |
 | Foundry, heavy, careful (77) | +1 | 39.4% | 20.4% | 79.6% | 9 | 39.8 / 17.9 / 82.1 |
@@ -319,7 +316,7 @@ large backpack, 94). At 4000 runs per row:
 
 - **Per step:** where getting away is often tried (the Foundry with a weak gun, or pushing), a step moves knockouts
   by about 1 to 4 pp (Foundry handmade pushing 57.1% → 52.9% one step lighter; Foundry shotgun pushing 33.7% →
-  34.6% one step heavier, 37.1% two); in the Sump careful, by about a point. Clears barely move (under 2 pp),
+  34.6% one step heavier, 37.1% two); in the Sump careful, not at all (8.7% both). Clears barely move (under 2 pp),
   since a clear is won by fighting, not by running. Two 4000-run rows differ by about 2 pp from noise alone, so single
   rows (the Foundry shotgun careful +2.5 for one step, the handmade careful −3.0) read as direction, not size.
 - **Light helps a weak gun most:** the handmade kit in the Foundry goes from 57.1% to 52.9% knocked out pushing with a
@@ -347,17 +344,17 @@ extracted, %):
 
 | Row | Cleared | KO | Extracted | Knife twin | Handmade twin |
 |---|---:|---:|---:|---|---|
-| Sump, water, careful (82) | 15.6 | 15.7 | 84.3 | 10: 17.6 / 15.5 | 3: 47.4 / 9.1 |
-| Sump, ranch, careful (83) | 25.7 | 14.9 | 85.2 | 10 | 3 |
-| Sump, chem, careful (84) | 16.3 | 16.2 | 83.8 | 10 | 3 |
-| Sump, fence, careful (85) | 13.0 | 2.2 | 97.8 | 10 | 3 |
-| Sump, farm, careful (86) | 16.3 | 15.2 | 84.8 | 10 | 3 |
-| Sump, chem-dust, careful (97) | 16.3 | 16.2 | 83.8 | 10 | 3 |
-| Sump, water, greedy (87) | 35.1 | 43.2 | 56.8 | 20: 38.2 / 41.1 | 13: 67.2 / 21.6 |
-| Sump, ranch, greedy (88) | 51.4 | 32.2 | 67.8 | 20 | 13 |
-| Sump, chem, greedy (89) | 34.2 | 44.1 | 56.0 | 20 | 13 |
-| Sump, fence, greedy (90) | 59.1 | 24.5 | 75.5 | 20 | 13 |
-| Sump, farm, greedy (91) | 33.5 | 45.2 | 54.8 | 20 | 13 |
+| Sump, water, careful (82) | 16.0 | 15.7 | 84.3 | 10: 18.4 / 15.9 | 3: 48.3 / 8.7 |
+| Sump, ranch, careful (83) | 25.2 | 15.8 | 84.3 | 10 | 3 |
+| Sump, chem, careful (84) | 14.5 | 15.3 | 84.7 | 10 | 3 |
+| Sump, fence, careful (85) | 13.6 | 2.4 | 97.6 | 10 | 3 |
+| Sump, farm, careful (86) | 15.9 | 15.7 | 84.3 | 10 | 3 |
+| Sump, chem-dust, careful (97) | 14.5 | 15.3 | 84.7 | 10 | 3 |
+| Sump, water, greedy (87) | 33.9 | 44.4 | 55.6 | 20: 37.7 / 41.0 | 13: 65.4 / 22.9 |
+| Sump, ranch, greedy (88) | 49.8 | 33.3 | 66.7 | 20 | 13 |
+| Sump, chem, greedy (89) | 35.2 | 43.2 | 56.8 | 20 | 13 |
+| Sump, fence, greedy (90) | 59.7 | 24.2 | 75.8 | 20 | 13 |
+| Sump, farm, greedy (91) | 33.4 | 44.8 | 55.3 | 20 | 13 |
 | Foundry, water, careful (92) | 4.8 | 23.3 | 76.7 | 43: 4.3 / 22.8 | 42: 4.4 / 32.8 |
 | Foundry, ranch, careful (93) | 7.1 | 21.3 | 78.7 | 43 | 42 |
 | Foundry, chem, careful (94) | 4.4 | 24.4 | 75.7 | 43 | 42 |
@@ -365,14 +362,14 @@ extracted, %):
 | Foundry, farm, careful (96) | 4.2 | 23.1 | 76.9 | 43 | 42 |
 | Foundry, chem-dust, careful (98) | 4.4 | 24.4 | 75.7 | 43 | 42 |
 
-- **The tools alone leave a knife a knife:** in the Sump the knife-armed trades clear 15.6% to 25.7% careful with
-  about 15% knocked out, against the handmade pistol's 47.4% / 9.1%. The keys open rooms (a quiet vent, a labelled
+- **The tools alone leave a knife a knife:** in the Sump the knife-armed trades clear 14.5% to 25.2% careful with
+  about 15% knocked out, against the handmade pistol's 48.3% / 8.7%. The keys open rooms (a quiet vent, a labelled
   vial, a gift for a stranger) but do not win fights.
-- **The rancher gains most** (25.7% careful clear against the knife's 17.6%), and not from one tool: the cleaver
+- **The rancher gains most** (25.2% careful clear against the knife's 18.4%), and not from one tool: the cleaver
   (its facts estimated, see [Testing](testing.md)) gives about +4 pp alone, and nutrifruit as food and the rats as
   decoys about +2 to 4 each, overlapping (Sump careful isolation runs, seed 999).
-- **The fence stays out of trouble:** 2 rounds and no blade keep it out of fights it cannot finish (2.2% knocked out
-  careful) and out of the boss room (13.0% cleared).
+- **The fence stays out of trouble:** 2 rounds and no blade keep it out of fights it cannot finish (2.4% knocked out
+  careful) and out of the boss room (13.6% cleared).
 - **The Foundry:** all five survive like the knife (21% to 24% knocked out careful) and clear under 8%.
 - **Dream dust:** the `careful` player never takes a dose, so `chem-dust` plays exactly as `chem` (rows 97 and 98 equal
   84 and 94: the same outcomes and tallies; only the digests differ). It is the base for rows that read the dose.
@@ -385,61 +382,61 @@ extracted, %):
 Rows 99–111 play the [trades](rules.md#trades) that read the room. Each twin is a [trade kit](#trade-kits) row on the
 same seed with the trade's start pinned (`"game": { "start.chemist": 1 }`), so only the trade differs. Row 110 is the
 `chem-guide` kit (`chem-dust` plus a chemistry guide, no start) and row 111 the `ranch` Sump careful row with the
-rancher's network upgrade in place of the start: each matches its start twin exactly (17.4 / 15.5 and 26.9 / 15.1), so
+rancher's network upgrade in place of the start: each matches its start twin exactly (18.3 / 16.3 and 27.9 / 15.0), so
 the book and the upgrade make the same trade as the start. At 4000 runs per row (cleared / knocked out, %):
 
 | Twin (base) | Base | Twin | Difference |
 |---|---:|---:|---:|
-| Sump, water merchant, careful (99, base 82) | 15.6 / 15.7 | 16.1 / 16.0 | +0.5 / +0.3 |
-| Sump, rancher, careful (100, base 83) | 25.7 / 14.9 | 26.9 / 15.1 | +1.2 / +0.2 |
-| Sump, chemist, careful (101, base 84) | 16.3 / 16.2 | 16.4 / 16.1 | +0.1 / -0.1 |
-| Sump, chemist with dust, careful (108, base 97) | 16.3 / 16.2 | 17.4 / 15.5 | +1.1 / -0.7 |
-| Sump, water merchant, greedy (102, base 87) | 35.1 / 43.2 | 33.2 / 44.0 | -1.9 / +0.8 |
-| Sump, rancher, greedy (103, base 88) | 51.4 / 32.2 | 49.6 / 33.3 | -1.8 / +1.1 |
-| Sump, chemist, greedy (104, base 89) | 34.2 / 44.1 | 34.7 / 43.5 | +0.5 / -0.6 |
+| Sump, water merchant, careful (99, base 82) | 16.0 / 15.7 | 15.7 / 15.8 | -0.3 / +0.1 |
+| Sump, rancher, careful (100, base 83) | 25.2 / 15.8 | 27.9 / 15.0 | +2.7 / -0.8 |
+| Sump, chemist, careful (101, base 84) | 14.5 / 15.3 | 16.4 / 15.3 | +1.9 / 0.0 |
+| Sump, chemist with dust, careful (108, base 97) | 14.5 / 15.3 | 18.3 / 16.3 | +3.8 / +1.0 |
+| Sump, water merchant, greedy (102, base 87) | 33.9 / 44.4 | 33.4 / 44.1 | -0.5 / -0.3 |
+| Sump, rancher, greedy (103, base 88) | 49.8 / 33.3 | 50.2 / 33.4 | +0.4 / +0.1 |
+| Sump, chemist, greedy (104, base 89) | 35.2 / 43.2 | 34.9 / 43.1 | -0.3 / -0.1 |
 | Foundry, water merchant, careful (105, base 92) | 4.8 / 23.3 | 4.8 / 23.3 | 0.0 / 0.0 |
 | Foundry, rancher, careful (106, base 93) | 7.1 / 21.3 | 7.4 / 21.4 | +0.3 / +0.1 |
 | Foundry, chemist, careful (107, base 94) | 4.4 / 24.4 | 4.7 / 23.1 | +0.3 / -1.3 |
 | Foundry, chemist with dust, careful (109, base 98) | 4.4 / 24.4 | 5.4 / 23.7 | +1.0 / -0.7 |
 
-Beside them: Sump careful knife (`runs[10]`) 17.6 / 15.5, handmade (`runs[3]`) 47.4 / 9.1, SMG (`runs[4]`) 89.7 / 2.1;
+Beside them: Sump careful knife (`runs[10]`) 18.4 / 15.9, handmade (`runs[3]`) 48.3 / 8.7, SMG (`runs[4]`) 90.8 / 1.8;
 Foundry careful `smg-5med` (`runs[8]`) 35.0 / 21.1, handmade (`runs[42]`) 4.4 / 32.8, knife (`runs[43]`) 4.3 / 22.8.
 
 - **Small, and never a cost:** a twin plays its seed's first runs as its base row does, then the first edge changes a
   draw and every later run is on other dice, so each pair differs by about a point either way from that alone. The
-  rows where the twin is knocked out more (water merchant and rancher greedy, +0.8 and +1.1) were run again on three to
+  rows where the twin was knocked out more in an earlier run (water merchant and rancher greedy, +0.8 and +1.1; now -0.3 and +0.1) were run again on three to
   nine more seeds at 8000 runs: the twin's KO comes out at or under its base (rancher greedy 33.3 against 33.6, water
   merchant careful 15.72 against 15.70).
 - **Chemist:** the eye alone is worth little to the `careful` and `greedy` players: the `chem` kit's scanner already
   tests the cooler's vials (the bots press `test` before `stim`), and they wash with the kit's water before they wade.
-  Dream dust in the bag is what pays: 0.26 doses given a night in the Sump, 0.17 in the Foundry, about +1 pp cleared
-  and -0.7 pp knocked out on both.
+  Dream dust in the bag is what pays: 0.25 doses given a night in the Sump, 0.17 in the Foundry, +3.8 and +1.0 pp cleared
+  and +1.0 and -0.7 pp knocked out.
 - **Rancher:** the bots feed animals before anything else and `ranch` carries 6 nutrifruit, so the sneak bonus is seldom
   rolled; the rows mostly measure the first strike that never comes (about 1 eye line a night in the Sump).
 - **Water merchant:** the bots wash with his bottles before they wade, and the hazards he reads hurt rather than kill,
   so his edges barely show.
-- **The band:** every twin stays under its area's SMG ceiling (Sump twins knocked out at least 15.1%, against 2.1%;
+- **The band:** every twin stays under its area's SMG ceiling (Sump twins knocked out at least 15.0%, against 1.8%;
   Foundry twins at least 21.4%, against 21.1%, and cleared under 8%, against 35.0%), so nothing is held back. The floor
-  is far off: the Sump careful twins clear 16% to 27% with 15% to 16% knocked out, against the handmade pistol's 47.4 /
-  9.1. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
+  is far off: the Sump careful twins clear 16% to 28% with 15% to 16% knocked out, against the handmade pistol's 48.3 /
+  8.7. The trade eye gives a trade its rooms, not its night; dealing and the trades' finds come next.
 
 ### The other six trades
 
 Rows 121–130 play the other six the same way (`trade_aquafarmer`, `trade_hydroponic_farmer`, `trade_fence`,
 `trade_apprentice`, `trade_rock_bottom`, `trade_gunsmith`): twins of a base row on its seed with the start pinned. Row 130 is the
 knife Sump careful row with the aquafarmer's network upgrade (Aquaculture) in place of the start and matches its start
-twin (121) exactly, 17.8 / 16.2. At 4000 runs per row (cleared / knocked out, %):
+twin (121) exactly, 18.6 / 16.2. At 4000 runs per row (cleared / knocked out, %):
 
 | Twin (base) | Base | Twin | Difference |
 |---|---:|---:|---:|
-| Sump, aquafarmer, knife careful (121, base 10) | 17.6 / 15.5 | 17.8 / 16.2 | +0.2 / +0.7 |
-| Sump, apprentice, knife careful (122, base 10) | 17.6 / 15.5 | 17.6 / 15.5 | 0.0 / 0.0 |
-| Sump, rock bottom, knife careful (123, base 10) | 17.6 / 15.5 | 19.3 / 15.9 | +1.7 / +0.4 |
-| Sump, hydroponic farmer, careful (124, base 86) | 16.3 / 15.2 | 16.3 / 15.2 | 0.0 / 0.0 |
+| Sump, aquafarmer, knife careful (121, base 10) | 18.4 / 15.9 | 18.6 / 16.2 | +0.2 / +0.3 |
+| Sump, apprentice, knife careful (122, base 10) | 18.4 / 15.9 | 18.4 / 15.9 | 0.0 / 0.0 |
+| Sump, rock bottom, knife careful (123, base 10) | 18.4 / 15.9 | 19.2 / 15.4 | +0.8 / -0.5 |
+| Sump, hydroponic farmer, careful (124, base 86) | 15.9 / 15.7 | 15.9 / 15.7 | 0.0 / 0.0 |
 | Foundry, hydroponic farmer, careful (125, base 96) | 4.2 / 23.1 | 4.4 / 22.8 | +0.2 / -0.3 |
-| Sump, fence, careful (126, base 85) | 13.0 / 2.2 | 13.1 / 2.2 | +0.1 / 0.0 |
+| Sump, fence, careful (126, base 85) | 13.6 / 2.4 | 13.5 / 2.4 | -0.1 / 0.0 |
 | Foundry, fence, careful (127, base 95) | 3.3 / 21.0 | 3.2 / 20.4 | -0.1 / -0.6 |
-| Sump, gunsmith, handmade careful (128, base 3) | 47.4 / 9.1 | 47.4 / 9.1 | 0.0 / 0.0 |
+| Sump, gunsmith, handmade careful (128, base 3) | 48.3 / 8.7 | 48.3 / 8.7 | 0.0 / 0.0 |
 | Foundry, gunsmith, `smg-5med` careful (129, base 8) | 35.0 / 21.1 | 35.0 / 21.1 | 0.0 / 0.0 |
 
 - **Gunsmith:** the count of guns is a line and nothing else, so both twins play as their base rows exactly.
@@ -447,10 +444,10 @@ twin (121) exactly, 17.8 / 16.2. At 4000 runs per row (cleared / knocked out, %)
   security 50 or more, so the 2 easier gifts and talk are never rolled; only the line shows (0.05 a night).
 - **Hydroponic farmer:** in the Sump she has only the tainted-water line, so the Sump twin is its base; in the Foundry
   the vent and the hazard bonus clear a little more and knock out a little less.
-- **Aquafarmer and rock bottom:** the twins knocked out a little more than their base were run again on seeds
+- **Aquafarmer and rock bottom:** the twins knocked out a little more than their base in an earlier run were run again on seeds
   5101–5103 at 8000 runs: knife base 15.50, aquafarmer 15.27, rock bottom 15.70 (within one standard error, about 0.3).
-  Seed divergence, not an edge that hurts. Rock bottom clears the most of the six (+1.7): Sump crews never strike first.
-- **The band:** every Sump twin knocks out at least 2.2% (SMG careful `runs[4]` 2.1%) and clears under 89.7%; every
+  Seed divergence, not an edge that hurts. Rock bottom clears the most of the six (+0.8): Sump crews never strike first.
+- **The band:** every Sump twin knocks out at least 2.4% (SMG careful `runs[4]` 1.8%) and clears under 90.8%; every
   Foundry twin clears under 35.0% (`runs[8]`), and all but one knock out at least 21.1%. The exception is the fence's
   Foundry twin (127, 20.4%). Accepted: the fence's Foundry base row (95) is already at 21.0% with no trade; on seeds
   5101–5103 at 8000 runs the base and twin are 20.2% and 20.1%, so the fence's eye moves the Foundry KO by about 0.1
@@ -458,7 +455,7 @@ twin (121) exactly, 17.8 / 16.2. At 4000 runs per row (cleared / knocked out, %)
   being safer than a gun, which is what the ceiling guards. Odds of three quarters instead of half for the locker's
   owner were tried and moved the Foundry twin only to 20.6%, inside noise, so the owner stays half as likely. The floor
   is still far off: the Sump careful twins clear 13% to 19% (the gunsmith's handmade row aside) against the handmade
-  pistol's 47.4 / 9.1.
+  pistol's 48.3 / 8.7.
 
 Rows 0–98 and their digests are unchanged by the trade eye, and so are the lockdown rows 112–120.
 
@@ -470,18 +467,18 @@ Commissary. Tally `inquiry` is the share of nights that started one, at 4000 run
 | Row | Careful | Pushing |
 |---|---:|---:|
 | Annex, handmade (5, 15) | 13% | 13% |
-| Annex, `smg-5med` (6, 16) | 31% | 32% |
-| Annex, shotgun (7, 17) | 32% | 32% |
+| Annex, `smg-5med` (6, 16) | 32% | 32% |
+| Annex, shotgun (7, 17) | 30% | 31% |
 | Annex, knife (11, 21) | 1% | 1% |
 | Annex, `pack_baton` (28, 29) | 0% | 0% |
 | Annex, `pack_baton` finisher (30) | 2% | |
-| Annex, random bot (1) | 1% | |
+| Annex, random bot (1) | 2% | |
 | Commissary, `smg` (71, 72) | 11% | 45% |
 | Commissary, `smg-large` (80, 81) | 14% | 51% |
 
 - **How often the Annex is shut:** an armed careful player who kills shuts it on about one Annex night in three, and
   each inquiry holds it 2 days at standing 0; one who takes the Annex whenever it is open gets it about 3 days in 5
-  (1 / (1 + 0.31 × 2)), a handmade player about 4 in 5. Non-lethal play never starts one (0 of 8000 `pack_baton`
+  (1 / (1 + 0.32 × 2)), a handmade player about 4 in 5. Non-lethal play never starts one (0 of 8000 `pack_baton`
   careful and pushing nights); a finisher who puts down the people he knocked out does, now and then.
 - **By standing:** rows 112–114 play 300 Annex nights in a row with `smg-5med` careful and the lock carried, from
   security 80, 0 and -80. At their own count the Annex was shut on 92, 131 and 176 of the 300 nights, so a good name
@@ -495,7 +492,7 @@ Commissary. Tally `inquiry` is the share of nights that started one, at 4000 run
   Information only: the card shows only while an inquiry runs.
 - **Neutrality:** the inquiry is written at the end of a night and draws no dice, and no existing row reads a lock in
   play, so every table row above is unchanged and the matched gate held at +3.27 pp (+3.20 since the night round's
-  camp, [below](#trade-nights-dealing), moved the `intel` rows). Sump and Foundry digests are
+  camp, [below](#trade-nights-dealing), moved the `intel` rows; +3.18 since the deeper-find change). Sump and Foundry digests are
   unchanged; Annex and Commissary rows whose nights kill the Precinct's people move, because their memory gains
   `lockdown.ne_annex` or `lockdown.ne_commissary` and their night log the inquiry's line. With those two writes taken
   out, every digest of rows 0–111 is identical.
@@ -509,43 +506,43 @@ deals, buy-outs and credits from dealing per night):
 
 | Row | Cleared / KO | Deals | Credits | Buy-outs | Same kit, no dealing |
 |---|---:|---:|---:|---:|---|
-| Sump, water merchant (131) | 18.0 / 16.2 | 0.43 | 7.67 | | 99: 16.1 / 16.0 |
-| Sump, `chem-dust`, no trade (132) | 18.1 / 16.2 | 0.40 | 7.16 | | 97: 16.3 / 16.2 |
-| Sump, chemist (133) | 18.4 / 16.9 | 0.41 | 9.26 | | 108: 17.4 / 15.5 |
-| Sump, rancher, `ranch-meat` (134) | 27.0 / 15.3 | 0.41 | 7.38 | | 100: 26.9 / 15.1 (`ranch`) |
-| Sump, fence (135) | 25.4 / 3.0 | | | 0.45 | 126: 13.1 / 2.2 |
-| Annex, water merchant (136) | 6.1 / 18.3 | 0.48 | 8.69 | | |
-| Annex, chemist (137) | 6.0 / 17.9 | 0.46 | 12.38 | | |
-| Annex, fence (138) | 6.0 / 15.5 | | | 0.50 | 143: 2.4 / 12.9 |
+| Sump, water merchant (131) | 17.6 / 16.3 | 0.42 | 7.63 | | 99: 15.7 / 15.8 |
+| Sump, `chem-dust`, no trade (132) | 17.4 / 15.7 | 0.40 | 7.20 | | 97: 14.5 / 15.3 |
+| Sump, chemist (133) | 18.4 / 16.3 | 0.41 | 9.30 | | 108: 18.3 / 16.3 |
+| Sump, rancher, `ranch-meat` (134) | 27.9 / 15.0 | 0.41 | 7.38 | | 100: 27.9 / 15.0 (`ranch`) |
+| Sump, fence (135) | 25.4 / 3.1 | | | 0.44 | 126: 13.5 / 2.4 |
+| Annex, water merchant (136) | 6.2 / 17.2 | 0.48 | 8.64 | | |
+| Annex, chemist (137) | 6.4 / 17.7 | 0.46 | 12.41 | | |
+| Annex, fence (138) | 6.5 / 15.0 | | | 0.51 | 143: 2.3 / 13.0 |
 | Foundry, water merchant (139) | 5.7 / 23.6 | 0.32 | 5.75 | | 105: 4.8 / 23.3 |
 | Foundry, chemist (140) | 5.6 / 23.4 | 0.34 | 9.13 | | 109: 5.4 / 23.7 |
 | Foundry, fence (141) | 5.8 / 21.5 | | | 0.30 | 127: 3.2 / 20.4 |
-| Sump, water merchant, carried (142) | 17.6 / 16.2 | 0.44 | 14.25 | | |
+| Sump, water merchant, carried (142) | 17.5 / 16.0 | 0.47 | 15.08 | | |
 
 - **What Deal is worth:** a sale every two or three nights, 6 to 12 credits a night, each at or above the unit's value:
   the water merchant's bottles at about 18 (12 × 150%), dream dust with no trade at 18, the chemist's dust about 23
   (27, less when a scav's purse of 20 caps it), the rancher's meat scraps at 18 (fat meat at 60 rarely meets a purse).
-  Against the same kit without it, Deal adds 1 to 2 points cleared and up to 1 knocked out (water 16.1 / 16.0 →
-  18.0 / 16.2).
+  Against the same kit without it, Deal adds 0 to 3 points cleared and up to 0.5 knocked out (water 15.7 / 15.8 →
+  17.6 / 16.3).
 - **The carried row (142):** the water merchant in the Sump with memory kept from night to night, the one row where
-  regulars, orders and the camp's sales happen: 0.13 sales a night at the camp and 0.20 orders filled, 14.25 credits a
+  regulars, orders and the camp's sales happen: 0.13 sales a night at the camp and 0.22 orders filled, 15.08 credits a
   night from dealing in all. Rows 131–141 sell nothing at the camp and fill no order (both 0.00): a sale eases nothing
   on its own night.
-- **Buy them out (fence rows):** 0.30 to 0.50 a night, each booking +0.25 to the black market (`run.rep_paid`, as a
-  bribe does). Against the fence with no dealing it raises knocked out (Sump +0.8, Annex +2.6, Foundry +1.1) and
-  cleared (+12.3, +3.6, +2.6): the drop rolls bring rounds, so the two-round fence goes deeper.
+- **Buy them out (fence rows):** 0.30 to 0.51 a night, each booking +0.25 to the black market (`run.rep_paid`, as a
+  bribe does). Against the fence with no dealing it raises knocked out (Sump +0.7, Annex +2.0, Foundry +1.1) and
+  cleared (+11.9, +4.2, +2.6): the drop rolls bring rounds, so the two-round fence goes deeper.
 - **The ceiling** (a trader is never safer than a gun): each Deal row knocks out at least its area's SMG careful row
-  (Sump 4: 89.7 / 2.1, Annex 6: 39.9 / 16.4, Foundry 8: 35.0 / 21.1) and clears no more; a Sump Deal row also clears at
-  most the handmade careful row's 47.4 + 10 and knocks out at least its 9.1 − 3.0. All nine hold. The fence rows are
+  (Sump 4: 90.8 / 1.8, Annex 6: 40.4 / 15.5, Foundry 8: 35.0 / 21.1) and clears no more; a Sump Deal row also clears at
+  most the handmade careful row's 48.3 + 10 and knocks out at least its 8.7 − 3.0. All nine hold. The fence rows are
   judged on knocked out only, against the fence kit's own no-dealing row (126, 143, 127): the fence sits under the SMG
-  and handmade bounds before any dealing (its two rounds send it home early: 2.2% knocked out in the Sump, 12.9% in the
+  and handmade bounds before any dealing (its two rounds send it home early: 2.4% knocked out in the Sump, 13.0% in the
   Annex), so those bounds would measure the kit, not Buy them out. Buy them out must not make the fence safer than the
   fence without it, and it does not; how much more it clears is left free. All three hold. No tuning was needed (Deal's
   DC, the regulars' DC and a cap of two Deals a night are kept for a ceiling that fails).
-- **The floor** (the target: a Sump trader near the handmade pistol, at most 12.1 knocked out and at least 37.4
-  cleared; deeper, knocked out within the SMG's + 10): Annex and Foundry Deal rows meet it (18.3 at most against 26.4,
-  23.6 against 31.1) while clearing 6% or less. The Sump misses it: 17.6% to 27.0% cleared with 15.3% to 16.9% knocked
-  out, about the knife's 17.6 / 15.5. The trades give a trader rooms and some money, not the handmade pistol's night;
+- **The floor** (the target: a Sump trader near the handmade pistol, at most 11.7 knocked out and at least 38.3
+  cleared; deeper, knocked out within the SMG's + 10): Annex and Foundry Deal rows meet it (17.7 at most against 25.5,
+  23.6 against 31.1) while clearing about 6%. The Sump misses it: 17.4% to 27.9% cleared with 15.0% to 16.3% knocked
+  out, about the knife's 18.4 / 15.9. The trades give a trader rooms and some money, not the handmade pistol's night;
   the gap is a weapon gap. Accepted as it stands: closing it is left to what a trader's night can earn, not to an
   easier Deal, which stays at a bribe's odds.
 - **Rows that existed before:** dealing moves none of them except the `intel` rows. The camp is in the Sump, Annex and

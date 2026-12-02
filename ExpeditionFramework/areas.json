@@ -261,7 +261,9 @@
           ] },
           { "parts": [
             { "text": "ne_status_alarm", "args": [ { "bar": ["run.alarm", 10] }, "run.alarm", 10 ] },
-            { "when": "val.deeper > 0", "text": "ne_status_deeper", "args": ["val.deeper"], "tone": "good" }
+            // Shown only where a find can go deeper: not in the Foundry, whose table is the top one (find_loot's
+            // min(2, …)), nor on the Commissary job, whose shelves roll their own table.
+            { "when": "val.deeper > 0 && run.loot_tier < 2 && !run.commissary", "text": "ne_status_deeper", "args": ["val.deeper"], "tone": "good" }
           ] },
           { "parts": [
             { "when": { "scene": "combat" }, "text": "ne_status_round", "args": ["run.turn"] },

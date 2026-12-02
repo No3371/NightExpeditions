@@ -116,10 +116,11 @@ fight's retreat the room is entered again as for any boss.
 - **Cornered:** everyone you meet past a side passage is sealed in with you: +1 attack, +1 defense.
 - **More to find:** a won fight leaves two searches, not one, and every room that has anything to search has one
   search more (the boss found away and searched: three instead of two).
-- **Deeper pays more, a little:** the credit bonus and the chance of a deeper find keep growing past the known route's
-  last floor, but slowly: on the eighth floor credits pay 77% more and 43% of finds are deeper, against 66% and 40% on
-  the fifth (see [What searches find](rules.md#what-searches-find)). What a passage pays more comes mostly from its
-  extra searches and its bigger jackpot.
+- **Deeper pays more, a little:** the credit bonus keeps growing past the known route's last floor, but slowly: on the
+  eighth floor credits pay 77% more, against 66% on the fifth. The chance of a deeper find follows the known route and
+  holds at its top, 50%, from the room its boss would have been in (the fifth in the Sump, the sixth in the Annex) to
+  the passage's end, whatever the passage's length (see [What searches find](rules.md#what-searches-find)). What a
+  passage pays more comes mostly from its extra searches and its bigger jackpot.
 - **The jackpot:** the boss room pays 75% to 150% of the area's figure instead of 50% to 100%, and four finds instead of
   three.
 

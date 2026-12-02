@@ -91,11 +91,19 @@
   },
 
   "values": {
-    // deeper: the percent chance that a search's find rolls the next table up (find_loot), 50 × (depth − 1) / depth.
-    // Floor 1 nothing, then 25, 33, 37, 40 on floor 5, 41, 42, 43, 44, and 45 on floor 10, never reaching half: the
-    // first floors down feel it, and however deep, most finds stay the area's own. The straight 25 a floor it replaces
-    // reached 100% on floor 5, where every Sump find was an Annex find and the Sump's own table never came up.
-    "deeper": "50 * max(0, run.depth - 1) / max(1, run.depth)",
+    // deeper: the percent chance that a search's find rolls the next table up (find_loot), 50 × (room ÷ rooms)², room
+    // being run.depth and rooms the night's route (route_rooms): 5 in the Sump and the Commissary, 6 in the Annex and
+    // the Foundry. Sump 2, 8, 18, 32 and 50 in the boss room; Annex 1, 5, 12, 22, 34 and 50 (whole percents, rounded
+    // down). Little on the first floors and most near the end, so a deeper find is a reward for going all the way,
+    // and never past half: most finds stay the area's own. The 50 × (depth − 1) / depth it replaces gave 25% on the
+    // second floor already and flattened from there (40% on the fifth), so the first step down paid most of it.
+    "deeper": "50 * min(run.depth, val.route_rooms) * min(run.depth, val.route_rooms) / (val.route_rooms * val.route_rooms)",
+    // route_rooms: the rooms of the route the night was laid out with (floors + the boss room; the Commissary's 5
+    // rooms have no boss room and no side passage, so it reads run.rooms throughout). Past a side passage
+    // run.rooms counts the passage's hidden length; dividing by it would drop the chance the moment a passage is taken
+    // and let the status line's figure give away the length the title hides, so there it stays floors + 1 and the
+    // chance holds at 50.
+    "route_rooms": "run.branched ? run.floors + 1 : max(1, run.rooms)",
     // haul: the percent added to credits found (find_credits), 100 × (depth − 1) / (depth + 1). Floor 1 nothing, then
     // 33, 50, 60, 66 on floor 5, 71, 75, 77, 80, and 81 on floor 10, never doubling. Its own curve rather than deeper's:
     // credits change no area's character, so they can climb further, and on the known route they stay near the 25 a
