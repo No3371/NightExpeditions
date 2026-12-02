@@ -1313,9 +1313,9 @@ ne_eye_bottom_known,連中はこちらの上着と靴に目をやり、同類だ
 ne_eye_gun_read,銃を持っているのは {0} 人。握り方を見れば、どれがしばらく手入れされていないか分かる。
 # Dealing: selling stock below, in a standoff and at the night round ({0} is the item, {1} credits)
 ne_action_deal,商売を持ちかける
-ne_action_deal_info,{0}を{1}クレジットで
-ne_deal_ok,連中は{0}を受け取り、{1}クレジットを払った。誰も武器に手を伸ばさない。
-ne_deal_fail,連中は{0}を受け取ると、残りも全部よこせと言ってきた。
+ne_action_deal_info,連中の財布：{0}クレジット。売買を締めるとき：DC {1}
+ne_deal_ok,連中は品物を{0}個受け取り、{1}クレジットを払った。誰も武器に手を伸ばさない。
+ne_deal_fail,連中は差し出された{0}個を返さず、払った{1}クレジットも取り返すと、残りも全部よこせと言ってきた。
 ne_deal_regular,連中はこちらの顔を覚えていた。荷を解く前に、もう腰を下ろしている。
 ne_deal_regular_order,連中はこちらの顔を覚えていた。開口一番、{0}は持ってきたかと聞かれた。
 ne_deal_order_asked,次は{0}を持ってきてくれ、と頼まれた。金は払うという。
@@ -1328,11 +1328,22 @@ ne_round_intro_sump,コンクリートの島に住みついた連中の、焚き
 ne_round_intro_annex,監房棟には、ここを出ていかなかった家族が残っている。こちらを待っていたようだ。
 ne_round_intro_foundry,スラグの山の裏に、スト中の連中の炊き出し場がある。こちらの席を空けておいてくれた。
 ne_round_sell,売る
-ne_round_sell_info,{0}を{1}クレジットで
-ne_round_sold,{0}が{1}クレジットで売れた。
+ne_round_sell_info,連中の手持ちは合わせて{0}クレジット
+ne_round_sold,品物{0}個が{1}クレジットで売れた。
 ne_round_dry,もう払える者は誰もいない。
 ne_ledger_log_dealt,あの夜は下層区画で品物を売った。その値段を覚えている者もいるだろう。
 ne_round_closed,野営の連中は、通り過ぎるこちらを黙って見送った。今夜は何も売り買いされない。
+ne_deal_open,連中は肩の力を抜き、手持ちを数えた。{0}クレジット。品物を見せてみろ。
+ne_deal_passed,荷を閉じた。もう誰も買おうとしないが、誰も立ち去ろうともしない。
+ne_deal_cart_name,買い手
+ne_action_lamp,黒いランプを灯す
+ne_action_lamp_info,売り手にも、それ以外の者にも見える：誰かが来る確率{0}%
+ne_lamp_nobody,ランプはしばらく燃えていた。返ってきたのはこだまだけだった。
+ne_lamp_sellers_intro,黒い光の縁に人影が二つ。包みを小脇に抱えている。ランプを見て来たのだ。
+ne_lamp_browse,持ってきた品を見る
+ne_lamp_browse_info,売値は価値の{0}%
+ne_lamp_cart_name,ランプの売り手
+ne_lamp_gone,連中は闇に溶けるように消えた。
 ne_forecast_round_stop_name,売り手を待つ野営地
 ne_forecast_round_stop_title,野営地が馴染みの売り手を待っている
 ne_forecast_round_stop_desc,上の店まで行けない者たちが焚き火で煮炊きしながら、馴染みの売り手のためにクレジットを取り置いている。

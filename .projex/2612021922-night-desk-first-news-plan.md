@@ -4,7 +4,7 @@
 > **Author:** Claude Opus 5.5 (plan-projex subagent, news orchestration)
 > **Parent:** 2611300248-night-desk-news-links-imagine.md
 > **Source:** 2611300248-night-desk-news-links-imagine.md (N1, N2, N3, N5; Questions Q1–Q9 answered 2026-12-02) | 2611302101-decisions-to-review-memo.md § Rulings → "Order of work (approved)", item 5
-> **Related Projex:** 2611300344-area-lockdown-content-plan.md (closed; the inquiry and blackout locks this builds on) | 2611300313-area-lockdowns-* (EF, closed; `lockdowns`, `lockdown()`) | 2612021843-deal-counter-and-black-lamp-plan.md (lands first; same files) | 2611270440-ne-content-expansion-a-imagine.md (Night Conditions) | 2611122249-night-ledger-sprint.md (closed; the ledger the angles read)
+> **Related Projex:** 2611300344-area-lockdown-content-plan.md (closed; the inquiry and blackout locks this builds on) | 2611300313-area-lockdowns-* (EF, closed; `lockdowns`, `lockdown()`) | 2612021843-deal-counter-and-black-lamp-plan.md (lands first; same files; closed: 2612021843-deal-counter-and-black-lamp-walkthrough.md) | 2611270440-ne-content-expansion-a-imagine.md (Night Conditions) | 2611122249-night-ledger-sprint.md (closed; the ledger the angles read)
 > **Worktree:** Yes
 > **Runs after:** approved order items 1–4 (Deal, small fixes, trade window, combat/dice queue). Re-resolve every anchor and sim row index against the base at execution; the base digests are taken then (V0).
 

@@ -1,6 +1,10 @@
 # Deal opens a counter, the camp sells at one, and the black lamp calls sellers
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-12-02
+> **Walkthrough:** 2612021843-deal-counter-and-black-lamp-walkthrough.md
+> **Log:** 2612021843-deal-counter-and-black-lamp-log.md
+> **Auto-Close:** Yes
 > **Author:** Claude Opus 5.5 (plan-projex subagent, trade-window orchestration)
 > **Parent:** 2612021843-cart-buys-and-sim-sale-plan.md (ExpeditionFramework)
 > **Source:** user ruling 1d and "Black lamp" (2611302101-decisions-to-review-memo.md § Rulings: "build the trade window"; "goes into the trade-window follow-up, as the fence's way to call sellers"); 2611291852-trades-after-dark-imagine.md T3; 2611300304-trade-deal-plan.md (closed; D2–D6 stand)

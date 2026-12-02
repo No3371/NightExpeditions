@@ -155,7 +155,6 @@
     // already sets what each area can pay. Read through val.trade_X only.
     "deal_own": "(val.trade_water_merchant && item.#water) || (val.trade_apprentice && item.#food) || (val.trade_rancher && item.#trade_meat) || (val.trade_chemist && item.#trade_drug)",
     "deal_unit": "item.stock_price * (val.deal_own ? 150 : 100) / 100",
-    "deal_pay": "min(val.deal_purse, val.deal_unit)",
     "deal_stock": "carried(#trade_stock) + (val.trade_water_merchant ? carried(#water) : 0) + (val.trade_apprentice ? carried(#food) : 0)",
     // Regulars and orders read memory, which only run_end writes (deal_remember): a sale tonight counts from the next
     // night. Writing memory at the sale instead would make every later Deal that night DC 3, easier than a bribe.
@@ -167,6 +166,9 @@
     // The night round's camp can be met (round_stop): regulars here from an earlier night, stock carried, not met
     // tonight yet.
     "round_open": "val.regulars_here > 0 && val.deal_stock > 0 && !run.round_done",
+    // The black lamp's call (kit.json lamp). The shop's lamp calls thieves at lamps x base + black market / 2, capped at
+    // 95; one lamp at night calls sellers, not thieves, so the base is a flat 40.
+    "lamp_chance": "clamp(40 + game.rep.black_market / 2, 5, 95)",
     // The fence pays 40% of a group's street value, a drop being worth about twice its drop_credits.
     "buyout_price": "max(5, sum_enemies(target.drop_credits) * 2 * 40 / 100)",
     // Running is harder hurt: 1 at half health or less, where the health bar turns red, and 2 at a quarter or less.
@@ -626,16 +628,79 @@
       ], "color": "8c8577" } }
     ],
 
-    // A Deal that went through: run.deal_paid, run.deal_code and run.$deal_item are set by the choice before the unit
-    // is handed over.
-    "deal_sold": [
-      { "credits": "run.deal_paid" },
-      { "add": { "var": "run.deals", "value": 1 } },
-      { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
-      { "add": { "var": "run.rep_dealt", "value": 1 } },
-      { "add": { "var": "run.ledger_dealt", "value": 1 } },
-      { "say": { "text": "ne_deal_ok", "args": ["run.$deal_item", "run.deal_paid"], "tone": "good" } },
-      { "deal_order": {} }
+    // Deal's counter, no roll yet: the buyers' purse its budget. The standoff stays open while it is up.
+    "deal_open": [
+      { "set": { "var": "run.deal_budget", "value": "val.deal_purse" } },
+      { "set": { "var": "run.deal_paid", "value": 0 } },
+      { "set": { "var": "run.deal_code", "value": 0 } },
+      { "new_cart": "deal_cart" },
+      { "say": { "text": "ne_deal_open", "args": ["run.deal_budget"] } },
+      { "trade": { "cart": "deal_cart", "on_sold": [ { "deal_sold_item": { "price": "arg.price" } } ], "on_close": [ { "deal_closed": {} } ] } },
+      { "stay": {} }
+    ],
+    // Each item they bought: what it fetched, and the code orders read (the first sold, unless a later one fills
+    // tonight's order). Orders run once, on a passed roll (deal_closed): running them here, before the roll, would pay an
+    // order's bonus on a Deal that ends in a fight. The price comes in as a parameter (on_sold passes its arg.price):
+    // inside a shared effect arg. names only the effect's own params, so reading the trade's arg.price here gives 0.
+    "deal_sold_item": {
+      "params": { "price": 0 },
+      "do": [
+        { "add": { "var": "run.deal_paid", "value": "arg.price" } },
+        { "if": { "when": "run.deal_code == 0 || (val.order_here > 0 && item.stock_code == val.order_here)", "then": [
+          { "set": { "var": "run.deal_code", "value": "item.stock_code" } },
+          { "set_text": { "var": "run.$deal_item", "value": "item.name" } }
+        ] } }
+      ]
+    },
+    // Closing Deal's counter. What was put down is handed over, so a sale rolls: a pass stands as one Deal however many
+    // units it took (the counter already paid; standing grows with what it paid); a failure keeps the goods with them,
+    // takes back what they paid, and it is a fight. No sale rolls nothing and the standoff goes on without Deal: a roll
+    // on an empty counter would be a free escape attempt.
+    "deal_closed": [ { "cond": [
+      { "when": "run.trade_sold > 0", "do": [ { "check": {
+        "die": 20, "dc": "val.deal_dc",
+        "success": [
+          { "win_cue": {} },
+          { "add": { "var": "run.deals", "value": 1 } },
+          { "add": { "var": "run.deal_units", "value": "run.trade_sold" } },
+          { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
+          { "add": { "var": "run.rep_dealt", "value": "run.deal_paid" } },
+          { "add": { "var": "run.ledger_dealt", "value": 1 } },
+          { "say": { "text": "ne_deal_ok", "args": ["run.trade_sold", "run.deal_paid"], "tone": "good" } },
+          { "deal_order": {} },
+          { "end_event": {} }
+        ],
+        "failure": [
+          { "fail_cue": {} },
+          { "credits": "-run.deal_paid" },
+          { "say": { "text": "ne_deal_fail", "args": ["run.trade_sold", "run.deal_paid"], "tone": "bad" } },
+          { "fight_now": {} }
+        ]
+      } } ] },
+      { "do": [
+        { "set": { "var": "run.deal_passed", "value": 1 } },
+        { "say": { "text": "ne_deal_passed", "tone": "bad" } }
+      ] }
+    ] } ],
+    // Closing the camp's counter: what they paid leaves the purse. One sale session is one sale for the ledger, and
+    // standing grows with what they paid, as a Deal's; the camp places and fills no order (as before).
+    "round_closed": [ { "cond": [
+      { "when": "run.trade_sold > 0", "do": [
+        { "add": { "var": "run.round_purse", "value": "-min(run.round_purse, run.deal_paid)" } },
+        { "add": { "var": "run.round_sales", "value": 1 } },
+        { "add": { "var": "run.deal_units", "value": "run.trade_sold" } },
+        { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
+        { "add": { "var": "run.rep_dealt", "value": "run.deal_paid" } },
+        { "add": { "var": "run.ledger_dealt", "value": 1 } },
+        { "say": { "text": "ne_round_sold", "args": ["run.trade_sold", "run.deal_paid"], "tone": "good" } },
+        { "if": { "when": "run.round_purse <= 0", "then": [ { "say": "ne_round_dry" } ] } }
+      ] },
+      { "do": [ { "set": { "var": "run.round_idle", "value": 1 } } ] }
+    ] } ],
+    // Closing the lamp sellers' counter: what was paid, then they go. No peddler flags: they come once, at the lamp.
+    "lamp_closed": [
+      { "if": { "when": "run.trade_cash < 0", "then": [ { "say": { "text": "ne_trade_paid", "args": ["-run.trade_cash"] } } ] } },
+      { "say": "ne_lamp_gone" }
     ],
     // An order is for one item (stock_code), placed by regulars from an earlier night. Filling it clears memory at
     // once, so a second unit tonight can't fill it again. A new order waits in run.order_new until run_end, so it

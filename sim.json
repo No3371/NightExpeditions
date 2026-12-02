@@ -232,6 +232,19 @@
         { "id": "eng_keycard" }
       ]
     },
+    "fence-lamp": {
+      "credits": 60,
+      "bag_space": 54,
+      "items": [
+        { "id": "heavy_handmade_pistol", "tags": ["firearm", "weapon", "in_hand"], "props": { "firepower": 30, "accuracy": 40, "recoil": 30, "ergonomics": 40, "reliability": 34, "capacity": 4, "cells": 10, "reach": 4, "breadth": 3 } },
+        { "id": "heavy_pistol_ammo", "count": 2, "tags": ["ammo"], "props": { "kind": 0 } },
+        { "id": "bandage_item", "count": 3 },
+        { "id": "sec_keycard" },
+        { "id": "med_keycard" },
+        { "id": "eng_keycard" },
+        { "id": "black_lamp", "count": 2 }
+      ]
+    },
     "farm": {
       "credits": 60,
       "bag_space": 54,
@@ -549,7 +562,7 @@
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3) && run.credits >= 200", "pick": ["bribe"] },
       { "when": "val.scene.standoff && (player.hp * 2 <= player.max_hp || val.shots_left <= 3)", "pick": ["smoke_slip", "decoy", "sneak"] },
       { "when": "val.scene.standoff", "pick": ["ambush"] },
-      { "when": "val.scene.event", "pick": ["sell"] },
+      { "when": "val.scene.event", "pick": ["sell", "lamp_browse"] },
       { "when": "val.scene.event", "pick": ["spare", "search"] },
       { "when": "val.scene.event", "pick": ["leave_be"] },
       { "when": "val.scene.event && player.hp * 10 > player.max_hp * 6", "pick": ["take"] },
@@ -559,6 +572,7 @@
       { "when": "val.scene.event", "pick": ["wait", "move_on", "back", "let_pass", "comply"] },
       { "when": "val.scene.event", "first_except": ["counter"] },
       { "when": "val.loaded == 0", "pick": ["reload"] },
+      { "pick": ["lamp"] },
       { "pick": ["search"] },
       { "when": "!val.offered.press_on || player.hp * 100 <= player.max_hp * 55 || (!val.offered.heal && player.hp * 100 < player.max_hp * 70) || (val.has_gun && val.shots_left <= 2) || (run.depth + 1 == run.rooms && ((val.has_gun && val.shots_left < 8) || player.hp * 10 < player.max_hp * 7))", "pick": ["head_home"] },
       { "pick": ["press_on"] }
@@ -566,7 +580,7 @@
   },
   "bridge": {
     "game": { "luck": 50, "roll_luck": "coin" },
-    "trade": { "opens": true, "lose_cash_up_to": 29, "cart": ["cart_goods"] },
+    "trade": { "opens": true, "lose_cash_up_to": 29, "cart": ["cart_goods"], "value_stat": "stock_price" },
     "take_back": "oldest",
     "lose_carried": ["something"]
   },
@@ -780,9 +794,12 @@
     { "area": "ne_foundry", "kit": "fence", "bot": "trader", "runs": 2000, "seed": 1092, "game": { "start.fence": 1 } },
     { "area": "ne_sump", "kit": "water", "bot": "trader", "runs": 2000, "seed": 3101, "game": { "start.water_merchant": 1 },
       "memory": { "carry": true, "expect": { "ne_regulars_sump": { "min": 1 } } } },
-    { "area": "ne_annex", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 1030, "game": { "start.fence": 1 } }
+    { "area": "ne_annex", "kit": "fence", "bot": "careful", "runs": 2000, "seed": 1030, "game": { "start.fence": 1 } },
+    { "area": "ne_sump", "kit": "fence-lamp", "bot": "trader", "runs": 2000, "seed": 999, "game": { "start.fence": 1 } },
+    { "area": "ne_annex", "kit": "fence-lamp", "bot": "trader", "runs": 2000, "seed": 1030, "game": { "start.fence": 1 } },
+    { "area": "ne_foundry", "kit": "fence-lamp", "bot": "trader", "runs": 2000, "seed": 1092, "game": { "start.fence": 1 } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled", "deal_units", "lamp_calls"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "fall_back", "flash", "flashbang", "switch_target",
@@ -794,7 +811,7 @@
       "take_stimulant", "take_painkiller", "snort_dream", "inject_adrenal", "crack_salts", "throw_nightmare", "inject_cleanser",
       "inject_immune", "inject_regen",
       "decoy", "seeds", "med_card", "eng_card", "test_water", "dose",
-      "deal", "buy_out", "sell"
+      "deal", "buy_out", "sell", "lamp", "lamp_browse"
     ],
     "packing": [
       { "area": "ne_sump", "bag": [ { "id": "combat_knife", "tags": ["weapon", "melee"] } ], "missing": [] },

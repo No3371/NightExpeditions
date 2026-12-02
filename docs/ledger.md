@@ -15,7 +15,7 @@ roll, DC, loot count, or alarm value ever reads them. (For how this keeps simula
 | Greed (`run.ledger_greed`) | finish someone who surrendered, take the gear of or finish someone you knocked out, rob the stranger or the peddler, shake down the Sump's pump crew, pay for a slot pull (the free ticket doesn't count), or search on with six or more finds already in the bag |
 | Noise (`run.ledger_noise`) | raise the alarm, by every point raised. It never goes down, even when the alarm does |
 | Debts (`run.ledger_debts`) | pay a bribe, offer smokes or (a chemist) offer a dose in a standoff, pay off the Foundry's night watch, or have someone come for what you took. Handing it back settles one |
-| Dealt (`run.ledger_dealt`) | a Deal in a standoff or a sale at the night round's camp ([Dealing](rules.md#dealing)). Read back in the night log only, and not carried across nights |
+| Dealt (`run.ledger_dealt`) | a Deal in a standoff that stood (a failed one is no sale) or a sale at the night round's camp (one per counter that sold) ([Dealing](rules.md#dealing)). Read back in the night log only, and not carried across nights |
 
 ## Where the ledger is read back
 

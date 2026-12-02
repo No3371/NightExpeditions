@@ -31,6 +31,27 @@
         { "item": "bandage_item" },
         { "loot": ["ne_peddler_kit"] }
       ]
+    },
+    // Deal's counter, in a standoff and at the night round's camp: they buy a trade's own goods at 150% and other
+    // stock at its value, nothing else, up to their purse (run.deal_budget, set before each new_cart). They sell
+    // nothing; asks_percent 150 is there so no line pays above what they would ask.
+    "deal_cart": {
+      "name": "ne_deal_cart_name",
+      "budget": "run.deal_budget",
+      "asks_percent": 150,
+      "pays_percent": 100,
+      "buys": [
+        { "items": { "when": "val.deal_own" }, "pays_percent": 150 },
+        { "items": "#trade_stock" }
+      ]
+    },
+    // Sellers the black lamp calls: stolen goods from the night's tier, the fence's price below anyone else's. They
+    // buy nothing ("buys": []): the lamp is the buying side of the fence's trade.
+    "lamp_cart": {
+      "name": "ne_lamp_cart_name",
+      "asks_percent": "val.trade_fence ? 60 : 85",
+      "buys": [],
+      "stock": [ { "loot": ["ne_lamp_goods0", "ne_lamp_goods1", "ne_lamp_goods2"], "index": "run.loot_tier", "count": 3 } ]
     }
   },
 
@@ -143,33 +164,19 @@
       "do": [ { "roll": { "die": 20, "do": [ { "say": { "text": "ne_event_leave", "variants": 2 } } ] } } ]
     },
 
-    // One sale at the night round's camp: repeats until the stock or the camp's purse runs out.
+    // The night round's camp: Deal's counter with the camp's purse, and no roll (regulars; the one-click camp had none).
+    // A counter that sold nothing closes the camp for the night, as an empty sale at the standoff takes Deal away.
     "round_sell": {
       "id": "sell", "label": "ne_round_sell", "group": "supplies",
-      "info": [ { "icon": "item" }, { "text": "ne_round_sell_info", "args": [ "item.name", "min(run.round_purse, val.deal_unit)" ] } ],
-      "when": "run.round_purse > 0",
-      "uses": {
-        "select": { "all": [
-          { "any": [ "#trade_stock", { "all": [ "#water", { "when": "val.trade_water_merchant" } ] }, { "all": [ "#food", { "when": "val.trade_apprentice" } ] } ] },
-          { "when": "item.stock_price > 0 && item.stock_price <= run.round_purse" }
-        ] },
-        "each": false, "order": "-val.deal_unit"
-      },
+      "info": [ { "text": "ne_round_sell_info", "args": [ "run.round_purse" ] } ],
+      "when": "run.round_purse > 0 && val.deal_stock > 0 && !run.round_idle",
+      "turn": false,
       "do": [
-        { "set": { "var": "run.deal_paid", "value": "min(run.round_purse, val.deal_unit)" } },
-        { "set_text": { "var": "run.$deal_item", "value": "item.name" } },
-        { "consume": 1 },
-        { "credits": "run.deal_paid" },
-        { "add": { "var": "run.round_purse", "value": "-run.deal_paid" } },
-        { "add": { "var": "run.round_sales", "value": 1 } },
-        { "add": { "var": "run.deal_credits", "value": "run.deal_paid" } },
-        { "add": { "var": "run.rep_dealt", "value": 1 } },
-        { "add": { "var": "run.ledger_dealt", "value": 1 } },
-        { "say": { "text": "ne_round_sold", "args": ["run.$deal_item", "run.deal_paid"], "tone": "good" } },
-        { "cond": [
-          { "when": "run.round_purse > 0", "do": [ { "stay": {} } ] },
-          { "do": [ { "say": "ne_round_dry" } ] }
-        ] }
+        { "set": { "var": "run.deal_budget", "value": "run.round_purse" } },
+        { "set": { "var": "run.deal_paid", "value": 0 } },
+        { "new_cart": "deal_cart" },
+        { "trade": { "cart": "deal_cart", "on_sold": [ { "add": { "var": "run.deal_paid", "value": "arg.price" } } ], "on_close": [ { "round_closed": {} } ] } },
+        { "stay": {} }
       ]
     },
 
@@ -232,7 +239,7 @@
       "scene": "standoff",
       // Regulars (a night with a sale here, before tonight) know you, and say what they asked for. The count is
       // written at night's end, so the line starts the night after a first sale and never on a night that dealt nothing.
-      "enter": [ { "if": { "when": "val.regulars_here > 0 && val.deal_buyers && val.deal_stock > 0", "then": [
+      "enter": [ { "set": { "var": "run.deal_passed", "value": 0 } }, { "if": { "when": "val.regulars_here > 0 && val.deal_buyers && val.deal_stock > 0", "then": [
         { "say": { "cases": [
           { "when": "run.area_no == 1 && memory.ne_order_sump > 0", "text": "ne_deal_regular_order", "args": ["memory.$ne_order_sump"] },
           { "when": "run.area_no == 2 && memory.ne_order_annex > 0", "text": "ne_deal_regular_order", "args": ["memory.$ne_order_annex"] },
@@ -271,32 +278,24 @@
             "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_bribe_fail", "args": ["run.bribe_paid"], "tone": "bad" } }, { "fight_now": {} } ]
           }
         },
-        // Deal: sell one unit of stock to the people in front of you. The unit is handed over on the press, as a bribe's
-        // credits are; on bribe's DC they pay and go, else they want the rest and it is a fight. Nerve never steadies it
-        // (talk and trade stay as they are).
+        // Deal: the people in front of you open their purse at a counter that takes only stock (a trade's own goods at
+        // 150%). What goes on it is handed over: closing a sale rolls bribe's DC, and on a failure they keep the goods,
+        // take back what they paid, and it is a fight. Rolling before the counter would make a failure grab a unit the
+        // player never put down. Nerve never steadies it.
         {
           "id": "deal", "label": "ne_action_deal", "group": "tactics",
-          "info": [ { "icon": "item" }, { "text": "ne_action_deal_info", "args": [ "item.name", "val.deal_pay" ] } ],
-          "when": "val.deal_buyers && val.deal_purse > 0",
+          "info": [ { "text": "ne_action_deal_info", "args": [ "val.deal_purse", "val.deal_dc" ] } ],
+          "when": "val.deal_buyers && val.deal_purse > 0 && !run.deal_passed",
           "uses": {
-            // Only what they can afford at its value; the dearest of those, so one unit fetches the most it can.
+            // Offered only when one unit fits the purse at what the counter would pay for it. Nothing reads or takes the
+            // item: the counter is where goods change hands.
             "select": { "all": [
               { "any": [ "#trade_stock", { "all": [ "#water", { "when": "val.trade_water_merchant" } ] }, { "all": [ "#food", { "when": "val.trade_apprentice" } ] } ] },
-              { "when": "item.stock_price > 0 && item.stock_price <= val.deal_purse" }
+              { "when": "item.stock_price > 0 && val.deal_unit <= val.deal_purse" }
             ] },
             "each": false, "order": "-val.deal_unit"
           },
-          "do": [
-            { "set": { "var": "run.deal_paid", "value": "val.deal_pay" } },
-            { "set": { "var": "run.deal_code", "value": "item.stock_code" } },
-            { "set_text": { "var": "run.$deal_item", "value": "item.name" } },
-            { "consume": 1 }
-          ],
-          "check": {
-            "die": 20, "dc": "val.deal_dc",
-            "success": [ { "win_cue": {} }, { "deal_sold": {} } ],
-            "failure": [ { "fail_cue": {} }, { "say": { "text": "ne_deal_fail", "args": ["run.$deal_item"], "tone": "bad" } }, { "fight_now": {} } ]
-          }
+          "do": [ { "deal_open": {} } ]
         },
         // Buy them out (the fence): she pays for what they carry and they walk off lighter. Paid on success only: she
         // buys goods, she doesn't tip. It counts as paying people off (run.rep_paid), so the black market hears of it
@@ -1495,6 +1494,7 @@
       "enter": [ { "cond": [
         { "when": "val.round_open", "do": [
           { "set": { "var": "run.round_done", "value": 1 } },
+          { "set": { "var": "run.round_idle", "value": 0 } },
           { "set": { "var": "run.round_purse", "value": "run.tip * 2" } },
           { "say": { "cases": [
             { "when": "run.area_no == 2", "text": "ne_round_intro_annex" },
@@ -1512,6 +1512,21 @@
         ] }
       ] } ],
       "choices": [ { "use": "round_sell" }, { "use": "move_on" } ]
+    },
+
+    // Sellers the black lamp called (kit.json lamp): their goods at the counter, once.
+    "lamp_sellers": {
+      "text": "ne_lamp_sellers_intro",
+      "enter": [ { "new_cart": "lamp_cart" } ],
+      "choices": [
+        {
+          "id": "lamp_browse", "label": "ne_lamp_browse", "group": "supplies",
+          "info": [ { "text": "ne_lamp_browse_info", "args": [ "val.trade_fence ? 60 : 85" ] } ],
+          "once": true, "turn": false,
+          "do": [ { "trade": { "cart": "lamp_cart", "on_close": [ { "lamp_closed": {} } ] } }, { "stay": {} } ]
+        },
+        { "use": "move_on" }
+      ]
     }
   }
 }

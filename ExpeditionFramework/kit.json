@@ -213,6 +213,22 @@
             ] } ]
           }
         },
+        // The black lamp: lit in a room once a night, a sign to anyone selling stolen goods. The light is seen (alarm
+        // +1) whether or not anyone answers. Anyone carrying one can light it; the fence gets the better price.
+        {
+          "id": "lamp",
+          "label": "ne_action_lamp", "info": [ { "text": "ne_action_lamp_info", "args": [ "val.lamp_chance" ] } ],
+          "group": "explore",
+          "when": "carried(black_lamp) > 0 && !run.lamp_lit && !run.commissary",
+          "do": [
+            { "set": { "var": "run.lamp_lit", "value": 1 } },
+            { "alarm": 1 },
+            { "cond": [
+              { "when": "dice(1, 100) <= val.lamp_chance", "do": [ { "add": { "var": "run.lamp_calls", "value": 1 } }, { "event": "lamp_sellers" } ] },
+              { "do": [ { "say": "ne_lamp_nobody" } ] }
+            ] }
+          ]
+        },
         {
           "id": "antitoxin",
           "label": "ne_action_antitoxin", "info": [ { "icon": "item" }, { "text": "ne_action_antitoxin_info", "args": [ "item.name" ] } ],
@@ -366,8 +382,11 @@
             { "set": { "var": "memory.rep_gain_upper", "value": 0 } },
             { "set": { "var": "memory.rep_gain_revolution", "value": 0 } }
           ] } },
-          // A sale below (Deal, the night round) counts as a kindness to the lower level, like a mercy.
-          { "rep_book": { "$faction": "lower_level", "$short": "lower", "n": "25 * run.ledger_mercy - 25 * run.rep_robbed + 25 * run.rep_dealt", "home": "run.turf_lower ? 15 : 0" } },
+          // A sale below (Deal, the night round) counts as a kindness to the lower level, like a mercy. Dealing's standing
+          // sits on the game's trade scale: 25 hundredths per 100 credits the counter paid (a 200-credit sale is +0.5),
+          // from each Deal that stood and each camp sale. A flat amount per sale would weigh a 5-credit Deal as a
+          // 300-credit one.
+          { "rep_book": { "$faction": "lower_level", "$short": "lower", "n": "25 * run.ledger_mercy - 25 * run.rep_robbed + run.rep_dealt / 4", "home": "run.turf_lower ? 15 : 0" } },
           // Black market gains count what you paid (bribes, smokes), not run.ledger_debts: the ledger also books a debt when a
           // claimant comes for what you stole, and that read as "dealt straight" for being caught.
           { "rep_book": { "$faction": "black_market", "$short": "black", "n": "25 * run.rep_paid - (run.peddler_robbed ? 100 : 0)", "home": "run.rep_peddler ? 20 : 0" } },

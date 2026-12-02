@@ -500,53 +500,68 @@ Commissary. Tally `inquiry` is the share of nights that started one, at 4000 run
 ## Trade nights: dealing
 
 Rows 131–142 play [Dealing](rules.md#dealing) with the `trader` bot (`careful` plus Deal or Buy them out in a
-standoff and Sell at the night round's camp); row 143 is the Annex fence with no dealing, the reference for row 138.
-Prices are the game's own item values, a trade's own goods at 150%. At 4000 runs per row (cleared / knocked out, %;
-deals, buy-outs and credits from dealing per night):
+standoff, Sell at the night round's camp, and the black lamp when carried); row 143 is the Annex fence with no dealing,
+the reference for row 138; rows 144–146 are the fence trader rows with the fence start's two black lamps. Deal and the
+camp open the buyers' counter: ef-sim prices each item at its `stock_price` (`bridge.trade.value_stat`), a trade's own
+goods at 150%, and sells every unit the counter takes, dearest first, while the purse covers it. A real player may put
+down less; the sim measures the largest stake. A failed Deal keeps the goods with the buyers and takes back what they
+paid. At 4000 runs per row (cleared / knocked out, %; Deals, units sold, credits from dealing, buy-outs and lamp calls
+per night):
 
-| Row | Cleared / KO | Deals | Credits | Buy-outs | Same kit, no dealing |
-|---|---:|---:|---:|---:|---|
-| Sump, water merchant (131) | 17.6 / 16.3 | 0.42 | 7.63 | | 99: 15.7 / 15.8 |
-| Sump, `chem-dust`, no trade (132) | 17.4 / 15.7 | 0.40 | 7.20 | | 97: 14.5 / 15.3 |
-| Sump, chemist (133) | 18.4 / 16.3 | 0.41 | 9.30 | | 108: 18.3 / 16.3 |
-| Sump, rancher, `ranch-meat` (134) | 27.9 / 15.0 | 0.41 | 7.38 | | 100: 27.9 / 15.0 (`ranch`) |
-| Sump, fence (135) | 25.4 / 3.1 | | | 0.44 | 126: 13.5 / 2.4 |
-| Annex, water merchant (136) | 6.2 / 17.2 | 0.48 | 8.64 | | |
-| Annex, chemist (137) | 6.4 / 17.7 | 0.46 | 12.41 | | |
-| Annex, fence (138) | 6.5 / 15.0 | | | 0.51 | 143: 2.3 / 13.0 |
-| Foundry, water merchant (139) | 5.7 / 23.6 | 0.32 | 5.75 | | 105: 4.8 / 23.3 |
-| Foundry, chemist (140) | 5.6 / 23.4 | 0.34 | 9.13 | | 109: 5.4 / 23.7 |
-| Foundry, fence (141) | 5.8 / 21.5 | | | 0.30 | 127: 3.2 / 20.4 |
-| Sump, water merchant, carried (142) | 17.5 / 16.0 | 0.47 | 15.08 | | |
+| Row | Cleared / KO | Deals | Units | Credits | Buy-outs | Lamp calls | Same kit, no dealing |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Sump, water merchant (131) | 17.6 / 15.9 | 0.42 | 0.42 | 7.60 | | | 99: 15.7 / 15.8 |
+| Sump, `chem-dust`, no trade (132) | 17.4 / 15.7 | 0.40 | 0.40 | 7.21 | | | 97: 14.5 / 15.3 |
+| Sump, chemist (133) | 17.2 / 16.2 | 0.16 | 0.16 | 4.23 | | | 108: 18.3 / 16.3 |
+| Sump, rancher, `ranch-meat` (134) | 27.9 / 15.0 | 0.41 | 0.41 | 7.37 | | | 100: 27.9 / 15.0 (`ranch`) |
+| Sump, fence (135) | 25.4 / 3.1 | | | | 0.44 | | 126: 13.5 / 2.4 |
+| Annex, water merchant (136) | 5.9 / 16.5 | 0.38 | 1.13 | 20.34 | | | |
+| Annex, chemist (137) | 6.5 / 17.2 | 0.37 | 0.74 | 20.05 | | | |
+| Annex, fence (138) | 6.5 / 15.0 | | | | 0.51 | | 143: 2.3 / 13.0 |
+| Foundry, water merchant (139) | 5.4 / 23.0 | 0.28 | 0.83 | 14.91 | | | 105: 4.8 / 23.3 |
+| Foundry, chemist (140) | 5.1 / 22.4 | 0.28 | 0.55 | 14.88 | | | 109: 5.4 / 23.7 |
+| Foundry, fence (141) | 5.8 / 21.5 | | | | 0.30 | | 127: 3.2 / 20.4 |
+| Sump, water merchant, carried (142) | 16.7 / 16.4 | 0.46 | 0.55 | 14.11 | | | |
+| Sump, fence, black lamp (144) | 24.8 / 2.8 | | | | 0.47 | 0.39 | 135: 25.4 / 3.1 (no lamp) |
+| Annex, fence, black lamp (145) | 5.9 / 15.2 | | | | 0.51 | 0.41 | 138: 6.5 / 15.0 (no lamp) |
+| Foundry, fence, black lamp (146) | 5.6 / 23.1 | | | | 0.29 | 0.41 | 141: 5.8 / 21.5 (no lamp) |
 
-- **What Deal is worth:** a sale every two or three nights, 6 to 12 credits a night, each at or above the unit's value:
-  the water merchant's bottles at about 18 (12 × 150%), dream dust with no trade at 18, the chemist's dust about 23
-  (27, less when a scav's purse of 20 caps it), the rancher's meat scraps at 18 (fat meat at 60 rarely meets a purse).
-  Against the same kit without it, Deal adds 0 to 3 points cleared and up to 0.5 knocked out (water 15.7 / 15.8 →
-  17.6 / 16.3).
+- **What Deal is worth:** a Deal every two or three nights. In the Sump a scav's purse of 20 takes one unit at a time
+  (4 to 8 credits a night); deeper, the Annex's and the Foundry's purses take two or three units a Deal, 15 to 20
+  credits a night, against 6 to 12 when Deal sold one unit. The chemist in the Sump deals less (0.16 a night, from
+  0.41): her dust at 150% (about 40) no longer fits a scav's purse, and Deal is offered only when a unit fits at its
+  counter price, where the one-unit Deal capped the pay at the purse. Against the same kit without it, Deal adds 0 to 3
+  points cleared and up to 0.5 knocked out (water 15.7 / 15.8 → 17.6 / 15.9).
 - **The carried row (142):** the water merchant in the Sump with memory kept from night to night, the one row where
-  regulars, orders and the camp's sales happen: 0.13 sales a night at the camp and 0.22 orders filled, 15.08 credits a
-  night from dealing in all. Rows 131–141 sell nothing at the camp and fill no order (both 0.00): a sale eases nothing
-  on its own night.
+  regulars, orders and the camp's sales happen: 0.04 camp sales a night and 0.21 orders filled, 14.11 credits a night
+  from dealing in all. `round_sales` counts counters that sold at the camp, not units (`deal_units` counts units, the
+  camp's and the Deals'); it read 0.13 a night when the camp sold one unit a press. Rows 131–141 sell nothing at the
+  camp and fill no order (both 0.00): a sale eases nothing on its own night.
 - **Buy them out (fence rows):** 0.30 to 0.51 a night, each booking +0.25 to the black market (`run.rep_paid`, as a
   bribe does). Against the fence with no dealing it raises knocked out (Sump +0.7, Annex +2.0, Foundry +1.1) and
   cleared (+11.9, +4.2, +2.6): the drop rolls bring rounds, so the two-round fence goes deeper.
+- **The black lamp (rows 144–146):** lit once a night (alarm +1), it calls sellers 0.39 to 0.41 times a night, the 40%
+  of a black-market standing of 0. Against the same fence trader without lamps, knocked out moves −0.3, +0.2 and +1.6
+  and cleared −0.6, −0.6 and −0.2: the alarm costs a little, the sellers' goods are a purchase (the sim's stand-in
+  spends up to 29 credits), not a safety gain.
 - **The ceiling** (a trader is never safer than a gun): each Deal row knocks out at least its area's SMG careful row
   (Sump 4: 90.8 / 1.8, Annex 6: 40.4 / 15.5, Foundry 8: 35.0 / 21.1) and clears no more; a Sump Deal row also clears at
   most the handmade careful row's 48.3 + 10 and knocks out at least its 8.7 − 3.0. All nine hold. The fence rows are
   judged on knocked out only, against the fence kit's own no-dealing row (126, 143, 127): the fence sits under the SMG
   and handmade bounds before any dealing (its two rounds send it home early: 2.4% knocked out in the Sump, 13.0% in the
   Annex), so those bounds would measure the kit, not Buy them out. Buy them out must not make the fence safer than the
-  fence without it, and it does not; how much more it clears is left free. All three hold. No tuning was needed (Deal's
-  DC, the regulars' DC and a cap of two Deals a night are kept for a ceiling that fails).
+  fence without it, and it does not; how much more it clears is left free. All six hold (lamp rows included), and each
+  lamp row knocks out at least its fence trader row less 1.0. No tuning was needed (Deal's DC, the regulars' DC and a
+  cap of two Deals a night are kept for a ceiling that fails).
 - **The floor** (the target: a Sump trader near the handmade pistol, at most 11.7 knocked out and at least 38.3
-  cleared; deeper, knocked out within the SMG's + 10): Annex and Foundry Deal rows meet it (17.7 at most against 25.5,
-  23.6 against 31.1) while clearing about 6%. The Sump misses it: 17.4% to 27.9% cleared with 15.0% to 16.3% knocked
+  cleared; deeper, knocked out within the SMG's + 10): Annex and Foundry Deal rows meet it (17.2 at most against 25.5,
+  23.0 against 31.1) while clearing about 6%. The Sump misses it: 16.7% to 27.9% cleared with 15.0% to 16.4% knocked
   out, about the knife's 18.4 / 15.9. The trades give a trader rooms and some money, not the handmade pistol's night;
   the gap is a weapon gap. Accepted as it stands: closing it is left to what a trader's night can earn, not to an
   easier Deal, which stays at a bribe's odds.
-- **Rows that existed before:** dealing moves none of them except the `intel` rows. The camp is in the Sump, Annex and
-  Foundry event pools, and the forecast's rooms card picks from that pool by position, so rows 31–34, 52, 53, 57, 64
-  and 117–120 draw other cards (re-measured; row 115 drew the same). A row with no sale never has regulars, so a
-  forecast camp there is met closed. The matched gate went from +3.27 to +3.20 pp and still passes; the other rows and
-  every ButcherHunt digest are byte for byte the same.
+- **Rows that existed before:** the counter moves only the rows that deal with stock (131–134, 136, 137, 139, 140,
+  142); rows 0–130 and 143 and the fence trader rows 135, 138 and 141 are byte for byte the same, and so is every
+  ButcherHunt digest. The matched gate stays +3.18 pp at 4000 runs (+2.94 at `sim.json`'s 2000).
+  When dealing came in, the camp joined the Sump, Annex and Foundry event pools, and the forecast's rooms card picks
+  from that pool by position, so rows 31–34, 52, 53, 57, 64 and 117–120 drew other cards; a row with no sale never has
+  regulars, so a forecast camp there is met closed.

@@ -23,6 +23,7 @@ EXCLUDED = {  # Annex row -> reason
     137: "trade row (dealing): own information block, not a gate row",
     138: "trade row (dealing): own information block, not a gate row",
     143: "trade row (dealing): fence reference, own information block",
+    145: "trade row (black lamp): own information block, not a gate row",
 }
 # (base row, twin row): a trade kit's row with no trade, and the same kit, area, bot, seed and runs with the trade's
 # start (or its guide book, or its network upgrade) making val.trade_X read 1. Information only: a trade's numbers are a

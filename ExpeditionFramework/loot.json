@@ -798,6 +798,10 @@
         }
       ]
     },
+    // What the black lamp's sellers carry (lamp_cart in events.json): one draw from the night's tier, stolen 40.
+    "ne_lamp_goods0": { "items": [ { "loot": "ne_tier0", "with": { "stolen": 40 } } ] },
+    "ne_lamp_goods1": { "items": [ { "loot": "ne_tier1", "with": { "stolen": 40 } } ] },
+    "ne_lamp_goods2": { "items": [ { "loot": "ne_tier2", "with": { "stolen": 40 } } ] },
     "ne_bays": {
       "items": [
         {

@@ -160,7 +160,9 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
 
 ## Dealing
 
-A trader can sell their way past people. Everything here is a sale by hand: the game's trade window is not opened.
+A trader can sell their way past people. Deal and the night round's camp open the game's own trade window on a
+buyers' counter: it buys only what is listed below, at the prices below, up to the buyers' purse, and sells nothing.
+The counter shows each price and greys out what they won't take.
 
 - **Who buys (Deal):** a standoff whose people are all human, with no boss, no Kade, nobody come to claim what you
   took, and not the Commissary's guards (they are on shift, and the food is the job).
@@ -173,26 +175,32 @@ A trader can sell their way past people. Everything here is a sale by hand: the 
   fetch 150%: the water merchant's water (every `#water`, plain bottles included), the apprentice's food (every
   `#food`, cup noodles included), the rancher's meat (raw, small raw, fat meat and scraps), the chemist's drugs (the
   pills and dusts). One premium in every area.
-- **Purse:** twice what the group would drop (a lookout 8, a scav 20, an Annex looter 60, a welder 100). A unit sells
-  only if they can pay its value, so a sale never pays less than what you hand over; dear meat (raw meat, 159) sells
-  only to a group that can pay for it. They pay the unit's price, up to the purse.
-- **Deal:** one button, for the dearest unit they can pay for; the unit is handed over on the press, as a bribe's
-  credits are. d20 against 6, bribe's odds (3 with regulars, below); on a success they pay and go, on a failure they
-  keep the unit, want the rest, and it is a fight. Deal pays where a bribe costs, takes bag space where a bribe takes
-  credits, and leaves someone who remembers, so it is never likelier than a bribe on a first meeting.
+- **Purse:** twice what the group would drop (a lookout 8, a scav 20, an Annex looter 60, a welder 100). It is the
+  counter's budget: the counter refuses an item worth more than what is left of it, so a sale never pays less than an
+  item's price. Deal is offered only when at least one unit you carry fits the purse at its counter price, so dear meat
+  (raw meat, 159) sells only to a group that can pay for it.
+- **Deal:** the press opens the buyers' counter, with no roll yet; the button shows their purse and the roll's DC. Put
+  down what you choose and close it. Closing a sale rolls d20 against 6, bribe's odds (3 with regulars, below): on a
+  success the sale stands as one Deal, however many units it took, and they go; on a failure they keep what you put
+  down, take back the credits they paid, and it is a fight. What you hand over is what is at stake. Closing with nothing
+  sold rolls nothing: the standoff goes on, without Deal for the rest of it. Deal pays where a bribe costs, takes bag
+  space where a bribe takes credits, and leaves someone who remembers, so it is never likelier than a bribe on a first
+  meeting.
 - **Regulars:** a night with a sale in an area (a Deal or the night round) makes that area's people regulars, counted
   at the night's end (`memory.ne_regulars_<area>`), so they know you from the **next** night: a standoff there opens
   with their greeting and Deal is DC 3. Nothing a sale does tonight eases tonight.
-- **Orders:** regulars may ask for one item: the first Deal with regulars, with no order open, places an order for the
-  item you sold, written down at the night's end (so it can't be asked and filled the same night). Selling that same
-  item to them on a later night pays 20 credits more and clears it; the greeting names it. One order per area, kept
+- **Orders:** regulars may ask for one item: the first Deal with regulars that stands, with no order open, places an
+  order for the first item it sold, written down at the night's end (so it can't be asked and filled the same night).
+  A Deal that stands on a later night with that item among its sales pays 20 credits more and clears it; the greeting
+  names it. Orders are settled once per Deal, after its roll, so a failed Deal fills and places none. One order per area, kept
   in `memory.ne_order_<area>` (the item's `stock_code`) and `memory.$ne_order_<area>` (its name), `<area>` being
   `sump`, `annex` or `foundry`.
 - **The night round:** once an area has regulars from an earlier night, their camp is one of that area's room events,
   as long as you carry stock and have not met it tonight: squatters on the Sump's island, families in the Annex's cell
-  block, the strikers' kitchen in the Foundry. Sell one unit at a time until your stock or their purse (twice the
-  area's tip: 50, 120, 160) runs out; a unit sells only if the purse still covers its value. The camp's sales count
-  for regulars and standing but fill no order (an order is the standoff's). The camp is in the forecast's room cards
+  block, the strikers' kitchen in the Foundry. Selling opens the same buyers' counter, their purse (twice the area's
+  tip: 50, 120, 160) its budget, with no roll: they are regulars. What they pay comes off the purse, and the counter
+  opens again while the purse and your stock last; closing it with nothing sold closes the camp for the night. The
+  camp's sales count for regulars and standing but fill no order (an order is the standoff's). The camp is in the forecast's room cards
   and the customers' rumours like any room event, whoever is asking, so a card can name it for a player its people
   don't know: met without regulars there, without stock, or after tonight's round, the camp watches you pass and buys
   nothing. The card's help line says who it buys from.
@@ -200,12 +208,14 @@ A trader can sell their way past people. Everything here is a sale by hand: the 
   least 5), when you carry that much; d20 against 6. On a success you pay and take what each of them carries (their
   drop roll), with no fight; on a failure nothing is paid and it is a fight. It counts as paying people off, as a
   bribe does: the black market hears of it.
-- **Standing and the ledger:** each sale (a Deal, a sale at the camp) is +0.25 to the lower level, through the night's
-  usual settle ([The city hears](reputation.md)); Buy them out is +0.25 to the black market. The night log says you
+- **Standing and the ledger:** each sale (a Deal that stood, a camp counter that sold) raises the lower level by what
+  the counter paid, on the game's trade scale: +0.25 per 100 credits (a 200-credit Deal is +0.5), through the night's
+  usual settle ([The city hears](reputation.md)); a failed Deal books nothing. Buy them out is +0.25 to the black
+  market. The night log says you
   sold below ([Ledger](ledger.md)).
 - **Other odds:** Deal and Buy them out are buttons of their own; talking down, smokes, bribes and the peddler's
   prices are unchanged.
-- **No kill:** a Deal or a buy-out that goes through ends the standoff with nobody hurt, so it never counts toward the
+- **No kill:** a Deal that stands or a buy-out that goes through ends the standoff with nobody hurt, so it never counts toward the
   Precinct's [inquiry](lockdowns.md) in Annex Nine; a failed one is a fight like any other. An area shut by an inquiry
   keeps its regulars and its order for when it opens again.
 
@@ -252,8 +262,9 @@ decides: any start that buys the tool gets the same button.
 | `#seeds` | `nutrifruit_seed`, `fillerweed_seed` (farmer), `coffee_bean` (chemist) | Stranger | A gift: DC 8 (food 10; each 2 less for an apprentice), same tip and thanks, counts as mercy |
 | `#decoy` | `rat` (rancher) | Standoff, people or animals | Throw it wide: sneak 5 easier; the rat is gone. A dead rat works the same: the game keeps its id, so the text is written for a thrown rat, live or not |
 | `#food` | now `nutrifruit` (rancher) | Feed, bait, stranger | As any food |
+| — | `black_lamp` (fence) | Any room but the Commissary's, once a night | Lit: alarm +1; 40% + black market / 2 (5–95%) calls sellers with three stolen goods from the night's tier (heat 40) at 60% of value to the fence, 85% to anyone else. They buy nothing |
 
-Not keys (yet): water purification tablets, the black lamp, green serum, kotton fabric, nutrient tablets. A used test
+Not keys (yet): water purification tablets, green serum, kotton fabric, nutrient tablets. A used test
 strip (spent by day) still counts as a strip.
 
 ## Trades

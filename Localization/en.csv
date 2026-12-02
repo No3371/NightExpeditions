@@ -1313,9 +1313,9 @@ ne_eye_bottom_known,They look at your coat and your boots and decide you're one 
 ne_eye_gun_read,{0} of them carrying. You can tell by how they hold them which guns haven't been cleaned in a while.
 # Dealing: selling stock below, in a standoff and at the night round ({0} is the item, {1} credits)
 ne_action_deal,Deal
-ne_action_deal_info,{0}, for {1} credits
-ne_deal_ok,They take the {0} and pay {1}. Nobody reaches for anything.
-ne_deal_fail,They take the {0} and want the rest.
+ne_action_deal_info,Their purse: {0} credits. When you close a sale: DC {1}
+ne_deal_ok,They take {0} of your goods and pay {1}. Nobody reaches for anything.
+ne_deal_fail,They keep the {0} you put down, take back their {1} credits, and want the rest.
 ne_deal_regular,They know your face. They sit back down before you've opened the bag.
 ne_deal_regular_order,They know your face. First thing they ask: did you bring {0}?
 ne_deal_order_asked,Bring {0} next time, they say. They'll pay for it.
@@ -1328,11 +1328,22 @@ ne_round_intro_sump,Smoke from the squatters' island. Someone waves: the trader,
 ne_round_intro_annex,In the cell block, families who never left. They've been waiting for you.
 ne_round_intro_foundry,The strikers' kitchen, behind the slag heap. They kept a seat for you.
 ne_round_sell,Sell
-ne_round_sell_info,{0}, for {1} credits
-ne_round_sold,{0} for {1}.
+ne_round_sell_info,They have {0} credits between them
+ne_round_sold,{0} of your goods for {1}.
 ne_round_dry,Nobody has anything left to pay with.
 ne_ledger_log_dealt,You sold below that night. Some of them will remember the price.
 ne_round_closed,The camp watches you pass. Nothing changes hands tonight.
+ne_deal_open,They loosen up and count what they have: {0} credits. Show them what you've got.
+ne_deal_passed,You close the bag. Nobody's buying now, and nobody's leaving either.
+ne_deal_cart_name,Buyers
+ne_action_lamp,Light the black lamp
+ne_action_lamp_info,Seen by sellers, and by others: {0}% someone comes
+ne_lamp_nobody,The lamp burns a while. Nobody comes but the echo.
+ne_lamp_sellers_intro,Two shapes at the edge of the black light, bundles under their arms. They saw the lamp.
+ne_lamp_browse,See what they brought
+ne_lamp_browse_info,Asking {0}% of value
+ne_lamp_cart_name,Lamp sellers
+ne_lamp_gone,They melt back into the dark.
 ne_forecast_round_stop_name,a night-round camp
 ne_forecast_round_stop_title,A camp is waiting for its trader
 ne_forecast_round_stop_desc,People who can't get up to the shops are cooking by a fire, with credits put by for a trader they know.

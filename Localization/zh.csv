@@ -1313,9 +1313,9 @@ ne_eye_bottom_known,他们打量了一眼你的外套和靴子，认定你是自
 ne_eye_gun_read,有 {0} 个人带着枪。看他们握枪的样子，你就知道哪几把很久没保养过了。
 # Dealing: selling stock below, in a standoff and at the night round ({0} is the item, {1} credits)
 ne_action_deal,做笔买卖
-ne_action_deal_info,{0}，卖 {1} 信用点
-ne_deal_ok,他们收下 {0}，付了 {1} 信用点。谁也没去摸家伙。
-ne_deal_fail,他们收下了 {0}，又要你把剩下的也交出来。
+ne_action_deal_info,他们的钱袋：{0} 信用点。成交时：DC {1}
+ne_deal_ok,他们收下你的 {0} 件货，付了 {1} 信用点。谁也没去摸家伙。
+ne_deal_fail,他们扣下你摆出来的 {0} 件货，收回那 {1} 信用点，还要你把剩下的也交出来。
 ne_deal_regular,他们认得你这张脸。你还没打开包，他们就又坐了回去。
 ne_deal_regular_order,他们认得你这张脸。头一句就问：{0} 带来了没有？
 ne_deal_order_asked,他们让你下回带点 {0} 来，钱照付。
@@ -1328,11 +1328,22 @@ ne_round_intro_sump,水泥岛上的棚户冒着炊烟。有人朝你招手：那
 ne_round_intro_annex,牢房区里还住着几户一直没走的人家。他们一直在等你。
 ne_round_intro_foundry,渣堆后面是罢工工人的伙房。他们给你留了个座。
 ne_round_sell,卖
-ne_round_sell_info,{0}，卖 {1} 信用点
-ne_round_sold,{0} 卖了 {1} 信用点。
+ne_round_sell_info,他们手头一共有 {0} 信用点
+ne_round_sold,你的 {0} 件货卖了 {1} 信用点。
 ne_round_dry,已经没人掏得出钱了。
 ne_ledger_log_dealt,那一夜你在下层区做了买卖。总会有人记住那个价钱。
 ne_round_closed,营地里的人默默看着你走过。今晚这里没有买卖。
+ne_deal_open,他们松了口气，数了数手头的钱：{0} 信用点。把你的货亮出来吧。
+ne_deal_passed,你合上了包。现在没人买，也没人走。
+ne_deal_cart_name,买家
+ne_action_lamp,点亮黑灯
+ne_action_lamp_info,卖家看得见，别人也看得见：{0}% 会有人来
+ne_lamp_nobody,灯亮了一阵。除了回声，谁也没来。
+ne_lamp_sellers_intro,黑光边缘出现两个人影，胳膊下夹着包裹。他们看见了灯。
+ne_lamp_browse,看看他们带来了什么
+ne_lamp_browse_info,要价为价值的{0}%
+ne_lamp_cart_name,黑灯卖家
+ne_lamp_gone,他们又隐没在黑暗里。
 ne_forecast_round_stop_name,等卖货人的营地
 ne_forecast_round_stop_title,有个营地在等相熟的卖货人
 ne_forecast_round_stop_desc,上不去商店的人围着火堆做饭，攒了些信用点，留给他们认得的卖货人。

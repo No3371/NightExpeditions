@@ -12,7 +12,7 @@ reputation with them — the same reputation the game's own events, trades, and 
 |---|---|---|
 | Spared, fed, or helped someone (the [Ledger](ledger.md)'s mercy) | Lower level | +0.25 each |
 | Robbed a stranger or shook down the Sump's pump crew, finished off people who gave up, or robbed or finished someone you knocked out | Lower level | -0.25 each |
-| Sold below ([Dealing](rules.md#dealing): a Deal in a standoff, a sale at the night round's camp) | Lower level | +0.25 each |
+| Sold below ([Dealing](rules.md#dealing): a Deal in a standoff that stood, a sale at the night round's camp) | Lower level | +0.25 per 100 credits the counter paid, once per Deal or camp sale (a 200-credit Deal is +0.5, the trade scale below); a failed Deal books nothing |
 | Paid a bribe, handed over smokes or offered a dose (a [chemist](rules.md#trades)) in a standoff, or paid off the Foundry's night watch | Black market | +0.25 each |
 | Bought them out (the fence; [Dealing](rules.md#dealing)): counted as paying them off, as a bribe (`run.rep_paid`) | Black market | +0.25 each |
 | Robbed the peddler | Black market | -1.0 (the game doubles black market losses) |
