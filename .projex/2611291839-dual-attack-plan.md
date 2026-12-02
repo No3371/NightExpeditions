@@ -21,14 +21,15 @@
 | Rule | Ruling | What it breaks here |
 |---|---|---|
 | Pairs | Any two weapons in hand: two guns, two blades, **or a gun + a blade** | Every sim kit (gun + combat knife) gains a dual button: every row moves. C5 identity, "no mixed dual", Out of Scope line |
-| Penalty | A **swing** in a dual: **no penalty** ("no aim penalty, so free extra roll"); a **shot**: **−3** | `dual_pen` = `item.#firearm ? 3 : 0`; the −5 long-weapon term and the arithmetic row go |
+| Penalty | A **swing** in a dual: **no penalty** ("no aim penalty, so free extra roll"); a **shot**: **−3**. Two blades: **both swings free** (user follow-up 2026-12-02) | `dual_pen` = `item.#firearm ? 3 : 0`; the −5 long-weapon term and the arithmetic row go |
 | Long guns | **No dual with a gun of reach 6+** (SMG, shotgun) | a filter, not −5 |
-| Long melee | Out only if **heavy**: NE adds `item_tags.heavy` (proposed `crowbar`, `stun_baton`; not the combat machete; user approves the list) | a filter, not −5 |
+| Long melee | ~~Out only if **heavy**: NE adds `item_tags.heavy` (proposed `crowbar`, `stun_baton`; not the combat machete; user approves the list)~~ **Superseded (user follow-up 2026-12-02): no heavy tag for now.** Crowbar, baton, lead pipe, hatchet and cleaver are not heavy; every melee weapon may dual; "heavy" is kept for a truly heavy weapon later | ~~a filter, not −5~~ no melee filter, no −5 |
 | Odds | **Both weapons' odds on the button** | needs EF's `odds` info piece (`2611291839-dual-hand-items-plan.md` Step 4b, added 2026-12-02) |
-| Guard / cover (sibling, revised) | Guard rolls d20 vs a DC by reach (6 / 8 / 11); cover gives nothing against a close blow | Interactions |
+| Guard / cover (sibling, revised) | Guard rolls d20 vs a DC by reach (6 / 9 / 13 since the 2026-12-02 follow-up; ~~6 / 8 / 11~~); cover gives nothing against a close blow | Interactions |
 | Bots | Every plan that edits bots also updates the sim `trader` bot (Deal merges first) | Step 4 |
 
-Open for the rewrite: two blades — both swings free (a strict upgrade over one blade) or the off hand only?; a mixed
+Open for the rewrite: ~~two blades — both swings free (a strict upgrade over one blade) or the off hand only?~~ (answered
+2026-12-02: both free); a mixed
 pair at a far enemy — shot only, swing rushes, or no button?; which roll leads (the gun, so the swing can finish its
 target?); the mixed button's label and text; the gate (Foundry-over-Annex ≥ +3.0 pp) and a ladder now that every row
 moves; whether bots press the mixed dual every turn.
@@ -46,14 +47,14 @@ guns or two blades, so **every existing row keeps its table line and digest**; s
 dual is worth.~~ (superseded: mixed pairs allowed, every row moves)
 
 **Scope:** NE repo: `ExpeditionFramework/{combat,rules}.json`, `Localization/{en,ja,zh}.csv`, `sim.json`, `docs/{rules,melee,balance,testing,extending}.md`.
-**Estimated Changes:** (superseded: the rewrite re-estimates; adds `item_tags.heavy`, a mixed-pair action, `trader` lists, a gate run) 2 pack files (2 actions, 5 shared effects of which 2 are extracted from `shoot`, 1 value), 6 text keys × 3 locales, `sim.json` (2 kits, 6 rows, 1 tally name, 9 bot pick lists, `expect.offered`), 5 docs.
+**Estimated Changes:** (superseded: the rewrite re-estimates; ~~adds `item_tags.heavy`~~ (dropped 2026-12-02), a mixed-pair action, `trader` lists, a gate run) 2 pack files (2 actions, 5 shared effects of which 2 are extracted from `shoot`, 1 value), 6 text keys × 3 locales, `sim.json` (2 kits, 6 rows, 1 tally name, 9 bot pick lists, `expect.offered`), 5 docs.
 
 ### Settled decisions
 
 | Decision | Choice | Why |
 |---|---|---|
-| Who qualifies | Two `#firearm #in_hand` (both `loaded > 0`), or two `#melee #in_hand`. Mixed gun + blade: **no**. **Superseded 2026-12-02:** mixed pairs allowed; no gun of reach 6+; no `#heavy` melee | ~~The user named dual melee and dual guns. Every sim kit and most real kits are a gun and a knife: a mixed dual would change every row and the default play of every night. Firing while slashing is a different move from either~~ (overruled 2026-12-02) |
-| The penalty | ~~−3 per roll; −5 for a weapon with reach 6+ (SMG, shotgun, crowbar, baton, machete)~~ **Superseded 2026-12-02:** shot −3, swing 0; reach-6+ guns and `#heavy` melee get no dual | A one-handed pistol or knife pairs well, a long gun or bar badly: the same reach-6 line NE already uses for long weapons (rush refund, tight rooms). Per weapon, so a pistol with a crowbar rolls −3 and −5 |
+| Who qualifies | Two `#firearm #in_hand` (both `loaded > 0`), or two `#melee #in_hand`. Mixed gun + blade: **no**. **Superseded 2026-12-02:** mixed pairs allowed; no gun of reach 6+; ~~no `#heavy` melee~~ (dropped 2026-12-02: every melee weapon may dual) | ~~The user named dual melee and dual guns. Every sim kit and most real kits are a gun and a knife: a mixed dual would change every row and the default play of every night. Firing while slashing is a different move from either~~ (overruled 2026-12-02) |
+| The penalty | ~~−3 per roll; −5 for a weapon with reach 6+ (SMG, shotgun, crowbar, baton, machete)~~ **Superseded 2026-12-02:** shot −3, swing 0 (two blades: both swings free); reach-6+ guns get no dual; ~~and `#heavy` melee~~ (dropped 2026-12-02) | A one-handed pistol or knife pairs well, a long gun or bar badly: the same reach-6 line NE already uses for long weapons (rush refund, tight rooms). Per weapon, so a pistol with a crowbar rolls −3 and −5 |
 | Why flat, not advantage | Flat | Disadvantage (two dice, keep the worse) costs about −5 at even odds and −25 pp: a dual press at 55% would land 2 × 30%, worse than one plain shot. It also suits rare named situations (upstream plan), not a button pressed every turn |
 | ~~What it's worth (arithmetic)~~ (superseded: swings take no penalty; redo in the rewrite) | Handmade pistol (mod +1) at defence 10: one shot 60% → two at 45% = 0.9 hits a turn for 2 rounds, against 0.6 for 1. Combat knife (+1) at 10, close: 60% → 2 × 45% | Faster, not more efficient: a gun spends rounds 50% faster per hit (45% against 60%); a blade spends nothing but its other hand (no gun, no guard bonus lost: two blades guard +1) |
 | Ammo | Each gun its own `loaded` round; the button needs both loaded; reloading stays one gun per press | A dry second gun means the player uses *Fire* with the loaded one |
@@ -90,7 +91,7 @@ a time. The user wants a dual attack: less accurate, both roll.
 
 > C1, C2, C5, C6 superseded in part 2026-12-02; the rewrite restates them. Added: C8.
 
-- [ ] C1: `dual_shoot` offered exactly when two guns are in hand and both are loaded; `dual_swing` exactly when two melee weapons are in hand and the focused enemy is close; ~~never for a gun and a blade~~. Superseded: a gun + blade pair is offered too; never with a reach-6+ gun or a `#heavy` melee weapon.
+- [ ] C1: `dual_shoot` offered exactly when two guns are in hand and both are loaded; `dual_swing` exactly when two melee weapons are in hand and the focused enemy is close; ~~never for a gun and a blade~~. Superseded: a gun + blade pair is offered too; never with a reach-6+ gun (~~or a `#heavy` melee weapon~~: dropped 2026-12-02).
 - [ ] C2: Each dual press makes two rolls with `mod` = the single attack's `mod` − `val.dual_pen` (now 3 for a shot, 0 for a swing); each gun spends a round, rolls jam/wear, raises its alarm; aim only on the first; the second re-aims as specified.
 - [ ] C3: `shoot` refactored to `shot_prep` / `shot_miss` with no behavior change.
 - [ ] C4: 6 keys in en, ja, zh, same line numbers; lint `0 error(s)`, warnings unchanged.
@@ -228,8 +229,9 @@ Step 5 docs.
 **Files:** `ExpeditionFramework/rules.json`, `ExpeditionFramework/combat.json`
 
 > **Superseded in part (2026-12-02):** `dual_pen` becomes `item.#firearm ? 3 : 0` (below); `dual_shoot`'s `uses` (main
-> and `with`) filter out guns with `reach >= 6`; `dual_swing`'s filter out `#heavy`; `rules.json` `item_tags` gains
-> `"heavy": ["crowbar", "stun_baton"]` (ids checked at Step 0; list for the user); a third shape (gun + blade) is
+> and `with`) filter out guns with `reach >= 6`; ~~`dual_swing`'s filter out `#heavy`; `rules.json` `item_tags` gains
+> `"heavy": ["crowbar", "stun_baton"]` (ids checked at Step 0; list for the user)~~ (dropped 2026-12-02: no heavy tag;
+> `dual_swing` takes any two blades, both swings free); a third shape (gun + blade) is
 > needed; each button gets two `odds` info pieces. The action shapes below are the old design, kept for the rewrite.
 
 **Changes:**
@@ -241,7 +243,8 @@ Step 5 docs.
 // than one plain one.
 // Superseded 2026-12-02: "dual_pen": "item.reach >= 6 ? 5 : 3",
 // A shot beside another weapon is a gun fired one-handed: -3. A swing is not aimed, so it costs nothing: the second
-// weapon is a free blow. A long gun or a heavy bar gets no dual at all (filtered in uses), not a bigger penalty.
+// weapon is a free blow, both swings of two blades too. A long gun gets no dual at all (filtered in uses), not a bigger
+// penalty; any melee weapon pairs.
 "dual_pen": "item.#firearm ? 3 : 0",
 ```
 
@@ -405,7 +408,7 @@ Step 5 docs.
 
 **Changes:**
 
-- `rules.md` § Fighting: **Two guns, two blades** bullet (the rule, −3 / −5, rounds and alarm per gun, aim first shot only, re-aim, swing only close, ~~no mixed dual~~ mixed pairs allowed, no long gun, no heavy bar — 2026-12-02).
+- `rules.md` § Fighting: **Two guns, two blades** bullet (the rule, −3 / −5, rounds and alarm per gun, aim first shot only, re-aim, swing only close, ~~no mixed dual~~ mixed pairs allowed, no long gun ~~, no heavy bar~~, any two blades with both swings free — 2026-12-02).
 - `melee.md` § Two blades: dual swing and the guard +1; table row "two combat knives: two d5 +1 rolls" (no penalty since 2026-12-02; was −3).
 - `balance.md` § Dual attack: D1-D6 against their twins (KO, cleared, credits, `duals` per night, rounds spent where the tally has them), one paragraph each for pistols and blades; "every row above is unchanged" (C5).
 - `testing.md`: kits, rows D1-D6, tally `duals`.
@@ -466,6 +469,7 @@ Step 5 docs.
 ## Revision Log
 
 - **2026-12-02:** Status Ready → Escalated. Added Summary § Ruled shape; struck in place: no mixed dual, −3/−5 penalty, the arithmetic row, lead-weapon-only odds, C5 identity, mixed-dual Out of Scope line; revised `dual_pen` (shot 3, swing 0), Interactions (guard roll, cover 0, Butcher), C1/C2/C6, new C8 (both odds), Requires (EF Step 4b), Steps 2-5 notes, `trader` conditional in Step 4, Risks, Open Questions. Core reasoning no longer holds → /plan-projex — trigger: user ruling, decisions interview 2026-12-02 (2611302101-decisions-to-review-memo.md): Dual wield (mixed pairs, free swing, gun −3, no long gun, heavy tag, both odds), "Guard: roll to guard", "Cover vs close blows: 0", Order of work 4 ("dual and cover/guard plans rewritten; each plan also updates the sim `trader` bot").
+- **2026-12-02 (second pass):** Two blades: both swings free. `#heavy` tag and the long-melee dual block dropped (every melee weapon may dual); reach-6+ gun block kept. Guard DCs now 6 / 9 / 13. Status stays Escalated. Sections: Summary § Ruled shape (Penalty, Long melee, Guard, open list), Estimated Changes, Settled decisions (Who qualifies, Penalty), C1, Step 2 note and `dual_pen` comment, Step 5 rules.md, Open Questions — trigger: user follow-up ruling 2026-12-02 after the decisions interview (2611302101-decisions-to-review-memo.md): "two blades: both swings free of penalty"; crowbar, baton, lead pipe, hatchet and cleaver "not heavy", heavy reserved for a truly heavy weapon later.
 
 ## Notes
 
@@ -484,4 +488,4 @@ Step 5 docs.
 
 ~~For the user: allow a mixed gun + blade dual later? Show the second weapon's odds on the button?~~ Answered 2026-12-02: yes to both.
 
-**Blocking (Escalated):** rewrite via /plan-projex (Summary § Ruled shape, open list). For the user: approve the `heavy` list (proposed `crowbar`, `stun_baton`; not the combat machete; lead pipe, hatchet, meat cleaver only if their reach is 6+?).
+**Blocking (Escalated):** rewrite via /plan-projex (Summary § Ruled shape, open list). ~~For the user: approve the `heavy` list (proposed `crowbar`, `stun_baton`; not the combat machete; lead pipe, hatchet, meat cleaver only if their reach is 6+?).~~ Answered (user follow-up 2026-12-02): no heavy tag for now; every melee weapon may dual.
