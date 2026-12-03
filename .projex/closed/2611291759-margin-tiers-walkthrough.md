@@ -146,7 +146,7 @@ Five natural-die bands (`aim`, `search`, `hazard`, `feel`, `dive`) are now EF `s
 
 ### Immediate Follow-ups (user)
 - [ ] Rule on the ladder: keep rung 1 (current), or also take rung 2 (no clean flee; max row move 2.1, gate +3.55).
-- [ ] Row 49's `rival_beaten` floor at 2000 runs: raise its `runs`, move the floor, or accept the 4000-run standard.
+- [x] Row 49's `rival_beaten` floor at 2000 runs: raise its `runs`, move the floor, or accept the 4000-run standard. → Raised to 4000 with row 28 via 2612030856-sim-lint-tidy-patch.md.
 - [ ] In-game checks: "15+ clean" on *Draw a bead* and the search button, the locker buttons' clean / badly lines, the LONG GUN status and "on both of 2d20" in a tight room, ja / zh lines.
 - [ ] ButcherHunt's balance doc: its tables did not move; digests of its two random rows did.
 

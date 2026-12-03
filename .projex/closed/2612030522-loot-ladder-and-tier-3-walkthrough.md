@@ -155,7 +155,7 @@ None.
 ## Recommendations
 
 ### Immediate Follow-ups
-- [ ] Human: decide row 28/49's 2000-run luck check (raise both to 4000 runs, or loosen `rival_beaten`/`rival_soft`).
+- [x] Human: decide row 28/49's 2000-run luck check (raise both to 4000 runs, or loosen `rival_beaten`/`rival_soft`). → Both raised to 4000 runs via 2612030856-sim-lint-tidy-patch.md.
 - [ ] Human: tier 3 ships dormant (no fitted guns) — keep, or revert the Step 5 content (`ne_deep_goods`, `ne_deep_kit`, `ne_core3`, `ne_tier3`, the `top_tier` cap and `ne_tier3` in `find_loot`, the HUD `max(2, run.top_tier)`, the two loot cases, and the tier-3 bullets/rows in rules.md, extending.md, testing.md, balance.md).
 - [ ] In game only: Annex deeper and Foundry finds now carry ammo and bandages; tier-1 finds gain some junk and household goods; jackpots and tolls lower.
 
