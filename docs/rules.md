@@ -110,9 +110,10 @@ warning, and the rest as usual.
 Buttons show the totals to reach, not a percentage: *Make a run for it* reads like "d20(+2) / 11", a d20 plus your
 modifier and the total that gets you away. Rolls with [margins](#margins) add their numbers at either end.
 
-The tactics and supplies buttons (*Steel yourself*, *Guard*, the drugs, *Patch up*, *Reload*, …) sit side by side in
-rows, and everything they say, the numbers and costs included, is in their hover tooltip; an info icon beside a
-button marks one. Explore, attack and move buttons keep their numbers, costs and warnings beside them, and a longer
+The tactics buttons (*Steel yourself*, *Guard*, …) sit side by side in a row, and the supplies buttons (the drugs,
+*Patch up*, *Reload*, …) are squares showing the item each uses, as in the bag, with the count of a stack in the
+corner. Everything they say, the numbers and costs included, is in their hover tooltip: an info icon beside a tactics
+button marks one, and a square's tooltip opens with what the button does. Explore, attack and move buttons keep their numbers, costs and warnings beside them, and a longer
 description, where there is one, is in the hover.
 
 You start each night with **1 Nerve**, shown beside the alarm. ***Steel yourself*** spends it before a roll, in a quiet

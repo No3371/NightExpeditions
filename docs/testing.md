@@ -37,7 +37,7 @@ stops reading the tally there. [Margins](rules.md#margins) use the same framewor
 clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](balance.md#margins). The
 [two-weapon buttons](melee.md#two-weapons) need an Expedition Framework with two hands: `uses.with` that never pairs an
 item with itself, `bind` with `item` / `with`, `item_sound` and the `odds` info piece; an older one fails to load
-the pack. The rows of buttons (`group_layout` on `night_base`) and the actions' tooltip lines (`tip`) need Expedition
+the pack. The rows and icon buttons (`group_layout` on `night_base`) and the actions' tooltip lines (`tip`) need Expedition
 Framework 1.2.0; an older `ef-sim` warns that each is an unknown key, which fails `lint --strict`.
 
 **Loot cases (`expect.loot`)** roll tables without starting a night, so an area's `vars` never apply there:

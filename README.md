@@ -76,7 +76,7 @@ which until you are standing in front of them, unless someone tells you first.
 
 ## Install
 
-1. Install and enable **Expedition Framework** 1.2.0 or later (rows of buttons and tooltip lines, see its changelog).
+1. Install and enable **Expedition Framework** 1.2.0 or later (rows of buttons, icon buttons and tooltip lines, see its changelog).
    This mod needs it.
 2. Copy the built `NightExpeditions` folder into the game's `Mods` folder and enable it.
 
