@@ -37,6 +37,11 @@ namespace NightExpeditions
 
             public string PickCounter => IntelCounterPrefix + Slot + "_" + Index;
             public bool Up => Area.State.FindActive(Id) != null;
+            /// <summary>
+            /// Whether its slot is told: with Zoh Framework, a customer puts the card up, never the day's roll. The paper
+            /// cards' slots aren't told, so the roll puts them up while their story is in the game's paper, Zoh Framework or not.
+            /// </summary>
+            public bool Told => Area.Slots.Any(s => s.Id == Slot && s.Told);
         }
 
         public sealed class Area

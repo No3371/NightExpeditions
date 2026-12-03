@@ -528,9 +528,10 @@ namespace NightExpeditions
             public readonly HashSet<string> Leads = new HashSet<string>();
         }
 
-        // Plays days one after another. With told, the pack's cards come from customers: the roll must leave the map empty,
-        // then talks run at the offered moments in turn until every one of them in a row has nothing to say. Without it, the day's
-        // cards are the ones the roll lets start, which is what the game's new-day pass asks each card.
+        // Plays days one after another. With told, the pack's told cards come from customers: the roll must put none of them
+        // up, though it still puts up a paper card while its story is in the game's paper. Then talks run at the offered
+        // moments in turn until every one of them in a row has nothing to say. Without it, the day's cards are the ones the
+        // roll lets start, which is what the game's new-day pass asks each card.
         private static Days RunDays(NightPack pack, int count, bool told, Tallies all)
         {
             Days days = new Days();
@@ -555,7 +556,10 @@ namespace NightExpeditions
                     }
                     if (told)
                     {
-                        all.Roll.Fail($"{card.Id} came up at the roll");
+                        if (card.Told)
+                        {
+                            all.Roll.Fail($"{card.Id} came up at the roll");
+                        }
                     }
                     else
                     {
@@ -565,7 +569,7 @@ namespace NightExpeditions
                 }
                 if (told)
                 {
-                    foreach (NightPack.Card card in open.SelectMany(a => a.Cards).Where(c => c.Area.State.GetCounter(c.PickCounter) != 0))
+                    foreach (NightPack.Card card in open.SelectMany(a => a.Cards).Where(c => c.Told && c.Area.State.GetCounter(c.PickCounter) != 0))
                     {
                         all.Roll.Fail($"the roll picked for {card.Id}");
                     }
@@ -662,7 +666,8 @@ namespace NightExpeditions
         // The second button: the real day.
 
         // Pressed after a new day starts and before the first customer talks: with Zoh Framework telling the rumours, the
-        // day's roll must have put none of this pack's cards on the map. Changes nothing.
+        // day's roll must have put none of this pack's told cards on the map. A paper card may be up: the roll puts it up
+        // while its story is in the game's paper. The log lines list every card up. Changes nothing.
         private static void CheckTodaysRoll()
         {
             if (!Ready())
@@ -679,11 +684,12 @@ namespace NightExpeditions
             int today = StoreStation.Instance.dayCounter;
             List<NightPack.Area> open = pack.Areas.Where(a => a.Discovered).ToList();
             List<NightPack.Area> rolled = open.Where(a => a.State.GetCounter(NightPack.DayCounter) == today).ToList();
-            List<NightPack.Card> up = open.SelectMany(a => a.Cards).Where(c => ModHelper.IsAfterhourEventActive(c.Id)).ToList();
+            List<NightPack.Card> shown = open.SelectMany(a => a.Cards).Where(c => ModHelper.IsAfterhourEventActive(c.Id)).ToList();
+            List<NightPack.Card> up = shown.Where(c => c.Told).ToList();
             foreach (NightPack.Area area in pack.Areas)
             {
                 string state = !open.Contains(area) ? "locked" : !rolled.Contains(area) ? "not rolled today" : "rolled today";
-                List<string> titles = up.Where(c => c.Area == area).Select(c => c.Slot + " (" + c.Definition.GetTitle() + ")").ToList();
+                List<string> titles = shown.Where(c => c.Area == area).Select(c => c.Slot + " (" + c.Definition.GetTitle() + ")").ToList();
                 ModEntry.Log.Log($"{Prefix}day {today}, {area.Id}: {state}, cards up: {(titles.Count == 0 ? "none" : string.Join(", ", titles))}");
             }
             if (!ZohStory.Running)

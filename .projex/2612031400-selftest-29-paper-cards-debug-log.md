@@ -1,0 +1,2 @@
+```
+mcp__plugin_context-mode_context-mode__ctx_search({queries:["E:\\SteamLibrary\\steamapps\\common\\Probably Stolen\\Modding\\NightExpeditions\\.projexwt\\2612031400-selftest-29-paper-cards\\.projex\\2612031400-selftest-29-paper-cards-debug-log.md","of is so"], source:"s4gs"}) searches the whole output (5309 B).
