@@ -310,8 +310,8 @@
             // Always shown, 0 included: a resource the player cannot see is not a decision (Steel yourself, kit.json).
             { "text": "ne_status_nerve", "args": ["run.nerve"] },
             // Shown only where a find can go deeper: not in the Foundry, whose table is the top one (find_loot's
-            // min(2, …)), nor on the Commissary job, whose shelves roll their own table.
-            { "when": "val.deeper > 0 && run.loot_tier < 2 && !run.commissary", "text": "ne_status_deeper", "args": ["val.deeper"], "tone": "good" }
+            // min(max(2, run.top_tier), …)), nor on the Commissary job, whose shelves roll their own table.
+            { "when": "val.deeper > 0 && run.loot_tier < max(2, run.top_tier) && !run.commissary", "text": "ne_status_deeper", "args": ["val.deeper"], "tone": "good" }
           ] },
           { "parts": [
             { "when": { "scene": "combat" }, "text": "ne_status_round", "args": ["run.turn"] },
@@ -489,7 +489,7 @@
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_sump",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 600, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 10, "loot_tier": 1, "tip": 60, "jackpot": 450, "rival_turf": 1, "area_no": 2, "turf_security": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
       // Why Annex Nine can be shut (lockdowns): the map card is greyed with the reason's title and description and the
       // game's days left. investigation: the Precinct still owns the annex on paper, so its people killed here (the
       // security count in combat.json) open an inquiry; Foundry deaths don't, the Foundry being someone else's turf.
@@ -532,7 +532,7 @@
         { "once": true, "start": 0.5, "fade": 1.5, "volume": 0.7, "sounds": [ { "audio": "night_expeditions:enter_area" } ] }
       ],
       "unlocked_by": "ne_annex",
-      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 1000, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
+      "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 8, "loot_tier": 2, "tip": 80, "jackpot": 950, "rival_turf": 1, "area_no": 3, "turf_upper": 1, "branch": 1, "branch_trappers": 50, "tight": 15 },
       "pools": {
         "fights": ["welder", "slag_bot", "hounds", "enforcer_foundry", "looter_bot", "welder_bot", "enforcer_welder", "slag_scraper", "looter_crew"],
         "bosses": ["ne_enemy_foreman", "ne_enemy_crane_operator", "ne_enemy_slag_leader"],

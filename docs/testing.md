@@ -39,6 +39,14 @@ clean (`strong%`) and badly (`bad%`) rates per row, the numbers in [Balance](bal
 item with itself, `bind` with `item` / `with`, `item_sound` and the `odds` info piece; an older one fails to load
 the pack.
 
+**Loot cases (`expect.loot`)** roll tables without starting a night, so an area's `vars` never apply there:
+`run.area_no` reads 0, an entry gated `run.area_no == N` never rolls and one gated `!= N` always does. The Sump's
+water and food are checked by rolling `ne_sump_water` and `ne_sump_food` themselves, the generic stock through
+`ne_core2`, and the gated slices by `tools/loot_worth.py --check` ([below](#loot-worth-tool-toolsloot_worthpy)).
+
+Tier 3's two loot cases roll `ne_tier3` (every deep good, every deep kit item but the Gunsmith crates, the plain guns
+and a bandage) and `ne_deep_kit` with Gunsmith Expansion (its crates).
+
 ## What `sim.json` rows check
 
 | Rows (`runs[i]`) | Seeds | Coverage |
@@ -173,7 +181,7 @@ the pack.
 - **Foundry twin `expect` blocks:** Six twins (`runs[46]`, `[47]`, `[49]`, `[51]`, `[52]`, `[56]`) keep their Annex
   row's `expect` unchanged; the other five (`runs[48]`, `[50]`, `[53]`, `[54]`, `[55]`) omit `expect` because their
   Annex assertions test Annex-specific turf (`rep_last_area`, `word_security`, etc.).
-- **Tally counters (`--tally`):** Appends a per-row mean table for thirty-eight `run.*` variables: `fights` (every fight
+- **Tally counters (`--tally`):** Appends a per-row mean table for forty-two `run.*` variables: `fights` (every fight
   entered, boss included; skipped standoffs excluded), `kills`, `found_items`, `credits_found`, `bays_found` (see
   [Ship bays](rules.md#ship-bays)), five for [side passages](side-passages.md): `branched` (a passage was taken),
   `branch_offered` (at least one offer went up that night; its mean over the baseline gun-kit rows is the share of
@@ -202,8 +210,11 @@ whose bot has no guard rule (`shooter`, `lifter`, rows `163–166`), and two for
 `duals` (two-weapon presses) and `dual_seconds` (second rolls that found someone), 0 in every row whose kit can't
 pair two weapons and in rows `173–174`, and two for [the paper](news.md): `news_story` (the night's story
 filed, 1 to 6 in the order of [The paper](news.md#the-nights-story), 0 for none; its mean is not a rate) and
-`watch_pulled` (nights the Foundry's watch post stood empty, above 0 only in rows `117` and `119`). The drug counters,
-  `inquiry`, `news_story` and `watch_pulled` are written only for the tally; nothing in play reads them. A counter that stays 0
+`watch_pulled` (nights the Foundry's watch post stood empty, above 0 only in rows `117` and `119`), and two for
+[deeper finds](rules.md#what-searches-find): `finds_rolled` (finds that could go a table up) and `deeper_found` (finds
+that did), 0 in the Foundry and Commissary rows (the top table; shelves of their own) and read in
+[Balance](balance.md#loot-ladder). The drug counters,
+  `inquiry`, `news_story`, `watch_pulled`, `finds_rolled` and `deeper_found` are written only for the tally; nothing in play reads them. A counter that stays 0
   in every run prints `WARN tally: run.<name> was 0 in every run`. `--digest` ignores run variables, so adding a tally
   counter never alters digests.
 
@@ -246,6 +257,35 @@ python ../NightExpeditions/tools/matched.py <sim.json> <run.txt> [<ref_table> [<
   only: the gate is defined on the rows that never steady.
 - **Positional coupling:** `PAIRS`, `EXCLUDED`, `FIRST_NEW = 42`, `EYE_TWINS` and `INFO_PAIRS` in `tools/matched.py` index `sim.json` rows by
   position; adding or reordering rows in `sim.json` requires updating them. `tools/` is never installed into `Mods/NightExpeditions`.
+
+## Loot worth tool (`tools/loot_worth.py`)
+
+`ef-sim` knows no item's value, and a found item goes to the ground pile, never to a bot, so a loot change moves the
+sim's rows only through the dice. `tools/loot_worth.py` measures loot instead, exactly (no sampling): it expands each
+tier table into leaf probabilities and prices them at the game's base unit values (`VALUES`, read from the game's item
+factories) and the mean of each of the game's own loot tables it names (`TABLE_MEANS`, from its `LootTable` assets).
+It prices an ordinary night: news entries (`val.news_*`) read false and mods absent. From the `NightExpeditions`
+folder:
+
+```powershell
+python tools/loot_worth.py ExpeditionFramework
+python tools/loot_worth.py ExpeditionFramework --run run.txt --sim sim.json
+python tools/loot_worth.py ExpeditionFramework --check
+```
+
+- **`worth`:** the mean value of one find from a table at an area (`ne_tier0` in the Sump, `ne_tier1` in the Sump and
+  the Annex, `ne_tier2` in the Annex and the Foundry, `ne_arms`, then each core).
+- **`share`:** how much of a table's draw goes through `ne_supplies`, `ne_arms`, keycards, the Sump's water and food
+  and the nested core of the tier below.
+- **`night`:** a cleared night's items: 6 room finds rolling deeper at the floor average of `val.deeper`, 3 boss finds
+  a table up, and the jackpot's mean (75%).
+- **`careful`** (with `--run` and `--sim`, a `--digest --tally` run): each area's careful SMG row (`4`, `6`, `8`), its
+  credits beside the jackpot, and the cleared night's total. The numbers are in [Balance](balance.md#loot-ladder).
+- **`--check`:** no core (`ne_coreN`) holds an entry gated on `run.area_no` or reaches the Sump's water and food, and no
+  area's slice reaches another area's finds; prints `check slices: ok`.
+- **Exit codes:** `0` = ok; `1` = a `--check` violation; `2` = a table, condition or item the tool cannot price (a new
+  item needs its value in `VALUES`).
+- **Tier 3:** `worth ne_tier3 area=6` (and `ne_core3`) prices the table above the Foundry's; `--check` covers it too.
 
 ## Customer rumor key check (`tools/rumour_keys.py`)
 

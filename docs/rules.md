@@ -33,7 +33,7 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   rumor (the area's map card or a customer who passes it on; see [Customer rumors](rumours.md)). During a run, sparing
   someone, hearing out a friendly stranger or buying the Sump's pump crew a smoke right before the final room can also
   name who is waiting.
-- **Boss jackpot:** 200 credits in the Sump, 600 in the Annex, and 1000 in the Foundry, rolled between 50% and 100% of
+- **Boss jackpot:** 200 credits in the Sump, 450 in the Annex, and 950 in the Foundry, rolled between 50% and 100% of
   that figure, with three finds. Past a side passage it rolls between 75% and 150% of the figure, with four finds.
 
 ## Fighting
@@ -219,8 +219,15 @@ and crits, so a long gun in there jams more and crits less. A pistol rolls one d
   keep their own odds.
 - **The Sump's water and food:** 3 in 14 Sump finds are water: bottles of ghostwater, a quarter to nine tenths full,
   now and then one of basewater, four tenths to full (each bottle its own amount), or purification supplies (tablets, water filters, hydroreed filters and the odd UV filter). 2 in 14 are cheap food
-  (cup noodles, snack bars, processed cheese, or a pick from the game's packed food). The Sump's deeper finds carry
-  the water too.
+  (cup noodles, snack bars, processed cheese, or a pick from the game's packed food). The Sump's deeper finds and its
+  boss's finds carry both: water 1 in 26 and food 1 in 40.
+- **Shared stock and an area's own:** each table is a core any area may draw plus the area's own goods. A tier's core
+  holds the core below it, so plain tools, materials, bandages and ammo turn up at every tier, and a deeper find is the
+  next tier's core with the home area's own goods, never another area's. The Foundry's own goods are its dead
+  machinery at salvage prices: scrap, ingots, an overclock module, common electronics and a blast-furnace module.
+- **Tier 3:** a table above the Foundry's (`ne_tier3`: luxury goods and top kit the game never puts in a loot table,
+  plain guns, and the Foundry tier's core) waits for a deeper area. No area reaches it yet; an area with `top_tier: 3`
+  does, and then its finds are tier 3, its boss's included. The peddler, the slots and the black lamp never reach it.
 
 ## Keypad lockers
 
@@ -259,6 +266,7 @@ and crits, so a long gun in there jams more and crits less. A pistol rolls one d
 - **Wary:** robbed earlier in the run (when he doesn't refuse to trade outright, half the time) or at black market
   standing -50 or below, he sells at full price, pays 60%, and his purse is halved.
 - **Leaving:** after the first time you close the counter, he packs up 30% of the time.
+- **Never tier 3:** his cart stops at the Foundry's table, wherever he stands.
 
 ## Dealing
 

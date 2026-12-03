@@ -1,6 +1,9 @@
 # Loot Ladder and Tier 3 (dormant)
 
-> **Status:** In Progress
+> **Status:** Complete
+> **Completed:** 2026-12-03
+> **Walkthrough:** 2612030522-loot-ladder-and-tier-3-walkthrough.md
+> **Log:** 2612030522-loot-ladder-and-tier-3-log.md
 > **Author:** Claude Opus 5.5 (planner, subagent depth 1)
 > **Parent:** 2611291903-loot-tier-3-deep-stock-proposal.md
 > **Source:** 2611291903-loot-tier-3-deep-stock-proposal.md (Part L as ruled; Part T without fitted guns) + 2611302101-decisions-to-review-memo.md § Rulings ("Bigger loot"; Sump deeper food water 22 / food 14)

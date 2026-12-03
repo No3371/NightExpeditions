@@ -99,7 +99,7 @@ none is guarding anything: the leaders are there for your bag, the elites live t
 
 On first entering the boss room of a trapped passage no fight starts. The leader names a price, and the room offers:
 
-- **Pay what they ask:** 30% of the area's jackpot figure (60 credits in the Sump, 180 in the Annex, 300 in the
+- **Pay what they ask:** 30% of the area's jackpot figure (60 credits in the Sump, 135 in the Annex, 285 in the
   Foundry), when you have it. It books a debt in the [ledger](ledger.md) and counts as paid toward black-market standing,
   like a bribe.
 - **Let them pick through your finds:** half to three quarters of the items found tonight that you still hold, rolled

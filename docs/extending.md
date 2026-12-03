@@ -113,11 +113,23 @@ The tables, all in `ExpeditionFramework/loot.json`:
 |---|---|
 | `ne_supplies` | Medicine (bandages) and ammo |
 | `ne_arms` | Weapons, heavy pistol ammo, and Gunsmith parts/weapon crates |
-| `ne_tier0`, `ne_tier1`, `ne_tier2` | What a search finds in the Sump, the Annex, and the Foundry (a deeper find rolls the next table up; entries with `when: run.area_no == …` appear in one area only) |
-| `ne_sump_water`, `ne_sump_food` | The Sump's bottled ghostwater and basewater (filled through `with.liquid`, each bottle a random amount through `normalized_min_volume` and `normalized_max_volume`), purification supplies and cheap food, rolled from `ne_tier0` and, in the Sump only, `ne_tier1` |
+| `ne_core0`, `ne_core1`, `ne_core2` | Generic stock, what any area may draw at that tier; each core nests the one below it at a smaller share |
+| `ne_core3` | Tier 3's generic stock: `ne_deep_goods`, `ne_deep_kit`, a few plain guns, and `ne_core2` nested |
+| `ne_tier0`, `ne_tier1`, `ne_tier2` | What a search finds in the Sump, the Annex, and the Foundry: the tier's core plus area slices, entries with `when: run.area_no == …` that appear in one area only (a deeper find rolls the next table up) |
+| `ne_tier3` | The table above the Foundry's, reached only by an area with `top_tier: 3` (see [A new destination](#a-new-destination)) |
+| `ne_deep_goods`, `ne_deep_kit` | Tier 3's luxury goods and top kit (with Gunsmith crates when Gunsmith Expansion is loaded) |
+| `ne_sump_water`, `ne_sump_food` | The Sump's bottled ghostwater and basewater (filled through `with.liquid`, each bottle a random amount through `normalized_min_volume` and `normalized_max_volume`), purification supplies and cheap food, rolled in the Sump only, from `ne_tier0` and `ne_tier1` |
 | `ne_bays` | The rare ship bay that can come with any find (see [Ship bays](rules.md#ship-bays)) |
 | `ne_drop_*` | What each enemy drops, such as `ne_drop_looter` or `ne_drop_foreman` |
 | `ne_peddler_kit` (in `events.json`) | The peddler's stock |
+
+**Core or slice.** A generic item, one any area may turn up, goes in an `ne_coreN`: it reaches every area at that tier
+and, through the nesting, every tier above. An area's own item goes in that tier's `ne_tierN` behind
+`"when": "run.area_no == N"`, and stays in that area: slices sit only in tier tables, never in a core, so a deeper find
+never carries another area's goods. An entry added to an `ne_tierN` with no `when` acts as an ungated slice: every area
+at that tier draws it, but the tiers above do not. The paper's news entries (`val.news_*`, each naming its area) are
+slices too. `tools/loot_worth.py --check` ([Testing](testing.md#loot-worth-tool-toolsloot_worthpy)) fails when a slice
+reaches another area.
 
 Item IDs belong to the base game (or another mod) rather than a pack, so `my_gun` is written bare. Lint cannot check
 them: a misspelled item ID still loads, gives nothing in play, and logs `Unknown item id` once.
@@ -307,6 +319,7 @@ Where the numbers live:
 | A check or formula: `sneak_dc`, `home_dc`, `flee_dc`, `fall_back_dc`, `bribe`, `bait_dc`, the rush refund `melee_reach`, the load's cells and cost `load_cells` and `load` (a patch replacing `sneak_dc`, `home_dc` or `flee_dc` drops `+ val.load` unless it writes it back) | `values.NAME` (`rules.json`) |
 | The melee die and hit bonus, for every pack | `expedition_framework:values.melee_sides` and `melee_bonus` |
 | An area's length, hazard, search difficulty, loot tier, jackpot, or tight-room chance (`tight`) | `areas.ne_sump`, `areas.ne_annex`, `areas.ne_foundry`, under `vars` |
+| The highest table an area's finds reach (`top_tier`: unset reads 0, which caps finds at tier 2; 3 lets them reach `ne_tier3`) | the area's `vars` |
 | Which rooms can be tight at all (the boss room and the Commissary's shop floor never are) | `values.tight_chance` (`rules.json`) |
 | An enemy's health, defense, damage, bribe, or drops | `enemies.ne_enemy_NAME` |
 | Who fights together, and from which room on | `encounters.NAME` (`areas.json`) |
@@ -379,7 +392,7 @@ An area in your own pack can build on the shared `night_area` template:
     "unlocked_by": "night_expeditions:ne_foundry",
     "intel_max": 3,
     "vars": { "floors": 5, "hazard_dc": 12, "hazard_die": 6, "search_dc": 9, "loot_tier": 2, "tip": 80,
-              "jackpot": 1200, "area_no": 4 },
+              "jackpot": 1200, "area_no": 6 },
     "pools": {
       "fights": ["dock_guard"],
       "bosses": ["my_enemy_harbormaster"],
@@ -415,6 +428,16 @@ Key details when extending `night_area`:
 - **Reputation and rival vars:** `area_no` is what `memory.rep_last_area` stores (`1` Sump, `2` Annex, `3` Foundry);
   `turf_lower`, `turf_security`, `turf_upper`, and `rival_turf` control whether [the city hears](reputation.md) more
   easily here and whether [Kade](rival.md) can appear.
+- **`area_no`:** pick a number no area uses. Night Expeditions uses 1 to 4 (the Sump, the Annex, the Foundry, the
+  Commissary), and 5 once the Substation lands; check `ExpeditionFramework/areas.json`. Your area's own loot goes in a
+  tier table behind `"when": "run.area_no == N"` ([Adding to loot](#adding-to-loot)).
+- **Tier 3 (optional):** an area past the Foundry draws the table above with `"loot_tier": 3, "top_tier": 3` in its
+  `vars` (and a jackpot near 1100): every find there rolls `ne_tier3`, its boss's finds included. Its own goods go in
+  `ne_tier3` by patch `add` as a table `ne_deep_<area>`, `{ "loot": "ne_deep_<area>", "weight": 25, "when":
+  "run.area_no == N" }`; a machine-themed area could ship `ne_deep_salvage` (`metal_ingot` 30, `common_electronic` 20,
+  `advanced_flux_agent` 10, `rare_electronic` 8, `system_module_overclock` 10, `furnace_module_blast` 5,
+  `system_capped_neural_core` 2). A patch that replaces `find_loot`'s tier `give_loot` (`rules.json`) must keep
+  `ne_tier3` in its `from` list and the `top_tier` cap.
 - **No deep merge:** Extending a template replaces whole top-level keys — giving your area its own `intel` or `texts`
   drops the template's entirely.
 - **Every intel pool:** the template's intel slots name the pools `word_security`, `word_black`, `word_lower` and

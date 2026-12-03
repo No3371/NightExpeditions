@@ -90,7 +90,7 @@
       "items": [
         {
           "item": "printed_gun",
-          "weight": 60
+          "weight": 85
         },
         {
           "item": "handmade_pistol",
@@ -98,7 +98,7 @@
         },
         {
           "item": "heavy_handmade_pistol",
-          "weight": 40
+          "weight": 25
         },
         {
           "item": "combat_knife",
@@ -106,7 +106,7 @@
         },
         {
           "item": "glock_receiver",
-          "weight": 20
+          "weight": 10
         },
         {
           "item": "smg",
@@ -695,166 +695,74 @@
         }
       ]
     },
-    // Water and food stand in for most of the junk, materials and household goods rather than diluting ne_supplies:
-    // its 3 in 14 of Sump finds is the ammo and bandage share the balance rows rest on.
-    "ne_tier0": {
-      "items": [
-        {
-          "table": "junkTable",
-          "weight": 10
-        },
-        {
-          "table": "materialTable",
-          "weight": 20
-        },
-        {
-          "table": "householdTable",
-          "weight": 10
-        },
-        {
-          "table": "toolTable",
-          "weight": 10
-        },
-        {
-          "table": "medicalTable",
-          "weight": 10
-        },
-        {
-          "loot": "ne_supplies",
-          "weight": 30
-        },
-        {
-          "loot": "ne_sump_water",
-          "weight": 30
-        },
-        // Plant down: the Sump's water finds double.
-        {
-          "loot": "ne_sump_water",
-          "weight": 30,
-          "when": "val.news_water"
-        },
-        {
-          "loot": "ne_sump_food",
-          "weight": 20
-        }
-      ]
-    },
-    // Whole-number weights: the other entries sit in thirties so the keycard table can weigh 20 (1 in 22 finds) and
-    // only 10 in the Sump (1 in 46), whose deeper finds roll this table. The Sump also adds its water here, and its
-    // ne_supplies share stays within a point of the Annex's.
-    "ne_tier1": {
-      "items": [
-        {
-          "table": "materialTable",
-          "weight": 60
-        },
-        {
-          "table": "toolTable",
-          "weight": 60
-        },
-        {
-          "table": "medicalTable",
-          "weight": 60
-        },
-        {
-          "table": "makeshiftWeaponTable",
-          "weight": 60
-        },
-        {
-          "table": "t1moduleTable",
-          "weight": 60
-        },
-        {
-          "table": "accessCardTable",
-          "weight": 20,
-          "when": "run.area_no != 1"
-        },
-        {
-          "table": "accessCardTable",
-          "weight": 10,
-          "when": "run.area_no == 1"
-        },
-        {
-          "loot": "ne_sump_water",
-          "weight": 30,
-          "when": "run.area_no == 1"
-        },
-        // Plant down: the Sump's water finds double.
-        {
-          "loot": "ne_sump_water",
-          "weight": 30,
-          "when": "val.news_water"
-        },
-        {
-          "loot": "ne_supplies",
-          "weight": 90
-        },
-        {
-          "loot": "ne_arms",
-          "weight": 30
-        },
-        // What walked out of the Precinct's evidence locker (val.news_evidence: the Annex): arms carrying its heat, 60.
-        {
-          "loot": "ne_arms",
-          "weight": 30,
-          "with": { "stolen": 60 },
-          "when": "val.news_evidence"
-        }
-      ]
-    },
-    "ne_tier2": {
-      "items": [
-        {
-          "item": "scrap_metal",
-          "weight": 60,
-          "when": "run.area_no == 3"
-        },
-        {
-          "item": "metal_ingot",
-          "weight": 30,
-          "when": "run.area_no == 3"
-        },
-        // Builders buying scrap (val.news_scrap: the Foundry): its metal finds double.
-        {
-          "item": "scrap_metal",
-          "weight": 60,
-          "when": "val.news_scrap"
-        },
-        {
-          "item": "metal_ingot",
-          "weight": 30,
-          "when": "val.news_scrap"
-        },
-        {
-          "table": "junkTable",
-          "weight": 30,
-          "when": "run.area_no == 3"
-        },
-        {
-          "table": "t2moduleTable",
-          "weight": 30
-        },
-        {
-          "table": "accessCardTable",
-          "weight": 40
-        },
-        {
-          "table": "medicalTable",
-          "weight": 60
-        },
-        {
-          "loot": "ne_arms",
-          "weight": 90
-        },
-        // What walked out of the Precinct's evidence locker (val.news_evidence: the Annex): arms carrying its heat, 60.
-        {
-          "loot": "ne_arms",
-          "weight": 30,
-          "with": { "stolen": 60 },
-          "when": "val.news_evidence"
-        }
-      ]
-    },
+    // Every tier is a generic core plus the area's own slices. A core holds what any area may draw and nests the core
+    // below it at a smaller share, so a higher tier never cuts plain stock off. A slice (an entry gated on run.area_no)
+    // sits only in a tier table, never in a core, so it stays in its area: nesting whole tier tables instead carried the
+    // Sump's water and food into Annex finds. Generic items go in a core (they reach every area and the tiers above), an
+    // area's own items in its ne_tierN behind its run.area_no.
+    "ne_core0": { "items": [
+      { "table": "junkTable", "weight": 10 }, { "table": "materialTable", "weight": 24 }, { "table": "householdTable", "weight": 10 },
+      { "table": "toolTable", "weight": 6 }, { "table": "medicalTable", "weight": 10 }, { "loot": "ne_supplies", "weight": 30 } ] },
+    // The Sump's water and food stand in for most of the junk, materials and household goods rather than diluting
+    // ne_supplies: its 3 in 14 of Sump finds is the ammo and bandage share the balance rows rest on.
+    "ne_tier0": { "items": [
+      { "loot": "ne_core0", "weight": 90 },
+      { "loot": "ne_sump_water", "weight": 30, "when": "run.area_no == 1" },
+      // Plant down: the Sump's water finds double.
+      { "loot": "ne_sump_water", "weight": 30, "when": "val.news_water" },
+      { "loot": "ne_sump_food", "weight": 20, "when": "run.area_no == 1" } ] },
+    "ne_core1": { "items": [
+      { "table": "materialTable", "weight": 71 }, { "table": "toolTable", "weight": 45 }, { "table": "medicalTable", "weight": 60 },
+      { "table": "makeshiftWeaponTable", "weight": 60 }, { "table": "t1moduleTable", "weight": 60 }, { "table": "accessCardTable", "weight": 12 },
+      { "loot": "ne_supplies", "weight": 76 }, { "loot": "ne_arms", "weight": 37 }, { "loot": "ne_core0", "weight": 100 } ] },
+    // Keycards: 12 more outside the Sump, so the Annex draws twice the Sump's share (1 in 22 against 1 in 46). The Sump's
+    // deeper and boss finds keep its water and food, 22 to 14 as in its home table.
+    "ne_tier1": { "items": [
+      { "loot": "ne_core1", "weight": 521 },
+      { "table": "accessCardTable", "weight": 12, "when": "run.area_no != 1" },
+      { "loot": "ne_sump_water", "weight": 22, "when": "run.area_no == 1" },
+      // Plant down: the Sump's water finds double.
+      { "loot": "ne_sump_water", "weight": 22, "when": "val.news_water" },
+      { "loot": "ne_sump_food", "weight": 14, "when": "run.area_no == 1" },
+      // What walked out of the Precinct's evidence locker (val.news_evidence: the Annex): arms carrying its heat, 60, as
+      // many again as the core's own.
+      { "loot": "ne_arms", "weight": 37, "with": { "stolen": 60 }, "when": "val.news_evidence" } ] },
+    "ne_core2": { "items": [
+      { "table": "t2moduleTable", "weight": 19 }, { "table": "accessCardTable", "weight": 48 }, { "table": "medicalTable", "weight": 46 },
+      { "loot": "ne_arms", "weight": 107 }, { "loot": "ne_core1", "weight": 50 } ] },
+    // The Foundry's dead machinery at salvage prices: scrap- and junk-priced padding made a Foundry find worth less than
+    // an Annex deeper find.
+    "ne_tier2": { "items": [
+      { "loot": "ne_core2", "weight": 270 },
+      { "item": "scrap_metal", "weight": 22, "when": "run.area_no == 3" }, { "item": "metal_ingot", "weight": 50, "when": "run.area_no == 3" },
+      // Builders buying scrap (val.news_scrap: the Foundry): its metal finds double.
+      { "item": "scrap_metal", "weight": 22, "when": "val.news_scrap" }, { "item": "metal_ingot", "weight": 50, "when": "val.news_scrap" },
+      { "item": "system_module_overclock", "weight": 45, "when": "run.area_no == 3" },
+      { "item": "common_electronic", "weight": 20, "when": "run.area_no == 3" },
+      { "item": "furnace_module_blast", "weight": 10, "when": "run.area_no == 3" },
+      // What walked out of the Precinct's evidence locker (val.news_evidence: the Annex): arms carrying its heat, 60.
+      { "loot": "ne_arms", "weight": 37, "with": { "stolen": 60 }, "when": "val.news_evidence" } ] },
+    // Tier 3, for areas above the Foundry (an area reaches it with top_tier: 3). Better than tier 2 through stock the
+    // game never puts in a loot table (luxury goods, top kit), not through a bigger draw of tier-2 tables; plain guns and
+    // tier 2's core stay inside, so a deep find can still be a bandage. An area adds its own slice to ne_tier3:
+    // { "loot": "ne_deep_<area>", "weight": 25, "when": "run.area_no == N" }.
+    "ne_deep_goods": { "items": [
+      { "item": "skincare_cream", "weight": 5 }, { "item": "pheromone_perfume", "weight": 10 }, { "item": "neuroactive_perfume", "weight": 15 },
+      { "item": "bottled_water_premium", "weight": 10 }, { "item": "box_tampon", "weight": 25 }, { "item": "blue_blood_bag", "weight": 5 },
+      { "item": "nudka", "weight": 20 }, { "item": "water_filter_adv", "weight": 5 }, { "item": "portable_water_purifier", "weight": 5 } ] },
+    "ne_deep_kit": { "items": [
+      { "item": "revolver", "weight": 15 }, { "item": "stun_gun", "weight": 10 }, { "item": "stun_baton", "weight": 10 },
+      { "item": "combat_machete", "weight": 15 }, { "item": "silencer2", "weight": 10 }, { "item": "laser2", "weight": 10 },
+      { "item": "match_barrel", "weight": 10 }, { "item": "mag_10mm_smg_box", "weight": 10 }, { "item": "armor_lining", "weight": 10 },
+      { "item": "large_purple_injector", "weight": 5 }, { "item": "black_injector", "weight": 3 },
+      { "item": "gsx_crate_parts", "weight": 10, "when": "mod(gunsmith_expansion)" },
+      { "item": "gsx_crate_weapon", "weight": 10, "when": "mod(gunsmith_expansion)" },
+      { "item": "gsx_crate_collector", "weight": 2, "when": "mod(gunsmith_expansion)" } ] },
+    "ne_core3": { "items": [
+      { "loot": "ne_deep_goods", "weight": 25 }, { "loot": "ne_deep_kit", "weight": 20 },
+      { "item": "glock_receiver", "weight": 3 }, { "item": "smg", "weight": 3 }, { "item": "shotgun", "weight": 3 },
+      { "loot": "ne_core2", "weight": 105 } ] },
+    "ne_tier3": { "items": [ { "loot": "ne_core3", "weight": 159 } ] },
     // What the black lamp's sellers carry (lamp_cart in events.json): one draw from the night's tier, stolen 40.
     "ne_lamp_goods0": { "items": [ { "loot": "ne_tier0", "with": { "stolen": 40 } } ] },
     "ne_lamp_goods1": { "items": [ { "loot": "ne_tier1", "with": { "stolen": 40 } } ] },

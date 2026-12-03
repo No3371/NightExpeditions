@@ -45,12 +45,12 @@ story by patching one value.
 
 | Story | Where | Tonight |
 |---|---|---|
-| Water | The Sump | Water finds double (a second `ne_sump_water` entry, weight 30, in the Sump's two find tables). The stranger takes water as a gift: **Share your water**, DC 8 (2 less for the apprentice), the same tip and thanks as medicine |
+| Water | The Sump | Water finds double (a second `ne_sump_water` entry in the Sump's two find tables, as heavy as the first: weight 30 in `ne_tier0`, 22 in `ne_tier1`). The stranger takes water as a gift: **Share your water**, DC 8 (2 less for the apprentice), the same tip and thanks as medicine |
 | Dark (blackout; power rationing in the Foundry) | Every area in a blackout, the Foundry on rationed power | Hiding from a patrol (**Melt into the dark**) is 2 easier. The Sump's and the Foundry's watch offer the hide only while hunting you (security -50 or less); Annex Nine's patrol always does, but the Annex is shut in a blackout |
 | Scrap | The Foundry | Scrap metal and ingots double in the deepest finds, and a crew of two looters joins the Foundry's fights from the second floor (weight 20) |
 | Medicine | The Sump, Annex Nine | Bandages of all three kinds are half as likely in the supplies table; giving the stranger medicine is 2 easier |
 | Hunger | The Sump, the Commissary stores | Luring one off in a standoff (**Lure one off**) is 2 easier; giving the stranger food is 2 easier |
-| Evidence (day 7) | Annex Nine | The alarm starts at 2 ("Lamps on every landing..."), set as the security sweep sets it, so it adds no ledger noise. Arms finds gain a second entry (weight 30) carrying the Precinct's heat (stolen 60) |
+| Evidence (day 7) | Annex Nine | The alarm starts at 2 ("Lamps on every landing..."), set as the security sweep sets it, so it adds no ledger noise. Arms finds gain a second entry (weight 37) carrying the Precinct's heat (stolen 60) |
 
 ## The night's story
 

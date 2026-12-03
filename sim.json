@@ -1092,7 +1092,7 @@
       "memory": { "carry": true,
                   "expect": { "ne_news_boss_pump_warden": 1, "ne_news_boss_brood_mother": 1, "ne_news_boss_sluice_boss": 1 } } }
   ],
-  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled", "deal_units", "lamp_calls", "tight_fights", "tight_swings", "heard_ahead", "steadies", "steadied_used", "calms", "guards", "blocks", "duals", "dual_seconds", "news_story", "watch_pulled"],
+  "tally": ["fights", "kills", "found_items", "credits_found", "bays_found", "branched", "branch_offered", "branch_new_boss", "branch_trap", "branch_paid", "surges", "crashes", "ko_saves", "plated_met", "plated_shots", "commissary_spotted", "commissary_fought", "load_cost", "eye_reads", "doses_given", "inquiry", "deals", "deal_credits", "buyouts", "round_sales", "orders_filled", "deal_units", "lamp_calls", "tight_fights", "tight_swings", "heard_ahead", "steadies", "steadied_used", "calms", "guards", "blocks", "duals", "dual_seconds", "news_story", "watch_pulled", "finds_rolled", "deeper_found"],
   "expect": {
     "offered": [
       "press_on", "search", "head_home", "commissary_hide", "commissary_bolt", "reload", "heal", "shoot", "melee", "gun_butt", "aim", "cover", "guard", "fall_back", "flash", "flashbang", "switch_target",
@@ -1124,9 +1124,14 @@
       { "area": "ne_foundry", "tables": ["ne_supplies", "ne_drop_scav", "ne_drop_enforcer_kit", "ne_arms", "ne_drop_welder", "ne_drop_foreman"], "rolls": 2000, "seed": 7, "mods": ["gunsmith_expansion"],
         "must_roll": ["gsx_ammo_10_reload", "gsx_ammo_22_reload", "gsx_ammo_10_steel", "gsx_ammo_45", "gsx_ammo_12", "gsx_crate_ammo", "gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] },
       { "area": "ne_foundry", "tables": ["ne_bays"], "rolls": 200, "seed": 7, "must_roll": ["storage_bay", "machine_bay"] },
-      { "area": "ne_sump", "tables": ["ne_tier0"], "rolls": 2000, "seed": 7,
+      { "area": "ne_sump", "tables": ["ne_sump_water", "ne_sump_food"], "rolls": 2000, "seed": 7,
         "must_roll": ["small_bottled_water with normalized_min_volume=0.25 normalized_max_volume=0.9 liquid=ghostwater", "bottled_water with normalized_min_volume=0.25 normalized_max_volume=0.9 liquid=ghostwater",
-          "bottled_water with normalized_min_volume=0.4 normalized_max_volume=1 liquid=basewater", "water_tablet", "water_filter", "hydroreed_filter", "uv_filter", "cup_noodle", "cat_bar", "li_eat_snackbar", "processed_cheese"] }
+          "bottled_water with normalized_min_volume=0.4 normalized_max_volume=1 liquid=basewater", "water_tablet", "water_filter", "hydroreed_filter", "uv_filter", "cup_noodle", "cat_bar", "li_eat_snackbar", "processed_cheese"] },
+      { "area": "ne_foundry", "tables": ["ne_core2"], "rolls": 2000, "seed": 7, "never_prefix": "gsx_", "must_roll": ["bandage_item", "materialTable", "junkTable"] },
+      { "area": "ne_foundry", "tables": ["ne_tier3"], "rolls": 4000, "seed": 7, "never_prefix": "gsx_",
+        "must_roll": ["skincare_cream", "pheromone_perfume", "neuroactive_perfume", "bottled_water_premium", "box_tampon", "blue_blood_bag", "nudka", "water_filter_adv", "portable_water_purifier", "revolver", "stun_gun", "stun_baton", "combat_machete", "silencer2", "laser2", "match_barrel", "mag_10mm_smg_box", "armor_lining", "large_purple_injector", "black_injector", "glock_receiver", "smg", "shotgun", "bandage_item"] },
+      { "area": "ne_foundry", "tables": ["ne_deep_kit"], "rolls": 2000, "seed": 7, "mods": ["gunsmith_expansion"],
+        "must_roll": ["gsx_crate_parts", "gsx_crate_weapon", "gsx_crate_collector"] }
     ]
   }
 }

@@ -330,7 +330,14 @@
         // The Commissary job's shelves have their own table; the tiers and the bay roll are for the three places.
         { "when": "run.commissary", "do": [ { "give_loot": "ne_commissary_shelf" } ] },
         { "do": [
-        { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2"], "index": "min(2, arg.tier + (arg.deeper && dice(1, 100) <= val.deeper ? 1 : 0))" } },
+        // run.top_tier: the highest table an area's finds reach (an area var; unset reads 0, so tier 2). The peddler, the
+        // slots and the black lamp keep their own caps at tier 2: deep stock is found, never bought or won.
+        { "set": { "var": "run.find_tier", "value": "min(max(2, run.top_tier), arg.tier + (arg.deeper && dice(1, 100) <= val.deeper ? 1 : 0))" } },
+        { "give_loot": { "from": ["ne_tier0", "ne_tier1", "ne_tier2", "ne_tier3"], "index": "run.find_tier" } },
+        // Read only by ef-sim's tally: the finds a deeper roll was made for, and those it took a table up (a roll
+        // capped at the top table counts as rolled, not as deeper).
+        { "add": { "var": "run.finds_rolled", "value": "arg.deeper ? 1 : 0" } },
+        { "add": { "var": "run.deeper_found", "value": "run.find_tier > arg.tier ? 1 : 0" } },
         // About 1 find in 300 also turns up a ship bay (ne_bays); at some six finds a night, that is one bay in about 50
         // nights. It rolls beside the find rather than as an entry in the tier tables: no whole-number weight is 1 in 300
         // of every tier's finds (their totals differ), and the peddler's cart, stocked from those tables, would sell bays
