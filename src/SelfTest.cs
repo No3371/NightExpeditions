@@ -175,7 +175,7 @@ namespace NightExpeditions
             }
         }
 
-        // ---- 28: what Zoh Framework made of the story.
+        // 28: what Zoh Framework made of the story.
 
         private static void CheckStory()
         {
@@ -303,7 +303,7 @@ namespace NightExpeditions
         }
 #endif
 
-        // ---- 29: every line a customer can say has text in the current language.
+        // 29: every line a customer can say has text in the current language.
 
         private static void CheckLines(NightPack pack)
         {
@@ -382,7 +382,7 @@ namespace NightExpeditions
             return !string.IsNullOrWhiteSpace(text) && text != key;
         }
 
-        // ---- 29 to 34: simulated days.
+        // 29 to 34: simulated days.
 
         private static void CheckDays(NightPack pack)
         {
@@ -659,7 +659,7 @@ namespace NightExpeditions
             all.Cards.Pass();
         }
 
-        // ---- The second button: the real day.
+        // The second button: the real day.
 
         // Pressed after a new day starts and before the first customer talks: with Zoh Framework telling the rumours, the
         // day's roll must have put none of this pack's cards on the map. Changes nothing.
@@ -701,8 +701,6 @@ namespace NightExpeditions
             }
             Finish("");
         }
-
-        // ---- Standings.
 
         // The three standings the pack's cards read. Set writes the value itself, with none of the perk and difficulty
         // scaling a gain or loss in play goes through.
@@ -746,8 +744,6 @@ namespace NightExpeditions
 
             public bool Unchanged() => !reputations.Where((r, i) => r.GetReputationExact() != before[i]).Any();
         }
-
-        // ---- Reporting.
 
         // Many small checks behind one reported line: how many held, and the first few that did not.
         private sealed class Tally

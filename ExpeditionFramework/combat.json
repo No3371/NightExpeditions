@@ -720,7 +720,7 @@
                 // The jackpot rolls 50% to 100% of the area's figure (49 + 1..51), never more than areas.json states, except
                 // past a side passage, where the boss room pays half again: 75% to 150% of the figure. A roll up to 150% on
                 // every night would put the mean at the stated figure and let one boss room pay half again over it. The
-                // division by 100 comes before the * 3 / 2 so an unbranched night (* 2 / 2) pays exactly what it did.
+                // division by 100 comes before the * 3 / 2 so an unbranched night (* 2 / 2) pays exactly 50% to 100%.
                 { "find_credits": { "amount": "run.jackpot * (49 + dice(1, 51)) / 100 * (run.branched ? 3 : 2) / 2", "deeper": 0 } },
                 { "ledger_final": {} },
                 { "branch_out": {} }

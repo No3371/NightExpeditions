@@ -95,8 +95,8 @@
     // being run.depth and rooms the night's route (route_rooms): 5 in the Sump and the Commissary, 6 in the Annex and
     // the Foundry. Sump 2, 8, 18, 32 and 50 in the boss room; Annex 1, 5, 12, 22, 34 and 50 (whole percents, rounded
     // down). Little on the first floors and most near the end, so a deeper find is a reward for going all the way,
-    // and never past half: most finds stay the area's own. The 50 × (depth − 1) / depth it replaces gave 25% on the
-    // second floor already and flattened from there (40% on the fifth), so the first step down paid most of it.
+    // and never past half: most finds stay the area's own. 50 × (depth − 1) / depth was rejected: it gives 25% on the
+    // second floor already and flattens from there (40% on the fifth), so the first step down would pay most of it.
     "deeper": "50 * min(run.depth, val.route_rooms) * min(run.depth, val.route_rooms) / (val.route_rooms * val.route_rooms)",
     // route_rooms: the rooms of the route the night was laid out with (floors + the boss room; the Commissary's 5
     // rooms have no boss room and no side passage, so it reads run.rooms throughout). Past a side passage
@@ -106,8 +106,8 @@
     "route_rooms": "run.branched ? run.floors + 1 : max(1, run.rooms)",
     // haul: the percent added to credits found (find_credits), 100 × (depth − 1) / (depth + 1). Floor 1 nothing, then
     // 33, 50, 60, 66 on floor 5, 71, 75, 77, 80, and 81 on floor 10, never doubling. Its own curve rather than deeper's:
-    // credits change no area's character, so they can climb further, and on the known route they stay near the 25 a
-    // floor they had. It has a top where 25 a floor had none (+200% on floor 9 of a side passage).
+    // credits change no area's character, so they can climb further. On the known route it stays near a flat +25% a
+    // floor, which was rejected for having no top (+200% on floor 9 of a side passage).
     "haul": "100 * max(0, run.depth - 1) / (run.depth + 1)",
     "sick": "player.sick_mod",
     "light": "carried(#light) > 0 ? 2 : 0",
@@ -170,8 +170,6 @@
     // Bribe's DC: Deal pays where a bribe costs, so it must not also be likelier. Regulars from an earlier night: 3.
     "deal_dc": "val.regulars_here > 0 ? 3 : 6",
     "order_bonus": "20",
-    // The night round's camp can be met (round_stop): regulars here from an earlier night, stock carried, not met
-    // tonight yet.
     "round_open": "val.regulars_here > 0 && val.deal_stock > 0 && !run.round_done",
     // The black lamp's call (kit.json lamp). The shop's lamp calls thieves at lamps x base + black market / 2, capped at
     // 95; one lamp at night calls sellers, not thieves, so the base is a flat 40.
@@ -520,7 +518,7 @@
       "params": { "comeback": 0 },
       "do": [ { "cond": [
         // A group met in a room that a trade reads before it reads you never strikes first (val.eye_unjumped). Checked
-        // before the dice, so for everyone else the first-strike roll is drawn exactly as before. A room-table ambush
+        // before the dice and draws none itself, so it never shifts anyone else's first-strike roll. A room-table ambush
         // (a natural 1) and the warren set piece do not come through here and still open on their terms.
         { "when": "val.eye_unjumped", "do": [ { "trade_eye_unjumped": {} }, { "standoff": { "comeback": "arg.comeback" } } ] },
         { "when": "dice(1, 100) <= 15 + run.alarm * 2", "do": [
@@ -816,7 +814,7 @@
       ] }
     ] } ],
     // Closing the camp's counter: what they paid leaves the purse. One sale session is one sale for the ledger, and
-    // standing grows with what they paid, as a Deal's; the camp places and fills no order (as before).
+    // standing grows with what they paid, as a Deal's; the camp places and fills no order.
     "round_closed": [ { "cond": [
       { "when": "run.trade_sold > 0", "do": [
         { "add": { "var": "run.round_purse", "value": "-min(run.round_purse, run.deal_paid)" } },
@@ -1093,7 +1091,7 @@
     // at the room's end, so nothing that happens in this room (a fight, an event, a hazard) changes what lies ahead.
     // heard_tight is right three times in four on a tight room and wrong one time in ten on an open one: honest enough
     // to act on, not a promise. A chance of 0 draws no dice, so the boss room and the shop floor roll nothing and an
-    // area without tight rooms rolls as it did.
+    // area without tight rooms draws no extra dice.
     "decide_ahead": [ { "if": { "when": "val.tight_chance > 0", "then": [
       { "traits": { "set": {
         "tight": "dice(1, 100) <= val.tight_chance",
@@ -1131,7 +1129,7 @@
       { "tell_ahead": {} }
     ],
     // Puts the side passage up for this room. percent 100 draws no die; a lower one draws only when a passage can be
-    // offered at all, so an area without side passages and a night already branched roll exactly as before.
+    // offered at all, so an area without side passages and a night already branched draw no die for it.
     // A passage seals behind you for one of two reasons, settled here because the line already differs. lure 1 (a
     // passage you noticed yourself) makes it a trappers' lure run.branch_trappers times in a hundred: a crew keeps it
     // open and shuts it on whoever walks in. lure 0 (someone you spared or helped told you of it, or your own charge

@@ -164,7 +164,7 @@
       "do": [ { "roll": { "die": 20, "do": [ { "say": { "text": "ne_event_leave", "variants": 2 } } ] } } ]
     },
 
-    // The night round's camp: Deal's counter with the camp's purse, and no roll (regulars; the one-click camp had none).
+    // The night round's camp: Deal's counter with the camp's purse, and no roll: these are regulars.
     // A counter that sold nothing closes the camp for the night, as an empty sale at the standoff takes Deal away.
     "round_sell": {
       "id": "sell", "label": "ne_round_sell", "group": "supplies",

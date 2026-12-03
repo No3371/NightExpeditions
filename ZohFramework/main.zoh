@@ -79,7 +79,7 @@ required_verbs: ["ps.entry", "ef.rumour"];
 :: never show on the map; a job already booked and not yet past; within 4 days of a refusal; a lower-level standing
 :: below 0, since the lower levels' word is how the thief vets a partner, and being spotted on a job costs that same
 :: standing. /ps.perk is not in required_verbs: a Zoh Framework without it skips that line with a warning and *maimed
-:: stays false, so the offer comes as before rather than the whole story failing to load.
+:: stays false, so the offer still comes rather than the whole story failing to load.
 :: /ef.remember is tried before a word is said, so a game whose Expedition Framework cannot book the night never
 :: hears the offer. Writing 0 is harmless here: no job is booked from today on. The answer is a choice in the talk.
 :: Yes books a night 1 to 3 days out (/rand leaves its max out) and names it: "tomorrow", or the weekday, since the
