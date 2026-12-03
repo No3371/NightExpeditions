@@ -52,7 +52,8 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   against shots, and against anything from an enemy at range. Against a blow from an enemy close to you it gives
   nothing: you defend as if standing in the open. The button says so, and the log warns when a brawler reaches you
   behind cover.
-- **Guard:** with a melee weapon in hand while anyone is close, *Guard* takes the turn and rolls a d20 against the
+- **Guard:** with a melee weapon in hand while someone close is about to strike you (not shoot), *Guard* takes the
+  turn and rolls a d20 against the
   weapon's length: **6** with a reach of 6 or more (crowbar, stun baton, combat machete) outside a tight room, **9**
   with reach 5 (combat or kitchen knife, lead pipe, meat cleaver) or a long weapon in a tight room, **13** with anything
   shorter or a d3 weapon. It steps you out of cover whether it holds or not. If it holds, every blow from a close enemy

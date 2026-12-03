@@ -496,9 +496,10 @@
           "label": "ne_action_guard",
           "info": [ { "icon": "item" }, { "text": "ne_action_guard_info", "args": ["item.name", "val.guard_def"] } ],
           "group": "tactics", "in": "combat",
-          // A blade or a bar takes a blow; a gun and bare hands don't. Nobody close, nothing to take. Offered in tight rooms
-          // too, where cover is not: there it is the only defence.
-          "when": "any_enemy(target.close)",
+          // A blade or a bar takes a blow; a gun and bare hands don't. Nobody close about to strike, nothing to take: a coming
+          // shot or a turn with no attack offers no guard. Offered in tight rooms too, where cover is not: there it is the
+          // only defence.
+          "when": "any_enemy(target.close && val.coming_blow)",
           // The easiest guard in hand: the longest weapon.
           "uses": { "select": { "all": ["#melee", "#in_hand"] }, "order": "val.guard_dc", "limit": 1 },
           // Standing up to meet them leaves cover whether or not the guard comes up in time. run.guards is read only by

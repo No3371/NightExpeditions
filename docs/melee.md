@@ -56,7 +56,8 @@ Fists and a gun butt play as anywhere. See [Balance](balance.md#tight-rooms) for
 ## Guard
 
 Cover stops shots, not blows: against a blow from an enemy close to you, cover gives nothing. The melee weapon's
-answer is **Guard**, a tactics action offered while you hold a melee weapon and anyone is close, tight rooms included.
+answer is **Guard**, a tactics action offered while you hold a melee weapon and someone close is about to strike you
+(their coming move is a blow: not a shot, and not a turn without an attack), tight rooms included.
 It takes the turn, steps you out of cover, and rolls a d20 against a DC set by the weapon's length (dice on the
 button; no Nerve edge and no clean or bad margins, as with cover):
 
@@ -141,7 +142,7 @@ the d20 attack roll).
   `values.shot_mod` (`-2` with `item.reach >= 6` in a tight room).
 - **Guard:** `values.guard_dc` (the DC by `item.reach`, `room.tight` and the melee die), `values.guard_def` (4, +1 with
   two melee weapons in hand) and `values.melee_mod`'s `+3` against `target.opened`, in `ExpeditionFramework/rules.json`.
-  The blow side (`melee_blow`, `cover_blow`, `guard_vs`, `blocked`) is in
+  The blow side (`melee_blow`, `coming_blow`, `cover_blow`, `guard_vs`, `blocked`) is in
   [Extending and patching Night Expeditions](extending.md#adding-an-enemy-or-a-fight).
 - **Tags:** Another mod's melee weapon tagged `non_lethal` knocks people out, `stun` adds the 50% stun chance (and
   also counts as soft), and the framework's `cut` tag plays the slash hit sounds. See

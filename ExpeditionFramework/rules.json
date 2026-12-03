@@ -223,6 +223,11 @@
     // ranged boss's hook is a blow and a scavenger's zip gun is not.
     "melee_blow": "!(attack.#projectile || attack.#beam || attack.#spray || attack.#thrown) && (self.#melee_style || attack.#blunt || attack.#cut || attack.#pierce || attack.#natural)",
     "close_blow": "val.melee_blow && self.close",
+    // melee_blow as read before the enemies' turn, to offer a guard: inside any_enemy, target is the enemy and attack.* its
+    // coming attack (self there is you). attack.any keeps a turn with no attack (staggered, braced, fleeing) from counting
+    // as a melee-style enemy's blow. Offering the guard whenever anyone was close was rejected: it came up against a
+    // coming shot, which it never turns.
+    "coming_blow": "attack.any && !(attack.#projectile || attack.#beam || attack.#spray || attack.#thrown) && (target.#melee_style || attack.#blunt || attack.#cut || attack.#pierce || attack.#natural)",
     // Cover stops shots, not a blow from someone on you: its +4 is gone, as if standing in the open. Taking 2 more was
     // rejected: a crate against a brute is a wasted turn, not a trap on top.
     "cover_blow": "player.in_cover && val.close_blow ? 4 : 0",

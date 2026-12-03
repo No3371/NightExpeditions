@@ -241,7 +241,9 @@ Cover and the player's *Guard* ([Melee weapons](melee.md#guard)) apply inside `e
 gets both. A call is a **blow** when the
 attack has no ranged delivery tag (`projectile`, `beam`, `spray`, `thrown`) and is a damage form (`blunt`, `cut`,
 `pierce`, `natural`) or comes from a `melee_style` enemy (`values.melee_blow`; an enemy without `attacks` is judged
-by its tag alone), and a **close blow** when that enemy is close (`close_blow`). The roll's DC is the player's
+by its tag alone), and a **close blow** when that enemy is close (`close_blow`). *Guard* is offered only while a close
+enemy's coming attack is a blow (`coming_blow`, read inside `any_enemy`, where `attack.*` is that enemy's coming
+attack): an enemy without `attacks` never offers it. The roll's DC is the player's
 defense, less cover's 4 against a close blow (`cover_blow`), plus the guard's 4 or 5 against one while the player is
 guarding (`guard_vs`, from `run.guard_def`). A blow the guard turned (`blocked`) gives the attacker the `opened`
 status, which `values.melee_mod` reads as +3 to the player's swing at it: a pack that replaces `melee_mod` keeps

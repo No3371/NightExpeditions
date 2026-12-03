@@ -881,6 +881,15 @@ has no blade (`fence`, `fence-lamp`, `smg-noblade`) or whose player has no guard
 `163–166`). ButcherHunt's checks all pass; 18 of its 25 digests changed, and its gun rows lose most (the Butcher's
 blows ignore cover now): its re-measure belongs to that pack.
 
+**Guard only against a coming blow.** *Guard* was offered whenever anyone was close, so also against a close enemy
+about to shoot (a DEAD-EYE SHOT) or with no attack coming (staggered, bracing, fleeing), where it turns nothing. It is
+now offered only while a close enemy's coming attack is a blow (`values.coming_blow`). The named players guard only
+against a heavy blow, which is always a blow, so every named row plays as before, table line and digest byte for byte;
+only the 13 random-player rows move (it presses what it is offered), guarding about half as often in the Annex
+(`guards` 0.54–0.56 → 0.25–0.28 a night), a quarter less in the Sump and the Foundry, with `blocks` within ±0.02.
+Gate at 4000 runs per row: **+3.81 → +4.26** points (Annex KO 43.67 → 43.39, Foundry 47.49 → 47.65), moved only by the
+random pairs. All checks pass; ButcherHunt's 29 digests are unchanged.
+
 ## Dual attack
 
 [Two weapons](melee.md#two-weapons) in hand give one press with both: *Fire both* (two short guns, each shot -3),
