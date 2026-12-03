@@ -7,10 +7,10 @@ using UnityEngine;
 
 namespace NightExpeditions
 {
-    // F9 > Modding > "Night Expeditions: run self-tests" checks the customer rumours in a loaded save, and
-    // "Night Expeditions: check today's roll" looks at the real day's map cards. Results go to the F8 console and
-    // Player.log, one line per check, led by the number the check has in docs/self-tests.md. "Night Expeditions: send
-    // the food thief tomorrow" only queues that customer, for trying the Commissary offer by hand.
+    // In Night Expeditions' window of the debug panel (F9, Modding Panel, Night Expeditions...), "run self-tests" checks
+    // the customer rumours in a loaded save, and "check today's roll" looks at the real day's map cards. Results go to the
+    // F8 console and Player.log, one line per check, led by the number the check has in docs/self-tests.md. "send the food
+    // thief tomorrow" only queues that customer, for trying the Commissary offer by hand.
     //
     // The first button plays days that never happen: it marks the areas as not rolled, runs the story's small-talk entries
     // as a customer's visit would, and reads the map cards that come up. For that it changes the three standings the cards
@@ -20,9 +20,11 @@ namespace NightExpeditions
     {
         public const string Prefix = "[Self-test] ";
 
-        private const string RunButton = "Night Expeditions: run self-tests";
-        private const string RollButton = "Night Expeditions: check today's roll";
-        private const string ThiefButton = "Night Expeditions: send the food thief tomorrow";
+        private const string RunButton = "run self-tests";
+        private const string RollButton = "check today's roll";
+        private const string ThiefButton = "send the food thief tomorrow";
+        // Before each button's text when it is in the Modding panel itself, among other mods' buttons.
+        private const string PanelPrefix = "Night Expeditions: ";
 
         private const string Provider = "expedition_framework";
         private const string StoryFile = "ZohFramework/main.zoh";
@@ -73,11 +75,20 @@ namespace NightExpeditions
         private static int failed;
         private static int skipped;
 
-        public static void Register()
+#if SELFTEST
+        public static void Register(ExpeditionFramework.Api.IExpeditionRegistrar registrar)
         {
-            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, RunButton, Run);
-            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, RollButton, CheckTodaysRoll);
-            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, ThiefButton, SendThief);
+            registrar.AddDebugAction(RunButton, Run);
+            registrar.AddDebugAction(RollButton, CheckTodaysRoll);
+            registrar.AddDebugAction(ThiefButton, SendThief);
+        }
+#endif
+
+        public static void RegisterInPanel()
+        {
+            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, PanelPrefix + RunButton, Run);
+            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, PanelPrefix + RollButton, CheckTodaysRoll);
+            ModHelper.AddDebugFunction(ModEntry.ModId, ModHelper.DEBUG_CATEGORY_MODDING, PanelPrefix + ThiefButton, SendThief);
         }
 
         // Queues the vanilla food thief for the next day's line (the game's own future-customer queue; from the morning it
@@ -420,7 +431,7 @@ namespace NightExpeditions
                     Skip("30", "each moment's entry tells rumours", "Zoh Framework is not running");
                     int rolled = plain.Total.Values.Sum();
                     Report("32", $"without Zoh Framework the cards roll with the day ({rolled} cards in {BaselineDays} simulated days)", rolled > 0,
-                        "no card came up (was \"Expeditions: claim intel\" pressed this session?)");
+                        "no card came up (was \"claim intel\" in Night Expeditions' debug window pressed this session?)");
                     Skip("33", "with only the first area unlocked no rumour names the others", "Zoh Framework is not running");
                 }
                 CheckCounts(pack, standing != null && open, plain, all);

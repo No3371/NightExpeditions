@@ -9,12 +9,23 @@
     <LangVersion>latest</LangVersion>
     <GameManaged>..\..\Probably Stolen_Data\Managed\</GameManaged>
     <InstallDir>..\..\Mods\NightExpeditions\</InstallDir>
+    <!-- The installed framework's api, which a self-test build puts its buttons in the framework's debug window through. It is not
+         shipped here: the game resolves it from the framework, a prerequisite, so only one copy is ever loaded. -->
+    <EfApi>..\..\Mods\ExpeditionFramework\ExpeditionFramework.Api.dll</EfApi>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="src\**\*.cs" />
   </ItemGroup>
+
+  <ItemGroup Condition="'$(SelfTests)' == 'true'">
+    <Reference Include="ExpeditionFramework.Api"><HintPath>$(EfApi)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CheckEfApi" BeforeTargets="ResolveAssemblyReferences" Condition="'$(SelfTests)' == 'true' And !Exists('$(EfApi)')">
+    <Error Text="ExpeditionFramework.Api.dll not found at $(EfApi). Install Expedition Framework into Mods\ExpeditionFramework\ or pass -p:EfApi=&lt;path to its ExpeditionFramework.Api.dll&gt;." />
+  </Target>
 
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>

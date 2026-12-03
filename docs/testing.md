@@ -339,18 +339,18 @@ without customer lists) is printed as a note, since the self-test skips that che
 
 ## In-game tools
 
-In the game, the debug panel's Modding category (`F9 > Modding`) exposes a test kit, area unlocks, a side passage
-pin and a Commissary job switch when Expedition Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
+In the game, Night Expeditions' window of the debug panel (`F9 > Modding Panel > Night Expeditions...`) has a test kit,
+area unlocks, a side passage pin and a Commissary job switch when Expedition Framework is built with `-p:DevTools=true`. For `-p:SelfTests=true` in-game rumor checks, see
 [In-game self-tests](self-tests.md).
 
-- **`Expeditions: give test kit (night_expeditions)`:** The `debug_kit` items in `main.json`.
-- **`Expeditions: offer a side passage in the next night's first room (night_expeditions)`:** The `debug_memory` entry in
+- **`give test kit`:** The `debug_kit` items in `main.json`.
+- **`offer a side passage in the next night's first room`:** The `debug_memory` entry in
   `main.json`. Sets `memory.ne_sim_branch` to 1 in the loaded save and writes `Debug memory: set memory.ne_sim_branch
   of night_expeditions to 1 (was 0)` to `Player.log` and the screen. Run a night in the Sump, the Annex or the
   Foundry: the first room past the entrance offers the side passage (a found one, so it can be a trappers' lure).
   That night's `run_end` sets it back to 0, so press it again before each night you want one. With no save loaded
   the line says nothing was written.
-- **`Expeditions: put the Commissary job on the night map (night_expeditions)`:** The second `debug_memory` entry in
+- **`put the Commissary job on the night map`:** The second `debug_memory` entry in
   `main.json`. Sets `memory.ne_commissary_test` to 1, which puts [the Commissary job](commissary.md) on the night map
   whatever the day; the job's `run_start` sets it back to 0, so each press gives one job. In play it is always 0. (A
   flag rather than the booking itself: a button sets a fixed number, and `memory.commissary_day` needs the day it is

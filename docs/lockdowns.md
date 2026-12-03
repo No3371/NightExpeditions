@@ -112,6 +112,6 @@ leaves these two texts behind, and nothing reads them.
   day, and beside the stranger's card (`117–120`). Tally `inquiry` is the share of nights that started one
   ([Balance](balance.md#lockdowns)). Tally `watch_pulled` is above 0 only in `117` and `119`, the Foundry rows with a
   stored inquiry.
-- **DevTools build of Expedition Framework:** the debug panel has "lock down AREA (REASON) 2 days" and "lift lockdowns
-  on AREA" buttons for Annex Nine and the Commissary stores. A blackout stored by the button reads like an inquiry,
+- **DevTools build of Expedition Framework:** Night Expeditions' window of the debug panel has "lock down AREA (REASON) 2 days" and
+  "lift lockdowns on AREA" buttons for Annex Nine and the Commissary stores. A blackout stored by the button reads like an inquiry,
   with days left; "today only" shows only while the game's own blackout runs.

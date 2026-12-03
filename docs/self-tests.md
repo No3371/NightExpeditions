@@ -10,21 +10,26 @@ For development and QA. See [Testing](testing.md) for offline `ef-sim` testing a
    ```powershell
    dotnet build NightExpeditions.csproj -c Release -p:SelfTests=true
    ```
+   The buttons go in through Expedition Framework's api, so the build reads the installed framework's
+   `ExpeditionFramework.Api.dll` (`Mods\ExpeditionFramework\`); pass `-p:EfApi=<path>` for another. It needs a framework
+   with debug windows (`AddDebugAction`).
 2. Launch the game and load a **test save** in the store (not on a night out).
-3. Open the debug panel (`F9 > Modding`) and use one of the buttons:
-   - **Night Expeditions: run self-tests** — simulates 250 days in one pass with Zoh Framework enabled (220 with it
+3. Open the debug panel (`F9 > Modding Panel`), press **Night Expeditions...** and use one of the buttons in its window
+   (with a framework built without debug windows, they are in the Modding panel itself, as **Night Expeditions: run
+   self-tests** and so on):
+   - **run self-tests** — simulates 250 days in one pass with Zoh Framework enabled (220 with it
      disabled; expect a brief pause), exercising every moment in the story header's `at` map across standing thresholds
      (`0`, `49`, `50` on either side) and area lock states, then restores standings, unlocks, cards, and intel counters.
      Its final check verifies the save reads back identically (if that fails, reload without saving). Use a test save
      regardless: simulated rumors still fire event-started hooks for other mods, and a customer already at the counter
      keeps any talk triggered.
-   - **Night Expeditions: check today's roll** — read-only check on the real day. Press after a new day starts and
+   - **check today's roll** — read-only check on the real day. Press after a new day starts and
      before the first customer talks; passes if none of Night Expeditions' cards appeared on the roll.
-   - **Night Expeditions: send the food thief tomorrow** — not a check: it queues the vanilla food thief (`foodThief`)
+   - **send the food thief tomorrow** — not a check: it queues the vanilla food thief (`foodThief`)
      in the game's own future-customer queue for the next day (pressed in the morning, the day after), so the
      [Commissary job](commissary.md) offer can be tried by hand. A second press while the thief is still queued only
-     says so. To put the job itself on the night map, use the framework's `debug_memory` button instead (a DevTools build of
-     Expedition Framework; see [In-game tools](testing.md#in-game-tools)).
+     says so. To put the job itself on the night map, use the `debug_memory` button **put the Commissary job on the night map** in the same window
+     instead (a DevTools build of Expedition Framework; see [In-game tools](testing.md#in-game-tools)).
 4. Read results in the `F8` console or Unity's `Player.log` (`%USERPROFILE%\AppData\LocalLow\Questing Goose Studio\Probably Stolen\Player.log`).
    Each line prints `[Self-test] PASS`, `FAIL`, or `SKIP`, the check number, and a summary; a final line totals them.
 

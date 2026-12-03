@@ -138,8 +138,8 @@ fight's retreat the room is entered again as for any boss.
 ## Testing
 
 To see a side passage in the game, build the Expedition Framework with `-p:DevTools=true` and, with a save loaded,
-press `Expeditions: offer a side passage in the next night's first room (night_expeditions)` in the debug panel (`F9 >
-Modding`). It sets `memory.ne_sim_branch` to 1 (the framework's `debug_memory` field, in `main.json`), so the first
+press `offer a side passage in the next night's first room` in Night Expeditions' window of the debug panel
+(`F9 > Modding Panel > Night Expeditions...`). It sets `memory.ne_sim_branch` to 1 (the framework's `debug_memory` field, in `main.json`), so the first
 room past the entrance on the next night offers the passage; that night's end sets it back to 0, so press it again for another night.
 See [Testing: in-game tools](testing.md#in-game-tools).
 

@@ -144,11 +144,11 @@ inquiry, so it may still offer such a night. A guard knocked out and left breath
 
 - **`ef-sim`:** rows `71–73` (see [Testing](testing.md)): a careful and a pushing player, and a booking row that checks
   the job shows on its night only.
-- **In-game self-test build** (`-p:SelfTests=true`): the **Night Expeditions: send the food thief tomorrow** button
-  queues the thief for the next day (see [In-game self-tests](self-tests.md)). To see the offer more often, raise
+- **In-game self-test build** (`-p:SelfTests=true`): the **send the food thief tomorrow** button in Night Expeditions' debug
+  window queues the thief for the next day (see [In-game self-tests](self-tests.md)). To see the offer more often, raise
   `done_after_deal` / `dismiss_after_deal` in the installed `ZohFramework/main.zoh`. On a run started with the Maimed
   perk the thief should never ask: each talk after a deal is a rumor or nothing. Zoh Framework's own self-test check 25
   compares `/ps.perk` with the game's perk test.
-- **DevTools build of Expedition Framework:** the `debug_memory` button **Expeditions: put the Commissary job on the
-  night map (night_expeditions)** sets `memory.ne_commissary_test` to 1, which puts the job on the map whatever the day;
+- **DevTools build of Expedition Framework:** the `debug_memory` button **put the Commissary job on the night map** in
+  Night Expeditions' debug window sets `memory.ne_commissary_test` to 1, which puts the job on the map whatever the day;
   the job's start sets it back to 0, so each press gives one job (see [In-game tools](testing.md#in-game-tools)).
