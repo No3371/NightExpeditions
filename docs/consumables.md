@@ -4,7 +4,7 @@
 
 Nine drugs and injectors from the shop can be used on a night. Each use spends one item. The buttons sit with the
 heal button (nightmare dust sits with the fight tactics), and only show while the item is carried and the dose can do
-something. The actions are in `ExpeditionFramework/consumables.json`; the effects they give are statuses in
+something. Both are rows of buttons: how many you carry and what a dose does are in its button's hover tooltip. The actions are in `ExpeditionFramework/consumables.json`; the effects they give are statuses in
 `rules.json`.
 
 Night Expeditions adds no new place to find any of them: you bring what you bought. Bandages, hemostatic bandages and

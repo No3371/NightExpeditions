@@ -58,8 +58,8 @@ Fists and a gun butt play as anywhere. See [Balance](balance.md#tight-rooms) for
 Cover stops shots, not blows: against a blow from an enemy close to you, cover gives nothing. The melee weapon's
 answer is **Guard**, a tactics action offered while you hold a melee weapon and someone close is about to strike you
 (their coming move is a blow: not a shot, and not a turn without an attack), tight rooms included.
-It takes the turn, steps you out of cover, and rolls a d20 against a DC set by the weapon's length (dice on the
-button; no Nerve edge and no clean or bad margins, as with cover):
+It takes the turn, steps you out of cover, and rolls a d20 against a DC set by the weapon's length (dice in the
+button's hover; no Nerve edge and no clean or bad margins, as with cover):
 
 | Length | Guard DC | The game's weapons |
 |---|---:|---|

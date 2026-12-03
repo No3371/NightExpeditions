@@ -103,7 +103,7 @@ On first entering the boss room of a trapped passage no fight starts. The leader
   Foundry), when you have it. It books a debt in the [ledger](ledger.md) and counts as paid toward black-market standing,
   like a bribe.
 - **Let them pick through your finds:** half to three quarters of the items found tonight that you still hold, rolled
-  when the leader speaks and rounded up; the button says how many of how many ("2 of the 3"), and they choose which.
+  when the leader speaks and rounded up; the button's hover says how many of how many ("2 of the 3"), and they choose which.
   Credits and your own kit stay with you. It books a debt in the ledger. Offered when you hold at least one find.
 - **Keep it all and fight:** the normal boss fight, with the side-passage jackpot behind it.
 

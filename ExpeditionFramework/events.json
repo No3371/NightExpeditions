@@ -435,7 +435,7 @@
     "surrender": {
       "choices": [
         {
-          "id": "spare", "label": "ne_surrender_spare", "info": [ { "text": "ne_surrender_spare_info" } ], "group": "explore",
+          "id": "spare", "label": "ne_surrender_spare", "tip": [ { "text": "ne_surrender_spare_info" } ], "group": "explore",
           "do": [
             { "add": { "var": "run.ledger_mercy", "value": 1 } },
             { "for_each": { "in": "surrendered", "do": [ { "bind": { "self": "target", "do": [ { "spare": {} } ] } } ] } },
@@ -513,7 +513,7 @@
     "straggler": {
       "choices": [
         {
-          "id": "take", "label": "ne_event_straggler_take", "info": [ { "text": "ne_event_straggler_take_info", "args": [ "role.local.name" ] } ], "group": "attack",
+          "id": "take", "label": "ne_event_straggler_take", "tip": [ { "text": "ne_event_straggler_take_info", "args": [ "role.local.name" ] } ], "group": "attack",
           "do": [
             { "say": { "text": "ne_event_straggler_jump", "args": ["role.local.name"], "tone": "good" } },
             { "muster": { "role": "local" } },
@@ -544,7 +544,7 @@
     "boss_away": {
       "choices": [
         {
-          "id": "search", "label": "ne_boss_away_search", "info": [ { "text": "ne_boss_away_search_info" } ], "group": "explore",
+          "id": "search", "label": "ne_boss_away_search", "tip": [ { "text": "ne_boss_away_search_info" } ], "group": "explore",
           "do": [
             { "say": { "text": "ne_boss_away_searched", "tone": "good" } },
             { "ledger_final": {} },
@@ -555,7 +555,7 @@
           ]
         },
         {
-          "id": "wait", "label": "ne_boss_away_wait", "info": [ { "text": "ne_boss_away_wait_info" }, { "text": "ne_boss_away_wait_alarm", "tone": "bad" } ], "group": "attack",
+          "id": "wait", "label": "ne_boss_away_wait", "info": [ { "text": "ne_boss_away_wait_alarm", "tone": "bad" } ], "tip": [ { "text": "ne_boss_away_wait_info" } ], "group": "attack",
           "do": [
             { "alarm": 2 },
             { "say": "ne_boss_away_waited" },

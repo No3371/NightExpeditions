@@ -50,7 +50,7 @@ Rules of a night that no other page covers. Unless noted otherwise, checks roll 
   **Load** above), twice over in a tight room. It is 2 harder while anyone is close.
 - **Cover:** *Duck into cover* is a d20 check against 6. For two enemy turns it gives +4 defense and +1 to your shots
   against shots, and against anything from an enemy at range. Against a blow from an enemy close to you it gives
-  nothing: you defend as if standing in the open. The button says so, and the log warns when a brawler reaches you
+  nothing: you defend as if standing in the open. The button's hover says so, and the log warns when a brawler reaches you
   behind cover.
 - **Guard:** with a melee weapon in hand while someone close is about to strike you (not shoot), *Guard* takes the
   turn and rolls a d20 against the
@@ -109,6 +109,11 @@ warning, and the rest as usual.
 
 Buttons show the totals to reach, not a percentage: *Make a run for it* reads like "d20(+2) / 11", a d20 plus your
 modifier and the total that gets you away. Rolls with [margins](#margins) add their numbers at either end.
+
+The tactics and supplies buttons (*Steel yourself*, *Guard*, the drugs, *Patch up*, *Reload*, …) sit side by side in
+rows, and everything they say, the numbers and costs included, is in their hover tooltip; an info icon beside a
+button marks one. Explore, attack and move buttons keep their numbers, costs and warnings beside them, and a longer
+description, where there is one, is in the hover.
 
 You start each night with **1 Nerve**, shown beside the alarm. ***Steel yourself*** spends it before a roll, in a quiet
 room, an event, a standoff or a fight, and takes no time: in a fight the enemies do not act, and bleeding does not tick.
@@ -290,7 +295,7 @@ The counter shows each price and greys out what they won't take.
   counter's budget: the counter refuses an item worth more than what is left of it, so a sale never pays less than an
   item's price. Deal is offered only when at least one unit you carry fits the purse at its counter price, so dear meat
   (raw meat, 159) sells only to a group that can pay for it.
-- **Deal:** the press opens the buyers' counter, with no roll yet; the button shows their purse and the roll's DC. Put
+- **Deal:** the press opens the buyers' counter, with no roll yet; the button's hover shows their purse and the roll's DC. Put
   down what you choose and close it. Closing a sale rolls d20 against 6, bribe's odds (3 with regulars, below): on a
   success the sale stands as one Deal, however many units it took, and they go; on a failure they keep what you put
   down, take back the credits they paid, and it is a fight. What you hand over is what is at stake. Closing with nothing
@@ -404,7 +409,7 @@ line on entering where the room touches their work, and an edge in the same room
 | Water merchant | Vent (Foundry) | Water, not smoke, and a drip line | A failed dash is the halved scald, with no bottle spent |
 | Water merchant | Rising water (Sump) | A headgate about to go | The flood is the area's plain hazard, not 1 harder |
 | Chemist | Tainted water | Solvent rot that gets in by the mouth | A failed wade still hurts; you are never sick from it |
-| Chemist | Cooler | Which ampoules are cut | A stim never goes wrong: a 1–3 is a clean dose, as with a scanner (the button says so) |
+| Chemist | Cooler | Which ampoules are cut | A stim never goes wrong: a 1–3 is a clean dose, as with a scanner (the button's hover says so) |
 | Chemist | Standoff | Among ordinary people, half the time one is in withdrawal | **Offer a dose:** a dream dust or a painkiller, no roll; they let you by. Counts as paid (debts, black market) |
 | Rancher | A room's animals | You hear them first | An all-animal group you meet in a room never strikes first. A room ambush (the room roll's 1) and the rat warren still jump you |
 | Rancher | Standoff with animals | They are feeding, not hunting | Sneak and throwing a rat wide are 3 easier |

@@ -141,6 +141,10 @@
       "ambience": "dumping_ground",
       "player": { "hp": "max(10, 30 - game.wounds * 2)", "defense": 12, "search_mod": 0, "shot_mod": 0, "sick_mod": 0 },
       "groups": ["explore", "attack", "tactics", "supplies", "move"],
+      // Tactics and supplies sit side by side, each button as wide as its label, with all its lines (odds and costs
+      // included) in its hover tooltip. Explore, attack and move stay lists: their thresholds, costs and warnings show
+      // beside the button before it is pressed, and a longer description is in a "tip".
+      "group_layout": { "tactics": "row", "supplies": "row" },
       "luck": { "value": "game.luck", "low": 5, "high": 16 },
       // Dice, not percentages, beside every die check's button ("1 / d20(+2) / 11 / 18", totals to reach): the player
       // rolls a d20, so the odds read as the numbers it and the modifier must add up to. Display only: labels are drawn

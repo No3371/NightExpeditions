@@ -490,6 +490,11 @@ what to pack:
   `night_expeditions:consumables` (the drug buttons), then your own. Leave out `night_expeditions:night`: its press-on,
   side passage, searches, head-home, boss jackpot and `{area}_*` keys belong to `night_area`'s rooms. Your kit moves the
   player on and ends the night.
+- **Rows of buttons:** `night_base` lays the tactics and supplies groups out as rows
+  (`"group_layout": { "tactics": "row", "supplies": "row" }`, Expedition Framework 1.2.0), so a button of yours in
+  either group shows all its lines, odds and costs included, only in its hover tooltip. Put a button whose cost or
+  warning the player must see before pressing in `explore`, `attack` or `move`, or give your area its own
+  `group_layout`, which replaces the template's whole object.
 - **Getting ready:** call `{ "night_expeditions:ready_up": {} }` from your kit's `run_start`. It draws a weapon when
   nothing is in hand, shows the hands hint, and loads the guns in hand from carried ammo, as a Night Expeditions night
   does. `{ "use": "night_expeditions:heal" }` and `{ "use": "night_expeditions:reload" }` place Night Expeditions' heal
