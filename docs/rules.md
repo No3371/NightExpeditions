@@ -106,13 +106,13 @@ warning, and the rest as usual.
 
 ## Nerve
 
-Buttons show the number to roll, not a percentage: *Make a run for it* reads "11+ on d20", the modifier and DC
-already counted.
+Buttons show the totals to reach, not a percentage: *Make a run for it* reads like "d20(+2) / 11", a d20 plus your
+modifier and the total that gets you away. Rolls with [margins](#margins) add their numbers at either end.
 
 You start each night with **1 Nerve**, shown beside the alarm. ***Steel yourself*** spends it before a roll, in a quiet
 room, an event, a standoff or a fight, and takes no time: in a fight the enemies do not act, and bleeding does not tick.
 You are then **STEELED** (the status row says so) until your next risky roll, which is made with two dice: either one
-reaching the number is enough. While you are steeled those buttons read "11+ on either of 2d20", and the log shows both
+reaching the number is enough. While you are steeled those buttons read "2d20˄(+2) / 11" (2d20↑ in Japanese and Chinese), and the log shows both
 dice and the one kept. The status waits through any other action, room or fight; only one of these rolls spends it:
 
 - **Getting away:** *Make a run for it*, *Break back to range*, *Ghost past* in a standoff, the Commissary guard's *Get
@@ -135,9 +135,9 @@ smoked after steadying it gives back the point you spent.
 
 ## Margins
 
-Some rolls care how far you beat or missed the number. Their buttons show the extra range under the number to roll,
-"16+ clean" in green or "3 or less badly" in red, and the log adds the tier to the roll ("[by 5: clean]", "[short 8:
-badly]"):
+Some rolls care how far you beat or missed the number. Their buttons add the margin's total to the line, last in green
+when clean ("d20 / 11 / 16") or first in red when bad ("3 / d20 / 11"), and the log adds the tier to the roll
+("[by 5: clean]", "[short 8: badly]"):
 
 | Roll | Clean | Badly |
 |---|---|---|
@@ -161,7 +161,7 @@ a gun still jams on its lowest faces.
 [Nerve](#nerve)'s two dice help here too: at a DC of 10 with no modifier, a clean roll (by 5) goes from 30% to 51% and
 a 2 or less from 10% to 1%. Luck works on each die.
 
-**Long guns in tight rooms** roll two dice and keep the worse ("11+ on both of 2d20"; the HUD shows **LONG GUN: two
+**Long guns in tight rooms** roll two dice and keep the worse ("2d20˅ / 11"; the HUD shows **LONG GUN: two
 dice, keep the worse**): at an even shot that is 25% where a flat -2 would leave 40%. The kept die also decides jams
 and crits, so a long gun in there jams more and crits less. A pistol rolls one die, as anywhere.
 
