@@ -80,7 +80,9 @@ and a bandage) and `ne_deep_kit` with Gunsmith Expansion (its crates).
 ### Special row notes
 
 - **`pack_baton` (rows `28–30` and twins `49–51`):** A fictional melee item tagged `non_lethal` (not `stun`) standing in
-  for another pack's weapon (6 cells, reach 5, breadth 2, price 300 → d6 +2).
+  for another pack's weapon (6 cells, reach 5, breadth 2, price 300 → d6 +2). Rows `28` and `49` (`careful`, Kade met
+  and spared) run 4000 nights rather than 2000: their `rival_beaten` ≥ 1 and `rival_soft` 1 checks need a rare soft win
+  over Kade, which a 2000-run window can miss by luck. Both rows keep the same `runs`, so `matched.py` still pairs them.
 - **`coder` (rows `57` and `64`):** A copy of `careful` with one rule more, `keypad` on any event, placed before `careful`'s
   `spare`/`search` rule. The other named bots never press `keypad`, and nights without intel have no keypad, so no other
   row meets it except the `random` bot on intel rows. Copied rules that never fire in these two rows print

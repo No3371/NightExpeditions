@@ -374,7 +374,7 @@ ne_enemy_knifer,トンネルのナイフ使い
 ne_enemy_knifer_look,ナイフを低く構えた男が、暗がりの中でこちらを回り込むように間合いを測っている。
 ne_enemy_knifer_hit_0,{0}の刃が脇腹を裂き、体力を {1} 失った。
 ne_enemy_knifer_hit_1,{0}がすっと懐に潜り込んで斬りつけ、体力を {1} 奪った。
-ne_enemy_knifer_miss_0,{0}のナイフが喉元すれすれを風を切って掠めた。
+ne_enemy_knifer_miss_0,冷たい刃が喉元すれすれを風を切って掠めた。
 ne_enemy_knifer_miss_1,{0}が突き出してきたナイフの腕を横から叩き落とした。
 ne_enemy_knifer_down_0,ナイフ使いはくの字に折れ曲がって倒れ、二度と起き上がらなかった。
 ne_enemy_knifer_down_1,ナイフがカランと床を滑り、持ち主はその場に沈んだ。
@@ -636,7 +636,7 @@ ne_enemy_slag_bot,スラグ処理ロボ
 ne_enemy_slag_bot_look,キャタピラ走行のスラグ処理ロボが迫る。ノズルから赤熱したスラグが滴り落ちている。
 ne_enemy_slag_bot_hit_0,{0}が吐き出したスラグの塊を浴び、体力を {1} 失った。
 ne_enemy_slag_bot_hit_1,{0}から噴射された高温スラグが肩を直撃して焼け爛れ、体力を {1} 失った。
-ne_enemy_slag_bot_miss_0,{0}の放ったスラグがすぐ横の床に飛び散り、そのまま冷えて固まった。
+ne_enemy_slag_bot_miss_0,溶けたスラグがすぐ横の床に飛び散り、そのまま黒く冷えて固まった。
 ne_enemy_slag_bot_miss_1,{0}はノズルを振ったが、狙いがずれていた。
 ne_enemy_slag_bot_down_0,スラグ処理ロボのノズルがだらりと垂れ下がり、ランプが消えた。
 ne_enemy_slag_bot_down_1,スラグ処理ロボはギリギリと音を立てて停止し、キャタピラだけが空回りしている。

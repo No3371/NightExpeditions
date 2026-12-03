@@ -374,7 +374,7 @@ ne_enemy_knifer,隧道刀客
 ne_enemy_knifer_look,一名隧道刀客反握低垂的刀锋，在阴影里绕着你伺机游走。
 ne_enemy_knifer_hit_0,{0} 一刀划开你的侧腹，令你失去 {1} 点生命。
 ne_enemy_knifer_hit_1,{0} 鬼魅般欺近切了一刀，扣去你 {1} 点生命。
-ne_enemy_knifer_miss_0,{0} 的刀锋贴着你的喉结险险掠过。
+ne_enemy_knifer_miss_0,冰冷的刀锋贴着你的喉结险险掠过。
 ne_enemy_knifer_miss_1,你抬手一格，拍开了 {0} 刺来的刀子。
 ne_enemy_knifer_down_0,刀客捂着伤口栽倒在地，再也没能站起来。
 ne_enemy_knifer_down_1,短刀哐当一声脱手滑出老远，刀客倒地不起。
@@ -636,7 +636,7 @@ ne_enemy_slag_bot,熔渣机器人
 ne_enemy_slag_bot_look,一台履带式熔渣机器人轰隆驶来，喷嘴里不断滴落着发红的铁水。
 ne_enemy_slag_bot_hit_0,{0} 喷出一团滚烫的熔渣，烫掉你 {1} 点生命。
 ne_enemy_slag_bot_hit_1,{0} 射出一股高温熔流泼在你肩头，瞬间烧穿皮肉，夺走 {1} 点生命。
-ne_enemy_slag_bot_miss_0,{0} 喷出的熔渣落在你脚边，滋啦作响地冷却成了铁疙瘩。
+ne_enemy_slag_bot_miss_0,熔渣溅落在你脚边，滋啦作响地冷却成了铁疙瘩。
 ne_enemy_slag_bot_miss_1,{0} 转动喷嘴扫射，却算偏了提前量。
 ne_enemy_slag_bot_down_0,熔渣机器人的喷嘴无力垂下，指示灯彻底熄灭。
 ne_enemy_slag_bot_down_1,熔渣机器人嘎吱一声卡死停住，只剩一边履带还在空转。
